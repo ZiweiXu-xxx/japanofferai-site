@@ -128,6 +128,12 @@ html[data-theme="light"] .module-badge {
   color: #8a6d1b;
   border-color: #c9a227;
 }
+/* Same gold-soft leak: the jobs card's "First report free" link sits
+   on a flipping card surface, so it goes dark gold in light mode
+   (2026-12-06 render fix). */
+html[data-theme="light"] .module-note a {
+  color: #8a6d1b;
+}
 html[data-theme="light"] main .trust-row strong,
 html[data-theme="light"] main section.jo-legal-section .jo-legal-kicker {
   color: #8a6d1b !important;
@@ -344,12 +350,13 @@ body .topbar .nav a {
     display: none;
   }
 
-  /* The hero's floating "Match score" badge sticks out 22px to the
-     right of the hero visual by design; with the sidebar shifting the
-     hero right it pokes past the viewport and creates a 6px horizontal
-     overflow. Pull it flush at desktop widths. */
+  /* The hero's floating badge (badge-b) sits flush-left inside the
+     window since the 2026-12-06 render fix — it used to stick out 22px
+     to the right and cover the "View network" link. The old
+     `right: 0` override is gone on purpose: with both left and right
+     set, the badge would stretch full-width. */
   .badge-b {
-    right: 0;
+    left: 0;
   }
 }
 

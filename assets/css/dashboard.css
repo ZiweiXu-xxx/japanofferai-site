@@ -77,6 +77,14 @@
   grid-column: span 2;
 }
 
+/* The English card has a single line of copy; without this it stretches
+   to the tall markets card's height and leaves a big empty gap above
+   its bottom-pinned link. Size it to its own content instead
+   (2026-12-06 render fix). */
+.dash-card-compact {
+  align-self: start;
+}
+
 .dash-card-head {
   display: flex;
   align-items: center;

@@ -233,6 +233,14 @@
 
     .top-search input::placeholder { color: var(--ink-2); }
 
+    /* Homepage only (2026-12-06): hide the topbar job search here —
+       jobs now has a single entry point (the module card). This rule
+       lives in index.html's own <style> block, so it cannot affect
+       other pages; the form stays in the DOM, so the shared goSearch
+       wiring is untouched and the search still works on the jobs
+       pages. */
+    header.topbar .top-search { display: none !important; }
+
     .nav {
       display: flex;
       align-items: center;
@@ -731,7 +739,13 @@
     }
 
     .badge-a { left: -28px; top: 48px; }
-    .badge-b { right: -22px; bottom: 74px; animation-delay: -2s; }
+    /* badge-b sits at the window's lower-left, not lower-right: at
+       bottom-right it covered the "View network" link at the right
+       end of the Candidate profile card (2026-12-06 render fix). The
+       lower-left of the window is empty sidebar space, so it floats
+       clear there. Flush-left (left: 0) so it never pokes past the
+       viewport edge. */
+    .badge-b { left: 0; bottom: 74px; animation-delay: -2s; }
 
     @keyframes floatBadge {
       0%,100% { transform: translateY(0); }
@@ -771,13 +785,19 @@
       text-align: center;
     }
 
+    /* Section headings use the theme token, not hardcoded white: the
+       page background flips to light in light mode, so #fff headings
+       were invisible there (modules + FAQ titles, 2026-12-06 render
+       fix). In dark mode --ink is #EAF0FB, visually the same as
+       before. Designed dark blocks (black-section, final-card) have
+       their own #fff rules and are untouched. */
     .section h2 {
       margin: 0;
       font-size: clamp(26px, 3.6vw, 38px);
       line-height: 1.18;
       letter-spacing: -.01em;
       font-weight: 800;
-      color: #fff;
+      color: var(--ink);
     }
 
     .section p {
@@ -1735,7 +1755,7 @@
           <a class="dash-link" href="https://finance-board-ziwei-xu-s-projects.vercel.app" target="_blank" rel="noopener" data-i18n="dash.marketsOpen">Open the finance board →</a>
         </article>
 
-        <article class="dash-card" aria-label="English">
+        <article class="dash-card dash-card-compact" aria-label="English">
           <div class="dash-card-head">
             <h3 data-i18n="dash.englishTitle">Today's English</h3>
             <span class="dash-badge dash-badge-live" data-i18n="dash.live">Live</span>
