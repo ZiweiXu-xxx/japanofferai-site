@@ -26,60 +26,57 @@
        themes); page surfaces and text use the --ds-* tokens so the
        light theme flips them. The hero stays Obsidian in both themes,
        like the site's other designed dark blocks. */
-    /* Light-theme root cause: styles.css paints a fixed dark gradient
-       on <body> (background shorthand with image layers), which
-       design-system.css's background-color cannot override — the
-       gradient stays dark while the --ds-* text tokens flip dark, so
-       body text is dark-on-dark. Neutralise the gradient on this page
-       in light mode only; dark theme keeps it. */
-    html[data-theme="light"] body {
-      background-image: none;
-      background-color: var(--ds-bg);
-    }
-    /* Site column: without this, <main> spans the full content width
-       and the card rows run flush to the viewport's right edge at
-       1920px, while the 1200px sticky topbar floats over the middle
-       of the extra-wide cards. Align <main> with the topbar/footer
-       (1200px centred). Anchor jumps land below the sticky topbar. */
-    main {
-      width: min(1200px, calc(100% - 32px));
-      margin-inline: auto;
-    }
+    /* Light theme: styles.css now clears its own dark body gradient
+       in light mode (styles.css:71-74) — no page-level patch needed. */
+    /* Site column: <main class="ds-page"> (components.css) is the
+       1200px centred column with 32px / 24px gutters. */
     html {
       scroll-padding-top: 104px;
     }
     .nx-hero {
-      background: #101113;
+      background: var(--ds-obsidian);
       background-image: repeating-linear-gradient(45deg, rgba(165,169,175,.07) 0 1px, transparent 1px 26px);
-      color: #f0f1f3;
+      color: var(--ds-glacier);
       border: 1px solid rgba(255,255,255,.08);
-      border-radius: 26px;
+      border-radius: var(--ds-radius-2xl);
       padding: clamp(28px, 5vw, 56px);
-      margin-bottom: 28px;
+      margin-bottom: 40px;
     }
-    .nx-hero .eyebrow { color: #a5a9af; }
-    .nx-hero h1 { color: #f0f1f3; font-size: clamp(30px, 5vw, 52px); letter-spacing: .04em; line-height: 1.15; margin: .35em 0 .5em; }
+    .nx-hero .eyebrow { color: var(--ds-lunar); }
+    .nx-hero h1 { color: var(--ds-glacier); font-size: clamp(40px, 6vw, 64px); letter-spacing: -0.02em; line-height: 1.15; margin: .35em 0 .5em; }
     .nx-hero p { color: #c6c9cf; max-width: 62ch; }
-    .nx-hero .nx-mark { width: 84px; height: auto; fill: #f0f1f3; }
-    .nx-wordmark { font-weight: 800; letter-spacing: .35em; font-size: 15px; color: #f0f1f3; }
+    .nx-hero .nx-mark { width: 84px; height: auto; fill: var(--ds-glacier); }
+    .nx-wordmark { font-weight: 800; letter-spacing: .35em; font-size: 15px; color: var(--ds-glacier); }
     .nx-hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
+    /* Brand inverse buttons: black/white/titanium-silver is NEXFORM's
+       own brand language (brief §14) — kept, tokenised, aligned to
+       system metrics (50px / 15px / 800 / pill / -2px hover lift).
+       NOT the blue .ds-btn-primary: blue would break the obsidian
+       hero's black-and-white language. */
     .nx-btn {
-      display: inline-block; padding: 12px 22px; border-radius: 999px;
-      background: #f0f1f3; color: #101113; font-weight: 800; text-decoration: none;
+      display: inline-flex; align-items: center; justify-content: center;
+      min-height: 50px; padding: 12px 22px; border-radius: 999px;
+      background: var(--ds-glacier); color: var(--ds-obsidian);
+      font-size: 15px; font-weight: 800; text-decoration: none;
+      transition: transform .2s ease, background-color .2s ease;
     }
-    .nx-btn:hover { background: #fff; color: #101113; }
+    .nx-btn:hover { background: var(--ds-pure-white); color: var(--ds-obsidian); transform: translateY(-2px); }
     .nx-btn-ghost {
-      display: inline-block; padding: 12px 22px; border-radius: 999px;
-      border: 1px solid rgba(240,241,243,.45); color: #f0f1f3; font-weight: 700; text-decoration: none;
+      display: inline-flex; align-items: center; justify-content: center;
+      min-height: 50px; padding: 12px 22px; border-radius: 999px;
+      border: 1px solid rgba(240,241,243,.45); color: var(--ds-glacier);
+      font-size: 15px; font-weight: 800; text-decoration: none;
+      transition: transform .2s ease, border-color .2s ease, color .2s ease;
     }
-    .nx-btn-ghost:hover { border-color: #f0f1f3; color: #fff; }
-    .nx-section { margin-bottom: 28px; }
-    .nx-section h2 { font-size: clamp(22px, 3vw, 30px); margin: .3em 0 .5em; }
+    .nx-btn-ghost:hover { border-color: var(--ds-glacier); color: var(--ds-pure-white); transform: translateY(-2px); }
+    .nx-section { margin-bottom: 48px; }
+    .nx-section h2 { font-size: clamp(26px, 3.4vw, 34px); margin: .3em 0 .5em; }
     .nx-section > p { color: var(--ds-body); max-width: 72ch; }
-    .nx-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-top: 16px; }
+    .nx-section h3 { margin: 24px 0 12px; font-size: 20px; }
+    .nx-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-top: 16px; align-items: start; }
     .nx-card {
       background: var(--ds-surface); border: 1px solid var(--ds-line);
-      border-radius: 18px; padding: 20px;
+      border-radius: var(--ds-radius-lg); padding: 24px;
     }
     .nx-card h3 { margin: 0 0 8px; font-size: 17px; }
     .nx-card p { color: var(--ds-body); font-size: 14.5px; margin: 0; }
@@ -89,38 +86,40 @@
       border: 1px solid var(--ds-line); border-radius: 999px; padding: 7px 14px;
       font-size: 13.5px; font-weight: 700; color: var(--ds-body); background: var(--ds-surface);
     }
-    .nx-swatch { border-radius: 18px; overflow: hidden; border: 1px solid var(--ds-line); background: var(--ds-surface); }
+    .nx-swatch { border-radius: var(--ds-radius-lg); overflow: hidden; border: 1px solid var(--ds-line); background: var(--ds-surface); }
     .nx-swatch .nx-block { height: 96px; }
     .nx-swatch .nx-meta { padding: 14px 16px; }
     .nx-swatch .nx-meta strong { display: block; font-size: 15px; }
-    .nx-swatch .nx-meta span { color: var(--ds-muted); font-size: 13px; font-family: ui-monospace, monospace; }
+    .nx-swatch .nx-meta span { color: var(--ds-muted); font-size: 13px; font-family: var(--ds-font-mono); }
     .nx-logo-row { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 16px; }
     .nx-logo-chip {
-      flex: 1 1 220px; border-radius: 18px; padding: 22px; text-align: center;
+      flex: 1 1 220px; border-radius: var(--ds-radius-lg); padding: 22px; text-align: center;
       border: 1px solid var(--ds-line);
     }
     .nx-logo-chip .nx-mark { width: 72px; height: auto; }
     .nx-logo-chip p { margin: 12px 0 0; font-size: 13px; color: var(--ds-body); }
     .nx-logo-chip .nx-wordmark { display: block; margin-top: 10px; font-size: 13px; }
-    .nx-chip-obsidian { background: #101113; color: #f0f1f3; }
+    .nx-chip-obsidian { background: var(--ds-obsidian); color: var(--ds-glacier); }
     .nx-chip-obsidian p { color: #c6c9cf; }
-    .nx-chip-glacier { background: #f0f1f3; color: #101113; }
-    .nx-chip-glacier .nx-wordmark { color: #101113; }
-    .nx-chip-glacier p { color: #42464b; }
-    .nx-chip-space { background: #19283b; color: #f0f1f3; }
+    .nx-chip-glacier { background: var(--ds-glacier); color: var(--ds-obsidian); }
+    .nx-chip-glacier .nx-wordmark { color: var(--ds-obsidian); }
+    .nx-chip-glacier p { color: var(--ds-titanium); }
+    .nx-chip-space { background: var(--ds-deep-space); color: var(--ds-glacier); }
     .nx-chip-space p { color: #c6c9cf; }
-    .nx-mark-ink { fill: #101113; }
+    .nx-mark-ink { fill: var(--ds-obsidian); }
     .nx-mark-silver { fill: url(#nxSilver); }
-    .nx-mark-white { fill: #f0f1f3; }
+    .nx-mark-white { fill: var(--ds-glacier); }
     .nx-slogan { font-size: 19px; font-weight: 800; letter-spacing: .03em; margin: 0 0 6px; }
     .nx-slogan-sub { color: var(--ds-muted); font-size: 14px; margin: 0; }
     .nx-note {
-      border: 1px dashed var(--ds-line-strong); border-radius: 18px; padding: 18px 20px;
+      border: 1px dashed var(--ds-line-strong); border-radius: var(--ds-radius-lg); padding: 18px 20px;
       color: var(--ds-body); font-size: 14.5px; background: var(--ds-surface);
     }
     .nx-note strong { color: var(--ds-ink); }
   </style>
-  <link rel="stylesheet" href="assets/css/design-system.css?v=4" />
+  <link rel="stylesheet" href="assets/css/design-tokens.css?v=2" />
+  <link rel="stylesheet" href="assets/css/components.css?v=2" />
+  <link rel="stylesheet" href="assets/css/design-system.css?v=5" />
   <script src="site-lang.js"></script>
 </head>
 <body class="auth-body">
@@ -133,7 +132,7 @@
       </span>
     </a>
     <div class="top-search" aria-label="Global platform search">
-      <span>⌕</span>
+      <span aria-hidden="true"><svg class="ds-icon ds-icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg></span>
       <input data-i18n-value="search.value" value="Search roles, talent or companies" />
     </div>
     <nav class="nav">
@@ -149,7 +148,7 @@
     </div>
   </header>
 
-  <main>
+  <main class="ds-page">
     <!-- Shared SVG defs for the NEXFORM mark (metallic silver gradient). -->
     <svg width="0" height="0" style="position:absolute" aria-hidden="true">
       <defs>
@@ -176,7 +175,7 @@
       <p class="eyebrow" data-i18n="story.kicker">The brand</p>
       <h2 data-i18n="story.title">Future Elite Performance.</h2>
       <p data-i18n="story.copy">NEXFORM — Next Form — is the next form of who you are becoming. We make minimal, technical, future-facing apparel for young founders, engineers, finance professionals and global professionals: clothes engineered for discipline, precision and continuous evolution. No loud logos. No status flexing. Performance, precision, progress.</p>
-      <h3 data-i18n="story.valuesTitle" style="margin-top:20px">What the brand stands for</h3>
+      <h3 data-i18n="story.valuesTitle">What the brand stands for</h3>
       <ul class="nx-chips">
         <li data-i18n="values.v1">Discipline</li>
         <li data-i18n="values.v2">Rational</li>
@@ -187,7 +186,7 @@
         <li data-i18n="values.v7">Breakthrough</li>
         <li data-i18n="values.v8">Ever-evolving</li>
       </ul>
-      <h3 data-i18n="audience.title" style="margin-top:20px">Made for</h3>
+      <h3 data-i18n="audience.title">Made for</h3>
       <p data-i18n="audience.copy">Young founders, tech and finance professionals, international professionals, overseas students, people who care about how they present themselves, fitness lovers, minimalists and future-tech style — anyone building a better version of themselves.</p>
     </section>
 
@@ -243,11 +242,11 @@
       <h2 data-i18n="colors.title">Quiet. Technical. Unified.</h2>
       <p data-i18n="colors.copy">No large areas of high saturation. Low-key, premium, technical — with deep olive green, cool blue, metallic silver and a touch of icy fluorescent colour as accents.</p>
       <div class="nx-grid" style="grid-template-columns: repeat(auto-fit, minmax(160px, 1fr))">
-        <div class="nx-swatch"><div class="nx-block" style="background:#101113"></div><div class="nx-meta"><strong data-i18n="colors.c1">Obsidian Black · 曜石黑</strong><span>#101113</span></div></div>
-        <div class="nx-swatch"><div class="nx-block" style="background:#42464B"></div><div class="nx-meta"><strong data-i18n="colors.c2">Titanium Grey · 钛金灰</strong><span>#42464B</span></div></div>
-        <div class="nx-swatch"><div class="nx-block" style="background:#A5A9AF"></div><div class="nx-meta"><strong data-i18n="colors.c3">Lunar Silver · 月球银</strong><span>#A5A9AF</span></div></div>
-        <div class="nx-swatch"><div class="nx-block" style="background:#F0F1F3"></div><div class="nx-meta"><strong data-i18n="colors.c4">Glacier White · 冰川白</strong><span>#F0F1F3</span></div></div>
-        <div class="nx-swatch"><div class="nx-block" style="background:#19283B"></div><div class="nx-meta"><strong data-i18n="colors.c5">Deep Space Blue · 深空蓝</strong><span>#19283B</span></div></div>
+        <div class="nx-swatch"><div class="nx-block" style="background:var(--ds-obsidian)"></div><div class="nx-meta"><strong data-i18n="colors.c1">Obsidian Black · 曜石黑</strong><span>#101113</span></div></div>
+        <div class="nx-swatch"><div class="nx-block" style="background:var(--ds-titanium)"></div><div class="nx-meta"><strong data-i18n="colors.c2">Titanium Grey · 钛金灰</strong><span>#42464B</span></div></div>
+        <div class="nx-swatch"><div class="nx-block" style="background:var(--ds-lunar)"></div><div class="nx-meta"><strong data-i18n="colors.c3">Lunar Silver · 月球银</strong><span>#A5A9AF</span></div></div>
+        <div class="nx-swatch"><div class="nx-block" style="background:var(--ds-glacier)"></div><div class="nx-meta"><strong data-i18n="colors.c4">Glacier White · 冰川白</strong><span>#F0F1F3</span></div></div>
+        <div class="nx-swatch"><div class="nx-block" style="background:var(--ds-deep-space)"></div><div class="nx-meta"><strong data-i18n="colors.c5">Deep Space Blue · 深空蓝</strong><span>#19283B</span></div></div>
       </div>
     </section>
 
@@ -288,7 +287,7 @@
       <h2 data-i18n="collection.title">The first collection. A concept showcase.</h2>
       <p data-i18n="collection.copy">Five pieces — CORE TEE, URBAN TECH PANTS, AERO JACKET, EXECUTIVE POLO, PERFORMANCE SET. All marked Concept / Coming Soon. No checkout, no stock, no sales yet — join the waitlist and we will tell you when the first pieces are real.</p>
       <div class="nx-hero-actions">
-        <a class="nx-btn" href="fashion-genesis.html" data-i18n="collection.open" style="background:#101113;color:#f0f1f3">See the five pieces →</a>
+        <a class="ds-btn ds-btn-primary" href="fashion-genesis.html" data-i18n="collection.open">See the five pieces →</a>
       </div>
       <p class="nx-note" style="margin-top:16px" data-i18n="status.copy"><strong>Concept status.</strong> NEXFORM is a concept brand. Trademark, domain and IP checks are pending before registration and production. Prices shown are provisional; fabric performance claims wait for real sampling and testing.</p>
     </section>
