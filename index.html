@@ -1767,49 +1767,53 @@
         <article class="dash-card" aria-label="News">
           <div class="dash-card-head">
             <h3 data-i18n="dash.newsTitle">Today's top news</h3>
-            <span class="dash-badge dash-badge-soon" data-i18n="dash.soon">Not connected</span>
+            <span class="dash-badge dash-badge-soon" id="dashNewsBadge">Not connected</span>
           </div>
-          <p data-i18n="dash.newsCopy">Once the news source is connected, the day's most important global stories will appear here with an AI summary.</p>
+          <div class="dash-body" id="dashNewsBody"><p class="dash-loading">Loading…</p></div>
         </article>
 
         <article class="dash-card" aria-label="AI briefing">
           <div class="dash-card-head">
             <h3 data-i18n="dash.briefingTitle">AI daily briefing</h3>
-            <span class="dash-badge dash-badge-soon" data-i18n="dash.soon">Not connected</span>
+            <span class="dash-badge dash-badge-soon" id="dashBriefingBadge">Not connected</span>
           </div>
-          <p data-i18n="dash.briefingCopy">A short daily brief on markets, news and your goals, generated each morning. Needs the news source and a daily run first.</p>
+          <div class="dash-body" id="dashBriefingBody"><p class="dash-loading">Loading…</p></div>
         </article>
 
         <article class="dash-card" aria-label="Economic calendar">
           <div class="dash-card-head">
             <h3 data-i18n="dash.calendarTitle">Today's economic data</h3>
-            <span class="dash-badge dash-badge-soon" data-i18n="dash.soon">Not connected</span>
+            <span class="dash-badge dash-badge-soon" id="dashEconBadge">Not connected</span>
           </div>
-          <p data-i18n="dash.calendarCopy">CPI, jobs data, Fed decisions and the global economic calendar will show here once the calendar source is connected.</p>
+          <div class="dash-body" id="dashEconBody"><p class="dash-loading">Loading…</p></div>
         </article>
 
         <article class="dash-card" aria-label="Learning progress">
           <div class="dash-card-head">
             <h3 data-i18n="dash.progressTitle">Learning progress</h3>
-            <span class="dash-badge dash-badge-soon" data-i18n="dash.soon">Not connected</span>
+            <span class="dash-badge dash-badge-soon" id="dashProgressBadge">Not connected</span>
           </div>
-          <p data-i18n="dash.progressCopy">Your English progress lives in the English module's browser storage for now. Cross-device sync comes with the unified account.</p>
+          <div class="dash-body" id="dashProgressBody"><p class="dash-loading">Loading…</p></div>
         </article>
 
         <article class="dash-card" aria-label="Goals">
           <div class="dash-card-head">
             <h3 data-i18n="dash.goalsTitle">Your goals today</h3>
-            <span class="dash-badge dash-badge-soon" data-i18n="dash.soon">Not connected</span>
+            <span class="dash-badge dash-badge-soon" id="dashGoalsBadge">Not connected</span>
           </div>
-          <p data-i18n="dash.goalsCopy">Daily tasks and goal progress will live here once goal tracking is connected.</p>
+          <div class="dash-body" id="dashGoalsBody"><p class="dash-loading">Loading…</p></div>
+          <form class="dash-goals-form" id="dashGoalsForm" style="display:none">
+            <input type="text" id="dashGoalsInput" maxlength="200" data-i18n-placeholder="dash.goalsAddPlaceholder" placeholder="Add a task for today…" aria-label="New task">
+            <button type="submit" class="dash-goals-add" data-i18n="dash.goalsAdd">Add</button>
+          </form>
         </article>
 
         <article class="dash-card" aria-label="AI suggestions">
           <div class="dash-card-head">
             <h3 data-i18n="dash.adviceTitle">AI suggestions for you</h3>
-            <span class="dash-badge dash-badge-soon" data-i18n="dash.soon">Not connected</span>
+            <span class="dash-badge dash-badge-soon" id="dashSuggBadge">Not connected</span>
           </div>
-          <p data-i18n="dash.adviceCopy">Personalised suggestions across learning, markets and your goals — coming with the Personal AI assistant.</p>
+          <div class="dash-body" id="dashSuggBody"><p class="dash-loading">Loading…</p></div>
         </article>
       </div>
     </section>
@@ -2134,17 +2138,13 @@
           englishCopy: "20 sentences a day — flashcards, read-aloud and quiz, with review on day 1, 3, 7 and 14.",
           englishOpen: "Start today's 20 →",
           newsTitle: "Today's top news",
-          newsCopy: "Once the news source is connected, the day's most important global stories will appear here with an AI summary.",
           briefingTitle: "AI daily briefing",
-          briefingCopy: "A short daily brief on markets, news and your goals, generated each morning. Needs the news source and a daily run first.",
           calendarTitle: "Today's economic data",
-          calendarCopy: "CPI, jobs data, Fed decisions and the global economic calendar will show here once the calendar source is connected.",
           progressTitle: "Learning progress",
-          progressCopy: "Your English progress lives in the English module's browser storage for now. Cross-device sync comes with the unified account.",
           goalsTitle: "Your goals today",
-          goalsCopy: "Daily tasks and goal progress will live here once goal tracking is connected.",
+          goalsAddPlaceholder: "Add a task for today…",
+          goalsAdd: "Add",
           adviceTitle: "AI suggestions for you",
-          adviceCopy: "Personalised suggestions across learning, markets and your goals — coming with the Personal AI assistant."
         },
         platform: {
           kicker: "Platform architecture", title: "Four layers, one cross-border career system.",
@@ -2287,17 +2287,13 @@
           englishCopy: "每天 20 句——闪卡、朗读、自测，第 1、3、7、14 天复习。",
           englishOpen: "开始今日 20 句 →",
           newsTitle: "今日重要新闻",
-          newsCopy: "新闻源接通后，这里会显示当天最重要的全球新闻和 AI 摘要。",
           briefingTitle: "AI 每日简报",
-          briefingCopy: "每天早上生成一份关于市场、新闻和目标的简短简报。需要先接通新闻源和每日定时任务。",
           calendarTitle: "今日经济数据",
-          calendarCopy: "CPI、就业数据、美联储决议和全球经济日历，接通日历源后会显示在这里。",
           progressTitle: "学习进度",
-          progressCopy: "你的英语进度目前只保存在学英语模块的浏览器里。统一账户上线后支持跨设备同步。",
           goalsTitle: "今日目标",
-          goalsCopy: "每日任务和目标进度，接通目标管理后会显示在这里。",
+          goalsAddPlaceholder: "添加今日任务…",
+          goalsAdd: "添加",
           adviceTitle: "AI 个性化建议",
-          adviceCopy: "跨学习、市场和目标的个性化建议——随私人 AI 助理一起上线。"
         },
         platform: {
           kicker: "平台架构", title: "四个核心层，组成一套跨境职业系统。",
@@ -2440,17 +2436,13 @@
           englishCopy: "1 日 20 文——フラッシュカード、音声読み上げ、クイズ、1・3・7・14 日後の復習。",
           englishOpen: "今日の 20 文を始める →",
           newsTitle: "今日の重要ニュース",
-          newsCopy: "ニュースソース接続後、その日最も重要な世界のニュースと AI 要約がここに表示されます。",
           briefingTitle: "AI デイリーブリーフィング",
-          briefingCopy: "毎朝、マーケット、ニュース、目標についての短いブリーフィングを生成します。ニュースソースと毎日の実行が必要です。",
           calendarTitle: "今日の経済指標",
-          calendarCopy: "CPI、雇用統計、FRB の決定、世界経済カレンダーは、カレンダーソース接続後に表示されます。",
           progressTitle: "学習の進捗",
-          progressCopy: "英語の進捗は現在、英語モジュールのブラウザ内にのみ保存されています。統一アカウントでデバイス間の同期に対応予定です。",
           goalsTitle: "今日の目標",
-          goalsCopy: "毎日のタスクと目標の進捗は、目標管理の接続後に表示されます。",
+          goalsAddPlaceholder: "今日のタスクを追加…",
+          goalsAdd: "追加",
           adviceTitle: "あなたへの AI 提案",
-          adviceCopy: "学習、マーケット、目標にまたがるパーソナライズ提案——パーソナル AI アシスタントとともに提供予定です。"
         },
         platform: {
           kicker: "プラットフォーム構造", title: "4つの層で、一つのクロスボーダーキャリアシステムへ。",
@@ -2660,7 +2652,7 @@
   <script src="auth.js"></script>
   <script src="billing.js"></script>
   <script src="analytics.js"></script>
-  <script src="assets/js/dashboard.js?v=1"></script>
+  <script src="assets/js/dashboard.js?v=2"></script>
   <script src="mobile-header-fix.js?v=3"></script>
   <script src="legal-positioning.js?v=3"></script>
   <script src="mobile-text-fix.js"></script>
