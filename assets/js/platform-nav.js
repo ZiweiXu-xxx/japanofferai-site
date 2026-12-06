@@ -8,9 +8,9 @@
 // - Markets links to the finance-board standalone site (live), Learn to
 //   the english-3000 site (live). Both open in a new tab, same as the
 //   existing English links in the topbar.
-// - Intelligence and Business are not built yet: they render as disabled
-//   items with a "Not connected" badge — never as dead links, never with
-//   invented content.
+// - Intelligence is live: it links to index.html#dashboard. Business is
+//   not built yet: it renders as a disabled item with a "Not connected"
+//   badge — never as a dead link, never with invented content.
 // - Fashion lives in a "Lifestyle" sidebar section (Health and
 //   Productivity will join it later). The mobile tab bar stays at five
 //   items (Home | Career | Markets | Learn | AI); Fashion is reached
@@ -208,7 +208,7 @@
       '<nav class="jo-nav-section" aria-label="More">' +
       '<span class="jo-nav-section-label">' + t("more") + "</span>" +
       item("network", "network.html") +
-      item("intelligence", "", { soon: true }) +
+      item("intelligence", "index.html#dashboard") +
       item("business", "", { soon: true }) +
       item("fitcheck", "legal-fit.html") +
       item("pricing", "pricing.html") +
