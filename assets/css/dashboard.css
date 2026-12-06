@@ -3,8 +3,11 @@
    --------------------------------------------------------------------------
    The daily view: markets, jobs and English are live; everything not yet
    connected is labelled "Not connected" and shows no invented content.
-   Built on the homepage tokens (var(--surface), var(--ink), ...) so the
-   section follows the dark/light theme automatically.
+   Wave 2: every colour, type size, spacing and radius comes from
+   assets/css/design-tokens.css via var(--ds-*). Cards match .ds-card
+   (the class is on the articles in index.html); badges match .ds-badge;
+   finance figures use the mono stack + tabular-nums (.ds-num pattern).
+   No data rendering, API calls, copy or JS hooks changed here.
    ========================================================================== */
 
 .dash {
@@ -15,27 +18,27 @@
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
-  gap: 16px;
+  gap: var(--space-4);
   flex-wrap: wrap;
 }
 
 .dash-head-text .eyebrow {
-  margin-bottom: 10px;
+  margin-bottom: var(--space-2);
 }
 
 .dash-head-text h2 {
-  margin: 0 0 10px;
-  font-size: clamp(26px, 3.6vw, 38px);
-  line-height: 1.18;
-  letter-spacing: -0.03em;
-  color: var(--ink);
+  margin: 0 0 var(--space-2);
+  font-size: var(--ds-text-h2);
+  line-height: var(--ds-leading-heading);
+  letter-spacing: var(--ds-tracking-tight);
+  color: var(--ds-ink);
 }
 
 .dash-copy {
   margin: 0;
-  font-size: 15.5px;
-  line-height: 1.65;
-  color: var(--ink-2);
+  font-size: var(--ds-text-body);
+  line-height: var(--ds-leading-body);
+  color: var(--ds-body);
   max-width: 640px;
 }
 
@@ -43,33 +46,39 @@
   display: flex;
   flex-direction: column;
   align-items: flex-end;
-  gap: 8px;
+  gap: var(--space-2);
 }
 
 .dash-date {
   margin: 0;
-  font-size: 14px;
+  font-size: var(--ds-text-body);
   font-weight: 700;
-  color: var(--ink-2);
-  padding-bottom: 6px;
+  color: var(--ds-body);
+  padding-bottom: var(--space-1);
 }
 
 .dash-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 16px;
-  margin-top: 26px;
+  gap: var(--space-4);
+  margin-top: var(--space-6);
+  align-items: start; /* cards size to their own content; no
+    equal-height stretching, no blank bottoms (2026-12-06 render fix,
+    supersedes the per-card .dash-card-compact rule). */
 }
 
+/* Visuals match .ds-card (components.css): 24px padding, 26px radius,
+   small shadow. The class is on the articles in index.html; dashboard
+   type stays compact (17px titles, 15px body) via the rules below. */
 .dash-card {
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  box-shadow: var(--shadow);
-  padding: 18px 18px 16px;
+  background: var(--ds-surface);
+  border: 1px solid var(--ds-line);
+  border-radius: var(--ds-radius-2xl);
+  box-shadow: var(--ds-shadow-sm);
+  padding: var(--space-6);
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: var(--space-3);
   min-width: 0;
 }
 
@@ -77,63 +86,57 @@
   grid-column: span 2;
 }
 
-/* The English card has a single line of copy; without this it stretches
-   to the tall markets card's height and leaves a big empty gap above
-   its bottom-pinned link. Size it to its own content instead
-   (2026-12-06 render fix). */
-.dash-card-compact {
-  align-self: start;
-}
-
 .dash-card-head {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
+  gap: var(--space-2);
 }
 
 .dash-card-head h3 {
   margin: 0;
-  font-size: 16.5px;
+  font-size: var(--ds-text-h4);
   font-weight: 800;
   letter-spacing: -0.02em;
-  color: var(--ink);
+  color: var(--ds-ink);
 }
 
+/* Metrics match .ds-badge: 5px 11px, 12px/900. */
 .dash-badge {
   flex: 0 0 auto;
-  font-size: 11px;
-  font-weight: 800;
-  letter-spacing: 0.02em;
-  padding: 3px 9px;
-  border-radius: 999px;
+  font-size: var(--ds-text-caption);
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  padding: 5px 11px;
+  border-radius: var(--ds-radius-full);
   white-space: nowrap;
 }
 
+/* Live green matches .ds-tag--success. */
 .dash-badge-live {
-  color: #0b7a4b;
-  background: rgba(22, 199, 132, 0.16);
-  border: 1px solid rgba(22, 199, 132, 0.4);
+  color: var(--ds-success-ink);
+  background: rgba(5, 150, 105, 0.16);
+  border: 1px solid rgba(5, 150, 105, 0.3);
 }
 
 .dash-badge-soon {
-  color: var(--ink-2);
-  background: var(--surface-2);
-  border: 1px solid var(--line);
+  color: var(--ds-body);
+  background: var(--ds-surface-2);
+  border: 1px solid var(--ds-line);
 }
 
 .dash-card p {
   margin: 0;
-  font-size: 14px;
-  line-height: 1.65;
-  color: var(--ink-2);
+  font-size: var(--ds-text-body);
+  line-height: var(--ds-leading-body);
+  color: var(--ds-body);
 }
 
 .dash-link {
   margin-top: auto;
-  font-size: 14px;
+  font-size: var(--ds-text-body);
   font-weight: 800;
-  color: var(--link);
+  color: var(--ds-action-ink);
 }
 
 .dash-link:hover {
@@ -141,180 +144,166 @@
 }
 
 /* --- markets --- */
+/* Flex wrap, not a fixed 3-column grid: the ticker count is data-driven
+   (7 today), and a fixed grid leaves empty cells on the last row.
+   Items grow to fill each row, so no fixed empty slots remain. */
 .dash-tickers {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 10px 14px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-3);
 }
 
 .dash-ticker {
+  flex: 1 1 calc(25% - var(--space-3));
   min-width: 0;
-  padding: 10px 11px;
-  border: 1px solid var(--line);
-  border-radius: 11px;
-  background: var(--surface-2);
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--ds-line);
+  border-radius: var(--ds-radius-md);
+  background: var(--ds-surface-2);
 }
 
 .dash-ticker .dash-ticker-top {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
-  gap: 6px;
+  gap: var(--space-1);
 }
 
 .dash-ticker .dash-ticker-code {
-  font-size: 13px;
-  font-weight: 900;
+  font-size: var(--ds-text-small);
+  font-weight: 800;
   letter-spacing: 0.02em;
-  color: var(--ink);
+  color: var(--ds-ink);
 }
 
 .dash-ticker .dash-ticker-name {
-  font-size: 11px;
+  font-size: var(--ds-text-caption);
   font-weight: 700;
-  color: var(--ink-2);
+  color: var(--ds-body);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
 .dash-ticker .dash-ticker-price {
-  margin-top: 5px;
-  font-size: 16px;
-  font-weight: 850;
+  margin-top: var(--space-1);
+  font-family: var(--ds-font-mono);
+  font-size: var(--ds-text-h4);
+  font-weight: 800;
   letter-spacing: -0.02em;
-  color: var(--ink);
+  color: var(--ds-ink);
   font-variant-numeric: tabular-nums;
 }
 
 .dash-ticker .dash-ticker-chg {
-  margin-top: 2px;
-  font-size: 12.5px;
+  margin-top: var(--space-1);
+  font-family: var(--ds-font-mono);
+  font-size: var(--ds-text-small);
   font-weight: 800;
   font-variant-numeric: tabular-nums;
 }
 
 .dash-ticker .dash-ticker-chg.up {
-  color: #16c784;
+  color: var(--ds-up);
 }
 
 .dash-ticker .dash-ticker-chg.down {
-  color: #ea3943;
+  color: var(--ds-down);
 }
 
 .dash-ticker.is-failed .dash-ticker-price,
 .dash-ticker.is-failed .dash-ticker-chg {
-  color: var(--ink-2);
+  color: var(--ds-body);
   font-weight: 700;
 }
 
 .dash-note {
-  font-size: 12.5px;
-  line-height: 1.55;
-  color: var(--ink-2);
+  font-size: var(--ds-text-caption);
+  line-height: var(--ds-leading-body);
+  color: var(--ds-body);
 }
 
 /* --- jobs --- */
 .dash-jobs {
   display: grid;
-  gap: 10px;
+  gap: var(--space-2);
 }
 
 .dash-job {
   display: block;
-  padding: 10px 11px;
-  border: 1px solid var(--line);
-  border-radius: 11px;
-  background: var(--surface-2);
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--ds-line);
+  border-radius: var(--ds-radius-md);
+  background: var(--ds-surface-2);
   color: inherit;
 }
 
 .dash-job:hover {
-  border-color: var(--blue);
+  border-color: var(--ds-action);
 }
 
 .dash-job-top {
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
-  gap: 8px;
+  gap: var(--space-2);
 }
 
 .dash-job-title {
   margin: 0;
-  font-size: 14px;
+  font-size: var(--ds-text-body);
   font-weight: 800;
   line-height: 1.4;
-  color: var(--ink);
+  color: var(--ds-ink);
 }
 
 .dash-job-score {
   flex: 0 0 auto;
-  font-size: 12.5px;
-  font-weight: 900;
-  color: var(--gold-soft);
-  background: rgba(201, 162, 39, 0.16);
+  font-family: var(--ds-font-mono);
+  font-size: var(--ds-text-small);
+  font-weight: 800;
+  color: var(--ds-accent-ink);
+  background: var(--ds-accent-soft);
   border: 1px solid rgba(201, 162, 39, 0.45);
-  padding: 2px 8px;
-  border-radius: 999px;
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--ds-radius-full);
   font-variant-numeric: tabular-nums;
 }
 
 .dash-job-meta {
-  margin: 5px 0 0;
-  font-size: 12.5px;
-  color: var(--ink-2);
+  margin: var(--space-1) 0 0;
+  font-size: var(--ds-text-small);
+  color: var(--ds-body);
 }
 
 .dash-job-demo {
   display: inline-block;
   margin-left: 6px;
-  font-size: 10.5px;
+  font-size: var(--ds-text-caption);
   font-weight: 800;
-  padding: 1px 7px;
-  border-radius: 999px;
-  color: var(--ink-2);
-  background: var(--surface-2);
-  border: 1px solid var(--line);
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--ds-radius-full);
+  color: var(--ds-body);
+  background: var(--ds-surface-2);
+  border: 1px solid var(--ds-line);
   vertical-align: 1px;
 }
 
 .dash-empty,
 .dash-loading {
-  font-size: 14px;
-  color: var(--ink-2);
+  font-size: var(--ds-text-body);
+  color: var(--ds-body);
 }
 
-/* Light gold text is unreadable on a light card in light mode. */
-html[data-theme="light"] .dash-job-score {
-  color: #8a6d1b;
-}
 
 /* --- theme toggle inside the dashboard header --- */
-.dash-theme-toggle {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  min-height: 38px;
-  padding: 8px 14px;
-  border-radius: 999px;
-  border: 1px solid var(--line);
-  background: var(--surface);
-  color: var(--ink);
-  font-size: 13px;
-  font-weight: 800;
-  font-family: inherit;
-  cursor: pointer;
-}
-
-.dash-theme-toggle:hover {
-  border-color: var(--blue);
-}
-
+/* Theme toggle is a component button now (.ds-btn .ds-btn-outline .btn-sm
+   in index.html); only the injected icon slot is styled here.
+   platform-nav.js rewrites this button's innerHTML, not its classes. */
 .dash-theme-toggle .jo-nav-icon {
   width: 17px;
   height: 17px;
-  color: var(--gold);
+  color: var(--ds-accent);
 }
 
 @media (max-width: 900px) {
@@ -326,8 +315,8 @@ html[data-theme="light"] .dash-job-score {
     grid-column: span 1;
   }
 
-  .dash-tickers {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  .dash-ticker {
+    flex-basis: calc(50% - var(--space-2));
   }
 }
 
@@ -338,7 +327,7 @@ html[data-theme="light"] .dash-job-score {
 .dash-body {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: var(--space-2);
   min-width: 0;
 }
 
@@ -346,55 +335,56 @@ html[data-theme="light"] .dash-job-score {
 .dash-news-list {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: var(--space-1);
 }
 
 .dash-news-item {
   display: block;
-  padding: 8px 10px;
-  border: 1px solid var(--line);
-  border-radius: 11px;
-  background: var(--surface-2);
+  padding: var(--space-2) var(--space-2);
+  border: 1px solid var(--ds-line);
+  border-radius: var(--ds-radius-md);
+  background: var(--ds-surface-2);
   color: inherit;
 }
 
 .dash-news-item:hover {
-  border-color: var(--blue);
+  border-color: var(--ds-action);
 }
 
 .dash-news-title {
   display: block;
-  font-size: 13.5px;
+  font-size: var(--ds-text-body);
   font-weight: 800;
   line-height: 1.45;
-  color: var(--ink);
+  color: var(--ds-ink);
 }
 
 .dash-news-meta {
   display: block;
-  margin-top: 3px;
-  font-size: 12px;
-  color: var(--ink-2);
+  margin-top: var(--space-1);
+  font-size: var(--ds-text-caption);
+  color: var(--ds-body);
 }
 
 /* economic data */
 .dash-econ-list {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--space-2);
 }
 
 .dash-econ-event {
   display: flex;
   align-items: baseline;
-  gap: 8px;
-  font-size: 13.5px;
+  gap: var(--space-2);
+  font-size: var(--ds-text-body);
 }
 
 .dash-econ-time {
   flex: 0 0 auto;
-  font-weight: 900;
-  color: var(--ink);
+  font-family: var(--ds-font-mono);
+  font-weight: 800;
+  color: var(--ds-ink);
   font-variant-numeric: tabular-nums;
 }
 
@@ -402,154 +392,155 @@ html[data-theme="light"] .dash-job-score {
   flex: 1 1 auto;
   min-width: 0;
   line-height: 1.45;
-  color: var(--ink);
+  color: var(--ds-ink);
 }
 
 .dash-econ-country {
-  font-size: 11.5px;
-  color: var(--ink-2);
+  font-size: var(--ds-text-caption);
+  color: var(--ds-body);
 }
 
 .dash-impact {
   flex: 0 0 auto;
-  font-size: 10.5px;
+  font-size: var(--ds-text-caption);
   font-weight: 800;
   padding: 2px 8px;
-  border-radius: 999px;
+  border-radius: var(--ds-radius-full);
   border: 1px solid;
   white-space: nowrap;
 }
 
 .dash-impact-high {
-  color: #ea3943;
+  color: var(--ds-down);
   background: rgba(234, 57, 67, 0.12);
   border-color: rgba(234, 57, 67, 0.45);
 }
 
 .dash-impact-medium {
-  color: var(--gold-soft);
-  background: rgba(201, 162, 39, 0.16);
+  color: var(--ds-accent-ink);
+  background: var(--ds-accent-soft);
   border-color: rgba(201, 162, 39, 0.45);
 }
 
 .dash-impact-low {
-  color: var(--ink-2);
-  background: var(--surface-2);
-  border-color: var(--line);
+  color: var(--ds-body);
+  background: var(--ds-surface-2);
+  border-color: var(--ds-line);
 }
 
 .dash-econ-label {
-  margin: 2px 0 0;
-  font-size: 12px;
+  margin: var(--space-1) 0 0;
+  font-size: var(--ds-text-caption);
   font-weight: 800;
   letter-spacing: 0.02em;
-  color: var(--ink-2);
+  color: var(--ds-body);
 }
 
 .dash-econ-latest {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: var(--space-1);
 }
 
 .dash-econ-row {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
-  gap: 10px;
-  font-size: 13.5px;
+  gap: var(--space-2);
+  font-size: var(--ds-text-body);
 }
 
 .dash-econ-indicator {
-  color: var(--ink);
+  color: var(--ds-ink);
 }
 
 .dash-econ-value {
+  font-family: var(--ds-font-mono);
   font-weight: 800;
-  color: var(--ink);
+  color: var(--ds-ink);
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
 
 .dash-econ-period {
   font-weight: 700;
-  color: var(--ink-2);
+  color: var(--ds-body);
 }
 
 /* AI daily briefing */
 .dash-briefing-headline {
-  font-size: 15px;
-  font-weight: 850;
+  font-size: var(--ds-text-body);
+  font-weight: 800;
   line-height: 1.45;
-  color: var(--ink);
+  color: var(--ds-ink);
 }
 
 .dash-bullets {
   margin: 0;
-  padding-left: 18px;
+  padding-left: var(--space-4);
   display: flex;
   flex-direction: column;
-  gap: 6px;
-  font-size: 13.5px;
-  line-height: 1.55;
-  color: var(--ink-2);
+  gap: var(--space-1);
+  font-size: var(--ds-text-body);
+  line-height: var(--ds-leading-body);
+  color: var(--ds-body);
 }
 
 .dash-sources {
-  font-size: 12px;
-  color: var(--ink-2);
+  font-size: var(--ds-text-caption);
+  color: var(--ds-body);
 }
 
 /* AI suggestions */
 .dash-sugg-list {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: var(--space-3);
 }
 
 .dash-sugg-head {
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
-  gap: 8px;
+  gap: var(--space-2);
 }
 
 .dash-sugg-head strong {
-  font-size: 14px;
+  font-size: var(--ds-text-body);
   font-weight: 800;
   line-height: 1.4;
-  color: var(--ink);
+  color: var(--ds-ink);
 }
 
 .dash-tag {
   flex: 0 0 auto;
-  font-size: 10.5px;
+  font-size: var(--ds-text-caption);
   font-weight: 800;
   padding: 2px 8px;
-  border-radius: 999px;
+  border-radius: var(--ds-radius-full);
   border: 1px solid;
   white-space: nowrap;
 }
 
 .dash-tag-fact {
-  color: #0b7a4b;
-  background: rgba(22, 199, 132, 0.16);
-  border-color: rgba(22, 199, 132, 0.4);
+  color: var(--ds-success-ink);
+  background: rgba(5, 150, 105, 0.16);
+  border-color: rgba(5, 150, 105, 0.3);
 }
 
 .dash-tag-sugg {
-  color: var(--gold-soft);
-  background: rgba(201, 162, 39, 0.16);
+  color: var(--ds-accent-ink);
+  background: var(--ds-accent-soft);
   border-color: rgba(201, 162, 39, 0.45);
 }
 
 .dash-sugg p {
-  margin: 6px 0 0;
+  margin: var(--space-1) 0 0;
 }
 
 .dash-sugg-source {
-  font-size: 12px;
-  color: var(--ink-2);
+  font-size: var(--ds-text-caption);
+  color: var(--ds-body);
 }
 
 /* learning progress */
@@ -557,28 +548,29 @@ html[data-theme="light"] .dash-job-score {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
-  gap: 10px;
-  font-size: 13.5px;
-  color: var(--ink);
+  gap: var(--space-2);
+  font-size: var(--ds-text-body);
+  color: var(--ds-ink);
 }
 
 .dash-progress-bar {
   height: 8px;
-  border-radius: 999px;
-  background: var(--surface-2);
-  border: 1px solid var(--line);
+  border-radius: var(--ds-radius-full);
+  background: var(--ds-surface-2);
+  border: 1px solid var(--ds-line);
   overflow: hidden;
 }
 
 .dash-progress-bar span {
   display: block;
   height: 100%;
-  border-radius: 999px;
-  background: var(--blue);
+  border-radius: var(--ds-radius-full);
+  background: var(--ds-action);
 }
 
 .dash-progress-line {
-  font-size: 13.5px;
+  font-family: var(--ds-font-mono);
+  font-size: var(--ds-text-body);
   font-variant-numeric: tabular-nums;
 }
 
@@ -586,20 +578,20 @@ html[data-theme="light"] .dash-job-score {
 .dash-tasks {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--space-2);
 }
 
 .dash-task {
   display: flex;
   align-items: flex-start;
   gap: 9px;
-  padding: 8px 10px;
-  border: 1px solid var(--line);
-  border-radius: 11px;
-  background: var(--surface-2);
-  font-size: 13.5px;
+  padding: var(--space-2) var(--space-2);
+  border: 1px solid var(--ds-line);
+  border-radius: var(--ds-radius-md);
+  background: var(--ds-surface-2);
+  font-size: var(--ds-text-body);
   line-height: 1.45;
-  color: var(--ink);
+  color: var(--ds-ink);
   cursor: pointer;
 }
 
@@ -608,81 +600,65 @@ html[data-theme="light"] .dash-job-score {
   width: 17px;
   height: 17px;
   margin: 1px 0 0;
-  accent-color: var(--blue);
+  accent-color: var(--ds-action);
   cursor: pointer;
 }
 
 .dash-task.is-done span {
   text-decoration: line-through;
-  color: var(--ink-2);
+  color: var(--ds-body);
 }
 
 .dash-goals-label {
-  margin: 2px 0 0;
-  font-size: 12px;
+  margin: var(--space-1) 0 0;
+  font-size: var(--ds-text-caption);
   font-weight: 800;
   letter-spacing: 0.02em;
-  color: var(--ink-2);
+  color: var(--ds-body);
 }
 
 .dash-goals-list {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: var(--space-1);
 }
 
 .dash-goal {
-  font-size: 13.5px;
+  font-size: var(--ds-text-body);
 }
 
 .dash-goal-date {
-  font-size: 12px;
+  font-size: var(--ds-text-caption);
   font-weight: 700;
-  color: var(--ink-2);
+  color: var(--ds-body);
   white-space: nowrap;
 }
 
 .dash-goals-form {
   display: flex;
-  gap: 8px;
+  gap: var(--space-2);
 }
 
 .dash-goals-form input[type="text"] {
   flex: 1 1 auto;
   min-width: 0;
-  padding: 9px 12px;
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  background: var(--surface-2);
-  color: var(--ink);
-  font-size: 13.5px;
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--ds-line);
+  border-radius: var(--ds-radius-md);
+  background: var(--ds-surface-2);
+  color: var(--ds-ink);
+  font-size: var(--ds-text-body);
   font-family: inherit;
 }
 
 .dash-goals-form input[type="text"]::placeholder {
-  color: var(--ink-2);
+  color: var(--ds-body);
 }
 
+/* Add-task button is a component button now (.ds-btn .ds-btn-primary
+   .btn-sm in index.html); only its flex slot is kept here.
+   dashboard.js finds it by button[type=submit], which is untouched. */
 .dash-goals-add {
   flex: 0 0 auto;
-  padding: 9px 16px;
-  border: 0;
-  border-radius: 10px;
-  background: var(--blue);
-  color: #fff;
-  font-size: 13.5px;
-  font-weight: 800;
-  font-family: inherit;
-  cursor: pointer;
 }
 
-.dash-goals-add:disabled {
-  opacity: 0.55;
-  cursor: default;
-}
-
-/* Light gold text is unreadable on a light card in light mode. */
-html[data-theme="light"] .dash-impact-medium,
-html[data-theme="light"] .dash-tag-sugg {
-  color: #8a6d1b;
-}

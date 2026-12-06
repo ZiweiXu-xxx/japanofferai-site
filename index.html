@@ -22,39 +22,23 @@
   <meta name="description" content="JapanOffer AI is one platform with many tools: AI job match reports and real job search, plus English learning — 3,000 everyday British English sentences in 150 days. More modules on the way." />
 
   <style>
-    /* ===== Homepage dark theme (matches the approved dark preview) =====
-       Palette: navy #0A1F44 / #071633, gold #C9A227 / #E9CE7A,
-       blue #1F57C8 / #3B74E8, page #060F22, surfaces #0C2148 / #10295A.
+    /* ===== Homepage (Wave 2 design-system migration, 2026-12-06) =====
+       All colours, type sizes, spacing and radii come from
+       assets/css/design-tokens.css via var(--ds-*) — this block defines
+       NO :root tokens and NO raw hex for a tokenised role. The hero,
+       topbar and black/final sections are designed dark blocks: they
+       stay navy in both themes, so their text uses non-flipping brand
+       constants (--ds-pure-white / --ds-glacier / --ds-lunar /
+       --ds-gold-deep). Flipping surfaces use the semantic --ds-*
+       tokens, which light mode flips (see platform-nav.css).
        The design-system sheet loads AFTER this block, so any rule that
-       must beat it uses a more specific selector (e.g. `body .btn`,
-       `main .page-card`). The runtime-injected mobile fixes
-       (mobile-header-fix.js, mobile-text-fix.js, hero-cleanup.js) append
-       their own <style> last with !important; the mobile header colours
-       below therefore use higher-specificity selectors + !important. */
-    :root {
-      --navy: #0A1F44;
-      --navy-deep: #071633;
-      --bg: #060F22;
-      --surface: #0C2148;
-      --surface-2: #10295A;
-      --blue: #1F57C8;
-      --blue-bright: #3B74E8;
-      --gold: #C9A227;
-      --gold-soft: #E9CE7A;
-      --gold-ink: #23190A;
-      --ink: #EAF0FB;
-      --ink-2: #A9BBD9;
-      --on-navy: #FFFFFF;
-      --on-navy-2: #B9C8E4;
-      --line: #22386A;
-      --line-dark: rgba(255, 255, 255, 0.14);
-      --chip-bg: #16306B;
-      --chip-ink: #BFD2F7;
-      --link: #93B8FD;
-      --shadow: 0 18px 44px rgba(0, 0, 0, 0.45);
-      --shadow-blue: 0 18px 44px rgba(31, 87, 200, 0.35);
-      --radius: 14px;
-    }
+       must beat it uses a more specific selector (e.g. `main .page-card`).
+       The runtime-injected mobile fixes (mobile-header-fix.js,
+       mobile-text-fix.js) append their own <style> last with !important;
+       the mobile header colours below therefore use higher-specificity
+       selectors + !important. */
+    /* Tokens live in assets/css/design-tokens.css only (Wave 2). This
+       block used to re-define :root tokens; it now consumes --ds-*. */
 
     * { box-sizing: border-box; }
 
@@ -63,9 +47,9 @@
     body {
       margin: 0;
       min-height: 100vh;
-      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
-      color: var(--ink);
-      background: var(--bg);
+      font-family: var(--ds-font-sans);
+      color: var(--ds-ink);
+      background: var(--ds-bg);
       overflow-x: hidden;
     }
 
@@ -93,7 +77,7 @@
       left: 0;
       height: 3px;
       width: 0%;
-      background: linear-gradient(90deg, var(--blue), var(--gold));
+      background: linear-gradient(90deg, var(--ds-action), var(--ds-accent));
       z-index: 999;
       box-shadow: 0 0 18px rgba(31, 87, 200, 0.42);
     }
@@ -121,15 +105,17 @@
       height: 35vw;
       min-width: 330px;
       min-height: 330px;
-      border-radius: 999px;
+      border-radius: var(--ds-radius-full);
       filter: blur(42px);
-      opacity: .28;
+      opacity: .18;
       animation: drift 16s ease-in-out infinite alternate;
     }
 
-    .aurora .a1 { top: 6vh; left: -9vw; background: rgba(59, 116, 232, .5); }
-    .aurora .a2 { top: 12vh; right: -10vw; background: rgba(201, 162, 39, .34); animation-delay: -5s; }
-    .aurora .a3 { bottom: 4vh; left: 38vw; background: rgba(59, 116, 232, .22); animation-delay: -9s; }
+    /* Wave 2: aurora converged to the navy/action range at low alpha —
+       no cheap purple-blue glow, no new decorative gradients. */
+    .aurora .a1 { top: 6vh; left: -9vw; background: rgba(31, 87, 200, 0.32); }
+    .aurora .a2 { top: 12vh; right: -10vw; background: rgba(201, 162, 39, 0.2); animation-delay: -5s; }
+    .aurora .a3 { bottom: 4vh; left: 38vw; background: rgba(31, 87, 200, 0.14); animation-delay: -9s; }
 
     @keyframes drift {
       from { transform: translate3d(0, 0, 0) scale(1); }
@@ -137,7 +123,7 @@
     }
 
     .shell {
-      width: min(1240px, calc(100% - 32px));
+      width: min(var(--ds-content-max-wide), calc(100% - var(--ds-page-gutter)));
       margin: 0 auto;
     }
 
@@ -147,7 +133,7 @@
       top: 0;
       z-index: 100;
       padding: 0;
-      background: var(--navy);
+      background: var(--ds-navy);
       border-bottom: 1px solid rgba(255, 255, 255, 0.12);
       backdrop-filter: none;
       -webkit-backdrop-filter: none;
@@ -156,7 +142,7 @@
     .topbar-inner {
       display: grid;
       grid-template-columns: 216px minmax(150px, 1fr) auto auto auto;
-      gap: 15px;
+      gap: var(--space-4);
       align-items: center;
       border: 0;
       background: transparent;
@@ -168,40 +154,40 @@
     .brand {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: var(--space-3);
       min-width: 0;
     }
 
     .brand-mark {
       width: 47px;
       height: 47px;
-      border-radius: 16px;
+      border-radius: var(--ds-radius-xl);
       display: grid;
       place-items: center;
-      color: #fff;
-      font-weight: 950;
+      color: var(--ds-pure-white);
+      font-weight: 800;
       letter-spacing: -.06em;
-      background: linear-gradient(135deg, var(--blue), var(--blue-bright));
-      box-shadow: 0 18px 40px rgba(31, 87, 200, .28);
+      background: linear-gradient(135deg, var(--ds-action), var(--ds-action-bright));
+      box-shadow: var(--ds-shadow-action);
     }
 
     .brand strong {
       display: block;
-      font-size: 16px;
-      font-weight: 950;
-      letter-spacing: -.045em;
+      font-size: var(--ds-text-h4);
+      font-weight: 800;
+      letter-spacing: var(--ds-tracking-tight);
       white-space: nowrap;
-      color: #fff;
+      color: var(--ds-pure-white);
     }
 
-    .brand-ai { color: var(--gold-soft); font-style: normal; }
+    .brand-ai { color: var(--ds-gold-deep); font-style: normal; }
 
     .brand small {
       display: block;
-      color: var(--on-navy-2);
-      font-size: 12px;
-      font-weight: 760;
-      line-height: 1.15;
+      color: var(--ds-glacier);
+      font-size: var(--ds-text-caption);
+      font-weight: 700;
+      line-height: var(--ds-leading-tight);
       margin-top: 2px;
     }
 
@@ -209,16 +195,16 @@
       height: 47px;
       border: 1px solid rgba(255, 255, 255, 0.14);
       background: rgba(255, 255, 255, 0.08);
-      border-radius: 999px;
+      border-radius: var(--ds-radius-full);
       display: flex;
       align-items: center;
-      gap: 10px;
-      padding: 0 16px;
+      gap: var(--space-2);
+      padding: 0 var(--space-4);
       min-width: 0;
       box-shadow: none;
     }
 
-    .top-search span { color: var(--gold-soft); font-weight: 950; }
+    .top-search span { color: var(--ds-gold-deep); font-weight: 800; }
 
     .top-search input {
       width: 100%;
@@ -226,12 +212,12 @@
       border: 0;
       outline: 0;
       background: transparent;
-      color: var(--ink);
-      font-weight: 650;
-      font-size: 14px;
+      color: var(--ds-ink);
+      font-weight: 700;
+      font-size: var(--ds-text-body);
     }
 
-    .top-search input::placeholder { color: var(--ink-2); }
+    .top-search input::placeholder { color: var(--ds-body); }
 
     /* Homepage only (2026-12-06): hide the topbar job search here —
        jobs now has a single entry point (the module card). This rule
@@ -244,36 +230,36 @@
     .nav {
       display: flex;
       align-items: center;
-      gap: 4px;
-      color: #DCE6F7;
-      font-size: 14px;
-      font-weight: 880;
+      gap: var(--space-1);
+      color: var(--ds-glacier);
+      font-size: var(--ds-text-body);
+      font-weight: 800;
       white-space: nowrap;
     }
 
     .topbar .nav a {
-      color: #DCE6F7;
-      padding: 9px 8px;
-      border-radius: 8px;
-      transition: color .18s ease, background .18s ease;
+      color: var(--ds-glacier);
+      padding: var(--space-2);
+      border-radius: var(--ds-radius-md);
+      transition: color var(--ds-duration-base) var(--ds-ease), background-color var(--ds-duration-base) var(--ds-ease);
     }
 
     .topbar .nav a:hover {
-      color: #fff;
+      color: var(--ds-pure-white);
       background: rgba(255, 255, 255, 0.10);
     }
 
     header.topbar .lang-select {
       height: 36px;
       width: 88px;
-      border-radius: 999px;
+      border-radius: var(--ds-radius-full);
       border: 1px solid rgba(255, 255, 255, 0.14);
       background: rgba(255, 255, 255, 0.12);
-      color: #DCE6F7;
-      padding: 0 9px;
+      color: var(--ds-glacier);
+      padding: 0 var(--space-2);
       outline: none;
-      font-size: 12px;
-      font-weight: 900;
+      font-size: var(--ds-text-caption);
+      font-weight: 800;
       cursor: pointer;
     }
 
@@ -282,7 +268,7 @@
     .auth-links {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: var(--space-2);
       white-space: nowrap;
     }
 
@@ -290,101 +276,105 @@
       display: inline-flex;
       align-items: center;
       min-height: 38px;
-      padding: 9px 14px;
-      border-radius: 9px;
-      font-size: 14px;
+      padding: var(--space-2) var(--space-3);
+      border-radius: var(--ds-radius-md);
+      font-size: var(--ds-text-body);
       font-weight: 800;
-      color: #fff;
+      color: var(--ds-pure-white);
       border: 1px solid rgba(255, 255, 255, 0.40);
       background: transparent;
     }
 
     .auth-links a:last-child {
-      background: var(--gold);
-      border-color: var(--gold);
-      color: var(--gold-ink);
+      background: var(--ds-accent);
+      border-color: var(--ds-accent);
+      color: var(--ds-obsidian);
     }
 
     /* ---------- hero ---------- */
     .hero {
       position: relative;
-      padding: 64px 0 72px;
+      padding: var(--space-16) 0;
       background:
-        radial-gradient(900px 480px at 85% -10%, rgba(59, 116, 232, 0.35), transparent 60%),
-        radial-gradient(700px 420px at -10% 110%, rgba(201, 162, 39, 0.16), transparent 55%),
-        linear-gradient(160deg, var(--navy) 0%, var(--navy-deep) 100%);
-      color: var(--on-navy);
+        radial-gradient(900px 480px at 85% -10%, rgba(31, 87, 200, 0.22), transparent 60%),
+        radial-gradient(700px 420px at -10% 110%, rgba(201, 162, 39, 0.12), transparent 55%),
+        linear-gradient(160deg, var(--ds-navy) 0%, var(--ds-navy) 100%);
+      color: var(--ds-pure-white);
     }
 
     .hero-grid {
       display: grid;
       grid-template-columns: minmax(0, 1.02fr) minmax(430px, .98fr);
-      gap: 58px;
+      gap: var(--space-16);
       align-items: center;
     }
 
     .eyebrow {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      margin: 0 0 18px;
-      color: var(--gold-soft);
-      font-size: 13px;
+      gap: var(--space-2);
+      margin: 0 0 var(--space-4);
+      color: var(--ds-accent-ink);
+      font-size: var(--ds-text-small);
       font-weight: 800;
       text-transform: uppercase;
-      letter-spacing: .14em;
+      letter-spacing: var(--ds-tracking-wide);
+    }
+
+    /* Eyebrows on the designed dark blocks keep light gold in both themes. */
+    .hero .eyebrow {
+      color: var(--ds-gold-deep);
     }
 
     .eyebrow::before {
       content: "";
       width: 26px;
       height: 2px;
-      background: var(--gold);
+      background: var(--ds-accent);
       display: inline-block;
     }
 
     .hero h1 {
-      margin: 18px 0 6px;
-      font-size: clamp(30px, 5.2vw, 52px);
-      line-height: 1.12;
-      letter-spacing: -.01em;
+      margin: var(--space-4) 0 var(--space-1);
+      font-size: var(--ds-text-h1);
+      line-height: var(--ds-leading-tight);
+      letter-spacing: var(--ds-tracking-tight);
       font-weight: 800;
       max-width: 820px;
-      color: #fff;
+      color: var(--ds-pure-white);
     }
 
-    .hero h1 .gold { color: var(--gold-soft); }
+    .hero h1 .gold { color: var(--ds-gold-deep); }
 
     .hero .motto {
-      font-size: clamp(21px, 3vw, 30px);
+      font-size: var(--ds-text-h2);
       font-weight: 800;
-      color: #fff;
-      margin: 10px 0 0;
-      line-height: 1.2;
+      color: var(--ds-pure-white);
+      margin: var(--space-2) 0 0;
+      line-height: var(--ds-leading-heading);
     }
 
-    .hero .motto span { color: var(--gold-soft); }
+    .hero .motto span { color: var(--ds-gold-deep); }
 
     .lede {
-      margin: 18px 0 0;
-      color: var(--on-navy-2);
-      font-size: 17.5px;
-      line-height: 1.7;
+      margin: var(--space-4) 0 0;
+      color: var(--ds-glacier);
+      font-size: var(--ds-text-h4);
+      line-height: var(--ds-leading-body);
       max-width: 760px;
-      font-weight: 560;
     }
 
     .lede.sublead {
-      margin-top: 12px;
-      color: #fff;
-      font-size: 16px;
+      margin-top: var(--space-3);
+      color: var(--ds-pure-white);
+      font-size: var(--ds-text-body);
       font-weight: 700;
     }
 
     .hero-actions {
-      margin-top: 28px;
+      margin-top: var(--space-6);
       display: flex;
-      gap: 12px;
+      gap: var(--space-3);
       flex-wrap: wrap;
     }
 
@@ -393,90 +383,54 @@
       justify-content: center;
     }
 
-    body .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      min-height: 48px;
-      padding: 13px 22px;
-      border-radius: 11px;
-      border: 1px solid rgba(255, 255, 255, 0.35);
-      background: transparent;
-      color: #fff;
-      font-weight: 800;
-      font-size: 15px;
-      font-family: inherit;
-      cursor: pointer;
-      text-decoration: none;
-      transition: transform .18s ease, box-shadow .18s ease, background .18s ease, border-color .18s ease;
-    }
-
-    body .btn:hover {
-      transform: translateY(-2px);
-      box-shadow: var(--shadow);
-      border-color: #fff;
-    }
-
-    body .btn.primary {
-      border-color: var(--blue);
-      background: linear-gradient(135deg, var(--blue), var(--blue-bright));
-      color: #fff;
-      box-shadow: var(--shadow-blue);
-    }
-
-    body .btn.primary:hover { background: var(--blue-bright); }
-
-    body .btn.gold {
-      border-color: var(--gold);
-      background: var(--gold);
-      color: var(--gold-ink);
-      box-shadow: 0 18px 44px rgba(201, 162, 39, 0.30);
-    }
-
-    body .btn.gold:hover { background: var(--gold-soft); }
-
-    body .btn.ghost {
-      background: transparent;
+    /* Buttons come from the component library (design-system.css: .btn /
+       .ds-btn, 50px pill). This block used to re-define them (48px, 11px
+       radius) and is deleted in Wave 2. One exception: the hero stays
+       navy in both themes, so its ghost buttons keep white text + white
+       border — the component .btn.ghost assumes a flipping surface and
+       would go blue-on-navy here. */
+    .hero .btn.ghost {
+      color: var(--ds-pure-white);
       border-color: rgba(255, 255, 255, 0.45);
-      color: #fff;
-      box-shadow: none;
     }
 
-    body .btn.ghost:hover { border-color: #fff; }
+    .hero .btn.ghost:hover {
+      border-color: var(--ds-pure-white);
+      background: rgba(255, 255, 255, 0.08);
+    }
 
-    a.text-link { color: var(--link); font-weight: 800; }
+    a.text-link { color: var(--ds-action-ink); font-weight: 800; }
     a.text-link:hover { text-decoration: underline; }
 
     .hero-search {
-      margin-top: 34px;
-      padding: 18px;
-      border-radius: var(--radius);
-      background: var(--surface);
-      border: 1px solid var(--line);
-      box-shadow: var(--shadow);
+      margin-top: var(--space-8);
+      padding: var(--space-4);
+      border-radius: var(--ds-radius-2xl);
+      background: var(--ds-surface);
+      border: 1px solid var(--ds-line);
+      box-shadow: var(--ds-shadow-md);
     }
 
     .hero-search-row {
       display: grid;
       grid-template-columns: 1fr 1fr auto;
-      gap: 14px;
+      gap: var(--space-3);
       align-items: end;
     }
 
     .field {
       display: grid;
-      gap: 6px;
-      padding: 12px 14px;
-      border-radius: 10px;
-      background: var(--surface-2);
-      border: 1px solid var(--line);
+      gap: var(--space-1);
+      padding: var(--space-3) var(--space-3);
+      border-radius: var(--ds-radius-md);
+      background: var(--ds-surface-2);
+      border: 1px solid var(--ds-line);
     }
 
     .hero-search .field label {
       display: block;
-      color: var(--ink-2);
-      font-size: 12.5px;
+      color: var(--ds-body);
+      font-size: var(--ds-text-caption);
       font-weight: 800;
       letter-spacing: .06em;
       text-transform: uppercase;
@@ -487,25 +441,25 @@
       border: 0;
       outline: 0;
       background: transparent;
-      color: var(--ink);
-      font-size: 15.5px;
-      font-weight: 600;
+      color: var(--ds-ink);
+      font-size: var(--ds-text-body);
+      font-weight: 400;
     }
 
-    .hero-search .field input:focus { outline: 2px solid var(--blue); outline-offset: 1px; }
-    .hero-search .field input::placeholder { color: var(--ink-2); }
+    .hero-search .field input:focus { outline: 2px solid var(--ds-action); outline-offset: 1px; }
+    .hero-search .field input::placeholder { color: var(--ds-body); }
 
     .search-button {
       border: 0;
-      border-radius: 10px;
-      background: linear-gradient(135deg, var(--blue), var(--blue-bright));
-      color: #fff;
+      border-radius: var(--ds-radius-md);
+      background: linear-gradient(135deg, var(--ds-action), var(--ds-action-bright));
+      color: var(--ds-pure-white);
       font-weight: 800;
-      padding: 0 25px;
+      padding: 0 var(--space-6);
       min-height: 48px;
       cursor: pointer;
-      box-shadow: var(--shadow-blue);
-      transition: .18s;
+      box-shadow: var(--ds-shadow-action);
+      transition: var(--ds-duration-base) var(--ds-ease);
       white-space: nowrap;
     }
 
@@ -527,26 +481,26 @@
     }
 
     .quick-tags {
-      margin-top: 14px;
+      margin-top: var(--space-3);
       display: flex;
-      gap: 8px;
+      gap: var(--space-2);
       flex-wrap: wrap;
       align-items: center;
     }
 
     .quick-tags button {
-      border: 1px solid var(--line);
-      background: var(--surface);
-      color: var(--ink);
-      border-radius: 999px;
-      padding: 7px 13px;
-      font-size: 13.5px;
+      border: 1px solid var(--ds-line);
+      background: var(--ds-surface);
+      color: var(--ds-ink);
+      border-radius: var(--ds-radius-full);
+      padding: var(--space-2) var(--space-3);
+      font-size: var(--ds-text-small);
       font-weight: 700;
       cursor: pointer;
       min-height: 36px;
     }
 
-    .quick-tags button:hover { border-color: var(--blue); color: var(--blue-bright); }
+    .quick-tags button:hover { border-color: var(--ds-action); color: var(--ds-action-bright); }
 
     .cinematic {
       position: relative;
@@ -555,10 +509,10 @@
 
     .os-window {
       position: relative;
-      border-radius: 18px;
-      background: var(--navy);
+      border-radius: var(--ds-radius-xl);
+      background: var(--ds-navy);
       border: 1px solid rgba(255, 255, 255, 0.14);
-      box-shadow: var(--shadow);
+      box-shadow: var(--ds-shadow-md);
       overflow: hidden;
       transform: rotateX(2.5deg) rotateY(-5deg);
       animation: floatWindow 7s ease-in-out infinite;
@@ -570,15 +524,15 @@
     }
 
     .os-toolbar {
-      padding: 17px 20px;
+      padding: var(--space-4) var(--space-5);
       display: grid;
       grid-template-columns: auto auto auto 1fr auto;
-      gap: 8px;
+      gap: var(--space-2);
       align-items: center;
       border-bottom: 1px solid rgba(255, 255, 255, 0.14);
-      color: var(--ink-2);
-      font-size: 13px;
-      font-weight: 900;
+      color: var(--ds-lunar);
+      font-size: var(--ds-text-small);
+      font-weight: 800;
     }
 
     .os-toolbar i {
@@ -590,8 +544,8 @@
 
     .os-toolbar i:nth-child(2) { background: #f4c95d; }
     .os-toolbar i:nth-child(3) { background: #44d07b; }
-    .os-toolbar strong { text-align: center; color: #fff; font-size: 17px; font-weight: 800; }
-    .os-toolbar em { font-style: normal; color: var(--gold-soft); font-size: 12px; }
+    .os-toolbar strong { text-align: center; color: var(--ds-pure-white); font-size: var(--ds-text-h4); font-weight: 800; }
+    .os-toolbar em { font-style: normal; color: var(--ds-gold-deep); font-size: var(--ds-text-caption); }
 
     .os-layout {
       display: grid;
@@ -601,35 +555,35 @@
 
     .os-sidebar {
       border-right: 1px solid rgba(255, 255, 255, 0.14);
-      padding: 22px 18px;
+      padding: var(--space-5) var(--space-4);
       display: grid;
       align-content: start;
-      gap: 18px;
-      color: var(--ink-2);
-      font-size: 13px;
-      font-weight: 900;
+      gap: var(--space-4);
+      color: var(--ds-lunar);
+      font-size: var(--ds-text-small);
+      font-weight: 800;
     }
 
     .os-sidebar span.active {
-      background: var(--blue);
-      color: #fff;
-      padding: 10px 12px;
-      border-radius: 14px;
+      background: var(--ds-action);
+      color: var(--ds-pure-white);
+      padding: var(--space-2) var(--space-3);
+      border-radius: var(--ds-radius-md);
     }
 
     .os-feed {
-      padding: 22px;
+      padding: var(--space-5);
       display: grid;
-      gap: 16px;
+      gap: var(--space-4);
     }
 
     .match-card,
     .network-card-mini {
-      padding: 18px;
-      border-radius: var(--radius);
+      padding: var(--space-4);
+      border-radius: var(--ds-radius-2xl);
       background: rgba(255, 255, 255, 0.06);
       border: 1px solid rgba(255, 255, 255, 0.14);
-      box-shadow: 0 18px 48px rgba(0, 0, 0, 0.25);
+      box-shadow: var(--ds-shadow-md);
       overflow: hidden;
     }
 
@@ -642,14 +596,14 @@
       position: absolute;
       inset: 0 0 auto;
       height: 4px;
-      background: linear-gradient(90deg, var(--blue), var(--gold));
+      background: linear-gradient(90deg, var(--ds-action), var(--ds-accent));
     }
 
     .match-card-top,
     .network-card-mini {
       display: grid;
       grid-template-columns: 46px 1fr auto;
-      gap: 13px;
+      gap: var(--space-3);
       align-items: center;
     }
 
@@ -657,85 +611,89 @@
     .avatar {
       width: 46px;
       height: 46px;
-      border-radius: 16px;
+      border-radius: var(--ds-radius-xl);
       display: grid;
       place-items: center;
-      color: #fff;
-      background: linear-gradient(135deg, var(--blue), var(--blue-bright));
-      font-weight: 950;
+      color: var(--ds-pure-white);
+      background: linear-gradient(135deg, var(--ds-action), var(--ds-action-bright));
+      font-weight: 800;
       letter-spacing: -.06em;
     }
 
-    .icon.dark { background: #111827; }
+    .icon.dark { background: var(--ds-obsidian); }
 
     .match-card h3,
     .network-card-mini h3 {
       margin: 0;
-      font-size: 17px;
-      letter-spacing: -.04em;
-      color: #fff;
+      font-size: var(--ds-text-h4);
+      letter-spacing: var(--ds-tracking-tight);
+      color: var(--ds-pure-white);
     }
 
     .match-card p,
     .network-card-mini p {
-      margin: 4px 0 0;
-      color: var(--ink-2);
-      font-size: 13px;
+      margin: var(--space-1) 0 0;
+      color: var(--ds-lunar);
+      font-size: var(--ds-text-small);
       line-height: 1.42;
     }
 
     .score {
-      color: var(--gold-soft);
-      font-size: 25px;
-      font-weight: 950;
+      color: var(--ds-gold-deep);
+      font-size: var(--ds-text-2xl);
+      font-weight: 800;
       letter-spacing: -.06em;
     }
 
     .match-tags {
-      margin-top: 13px;
+      margin-top: var(--space-3);
       display: flex;
-      gap: 8px;
+      gap: var(--space-2);
       flex-wrap: wrap;
     }
 
     .match-tags span {
-      padding: 6px 12px;
-      border-radius: 999px;
-      background: rgba(59, 116, 232, 0.25);
+      padding: var(--space-1) var(--space-3);
+      border-radius: var(--ds-radius-full);
+      background: var(--ds-action-soft);
       color: #CFE0FF;
-      font-size: 13px;
+      font-size: var(--ds-text-small);
       font-weight: 700;
     }
 
     .network-card-mini a {
-      color: var(--link);
-      font-size: 13px;
-      font-weight: 950;
+      /* Pale blue kept literal: this link sits on the navy OS window in
+         both themes; the flipping --ds-action-ink would go dark-on-navy. */
+      color: #93B8FD;
+      font-size: var(--ds-text-small);
+      font-weight: 800;
     }
 
     .float-badge {
       position: absolute;
-      padding: 13px 15px;
-      border-radius: 18px;
+      padding: var(--space-3) var(--space-4);
+      border-radius: var(--ds-radius-xl);
       border: 1px solid rgba(255, 255, 255, 0.14);
-      background: var(--surface);
-      box-shadow: var(--shadow);
+      /* Dark chip on the navy hero in both themes: a flipping surface
+         would go white in light mode and strand the gold "Live". */
+      background: var(--ds-navy);
+      box-shadow: var(--ds-shadow-md);
       animation: floatBadge 5.4s ease-in-out infinite;
     }
 
     .float-badge span {
       display: block;
-      color: var(--ink-2);
-      font-size: 12px;
-      font-weight: 900;
+      color: var(--ds-lunar);
+      font-size: var(--ds-text-caption);
+      font-weight: 800;
     }
 
     .float-badge strong {
       display: block;
-      margin-top: 3px;
-      color: var(--gold-soft);
-      font-size: 20px;
-      font-weight: 950;
+      margin-top: var(--space-1);
+      color: var(--ds-gold-deep);
+      font-size: var(--ds-text-h3);
+      font-weight: 800;
     }
 
     .badge-a { left: -28px; top: 48px; }
@@ -753,16 +711,16 @@
     }
 
     .ticker {
-      margin: 8px 0 12px;
+      margin: var(--space-2) 0 var(--space-3);
       overflow: hidden;
       white-space: nowrap;
-      color: var(--ink-2);
-      font-weight: 950;
+      color: var(--ds-lunar);
+      font-weight: 800;
     }
 
     .ticker-track {
       display: inline-flex;
-      gap: 34px;
+      gap: var(--space-8);
       animation: marquee 42s linear infinite;
     }
 
@@ -772,64 +730,64 @@
 
     /* ---------- sections ---------- */
     .section {
-      padding: 72px 0;
+      padding: var(--space-16) 0;
     }
 
     .section-head {
       max-width: 860px;
-      margin-bottom: 30px;
+      margin-bottom: var(--space-8);
     }
 
     .section-head.center {
-      margin: 0 auto 32px;
+      margin: 0 auto var(--space-8);
       text-align: center;
     }
 
     /* Section headings use the theme token, not hardcoded white: the
-       page background flips to light in light mode, so #fff headings
+       page background flips to light in light mode, so white headings
        were invisible there (modules + FAQ titles, 2026-12-06 render
-       fix). In dark mode --ink is #EAF0FB, visually the same as
-       before. Designed dark blocks (black-section, final-card) have
-       their own #fff rules and are untouched. */
+       fix). In dark mode --ds-ink is visually the same as before.
+       Designed dark blocks (black-section, final-card) keep
+       their own --ds-pure-white rules. */
     .section h2 {
       margin: 0;
-      font-size: clamp(26px, 3.6vw, 38px);
-      line-height: 1.18;
-      letter-spacing: -.01em;
+      font-size: var(--ds-text-h2);
+      line-height: var(--ds-leading-heading);
+      letter-spacing: var(--ds-tracking-tight);
       font-weight: 800;
-      color: var(--ink);
+      color: var(--ds-ink);
     }
 
     .section p {
-      color: var(--ink-2);
-      line-height: 1.7;
-      font-size: 16.5px;
+      color: var(--ds-body);
+      line-height: var(--ds-leading-body);
+      font-size: var(--ds-text-h4);
     }
 
     .feature-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 16px;
+      gap: var(--space-4);
     }
 
     .feature-card,
     .story-card,
     .institution-card {
       position: relative;
-      padding: 24px 20px;
-      border-radius: var(--radius);
-      background: var(--surface);
-      border: 1px solid var(--line);
-      box-shadow: var(--shadow);
+      padding: var(--space-6) var(--space-5);
+      border-radius: var(--ds-radius-2xl);
+      background: var(--ds-surface);
+      border: 1px solid var(--ds-line);
+      box-shadow: var(--ds-shadow-md);
       overflow: hidden;
-      transition: transform .2s ease, box-shadow .2s ease;
+      transition: transform var(--ds-duration-base) var(--ds-ease), box-shadow var(--ds-duration-base) var(--ds-ease);
     }
 
     .feature-card:hover,
     .story-card:hover,
     .institution-card:hover {
       transform: translateY(-5px);
-      box-shadow: 0 28px 76px rgba(0, 0, 0, 0.55);
+      box-shadow: var(--ds-shadow-lg);
     }
 
     .feature-card::before {
@@ -837,40 +795,40 @@
       position: absolute;
       inset: 0 0 auto;
       height: 4px;
-      background: linear-gradient(90deg, var(--blue), var(--gold));
+      background: linear-gradient(90deg, var(--ds-action), var(--ds-accent));
       opacity: .88;
     }
 
     .feature-card span,
     .story-card span {
-      color: var(--gold);
-      font-weight: 950;
+      color: var(--ds-accent);
+      font-weight: 800;
     }
 
     .feature-card h3,
     .story-card h3,
     .institution-card h3 {
-      margin: 15px 0 10px;
-      font-size: 17.5px;
-      letter-spacing: -.048em;
+      margin: var(--space-4) 0 var(--space-2);
+      font-size: var(--ds-text-h4);
+      letter-spacing: var(--ds-tracking-tight);
       font-weight: 800;
-      color: #fff;
+      color: var(--ds-ink);
     }
 
     .feature-card p,
     .story-card p,
     .institution-card p {
       margin: 0;
-      color: var(--ink-2);
-      line-height: 1.65;
-      font-size: 14.5px;
+      color: var(--ds-body);
+      line-height: var(--ds-leading-body);
+      font-size: var(--ds-text-body);
     }
 
     /* ===== Modules (platform homepage) ===== */
     .module-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 16px;
+      gap: var(--space-4);
       align-items: start; /* short cards keep their own height instead of
         stretching to the tallest card and leaving a blank bottom. */
     }
@@ -879,18 +837,19 @@
       position: relative;
       display: flex;
       flex-direction: column;
-      padding: 26px 22px;
-      border-radius: var(--radius);
-      background: var(--surface);
-      border: 1px solid var(--line);
-      box-shadow: var(--shadow);
+      /* Padding, radius, background, border and shadow come from .ds-card
+         (components.css, loaded after this block and winning ties). */
+      border-radius: var(--ds-radius-2xl);
+      background: var(--ds-surface);
+      border: 1px solid var(--ds-line);
+      box-shadow: var(--ds-shadow-md);
       overflow: hidden;
-      transition: transform .2s ease, box-shadow .2s ease;
+      transition: transform var(--ds-duration-base) var(--ds-ease), box-shadow var(--ds-duration-base) var(--ds-ease);
     }
 
     .module-card:hover {
       transform: translateY(-5px);
-      box-shadow: 0 28px 76px rgba(0, 0, 0, 0.55);
+      box-shadow: var(--ds-shadow-lg);
     }
 
     .module-card::before {
@@ -898,67 +857,70 @@
       position: absolute;
       inset: 0 0 auto;
       height: 4px;
-      background: linear-gradient(90deg, var(--blue), var(--gold));
+      background: linear-gradient(90deg, var(--ds-action), var(--ds-accent));
       opacity: .88;
     }
 
     .module-card h3 {
-      margin: 14px 0 10px;
-      font-size: 19px;
-      letter-spacing: -.04em;
+      /* Margin comes from .ds-card h3 (0 0 8px); the badge row carries
+         its own bottom margin so the title never crowds it. */
+      font-size: var(--ds-text-h3);
+      letter-spacing: var(--ds-tracking-tight);
       font-weight: 800;
-      color: #fff;
+      color: var(--ds-ink);
     }
 
     .module-card p {
       margin: 0;
-      color: var(--ink-2);
-      line-height: 1.65;
-      font-size: 14.5px;
+      /* Colour comes from .ds-card p (muted); size/leading match it. */
+      line-height: var(--ds-leading-body);
+      font-size: var(--ds-text-body);
     }
 
     .module-badge {
-      display: inline-block;
+      display: inline-flex;
+      align-items: center;
       align-self: flex-start;
-      padding: 4px 10px;
-      border-radius: 999px;
-      border: 1px solid var(--gold);
-      color: var(--gold-soft);
-      font-size: 12.5px;
-      font-weight: 800;
-      letter-spacing: .02em;
+      /* Metrics match .ds-badge (components.css): 5px 11px, 12px/900. */
+      padding: 5px 11px;
+      border-radius: var(--ds-radius-full);
+      border: 1px solid var(--ds-accent);
+      color: var(--ds-accent-ink);
+      font-size: var(--ds-text-caption);
+      font-weight: 900;
+      letter-spacing: 0.04em;
     }
 
     .module-badge-soon {
-      border-color: var(--line);
-      color: var(--ink-2);
+      border-color: var(--ds-line);
+      color: var(--ds-body);
     }
 
     .module-links {
       list-style: none;
-      margin: 18px 0 0;
+      margin: var(--space-4) 0 0;
       padding: 0;
       display: grid;
-      gap: 10px;
+      gap: var(--space-2);
     }
 
     .module-links a {
-      color: var(--link);
+      color: var(--ds-action-ink);
       font-weight: 700;
-      font-size: 14.5px;
+      font-size: var(--ds-text-body);
     }
 
-    .module-links a:hover { color: #fff; }
+    .module-links a:hover { color: var(--ds-ink); }
 
     .module-note {
-      margin-top: 16px !important;
-      padding-top: 14px;
-      border-top: 1px solid var(--line);
-      font-size: 13.5px;
+      margin-top: var(--space-4) !important;
+      padding-top: var(--space-3);
+      border-top: 1px solid var(--ds-line);
+      font-size: var(--ds-text-small);
     }
 
     .module-note a {
-      color: var(--gold-soft);
+      color: var(--ds-accent-ink);
       font-weight: 700;
     }
 
@@ -970,100 +932,95 @@
        NEXFORM obsidian/silver accent, which is a brand colour in both
        themes. Light-mode text on flipping surfaces already flips via
        platform-nav.css (module-card h3, badge, links). */
-    .module-group { margin-top: 12px; }
-    .module-group + .module-group { margin-top: 46px; }
+    .module-group { margin-top: var(--space-3); }
+    .module-group + .module-group { margin-top: var(--space-12); }
     .module-group-head {
       display: flex;
       align-items: baseline;
-      gap: 16px;
-      margin-bottom: 18px;
+      gap: var(--space-4);
+      margin-bottom: var(--space-4);
     }
     .module-group-kicker {
       margin: 0;
       display: flex;
       align-items: center;
-      gap: 10px;
-      font-size: 13px;
+      gap: var(--space-2);
+      font-size: var(--ds-text-small);
       font-weight: 800;
-      letter-spacing: .16em;
+      letter-spacing: var(--ds-tracking-wide);
       text-transform: uppercase;
-      color: var(--ink);
+      color: var(--ds-ink);
       white-space: nowrap;
     }
     .module-group-kicker::before {
       content: "";
       width: 26px;
       height: 2px;
-      background: var(--gold);
+      background: var(--ds-accent);
       flex: 0 0 auto;
     }
-    .module-group-idx { color: var(--ink-2); }
-    .module-group-rule { flex: 1 1 auto; height: 1px; background: var(--line); }
-    .module-group-copy { margin: 0; font-size: 13.5px; color: var(--ink-2); white-space: nowrap; }
+    .module-group-idx { color: var(--ds-body); }
+    .module-group-rule { flex: 1 1 auto; height: 1px; background: var(--ds-line); }
+    .module-group-copy { margin: 0; font-size: var(--ds-text-small); color: var(--ds-body); white-space: nowrap; }
     .module-card-top {
       display: flex;
       align-items: flex-start;
       justify-content: space-between;
-      gap: 12px;
+      gap: var(--space-3);
+      margin-bottom: var(--space-4);
     }
     .module-num {
-      padding-top: 5px;
-      font-size: 12px;
+      padding-top: var(--space-1);
+      font-size: var(--ds-text-caption);
       font-weight: 800;
-      letter-spacing: .1em;
-      color: var(--ink-2);
+      letter-spacing: var(--ds-tracking-wide);
+      color: var(--ds-body);
     }
     .module-badge-concept {
-      border-color: #A5A9AF;
-      color: var(--ink-2);
+      border-color: var(--ds-lunar);
+      color: var(--ds-body);
     }
     /* Static cards are display-only: muted top bar, no lift on hover, so
-       they never look clickable. */
+       they never look clickable. The dimming itself (muted surface,
+       dashed border, no shadow, no lift, default cursor) now comes from
+       .ds-card--static in components.css — the class is on the article
+       elements below. Badges keep full strength so the status stays
+       legible. */
     .module-card--static::before {
-      background: linear-gradient(90deg, var(--line), var(--line));
+      background: linear-gradient(90deg, var(--ds-line), var(--ds-line));
     }
-    .module-card--static:hover {
-      transform: none;
-      box-shadow: none;
+    /* Static-card headings and numbers also go muted (same specificity
+       as .module-card h3 / .module-num, placed later in this block so
+       it wins). Badges keep full strength. */
+    .module-card--static h3,
+    .module-card--static .module-num {
+      color: var(--ds-muted);
     }
-    /* Coming Soon dimming (design-system foundation, 2026-12-06): a
-       muted surface + dashed border + no shadow drops the visual weight
-       so static cards read as display-only at a glance. Badges keep
-       full strength so the status stays legible. Tokens come from
-       design-tokens.css, loaded before this inline block. */
-    .module-card--static {
-      background: var(--ds-surface-dim, var(--surface-2));
-      border-style: dashed;
-      box-shadow: none;
-      cursor: default;
-    }
-    /* Grid tail (design-system foundation, 2026-12-06): a group whose
-       last row is short no longer leaves empty columns. A lone card
-       that is 2nd in its row spans 2 (Finance, Network groups); one
-       that is 1st spans 3 (Opportunity in Career & Business). The AI
-       card keeps its deliberate 2-column feature width. */
+    /* Grid tail (design-system foundation, 2026-12-06; Wave 2 fix):
+       a short last row is filled by an explicit span class on the
+       last card (Wealth, Intelligence) or .module-card--wide
+       (Opportunity). The :last-child/:nth-child selectors these
+       replace did not take effect in live-browser verification
+       (2026-12-06), while the plain .module-card--wide class
+       demonstrably does (the AI card spans the full row). */
     @media (min-width: 901px) {
-      .module-grid > .module-card:last-child:nth-child(3n+2):not(.module-card--wide) {
-        grid-column: span 2;
-      }
-      .module-grid > .module-card:last-child:nth-child(3n+1):not(.module-card--wide) {
-        grid-column: span 3;
-      }
+      .module-card--span2 { grid-column: span 2; }
     }
     /* NEXFORM accent: obsidian-to-silver top bar on the Fashion card. */
     .module-card--nexform::before {
-      background: linear-gradient(90deg, #101113, #A5A9AF);
+      background: linear-gradient(90deg, var(--ds-obsidian), var(--ds-lunar));
     }
-    .module-card--wide { grid-column: span 2; }
+    .module-card--wide { grid-column: span 3; }
     .module-foot {
-      margin-top: 36px;
+      margin-top: var(--space-8);
       text-align: center;
-      font-size: 14px;
+      font-size: var(--ds-text-body);
     }
-    .module-foot a { color: var(--link); font-weight: 700; }
+    .module-foot a { color: var(--ds-action-ink); font-weight: 700; }
     @media (max-width: 900px) {
       .module-group-copy { display: none; }
       .module-card--wide { grid-column: auto; }
+      .module-card--span2 { grid-column: auto; }
     }
 
     @media (max-width: 900px) {
@@ -1071,15 +1028,15 @@
     }
 
     .black-section {
-      margin: 70px 0;
-      padding: 64px;
-      border-radius: 20px;
-      color: #fff;
+      margin: var(--space-16) 0;
+      padding: var(--space-16);
+      border-radius: var(--ds-radius-xl);
+      color: var(--ds-pure-white);
       background:
-        radial-gradient(circle at 12% 10%, rgba(59, 116, 232, 0.26), transparent 32%),
-        radial-gradient(circle at 88% 0%, rgba(201, 162, 39, 0.18), transparent 30%),
-        linear-gradient(135deg, var(--navy), var(--navy-deep) 62%, #050914);
-      box-shadow: var(--shadow);
+        radial-gradient(circle at 12% 10%, rgba(31, 87, 200, 0.2), transparent 32%),
+        radial-gradient(circle at 88% 0%, rgba(201, 162, 39, 0.12), transparent 30%),
+        linear-gradient(135deg, var(--ds-navy), var(--ds-navy) 62%, var(--ds-carbon));
+      box-shadow: var(--ds-shadow-md);
       overflow: hidden;
       position: relative;
     }
@@ -1101,75 +1058,75 @@
     .black-grid {
       display: grid;
       grid-template-columns: .95fr 1.05fr;
-      gap: 38px;
+      gap: var(--space-10);
       align-items: center;
     }
 
-    .black-section .eyebrow { color: var(--gold-soft); }
+    .black-section .eyebrow { color: var(--ds-gold-deep); }
 
     .black-section h2 {
-      color: #fff;
-      font-size: clamp(26px, 3.6vw, 38px);
-      line-height: 1.18;
+      color: var(--ds-pure-white);
+      font-size: var(--ds-text-h2);
+      line-height: var(--ds-leading-heading);
       font-weight: 800;
     }
 
     .black-section p {
-      color: var(--on-navy-2);
+      color: var(--ds-glacier);
     }
 
     .network-live {
       display: grid;
-      gap: 14px;
+      gap: var(--space-3);
     }
 
     .network-live article {
-      padding: 18px;
-      border-radius: var(--radius);
+      padding: var(--space-4);
+      border-radius: var(--ds-radius-2xl);
       background: rgba(255, 255, 255, 0.06);
-      border: 1px solid var(--line-dark);
+      border: 1px solid rgba(255, 255, 255, 0.14);
     }
 
     .live-head {
       display: grid;
       grid-template-columns: 44px 1fr auto;
-      gap: 12px;
+      gap: var(--space-3);
       align-items: center;
-      margin-bottom: 10px;
+      margin-bottom: var(--space-2);
     }
 
     .live-head h3 {
       margin: 0;
-      color: #fff;
-      font-size: 16px;
-      letter-spacing: -.035em;
+      color: var(--ds-pure-white);
+      font-size: var(--ds-text-h4);
+      letter-spacing: var(--ds-tracking-tight);
     }
 
     .live-head p {
-      margin: 3px 0 0;
-      color: var(--ink-2);
-      font-size: 12px;
+      margin: var(--space-1) 0 0;
+      color: var(--ds-lunar);
+      font-size: var(--ds-text-caption);
       line-height: 1.35;
     }
 
     .live-head em {
       color: #93C5FD;
       font-style: normal;
-      font-weight: 950;
-      font-size: 12px;
+      font-weight: 800;
+      font-size: var(--ds-text-caption);
     }
 
     .network-live article > p {
       margin: 0;
-      font-size: 14px;
-      line-height: 1.65;
-      color: var(--on-navy-2);
+      font-size: var(--ds-text-body);
+      line-height: var(--ds-leading-body);
+      color: var(--ds-glacier);
     }
 
     .story-grid {
       display: grid;
       grid-template-columns: 1.08fr .92fr;
-      gap: 18px;
+      gap: var(--space-4);
       align-items: stretch;
     }
 
@@ -1177,81 +1134,81 @@
       min-height: 390px;
       background:
         radial-gradient(circle at top left, rgba(31, 87, 200, 0.20), transparent 34%),
-        var(--surface);
+        var(--ds-surface);
     }
 
     .story-card.large h2 {
-      font-size: clamp(26px, 3.6vw, 38px);
-      line-height: 1.18;
-      color: #fff;
+      font-size: var(--ds-text-h2);
+      line-height: var(--ds-leading-heading);
+      color: var(--ds-ink);
       font-weight: 800;
     }
 
     .timeline {
       display: grid;
-      gap: 14px;
+      gap: var(--space-3);
     }
 
     .timeline-item {
-      padding: 20px;
-      border-radius: var(--radius);
-      background: var(--surface);
-      border: 1px solid var(--line);
-      box-shadow: var(--shadow);
+      padding: var(--space-5);
+      border-radius: var(--ds-radius-2xl);
+      background: var(--ds-surface);
+      border: 1px solid var(--ds-line);
+      box-shadow: var(--ds-shadow-md);
     }
 
     .timeline-item strong {
       display: block;
-      color: var(--blue-bright);
-      margin-bottom: 8px;
-      font-weight: 950;
+      color: var(--ds-action-bright);
+      margin-bottom: var(--space-2);
+      font-weight: 800;
     }
 
     .timeline-item p {
       margin: 0;
-      color: var(--ink-2);
-      font-size: 15px;
-      line-height: 1.65;
+      color: var(--ds-body);
+      font-size: var(--ds-text-body);
+      line-height: var(--ds-leading-body);
     }
 
     .institution-row {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 16px;
+      gap: var(--space-4);
     }
 
     .final {
-      padding: 72px 0 90px;
+      padding: var(--space-16) 0 var(--space-20);
     }
 
     .final-card {
       position: relative;
       overflow: hidden;
-      padding: 52px 34px;
-      border-radius: 20px;
-      color: #fff;
+      padding: var(--space-12) var(--space-8);
+      border-radius: var(--ds-radius-xl);
+      color: var(--ds-pure-white);
       text-align: center;
-      background: linear-gradient(150deg, var(--navy) 0%, var(--navy-deep) 100%);
-      box-shadow: var(--shadow);
+      background: linear-gradient(150deg, var(--ds-navy) 0%, var(--ds-navy) 100%);
+      box-shadow: var(--ds-shadow-md);
     }
 
-    .final-card .eyebrow { color: var(--gold-soft); }
+    .final-card .eyebrow { color: var(--ds-gold-deep); }
 
     .final-card h2 {
-      margin: 10px 0 12px;
-      font-size: clamp(26px, 3.6vw, 38px);
-      line-height: 1.18;
-      letter-spacing: -.01em;
+      margin: var(--space-2) 0 var(--space-3);
+      font-size: var(--ds-text-h2);
+      line-height: var(--ds-leading-heading);
+      letter-spacing: var(--ds-tracking-tight);
       font-weight: 800;
-      color: #fff;
+      color: var(--ds-pure-white);
     }
 
     .final-card p {
-      color: var(--on-navy-2);
+      color: var(--ds-glacier);
       max-width: 640px;
       margin: 0 auto;
-      line-height: 1.7;
-      font-size: 16.5px;
+      line-height: var(--ds-leading-body);
+      font-size: var(--ds-text-h4);
     }
 
     .final-card .hero-actions {
@@ -1259,16 +1216,16 @@
     }
 
     .final-card .btn.secondary {
-      background: #fff;
-      color: #0A1F44;
-      border-color: #fff;
+      background: var(--ds-pure-white);
+      color: var(--ds-navy);
+      border-color: var(--ds-pure-white);
       min-width: 158px;
     }
 
     .reveal {
       opacity: 0;
       transform: translateY(24px);
-      transition: opacity .75s ease, transform .75s ease;
+      transition: opacity var(--ds-duration-slow) var(--ds-ease), transform var(--ds-duration-slow) var(--ds-ease);
     }
 
     .reveal.show {
@@ -1279,7 +1236,7 @@
     .stagger > * {
       opacity: 0;
       transform: translateY(18px);
-      transition: opacity .65s ease, transform .65s ease;
+      transition: opacity var(--ds-duration-slow) var(--ds-ease), transform var(--ds-duration-slow) var(--ds-ease);
     }
 
     .stagger.show > * {
@@ -1294,66 +1251,66 @@
     /* ---------- design-system overrides (that sheet loads after this
        block, so these use more specific selectors) ---------- */
     main .page-card {
-      background: var(--surface);
-      border-color: var(--line);
-      box-shadow: var(--shadow);
+      background: var(--ds-surface);
+      border-color: var(--ds-line);
+      box-shadow: var(--ds-shadow-md);
     }
 
-    main .page-card h2 { color: #fff; }
-    main .page-card p { color: var(--ink-2); }
+    main .page-card h2 { color: var(--ds-ink); }
+    main .page-card p { color: var(--ds-body); }
 
-    main .price-amount { color: #fff; }
-    main .price-period { color: var(--ink-2); }
-    main .price-card ul { color: var(--ink-2); }
+    main .price-amount { color: var(--ds-ink); }
+    main .price-period { color: var(--ds-body); }
+    main .price-card ul { color: var(--ds-body); }
 
     main .price-card.featured {
-      border: 2px solid var(--blue);
-      box-shadow: var(--shadow);
-      background: var(--surface);
+      border: 2px solid var(--ds-action);
+      box-shadow: var(--ds-shadow-md);
+      background: var(--ds-surface);
     }
 
     main .trust-bar {
       background: transparent;
-      border-block-color: var(--line);
+      border-block-color: var(--ds-line);
     }
 
-    main .trust-row strong { color: var(--gold-soft); }
-    main .trust-row span { color: var(--ink-2); }
-    main .trust-note { color: var(--ink-2); }
+    main .trust-row strong { color: var(--ds-accent-ink); }
+    main .trust-row span { color: var(--ds-body); }
+    main .trust-note { color: var(--ds-body); }
 
     main .faq-list details {
-      background: var(--surface);
-      border-color: var(--line);
-      box-shadow: var(--shadow);
+      background: var(--ds-surface);
+      border-color: var(--ds-line);
+      box-shadow: var(--ds-shadow-md);
     }
 
-    main .faq-list details p { color: var(--ink-2); }
+    main .faq-list details p { color: var(--ds-body); }
 
     footer.ds-footer {
-      color: var(--ink-2);
-      border-top-color: var(--line);
+      color: var(--ds-body);
+      border-top-color: var(--ds-line);
     }
 
-    footer .ds-footer-brand strong { color: #fff; }
-    footer .ds-footer h3 { color: #fff; }
-    footer .ds-footer a { color: var(--ink-2); }
-    footer .ds-footer a:hover { color: #fff; }
-    footer .ds-footer-bottom { border-top-color: var(--line); }
+    footer .ds-footer-brand strong { color: var(--ds-ink); }
+    footer .ds-footer h3 { color: var(--ds-ink); }
+    footer .ds-footer a { color: var(--ds-body); }
+    footer .ds-footer a:hover { color: var(--ds-ink); }
+    footer .ds-footer-bottom { border-top-color: var(--ds-line); }
 
     /* legal-positioning.js injects its own light-themed section; keep it
        readable on this dark page (its <style> is appended after this
        block, so these need the extra specificity). */
-    main section.jo-legal-section h2 { color: #fff !important; }
-    main section.jo-legal-section .jo-legal-head p { color: var(--ink-2) !important; }
-    main section.jo-legal-section .jo-legal-kicker { color: var(--gold-soft) !important; }
+    main section.jo-legal-section h2 { color: var(--ds-ink) !important; }
+    main section.jo-legal-section .jo-legal-head p { color: var(--ds-body) !important; }
+    main section.jo-legal-section .jo-legal-kicker { color: var(--ds-accent-ink) !important; }
     main section.jo-legal-section .jo-legal-card {
-      background: var(--surface) !important;
-      border-color: var(--line) !important;
+      background: var(--ds-surface) !important;
+      border-color: var(--ds-line) !important;
     }
-    main section.jo-legal-section .jo-legal-card h3 { color: #fff !important; }
-    main section.jo-legal-section .jo-legal-card p { color: var(--ink-2) !important; }
-    main section.jo-legal-section .jo-legal-disclaimer { color: var(--ink-2) !important; }
-    main section.jo-legal-section .jo-legal-card span { color: var(--gold) !important; }
+    main section.jo-legal-section .jo-legal-card h3 { color: var(--ds-ink) !important; }
+    main section.jo-legal-section .jo-legal-card p { color: var(--ds-body) !important; }
+    main section.jo-legal-section .jo-legal-disclaimer { color: var(--ds-body) !important; }
+    main section.jo-legal-section .jo-legal-card span { color: var(--ds-accent) !important; }
 
     @media (max-width: 1120px) {
       .topbar-inner {
@@ -1403,17 +1360,17 @@
       body header.topbar {
         position: relative !important;
         top: auto !important;
-        background: var(--navy) !important;
+        background: var(--ds-navy) !important;
         border-bottom: 1px solid rgba(255, 255, 255, 0.12) !important;
       }
 
       header .topbar-inner {
         display: grid !important;
         grid-template-columns: 1fr auto !important;
-        gap: 10px !important;
+        gap: var(--space-2) !important;
         border-radius: 0 !important;
-        padding: 12px 14px !important;
-        background: var(--navy) !important;
+        padding: var(--space-3) var(--space-3) !important;
+        background: var(--ds-navy) !important;
         box-shadow: none !important;
         border: 0 !important;
         border-bottom: 1px solid rgba(255, 255, 255, 0.12) !important;
@@ -1427,15 +1384,15 @@
       .brand-mark {
         width: 42px;
         height: 42px;
-        border-radius: 14px;
+        border-radius: var(--ds-radius-md);
       }
 
       .brand strong {
-        font-size: 15px;
+        font-size: var(--ds-text-body);
       }
 
       .brand small {
-        font-size: 11px;
+        font-size: var(--ds-text-caption);
       }
 
       .topbar .lang-select {
@@ -1444,30 +1401,30 @@
         width: 74px;
         height: 38px;
         justify-self: end;
-        font-size: 12px;
+        font-size: var(--ds-text-caption);
         background: rgba(255, 255, 255, 0.12) !important;
-        color: #DCE6F7 !important;
+        color: var(--ds-glacier) !important;
         border-color: rgba(255, 255, 255, 0.14) !important;
       }
 
       .top-search {
         grid-column: 1 / -1;
         height: 44px;
-        border-radius: 18px;
-        padding: 0 13px;
+        border-radius: var(--ds-radius-xl);
+        padding: 0 var(--space-3);
         box-shadow: none;
       }
 
       .top-search input {
-        font-size: 13px;
+        font-size: var(--ds-text-small);
       }
 
       .topbar .nav {
         grid-column: 1 / -1;
         display: flex;
-        gap: 8px;
+        gap: var(--space-2);
         overflow-x: auto;
-        padding: 2px 0 4px;
+        padding: var(--space-1) 0 var(--space-1);
         scrollbar-width: none;
         -webkit-overflow-scrolling: touch;
       }
@@ -1478,95 +1435,86 @@
 
       .topbar .nav a {
         flex: 0 0 auto;
-        padding: 9px 12px;
-        border-radius: 999px;
+        padding: var(--space-2) var(--space-3);
+        border-radius: var(--ds-radius-full);
         background: rgba(255, 255, 255, 0.08) !important;
         border: 1px solid rgba(255, 255, 255, 0.14) !important;
-        color: #DCE6F7 !important;
-        font-size: 13px;
+        color: var(--ds-glacier) !important;
+        font-size: var(--ds-text-small);
         box-shadow: none;
       }
 
       .auth-links {
         grid-column: 1 / -1;
-        gap: 8px;
+        gap: var(--space-2);
         justify-content: flex-start;
       }
 
       .topbar .auth-links a {
-        padding: 9px 12px;
-        border-radius: 999px;
+        padding: var(--space-2) var(--space-3);
+        border-radius: var(--ds-radius-full);
         border: 1px solid rgba(255, 255, 255, 0.45) !important;
         background: transparent !important;
-        color: #fff !important;
-        font-size: 13px;
+        color: var(--ds-pure-white) !important;
+        font-size: var(--ds-text-small);
       }
 
       .topbar .auth-links a:last-child {
-        padding: 9px 14px;
-        background: var(--gold) !important;
-        border-color: var(--gold) !important;
-        color: var(--gold-ink) !important;
+        padding: var(--space-2) var(--space-3);
+        background: var(--ds-accent) !important;
+        border-color: var(--ds-accent) !important;
+        color: var(--ds-obsidian) !important;
       }
 
       .hero {
-        padding: 44px 0 52px;
+        padding: var(--space-10) 0 var(--space-12);
       }
 
       .hero-grid {
-        gap: 28px;
-      }
-
-      .hero h1 {
-        font-size: clamp(30px, 10vw, 44px);
-        line-height: 1.12;
-      }
-
-      .hero .motto {
-        font-size: clamp(19px, 6vw, 26px);
+        gap: var(--space-6);
       }
 
       .lede {
-        font-size: 16px;
-        line-height: 1.68;
+        font-size: var(--ds-text-body);
+        line-height: var(--ds-leading-body);
       }
 
       .hero-search {
-        margin-top: 22px;
-        padding: 12px;
-        border-radius: var(--radius);
+        margin-top: var(--space-5);
+        padding: var(--space-3);
+        border-radius: var(--ds-radius-2xl);
       }
 
       .hero-search-row {
         grid-template-columns: 1fr !important;
-        gap: 10px;
+        gap: var(--space-2);
       }
 
       .field {
-        padding: 12px 13px;
-        border-radius: 10px;
+        padding: var(--space-3) var(--space-3);
+        border-radius: var(--ds-radius-md);
       }
 
       .search-button {
         min-height: 52px;
-        border-radius: 10px;
+        border-radius: var(--ds-radius-md);
         width: 100%;
       }
 
       .quick-tags {
-        gap: 8px;
+        gap: var(--space-2);
       }
 
       .quick-tags button {
-        font-size: 12px;
-        padding: 8px 10px;
+        font-size: var(--ds-text-caption);
+        padding: var(--space-2) var(--space-2);
       }
 
       .hero-actions {
         display: grid;
         grid-template-columns: 1fr;
-        gap: 10px;
-        margin-top: 18px;
+        gap: var(--space-2);
+        margin-top: var(--space-4);
       }
 
       .hero-actions .btn {
@@ -1579,76 +1527,72 @@
       }
 
       .ticker {
-        margin: 4px auto 0;
-        font-size: 13px;
+        margin: var(--space-1) auto 0;
+        font-size: var(--ds-text-small);
       }
 
       .section {
-        padding: 48px 0;
+        padding: var(--space-12) 0;
       }
 
       .section-head {
-        margin-bottom: 20px;
-      }
-
-      .section h2 {
-        font-size: clamp(26px, 9vw, 36px);
+        margin-bottom: var(--space-5);
       }
 
       .section p {
-        font-size: 15px;
-        line-height: 1.68;
+        font-size: var(--ds-text-body);
+        line-height: var(--ds-leading-body);
       }
 
       .feature-grid,
       .institution-row {
         grid-template-columns: 1fr;
-        gap: 12px;
+        gap: var(--space-3);
       }
 
       .feature-card,
       .story-card,
       .institution-card,
       .timeline-item {
-        border-radius: var(--radius);
-        padding: 22px;
+        border-radius: var(--ds-radius-2xl);
+        padding: var(--space-5);
       }
 
       .feature-card h3,
       .story-card h3,
       .institution-card h3 {
-        font-size: 20px;
+        font-size: var(--ds-text-h3);
       }
 
       .black-section {
-        margin: 42px auto;
-        border-radius: 20px;
-        padding: 36px 22px;
+        margin: var(--space-10) auto;
+        border-radius: var(--ds-radius-xl);
+        padding: var(--space-8) var(--space-6);
       }
 
       .black-grid,
       .story-grid {
-        gap: 18px;
+        gap: var(--space-4);
       }
 
       .final {
-        padding: 48px 0 58px;
+        padding: var(--space-12) 0 var(--space-16);
       }
 
       .final-card {
-        padding: 40px 22px;
+        padding: var(--space-10) var(--space-6);
       }
 
       .footer {
         width: min(100% - 22px, 520px);
-        padding: 26px 0 32px;
+        padding: var(--space-6) 0 var(--space-8);
       }
 
       .os-sidebar {
         grid-template-columns: repeat(4, auto);
         overflow-x: auto;
         border-right: 0;
-        border-bottom: 1px solid var(--line-dark);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.14);
       }
 
       .os-layout {
@@ -1674,21 +1618,17 @@
 
     @media (max-width: 420px) {
       .topbar-inner {
-        padding: 10px;
+        padding: var(--space-2);
         border-radius: 0;
       }
 
       .topbar .nav a {
-        font-size: 12px;
-        padding: 8px 10px;
-      }
-
-      .hero h1 {
-        font-size: clamp(28px, 10vw, 38px);
+        font-size: var(--ds-text-caption);
+        padding: var(--space-2) var(--space-2);
       }
 
       body .btn {
-        font-size: 13px;
+        font-size: var(--ds-text-small);
       }
     }
 
@@ -1706,10 +1646,10 @@
       }
     }
   </style>
-  <link rel="stylesheet" href="assets/css/design-tokens.css?v=1" />
-  <link rel="stylesheet" href="assets/css/components.css?v=1" />
-  <link rel="stylesheet" href="assets/css/design-system.css?v=4" />
-  <link rel="stylesheet" href="assets/css/dashboard.css?v=1" />
+  <link rel="stylesheet" href="assets/css/design-tokens.css?v=2" />
+  <link rel="stylesheet" href="assets/css/components.css?v=2" />
+  <link rel="stylesheet" href="assets/css/design-system.css?v=5" />
+  <link rel="stylesheet" href="assets/css/dashboard.css?v=2" />
   <script src="site-lang.js"></script>
 </head>
 
@@ -1846,78 +1786,78 @@
         </div>
         <div class="dash-head-side">
           <p class="dash-date" id="dashDate"></p>
-          <button class="dash-theme-toggle jo-theme-toggle" type="button">Theme</button>
+          <button class="dash-theme-toggle jo-theme-toggle ds-btn ds-btn-outline btn-sm" type="button">Theme</button>
         </div>
       </div>
 
       <div class="dash-grid stagger reveal">
-        <article class="dash-card dash-card-wide" aria-label="Markets">
+        <article class="dash-card dash-card-wide ds-card" aria-label="Markets">
           <div class="dash-card-head">
             <h3 data-i18n="dash.marketsTitle">Today's markets</h3>
-            <span class="dash-badge dash-badge-live" data-i18n="dash.live">Live</span>
+            <span class="dash-badge dash-badge-live ds-badge" data-i18n="dash.live">Live</span>
           </div>
           <div class="dash-tickers" id="dashTickers"></div>
           <p class="dash-note" id="dashMarketsNote"></p>
           <a class="dash-link" href="https://finance-board-ziwei-xu-s-projects.vercel.app" target="_blank" rel="noopener" data-i18n="dash.marketsOpen">Open the finance board →</a>
         </article>
 
-        <article class="dash-card dash-card-compact" aria-label="English">
+        <article class="dash-card ds-card" aria-label="English">
           <div class="dash-card-head">
             <h3 data-i18n="dash.englishTitle">Today's English</h3>
-            <span class="dash-badge dash-badge-live" data-i18n="dash.live">Live</span>
+            <span class="dash-badge dash-badge-live ds-badge" data-i18n="dash.live">Live</span>
           </div>
           <p data-i18n="dash.englishCopy">20 sentences a day — flashcards, read-aloud and quiz, with review on day 1, 3, 7 and 14.</p>
           <a class="dash-link" href="https://english-3000-ziwei-xu-s-projects.vercel.app" target="_blank" rel="noopener" data-i18n="dash.englishOpen">Start today's 20 →</a>
         </article>
 
-        <article class="dash-card" aria-label="News">
+        <article class="dash-card ds-card" aria-label="News">
           <div class="dash-card-head">
             <h3 data-i18n="dash.newsTitle">Today's top news</h3>
-            <span class="dash-badge dash-badge-soon" id="dashNewsBadge">Not connected</span>
+            <span class="dash-badge dash-badge-soon ds-badge" id="dashNewsBadge">Not connected</span>
           </div>
           <div class="dash-body" id="dashNewsBody"><p class="dash-loading">Loading…</p></div>
         </article>
 
-        <article class="dash-card" aria-label="AI briefing">
+        <article class="dash-card ds-card" aria-label="AI briefing">
           <div class="dash-card-head">
             <h3 data-i18n="dash.briefingTitle">AI daily briefing</h3>
-            <span class="dash-badge dash-badge-soon" id="dashBriefingBadge">Not connected</span>
+            <span class="dash-badge dash-badge-soon ds-badge" id="dashBriefingBadge">Not connected</span>
           </div>
           <div class="dash-body" id="dashBriefingBody"><p class="dash-loading">Loading…</p></div>
         </article>
 
-        <article class="dash-card" aria-label="Economic calendar">
+        <article class="dash-card ds-card" aria-label="Economic calendar">
           <div class="dash-card-head">
             <h3 data-i18n="dash.calendarTitle">Today's economic data</h3>
-            <span class="dash-badge dash-badge-soon" id="dashEconBadge">Not connected</span>
+            <span class="dash-badge dash-badge-soon ds-badge" id="dashEconBadge">Not connected</span>
           </div>
           <div class="dash-body" id="dashEconBody"><p class="dash-loading">Loading…</p></div>
         </article>
 
-        <article class="dash-card" aria-label="Learning progress">
+        <article class="dash-card ds-card" aria-label="Learning progress">
           <div class="dash-card-head">
             <h3 data-i18n="dash.progressTitle">Learning progress</h3>
-            <span class="dash-badge dash-badge-soon" id="dashProgressBadge">Not connected</span>
+            <span class="dash-badge dash-badge-soon ds-badge" id="dashProgressBadge">Not connected</span>
           </div>
           <div class="dash-body" id="dashProgressBody"><p class="dash-loading">Loading…</p></div>
         </article>
 
-        <article class="dash-card" aria-label="Goals">
+        <article class="dash-card ds-card" aria-label="Goals">
           <div class="dash-card-head">
             <h3 data-i18n="dash.goalsTitle">Your goals today</h3>
-            <span class="dash-badge dash-badge-soon" id="dashGoalsBadge">Not connected</span>
+            <span class="dash-badge dash-badge-soon ds-badge" id="dashGoalsBadge">Not connected</span>
           </div>
           <div class="dash-body" id="dashGoalsBody"><p class="dash-loading">Loading…</p></div>
           <form class="dash-goals-form" id="dashGoalsForm" style="display:none">
             <input type="text" id="dashGoalsInput" maxlength="200" data-i18n-placeholder="dash.goalsAddPlaceholder" placeholder="Add a task for today…" aria-label="New task">
-            <button type="submit" class="dash-goals-add" data-i18n="dash.goalsAdd">Add</button>
+            <button type="submit" class="dash-goals-add ds-btn ds-btn-primary btn-sm" data-i18n="dash.goalsAdd">Add</button>
           </form>
         </article>
 
-        <article class="dash-card" aria-label="AI suggestions">
+        <article class="dash-card ds-card" aria-label="AI suggestions">
           <div class="dash-card-head">
             <h3 data-i18n="dash.adviceTitle">AI suggestions for you</h3>
-            <span class="dash-badge dash-badge-soon" id="dashSuggBadge">Not connected</span>
+            <span class="dash-badge dash-badge-soon ds-badge" id="dashSuggBadge">Not connected</span>
           </div>
           <div class="dash-body" id="dashSuggBody"><p class="dash-loading">Loading…</p></div>
         </article>
@@ -1954,9 +1894,9 @@
           <p class="module-group-copy" data-i18n="modules.growthCopy">Language, knowledge, reading.</p>
         </div>
         <div class="module-grid">
-          <article class="module-card">
+          <article class="module-card ds-card">
             <div class="module-card-top">
-              <span class="module-badge" data-i18n="modules.englishBadge">Live</span>
+              <span class="module-badge ds-badge" data-i18n="modules.englishBadge">Live</span>
               <span class="module-num">02</span>
             </div>
             <h3 data-i18n="modules.englishTitle">Learn English, 20 sentences a day</h3>
@@ -1967,18 +1907,18 @@
             <p class="module-note" data-i18n="modules.englishNote">Free to use · Progress saves in your browser</p>
           </article>
 
-          <article class="module-card module-card--static">
+          <article class="module-card module-card--static ds-card ds-card--static">
             <div class="module-card-top">
-              <span class="module-badge module-badge-soon" data-i18n="modules.acadBadge">Coming soon</span>
+              <span class="module-badge module-badge-soon ds-badge" data-i18n="modules.acadBadge">Coming soon</span>
               <span class="module-num">07</span>
             </div>
             <h3 data-i18n="modules.acadTitle">Academy — Elite academy</h3>
             <p data-i18n="modules.acadCopy">A systematic AI university — economics, finance, law, philosophy and AI, from zero to professional.</p>
           </article>
 
-          <article class="module-card module-card--static">
+          <article class="module-card module-card--static ds-card ds-card--static">
             <div class="module-card-top">
-              <span class="module-badge module-badge-soon" data-i18n="modules.libBadge">Coming soon</span>
+              <span class="module-badge module-badge-soon ds-badge" data-i18n="modules.libBadge">Coming soon</span>
               <span class="module-num">12</span>
             </div>
             <h3 data-i18n="modules.libTitle">Library — Global elite library</h3>
@@ -1994,9 +1934,9 @@
           <p class="module-group-copy" data-i18n="modules.careerCopy">Work, ventures, global moves and opportunities.</p>
         </div>
         <div class="module-grid">
-          <article class="module-card">
+          <article class="module-card ds-card">
             <div class="module-card-top">
-              <span class="module-badge" data-i18n="modules.jobsBadge">Live</span>
+              <span class="module-badge ds-badge" data-i18n="modules.jobsBadge">Live</span>
               <span class="module-num">01</span>
             </div>
             <h3 data-i18n="modules.jobsTitle">Find a job abroad</h3>
@@ -2009,27 +1949,27 @@
             <p class="module-note"><a href="pricing.html" data-i18n="modules.jobsPricing">First report free · See pricing →</a></p>
           </article>
 
-          <article class="module-card module-card--static">
+          <article class="module-card module-card--static ds-card ds-card--static">
             <div class="module-card-top">
-              <span class="module-badge module-badge-soon" data-i18n="modules.bizBadge">Coming soon</span>
+              <span class="module-badge module-badge-soon ds-badge" data-i18n="modules.bizBadge">Coming soon</span>
               <span class="module-num">05</span>
             </div>
             <h3 data-i18n="modules.bizTitle">Business — Startups &amp; business</h3>
             <p data-i18n="modules.bizCopy">AI venture advisor, business models, pitch decks and funding opportunities — for founders.</p>
           </article>
 
-          <article class="module-card module-card--static">
+          <article class="module-card module-card--static ds-card ds-card--static">
             <div class="module-card-top">
-              <span class="module-badge module-badge-soon" data-i18n="modules.mobBadge">Coming soon</span>
+              <span class="module-badge module-badge-soon ds-badge" data-i18n="modules.mobBadge">Coming soon</span>
               <span class="module-num">11</span>
             </div>
             <h3 data-i18n="modules.mobTitle">Global Mobility — Global identity</h3>
             <p data-i18n="modules.mobCopy">Visas, immigration, tax and living costs across the US, UK, Japan and Singapore — with official sources.</p>
           </article>
 
-          <article class="module-card module-card--static">
+          <article class="module-card module-card--static module-card--wide ds-card ds-card--static">
             <div class="module-card-top">
-              <span class="module-badge module-badge-soon" data-i18n="modules.oppBadge">Coming soon</span>
+              <span class="module-badge module-badge-soon ds-badge" data-i18n="modules.oppBadge">Coming soon</span>
               <span class="module-num">14</span>
             </div>
             <h3 data-i18n="modules.oppTitle">Opportunity — Global opportunity radar</h3>
@@ -2045,9 +1985,9 @@
           <p class="module-group-copy" data-i18n="modules.financeCopy">Today's markets, long-term wealth.</p>
         </div>
         <div class="module-grid">
-          <article class="module-card">
+          <article class="module-card ds-card">
             <div class="module-card-top">
-              <span class="module-badge" data-i18n="modules.marketsBadge">Live</span>
+              <span class="module-badge ds-badge" data-i18n="modules.marketsBadge">Live</span>
               <span class="module-num">03</span>
             </div>
             <h3 data-i18n="modules.marketsTitle">Track markets: 19 stocks + 7 crypto</h3>
@@ -2058,9 +1998,9 @@
             <p class="module-note" data-i18n="modules.marketsNote">Free to use · Prices in USD</p>
           </article>
 
-          <article class="module-card module-card--static">
+          <article class="module-card module-card--static module-card--span2 ds-card ds-card--static">
             <div class="module-card-top">
-              <span class="module-badge module-badge-soon" data-i18n="modules.wealthBadge">Coming soon</span>
+              <span class="module-badge module-badge-soon ds-badge" data-i18n="modules.wealthBadge">Coming soon</span>
               <span class="module-num">09</span>
             </div>
             <h3 data-i18n="modules.wealthTitle">Wealth — Personal wealth</h3>
@@ -2076,27 +2016,27 @@
           <p class="module-group-copy" data-i18n="modules.lifestyleCopy">Health, focus — and what you wear.</p>
         </div>
         <div class="module-grid">
-          <article class="module-card module-card--static">
+          <article class="module-card module-card--static ds-card ds-card--static">
             <div class="module-card-top">
-              <span class="module-badge module-badge-soon" data-i18n="modules.healthBadge">Coming soon</span>
+              <span class="module-badge module-badge-soon ds-badge" data-i18n="modules.healthBadge">Coming soon</span>
               <span class="module-num">10</span>
             </div>
             <h3 data-i18n="modules.healthTitle">Health — Health &amp; fitness</h3>
             <p data-i18n="modules.healthCopy">Weight, body fat, food, training and sleep — scientific, safe and sustainable.</p>
           </article>
 
-          <article class="module-card module-card--static">
+          <article class="module-card module-card--static ds-card ds-card--static">
             <div class="module-card-top">
-              <span class="module-badge module-badge-soon" data-i18n="modules.prodBadge">Coming soon</span>
+              <span class="module-badge module-badge-soon ds-badge" data-i18n="modules.prodBadge">Coming soon</span>
               <span class="module-num">13</span>
             </div>
             <h3 data-i18n="modules.prodTitle">Productivity — Personal productivity</h3>
             <p data-i18n="modules.prodCopy">Calendar, tasks, notes and projects in one workspace, with AI summaries and focus modes.</p>
           </article>
 
-          <article class="module-card module-card--nexform">
+          <article class="module-card module-card--nexform ds-card">
             <div class="module-card-top">
-              <span class="module-badge module-badge-concept" data-i18n="modules.fashionBadge">Concept</span>
+              <span class="module-badge module-badge-concept ds-badge" data-i18n="modules.fashionBadge">Concept</span>
               <span class="module-num">15</span>
             </div>
             <h3 data-i18n="modules.fashionTitle">NEXFORM — Engineered for evolution</h3>
@@ -2117,18 +2057,18 @@
           <p class="module-group-copy" data-i18n="modules.networkCopy">People, and the world's signal.</p>
         </div>
         <div class="module-grid">
-          <article class="module-card module-card--static">
+          <article class="module-card module-card--static ds-card ds-card--static">
             <div class="module-card-top">
-              <span class="module-badge module-badge-soon" data-i18n="modules.netBadge">Coming soon</span>
+              <span class="module-badge module-badge-soon ds-badge" data-i18n="modules.netBadge">Coming soon</span>
               <span class="module-num">08</span>
             </div>
             <h3 data-i18n="modules.netTitle">Network — Global elite network</h3>
             <p data-i18n="modules.netCopy">A high-quality global network — profiles, communities, partners, mentors and events.</p>
           </article>
 
-          <article class="module-card">
+          <article class="module-card module-card--span2 ds-card">
             <div class="module-card-top">
-              <span class="module-badge" data-i18n="modules.intelBadge">Live</span>
+              <span class="module-badge ds-badge" data-i18n="modules.intelBadge">Live</span>
               <span class="module-num">04</span>
             </div>
             <h3 data-i18n="modules.intelTitle">Intelligence — Global intelligence</h3>
@@ -2147,9 +2087,9 @@
           <p class="module-group-copy" data-i18n="modules.aiCopy">One assistant across every module.</p>
         </div>
         <div class="module-grid">
-          <article class="module-card module-card--static module-card--wide">
+          <article class="module-card module-card--static module-card--wide ds-card ds-card--static">
             <div class="module-card-top">
-              <span class="module-badge module-badge-soon" data-i18n="modules.aiBadge">Coming soon</span>
+              <span class="module-badge module-badge-soon ds-badge" data-i18n="modules.aiBadge">Coming soon</span>
               <span class="module-num">06</span>
             </div>
             <h3 data-i18n="modules.aiTitle">Personal AI — Your private AI</h3>

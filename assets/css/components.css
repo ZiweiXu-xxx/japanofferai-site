@@ -203,6 +203,14 @@
   cursor: default;
 }
 
+/* Headings inside static cards also go muted so the whole card reads
+   as inactive at a glance. Badges keep their own full-strength
+   colours, so the status stays legible. Doubled class beats the
+   later .ds-card h3 rule at equal specificity. */
+.ds-card.ds-card--static h3 {
+  color: var(--ds-muted);
+}
+
 .ds-card--static:hover {
   transform: none;
   box-shadow: none;

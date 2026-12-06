@@ -50,12 +50,22 @@ html[data-theme="light"] {
 
 /* ---------- light theme: page tokens (homepage + design system) ------- */
 /* The hero, topbar and the designed dark sections keep their navy
-   backgrounds in both themes; only page/surface/text tokens flip. */
+   backgrounds in both themes; only page/surface/text tokens flip.
+   The legacy names below now reference the --ds-* aliases (defined in
+   this same block) instead of duplicating their values. --ink-2,
+   --line, --line-dark, --chip-*, --link, --shadow and --shadow-blue
+   stay literal on purpose: their --ds-* counterparts either hold a
+   different value (--ds-line, --ds-body) or are only defined in
+   design-tokens.css (--ds-shadow-md, --ds-action-ink), which most
+   pages that load this sheet do not load — a var() to an undefined
+   token would silently drop the property. The --ds-* lines below are
+   also kept deliberately: this sheet is the only light-theme --ds-*
+   provider for the pages that never load design-tokens.css. */
 html[data-theme="light"] {
-  --bg: #f3f5fa;
-  --surface: #ffffff;
-  --surface-2: #e9eef7;
-  --ink: #12233f;
+  --bg: var(--ds-bg);
+  --surface: var(--ds-surface);
+  --surface-2: var(--ds-surface-2);
+  --ink: var(--ds-ink);
   --ink-2: #4a5b74;
   --line: #d9e0ec;
   --line-dark: rgba(18, 35, 63, 0.14);
@@ -113,6 +123,14 @@ html[data-theme="light"] main .price-amount,
 html[data-theme="light"] footer .ds-footer-brand strong,
 html[data-theme="light"] footer .ds-footer h3 {
   color: #12233f;
+}
+/* Exception to the rule above: static (Coming Soon) module cards stay
+   muted in light mode too — headings and numbers use the muted tone,
+   not the dark ink. The extra class makes this (0,3,2), beating the
+   (0,2,2) rule above; components.css alone cannot win that tie. */
+html[data-theme="light"] main .module-card--static h3,
+html[data-theme="light"] main .module-card--static .module-num {
+  color: var(--ds-muted);
 }
 html[data-theme="light"] .module-links a:hover,
 html[data-theme="light"] footer .ds-footer a:hover {
