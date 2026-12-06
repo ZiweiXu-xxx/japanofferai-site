@@ -495,8 +495,14 @@
       font-weight: 950;
     }
 
+    /* note-b used to sit at bottom: 76px, over the .orb-empty paragraph
+       and CTA (the card's bottom ~200px is all text): at every desktop
+       width it covered the right end of the empty-state copy. Moved to
+       top: 72px to mirror note-a: the ring is centred, so both top
+       corners are empty card surface in both themes, and the toolbar
+       ends ~20px above. No copy, badge text or dark look changed. */
     .note-a { left: 0; top: 72px; }
-    .note-b { right: -8px; bottom: 76px; animation-delay: -2s; }
+    .note-b { right: -8px; top: 72px; animation-delay: -2s; }
 
     @keyframes floatNote {
       0%, 100% { transform: translateY(0); }
@@ -924,9 +930,28 @@
     /* ---- light theme: report status messages ----
        design-system.css loads after this block and paints
        .auth-message.info/error/success with light-on-dark text that
-       is unreadable on light surfaces. Scoped to #reportStatus so the
-       [data-credits-box] chip (a deliberately dark chip) is untouched. */
+       is unreadable on light surfaces. The #reportStatus scope below
+       is correct for that element — but the "Sign in to see your free
+       report…" pill is NOT #reportStatus: billing.js writes it into
+       [data-credits-box] (billing.js renderCreditsBoxes), which the
+       old scope missed. That chip is not a deliberately dark chip in
+       light theme either: its background token --ds-blue-soft is
+       flipped to a 12% wash by platform-nav.css (injected last by
+       site-lang.js), while BOTH colour rules that reach it —
+       .auth-message.info (0,2,0) and [data-credits-box] (0,1,0) in
+       design-system.css — hardcode the text #BFD2F7. Pale on pale.
+       The override below is (0,4,1), so it beats both rules on
+       specificity whatever the load order; the link inside gets the
+       same ink (global `a` is #3B74E8, ~3.9:1 on the pale wash). */
     html[data-theme="light"] #reportStatus.auth-message.info {
+      color: var(--ds-action-ink);
+    }
+
+    html[data-theme="light"] [data-credits-box].auth-message.info {
+      color: var(--ds-action-ink);
+    }
+
+    html[data-theme="light"] [data-credits-box] a {
       color: var(--ds-action-ink);
     }
 

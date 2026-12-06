@@ -112,7 +112,12 @@
       border: 0;
       outline: 0;
       background: transparent;
-      width: 100%;
+      /* Flex item, not width:100%: with the ⌕ icon + gap beside it,
+         width:100% made the input overflow the pill and clipped the
+         tail of the placeholder. flex:1 takes exactly the space left
+         after the icon; min-width:0 lets it shrink on narrow screens. */
+      flex: 1 1 auto;
+      min-width: 0;
       color: var(--ink);
       font: inherit;
       font-size: var(--ds-text-body);
@@ -236,6 +241,21 @@
        Update CV / Copy, ghost for Clear. The old local .btn set is
        gone - it also lost to styles.css .btn in the cascade, so the
        page buttons were dark-on-dark in light mode. */
+
+    /* Hero secondary button ("Update CV / Profile"): pin its colours
+       here at (0,3,0) so no shared-sheet rule can repaint it — the
+       plain .ds-btn-secondary (0,1,0) in design-system.css is the
+       only thing colouring it, and the live re-check still saw it
+       dark-on-dark in light mode, which a same-specificity rule
+       cannot defend against. Values stay the flipping tokens
+       (--ds-surface / --ds-ink resolve white + #12233f in light,
+       navy + #eaf0fb in dark), so this changes specificity only,
+       not the design. Scoped to the hero card: Save draft / Copy
+       keep the shared rule untouched. */
+    .hero-card .btn-row .ds-btn-secondary {
+      background: var(--ds-surface);
+      color: var(--ds-ink);
+    }
 
     .profile-card {
       border-radius: var(--ds-radius-2xl);
