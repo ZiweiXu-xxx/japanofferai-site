@@ -22,24 +22,11 @@
   <meta name="description" content="Generate a structured cross-border career and job matching report with JapanOffer AI." />
 
   <style>
-    :root {
-      --ink: #EAF0FB;
-      --muted: #93A5C4;
-      --muted-2: #7E90B0;
-      --blue: #3B74E8;
-      --blue-2: #2f6df6;
-      --gold: #C9A227;
-      --cyan: #78d7ff;
-      --green: #34D399;
-      --red: #F87171;
-      --line: rgba(255,255,255,.12);
-      --glass: rgba(255, 255, 255, 0.76);
-      --glass-strong: rgba(255, 255, 255, 0.92);
-      --dark: #EAF0FB;
-      --shadow: 0 28px 80px rgba(31, 87, 200, 0.14);
-      --shadow-dark: 0 38px 110px rgba(7, 17, 31, 0.22);
-      --radius: 30px;
-    }
+    /* Page tokens: the shared sheets own --ink / --muted / --blue /
+       --line (design-tokens.css, loaded after this block) - do not
+       re-declare them here; the old hardcoded dark values would pin
+       the page dark and break light mode. The unused --cyan /
+       --green / --red / --glass / --gold / --radius vars are gone. */
 
     * { box-sizing: border-box; }
 
@@ -48,13 +35,15 @@
     body {
       margin: 0;
       min-height: 100vh;
-      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+      font-family: var(--ds-font-sans);
       color: var(--ink);
+      /* Navy in dark mode (identical values); the surface-2 token
+         flips light, so the page flips with the theme. */
       background:
         radial-gradient(circle at 8% 4%, rgba(91, 141, 255, 0.18), transparent 30%),
         radial-gradient(circle at 82% 9%, rgba(215, 182, 111, 0.16), transparent 28%),
         radial-gradient(circle at 52% 52%, rgba(120, 215, 255, 0.09), transparent 42%),
-        linear-gradient(180deg, #10295A 0%, #10295A 54%, #10295A 100%);
+        linear-gradient(180deg, var(--ds-surface-2) 0%, var(--ds-surface-2) 54%, var(--ds-surface-2) 100%);
       overflow-x: hidden;
     }
 
@@ -107,7 +96,7 @@
     }
 
     .shell {
-      width: min(1220px, calc(100% - 32px));
+      width: min(var(--ds-content-max), calc(100% - var(--ds-page-gutter)));
       margin: 0 auto;
     }
 
@@ -123,62 +112,69 @@
       display: grid;
       grid-template-columns: 210px minmax(220px, 1fr) auto auto auto;
       align-items: center;
-      gap: 16px;
+      gap: var(--space-4);
       border: 1px solid rgba(255, 255, 255, .74);
       background: rgba(12,33,72,0.68);
-      box-shadow: 0 18px 60px rgba(0,0,0,0.28);
-      border-radius: 24px;
-      padding: 12px;
+      box-shadow: var(--ds-shadow-md);
+      border-radius: var(--ds-radius-2xl);
+      padding: var(--space-3);
+      /* Designed dark block: the pill stays navy in both themes.
+         Pin --blue so the magnifier / CTA stay the brighter blue on
+         navy in light mode, and --line so the search / language
+         borders stay visible. Brand text + search input are already
+         pinned light by platform-nav.css (injected last). */
+      --blue: var(--ds-blue);
+      --line: rgba(255, 255, 255, 0.12);
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: var(--space-3);
       min-width: 0;
     }
 
     .brand-mark {
       width: 46px;
       height: 46px;
-      border-radius: 16px;
+      border-radius: var(--ds-radius-xl);
       display: grid;
       place-items: center;
       color: #fff;
       font-weight: 950;
       letter-spacing: -.06em;
       background: linear-gradient(135deg, var(--blue), var(--blue-2));
-      box-shadow: 0 18px 38px rgba(31, 87, 200, .28);
+      box-shadow: var(--ds-shadow-action);
     }
 
     .brand strong {
       display: block;
-      font-size: 16px;
+      font-size: var(--ds-text-body);
       font-weight: 950;
-      letter-spacing: -.045em;
+      letter-spacing: var(--ds-tracking-tight);
       white-space: nowrap;
     }
 
     .brand small {
       display: block;
       color: var(--muted);
-      font-size: 12px;
+      font-size: var(--ds-text-caption);
       font-weight: 750;
       line-height: 1.15;
-      margin-top: 2px;
+      margin-top: var(--space-1);
     }
 
     .top-search {
       height: 46px;
       border: 1px solid var(--line);
       background: rgba(12,33,72,0.8);
-      border-radius: 999px;
+      border-radius: var(--ds-radius-full);
       display: flex;
       align-items: center;
-      gap: 10px;
-      padding: 0 16px;
+      gap: var(--space-2);
+      padding: 0 var(--space-4);
       min-width: 0;
-      box-shadow: 0 12px 34px rgba(0,0,0,0.26);
+      box-shadow: var(--ds-shadow-sm);
     }
 
     .top-search span {
@@ -192,7 +188,7 @@
       border: 0;
       background: transparent;
       outline: 0;
-      font-size: 14px;
+      font-size: var(--ds-text-body);
       color: var(--ink);
       font-weight: 650;
     }
@@ -200,9 +196,9 @@
     .nav {
       display: flex;
       align-items: center;
-      gap: 17px;
+      gap: var(--space-4);
       color: #DCE6F7;
-      font-size: 14px;
+      font-size: var(--ds-text-body);
       font-weight: 850;
       white-space: nowrap;
     }
@@ -212,13 +208,13 @@
     .lang-select {
       height: 36px;
       width: 88px;
-      border-radius: 999px;
+      border-radius: var(--ds-radius-full);
       border: 1px solid var(--line);
       background: rgba(12,33,72,0.88);
       color: #DCE6F7;
       outline: none;
-      padding: 0 9px;
-      font-size: 12px;
+      padding: 0 var(--space-2);
+      font-size: var(--ds-text-caption);
       font-weight: 900;
       cursor: pointer;
     }
@@ -226,12 +222,12 @@
     .auth-links {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: var(--space-2);
       white-space: nowrap;
     }
 
     .auth-links a {
-      font-size: 14px;
+      font-size: var(--ds-text-body);
       font-weight: 900;
       color: #DCE6F7;
     }
@@ -241,31 +237,31 @@
       border-radius: 999px;
       background: var(--blue);
       color: #fff;
-      box-shadow: 0 16px 38px rgba(31, 87, 200, .25);
+      box-shadow: var(--ds-shadow-action);
     }
 
     .hero {
-      padding: 82px 0 36px;
+      padding: var(--space-20) 0 var(--space-10);
       display: grid;
       grid-template-columns: minmax(0, 1.02fr) minmax(430px, .98fr);
-      gap: 54px;
+      gap: var(--space-12);
       align-items: center;
     }
 
     .eyebrow {
-      margin: 0 0 18px;
+      margin: 0 0 var(--space-4);
       color: var(--blue);
-      font-size: 12px;
+      font-size: var(--ds-text-caption);
       font-weight: 950;
       text-transform: uppercase;
-      letter-spacing: .17em;
+      letter-spacing: var(--ds-tracking-wide);
     }
 
     h1 {
       margin: 0;
-      font-size: clamp(52px, 7vw, 88px);
-      line-height: .91;
-      letter-spacing: -.09em;
+      font-size: var(--ds-text-display);
+      line-height: var(--ds-leading-tight);
+      letter-spacing: var(--ds-tracking-tight);
     }
 
     h1 span {
@@ -287,30 +283,30 @@
     }
 
     .lede {
-      margin: 26px 0 0;
-      color: #C6D2E8;
-      font-size: 18px;
-      line-height: 1.72;
+      margin: var(--space-6) 0 0;
+      color: var(--ds-body);
+      font-size: var(--ds-text-lg);
+      line-height: var(--ds-leading-body);
       max-width: 760px;
       font-weight: 550;
     }
 
     .hero-pills {
-      margin-top: 24px;
+      margin-top: var(--space-6);
       display: flex;
-      gap: 10px;
+      gap: var(--space-2);
       flex-wrap: wrap;
     }
 
     .hero-pills span {
-      padding: 10px 13px;
-      border-radius: 999px;
-      background: rgba(12,33,72,0.78);
+      padding: var(--space-2) var(--space-3);
+      border-radius: var(--ds-radius-full);
+      background: var(--ds-surface);
       border: 1px solid var(--line);
-      color: #C6D2E8;
+      color: var(--ds-body);
       font-weight: 850;
-      font-size: 13px;
-      box-shadow: 0 12px 30px rgba(0,0,0,0.25);
+      font-size: var(--ds-text-small);
+      box-shadow: var(--ds-shadow-sm);
     }
 
     .report-orb {
@@ -323,12 +319,12 @@
 
     .orb-card {
       width: min(100%, 520px);
-      border-radius: 38px;
+      border-radius: var(--ds-radius-2xl);
       background:
-        linear-gradient(180deg, rgba(12,33,72,0.86), rgba(12,33,72,0.68)),
-        radial-gradient(circle at 20% 12%, rgba(79, 140, 255, .20), transparent 35%);
+        radial-gradient(circle at 20% 12%, rgba(79, 140, 255, .20), transparent 35%),
+        var(--ds-surface);
       border: 1px solid rgba(255,255,255,.78);
-      box-shadow: var(--shadow-dark);
+      box-shadow: var(--ds-shadow-lg);
       backdrop-filter: blur(20px);
       overflow: hidden;
       transform: rotateX(3deg) rotateY(-5deg);
@@ -343,12 +339,12 @@
     .orb-toolbar {
       display: grid;
       grid-template-columns: auto auto auto 1fr auto;
-      gap: 8px;
+      gap: var(--space-2);
       align-items: center;
-      padding: 17px 20px;
+      padding: var(--space-4) var(--space-5);
       border-bottom: 1px solid var(--line);
       color: var(--muted);
-      font-size: 13px;
+      font-size: var(--ds-text-small);
       font-weight: 900;
     }
 
@@ -359,26 +355,26 @@
       background: #ff6b6b;
     }
 
-    .orb-toolbar i:nth-child(2) { background: #10295A; }
+    .orb-toolbar i:nth-child(2) { background: var(--ds-muted); }
     .orb-toolbar i:nth-child(3) { background: #44d07b; }
-    .orb-toolbar strong { text-align: center; color: #C6D2E8; }
-    .orb-toolbar em { font-style: normal; color: var(--muted-2); font-size: 12px; }
+    .orb-toolbar strong { text-align: center; color: var(--ds-body); }
+    .orb-toolbar em { font-style: normal; color: var(--muted-2); font-size: var(--ds-text-caption); }
 
     .score-stage {
-      padding: 28px;
+      padding: var(--space-8);
     }
 
     .score-ring {
       width: 178px;
       height: 178px;
-      margin: 0 auto 24px;
+      margin: 0 auto var(--space-6);
       border-radius: 50%;
       display: grid;
       place-items: center;
       background:
-        conic-gradient(var(--blue) 0deg 310deg, rgba(31,87,200,.12) 310deg 360deg);
+        conic-gradient(var(--blue) 0deg 310deg, var(--ds-action-soft) 310deg 360deg);
       position: relative;
-      box-shadow: 0 24px 60px rgba(31,87,200,.16);
+      box-shadow: var(--ds-shadow-action);
     }
 
     .score-ring::before {
@@ -386,7 +382,7 @@
       position: absolute;
       inset: 13px;
       border-radius: 50%;
-      background: #0C2148;
+      background: var(--ds-surface);
     }
 
     .score-ring strong {
@@ -420,7 +416,7 @@
     }
 
     .orb-empty {
-      padding: 0 28px 28px;
+      padding: 0 var(--space-8) var(--space-8);
       text-align: center;
     }
 
@@ -430,67 +426,56 @@
 
     .orb-empty strong {
       display: block;
-      font-size: 18px;
-      letter-spacing: -.02em;
+      font-size: var(--ds-text-h4);
+      letter-spacing: var(--ds-tracking-tight);
       color: var(--ink);
-      margin-bottom: 8px;
+      margin-bottom: var(--space-2);
     }
 
     .orb-empty p {
-      margin: 0 auto 16px;
+      margin: 0 auto var(--space-4);
       max-width: 340px;
       color: var(--muted);
-      font-size: 14px;
-      line-height: 1.6;
+      font-size: var(--ds-text-body);
+      line-height: var(--ds-leading-body);
     }
 
-    .orb-empty a {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 48px;
-      padding: 0 22px;
-      border-radius: 999px;
-      background: var(--blue);
-      color: #fff;
-      font-weight: 850;
-      font-size: 15px;
-      text-decoration: none;
-    }
+    /* The empty-state CTA is a .ds-btn-primary now (class in the
+       markup); the old local button rule is gone. */
 
     .score-row {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
+      gap: var(--space-2);
     }
 
     .score-row div {
-      padding: 14px;
-      border-radius: 18px;
-      background: #0C2148;
+      padding: var(--space-4);
+      border-radius: var(--ds-radius);
+      background: var(--ds-surface);
       border: 1px solid var(--line);
     }
 
     .score-row span {
       display: block;
       color: var(--muted);
-      font-size: 12px;
+      font-size: var(--ds-text-caption);
       font-weight: 900;
-      margin-bottom: 5px;
+      margin-bottom: var(--space-1);
     }
 
     .score-row strong {
       color: var(--ink);
-      font-size: 14px;
+      font-size: var(--ds-text-body);
     }
 
     .floating-note {
       position: absolute;
-      padding: 13px 15px;
-      border-radius: 18px;
-      background: rgba(12,33,72,0.86);
+      padding: var(--space-3) var(--space-4);
+      border-radius: var(--ds-radius);
+      background: var(--ds-surface);
       border: 1px solid rgba(255,255,255,.78);
-      box-shadow: var(--shadow);
+      box-shadow: var(--ds-shadow-md);
       backdrop-filter: blur(18px);
       animation: floatNote 5.5s ease-in-out infinite;
     }
@@ -498,15 +483,15 @@
     .floating-note span {
       display: block;
       color: var(--muted);
-      font-size: 12px;
+      font-size: var(--ds-text-caption);
       font-weight: 900;
     }
 
     .floating-note strong {
       display: block;
       color: var(--blue);
-      margin-top: 3px;
-      font-size: 20px;
+      margin-top: var(--space-1);
+      font-size: var(--ds-text-h3);
       font-weight: 950;
     }
 
@@ -519,31 +504,31 @@
     }
 
     .workspace {
-      padding: 46px 0 82px;
+      padding: var(--space-12) 0 var(--space-20);
     }
 
     .workspace-card {
       display: grid;
       grid-template-columns: minmax(360px, .92fr) minmax(0, 1.08fr);
-      gap: 18px;
-      padding: 18px;
-      border-radius: 38px;
-      background: rgba(12,33,72,0.7);
+      gap: var(--space-4);
+      padding: var(--space-4);
+      border-radius: var(--ds-radius-2xl);
+      background: var(--ds-surface);
       border: 1px solid rgba(255,255,255,.78);
-      box-shadow: var(--shadow);
+      box-shadow: var(--ds-shadow-md);
       backdrop-filter: blur(22px);
     }
 
     .panel {
-      border-radius: 30px;
-      background: rgba(12,33,72,0.88);
+      border-radius: var(--ds-radius-2xl);
+      background: var(--ds-surface);
       border: 1px solid var(--line);
-      box-shadow: 0 20px 54px rgba(0,0,0,0.27);
+      box-shadow: var(--ds-shadow-md);
       overflow: hidden;
     }
 
     .panel-head {
-      padding: 22px 24px;
+      padding: var(--space-6);
       border-bottom: 1px solid var(--line);
       display: flex;
       justify-content: space-between;
@@ -553,42 +538,34 @@
 
     .panel-head h2 {
       margin: 0;
-      font-size: 24px;
-      letter-spacing: -.055em;
+      font-size: var(--ds-text-h3);
+      letter-spacing: var(--ds-tracking-tight);
     }
 
     .panel-head p {
-      margin: 7px 0 0;
+      margin: var(--space-2) 0 0;
       color: var(--muted);
       line-height: 1.55;
-      font-size: 14px;
+      font-size: var(--ds-text-body);
     }
 
-    .badge {
-      padding: 8px 10px;
-      border-radius: 999px;
-      background: rgba(31,87,200,.09);
-      color: var(--blue);
-      font-size: 12px;
-      font-weight: 950;
-      white-space: nowrap;
-    }
+    /* The Step badge is a .ds-badge-blue now (class in the markup). */
 
     .form-body {
-      padding: 22px;
+      padding: var(--space-6);
       display: grid;
-      gap: 14px;
+      gap: var(--space-4);
     }
 
     .form-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 14px;
+      gap: var(--space-4);
     }
 
     .field {
       display: grid;
-      gap: 7px;
+      gap: var(--space-2);
     }
 
     .field.full {
@@ -596,20 +573,24 @@
     }
 
     label {
-      font-size: 13px;
+      font-size: var(--ds-text-small);
       font-weight: 900;
-      color: #C6D2E8;
+      color: var(--ds-body);
     }
 
+    /* Typeless <input>s are not matched by the shared sheet's
+       input[type="..."] selectors, so the page keeps its own base
+       rule - with the same values as the system controls (surface,
+       strong line, 14px radius, 12px 14px padding). */
     input, select, textarea {
       width: 100%;
-      border: 1px solid var(--line);
-      border-radius: 16px;
-      background: #0C2148;
+      border: 1px solid var(--ds-line-strong);
+      border-radius: 14px;
+      background: var(--ds-surface);
       color: var(--ink);
       outline: 0;
-      padding: 13px 14px;
-      font-size: 15px;
+      padding: 12px 14px;
+      font-size: var(--ds-text-body);
       font-weight: 650;
     }
 
@@ -624,24 +605,22 @@
       line-height: 1.55;
     }
 
-    input:focus, select:focus, textarea:focus {
-      border-color: rgba(31,87,200,.48);
-      box-shadow: 0 0 0 4px rgba(31,87,200,.10);
-    }
+    /* Focus ring comes from design-system.css (loaded after this
+       block); the old local focus rule is gone. */
 
     .mode-tabs {
       display: flex;
-      gap: 8px;
+      gap: var(--space-2);
       flex-wrap: wrap;
     }
 
     .mode-tabs button {
       border: 1px solid var(--line);
-      border-radius: 999px;
-      padding: 10px 12px;
-      background: #10295A;
-      color: #C6D2E8;
-      font-size: 13px;
+      border-radius: var(--ds-radius-full);
+      padding: var(--space-2) var(--space-3);
+      background: var(--ds-surface-2);
+      color: var(--ds-body);
+      font-size: var(--ds-text-small);
       font-weight: 900;
       cursor: pointer;
     }
@@ -655,23 +634,14 @@
     .profile-row {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: var(--space-2);
       flex-wrap: wrap;
     }
 
-    .profile-btn {
-      border: 1px solid var(--line);
-      border-radius: 999px;
-      padding: 10px 14px;
-      background: #10295A;
-      color: #C6D2E8;
-      font-size: 13px;
-      font-weight: 900;
-      cursor: pointer;
-    }
+    /* "Use my profile" is a .ds-btn-secondary now (class in the markup). */
 
     .profile-status {
-      font-size: 13px;
+      font-size: var(--ds-text-small);
       color: var(--muted);
       font-weight: 700;
       line-height: 1.5;
@@ -680,40 +650,27 @@
     .field-hint {
       margin: 0;
       color: var(--muted);
-      font-size: 13px;
+      font-size: var(--ds-text-small);
       line-height: 1.55;
       font-weight: 650;
     }
 
     .job-block {
       display: grid;
-      gap: 14px;
-      padding: 16px;
+      gap: var(--space-4);
+      padding: var(--space-4);
       border: 1px solid var(--line);
-      border-radius: 18px;
-      background: #10295A;
+      border-radius: var(--ds-radius);
+      background: var(--ds-surface-2);
     }
 
     .job-block .field {
-      gap: 7px;
+      gap: var(--space-2);
     }
 
-    .generate {
-      border: 0;
-      border-radius: 18px;
-      min-height: 54px;
-      background: linear-gradient(135deg, var(--blue), var(--blue-2));
-      color: #fff;
-      font-weight: 950;
-      cursor: pointer;
-      box-shadow: 0 20px 46px rgba(31,87,200,.26);
-      transition: transform .18s ease, box-shadow .18s ease;
-    }
-
-    .generate:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 26px 58px rgba(31,87,200,.30);
-    }
+    /* The generate button is a .ds-btn-primary now (class in the
+       markup); the local gradient / hover rules are gone. The
+       .generate class stays on the button as a hook only. */
 
     .output {
       background:
@@ -736,52 +693,58 @@
     }
 
     .report-body {
-      padding: 22px;
+      padding: var(--space-6);
     }
 
-    .empty-state {
+    /* Scoped under .output on purpose: the shared .empty-state
+       (design-system.css, loaded later) would paint this dark report
+       panel's empty state on a light surface-2 with white text in
+       light mode. The (0,2,0) scope wins that tie. */
+    .output .empty-state {
       min-height: 520px;
       display: grid;
       place-items: center;
       text-align: center;
       color: #aab6c8;
       padding: 30px;
+      background: transparent;
+      border: 0;
     }
 
-    .empty-state strong {
+    .output .empty-state strong {
       display: block;
       color: #fff;
-      font-size: 28px;
-      letter-spacing: -.055em;
-      margin-bottom: 10px;
+      font-size: var(--ds-text-h2);
+      letter-spacing: var(--ds-tracking-tight);
+      margin-bottom: var(--space-2);
     }
 
     .report-grid {
       display: grid;
-      gap: 16px;
+      gap: var(--space-4);
     }
 
     .report-top {
       display: grid;
       grid-template-columns: 180px 1fr;
-      gap: 16px;
+      gap: var(--space-4);
       align-items: stretch;
     }
 
     .report-score-card,
     .report-summary,
     .insight-card {
-      border-radius: 24px;
+      border-radius: var(--ds-radius-xl);
       background: rgba(255,255,255,.08);
       border: 1px solid rgba(255,255,255,.12);
-      padding: 18px;
+      padding: var(--space-4);
     }
 
     .report-score-ring {
       width: 140px;
       height: 140px;
       border-radius: 50%;
-      margin: 0 auto 14px;
+      margin: 0 auto var(--space-4);
       display: grid;
       place-items: center;
       background: conic-gradient(#93c5fd 0deg 306deg, rgba(255,255,255,.12) 306deg 360deg);
@@ -798,61 +761,61 @@
 
     .report-score-ring strong {
       position: relative;
-      font-size: 34px;
+      font-size: var(--ds-text-h2);
       color: #93c5fd;
-      letter-spacing: -.055em;
+      letter-spacing: var(--ds-tracking-tight);
     }
 
     .report-score-card p {
       text-align: center;
       color: #cbd5e1;
       margin: 0;
-      font-size: 13px;
+      font-size: var(--ds-text-small);
       font-weight: 900;
     }
 
     .report-summary h3,
     .insight-card h3 {
-      margin: 0 0 10px;
+      margin: 0 0 var(--space-2);
       color: #fff;
-      font-size: 19px;
-      letter-spacing: -.04em;
+      font-size: var(--ds-text-h3);
+      letter-spacing: var(--ds-tracking-tight);
     }
 
     .report-summary p,
     .insight-card p,
     .insight-card li {
       color: #cbd5e1;
-      line-height: 1.65;
-      font-size: 14px;
+      line-height: var(--ds-leading-body);
+      font-size: var(--ds-text-body);
     }
 
     .chip-row {
       display: flex;
-      gap: 8px;
+      gap: var(--space-2);
       flex-wrap: wrap;
-      margin-top: 14px;
+      margin-top: var(--space-4);
     }
 
     .chip {
-      padding: 8px 10px;
-      border-radius: 999px;
+      padding: var(--space-2) var(--space-3);
+      border-radius: var(--ds-radius-full);
       background: rgba(147,197,253,.12);
       border: 1px solid rgba(147,197,253,.24);
       color: #dbeafe;
-      font-size: 12px;
+      font-size: var(--ds-text-caption);
       font-weight: 900;
     }
 
     .insights {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 16px;
+      gap: var(--space-4);
     }
 
     .insight-card ul {
-      margin: 10px 0 0;
-      padding-left: 18px;
+      margin: var(--space-2) 0 0;
+      padding-left: var(--space-4);
     }
 
     .cover-letter {
@@ -860,16 +823,7 @@
       border-color: rgba(215, 182, 111, .30);
     }
 
-    .copy-btn {
-      border: 1px solid rgba(255,255,255,.18);
-      background: rgba(255,255,255,.10);
-      color: #fff;
-      border-radius: 999px;
-      padding: 9px 12px;
-      font-size: 13px;
-      font-weight: 900;
-      cursor: pointer;
-    }
+    /* Copy report is a .ds-btn-ghost now (class in the markup). */
 
     .reveal {
       opacity: 0;
@@ -916,10 +870,6 @@
         padding-top: 42px;
       }
 
-      h1 {
-        font-size: 48px;
-      }
-
       .form-grid,
       .report-top,
       .insights,
@@ -928,20 +878,69 @@
       }
 
       .workspace-card {
-        padding: 12px;
-        border-radius: 28px;
+        padding: var(--space-3);
+        border-radius: var(--ds-radius-2xl);
       }
 
       .panel {
-        border-radius: 24px;
+        border-radius: var(--ds-radius-xl);
       }
 
       .report-orb {
         min-height: auto;
       }
     }
+
+    @media (max-width: 430px) {
+      .hero {
+        padding-top: 32px;
+      }
+
+      .score-stage {
+        padding: var(--space-5);
+      }
+
+      .panel-head {
+        padding: var(--space-5);
+      }
+
+      .orb-toolbar {
+        padding: var(--space-4) var(--space-5);
+      }
+    }
+
+    /* ---- light theme: bright borders that belong to the dark look ----
+       The rgba(255,255,255,.78) borders on the orb / workspace /
+       floating-note cards vanish on light surfaces; swap them for the
+       line token. (0,2,1) beats the base (0,1,0) rules above, and no
+       shared sheet defines these classes. The topbar pill keeps its
+       bright border: it stays navy in both themes. */
+    html[data-theme="light"] .orb-card,
+    html[data-theme="light"] .workspace-card,
+    html[data-theme="light"] .floating-note {
+      border-color: var(--ds-line-strong);
+    }
+
+    /* ---- light theme: report status messages ----
+       design-system.css loads after this block and paints
+       .auth-message.info/error/success with light-on-dark text that
+       is unreadable on light surfaces. Scoped to #reportStatus so the
+       [data-credits-box] chip (a deliberately dark chip) is untouched. */
+    html[data-theme="light"] #reportStatus.auth-message.info {
+      color: var(--ds-action-ink);
+    }
+
+    html[data-theme="light"] #reportStatus.auth-message.error {
+      color: var(--ds-danger-ink);
+    }
+
+    html[data-theme="light"] #reportStatus.auth-message.success {
+      color: var(--ds-success-ink);
+    }
   </style>
-  <link rel="stylesheet" href="assets/css/design-system.css?v=4" />
+  <link rel="stylesheet" href="assets/css/design-tokens.css?v=2" />
+  <link rel="stylesheet" href="assets/css/components.css?v=2" />
+  <link rel="stylesheet" href="assets/css/design-system.css?v=5" />
   <script src="site-lang.js"></script>
 </head>
 
@@ -1015,11 +1014,11 @@
           </div>
 
           <div class="score-stage is-empty">
-            <div class="score-ring"><strong id="orbScore">—</strong></div>
+            <div class="score-ring"><strong id="orbScore" class="ds-num">—</strong></div>
             <div class="score-row">
               <div>
                 <span data-i18n="preview.fit">Role fit</span>
-                <strong id="orbFit">—</strong>
+                <strong id="orbFit" class="ds-num">—</strong>
               </div>
               <div>
                 <span data-i18n="preview.visa">Visa risk</span>
@@ -1035,7 +1034,7 @@
           <div class="orb-empty" id="orbEmpty">
             <strong data-i18n="preview.emptyTitle">No report yet</strong>
             <p data-i18n="preview.emptyCopy">Fill in your profile below and generate your first match report — your score, visa risk and priority will appear here.</p>
-            <a href="#report-form" data-i18n="preview.emptyCta">Start the fit check</a>
+            <a class="ds-btn ds-btn-primary" href="#report-form" data-i18n="preview.emptyCta">Start the fit check</a>
           </div>
         </div>
 
@@ -1059,7 +1058,7 @@
               <h2 data-i18n="form.title">Build your match profile</h2>
               <p data-i18n="form.subtitle">Answer a few focused questions. The report is generated instantly on this page.</p>
             </div>
-            <span class="badge" data-i18n="form.badge">Step 1</span>
+            <span class="badge ds-badge ds-badge-blue" data-i18n="form.badge">Step 1</span>
           </div>
 
           <div class="form-body">
@@ -1070,7 +1069,7 @@
             </div>
 
             <div class="profile-row">
-              <button class="profile-btn" type="button" id="loadProfileButton" data-i18n="form.useProfile">Use my profile</button>
+              <button class="profile-btn ds-btn ds-btn-secondary btn-sm" type="button" id="loadProfileButton" data-i18n="form.useProfile">Use my profile</button>
               <span class="profile-status" id="profileStatus" hidden></span>
             </div>
 
@@ -1178,7 +1177,7 @@
 
             <div class="auth-message info" data-credits-box>Checking your report credits…</div>
             <div class="auth-message" id="reportStatus" hidden></div>
-            <button class="generate" type="button" id="generateButton" data-i18n="form.generate">Generate report</button>
+            <button class="generate ds-btn ds-btn-primary" type="button" id="generateButton" data-i18n="form.generate">Generate report</button>
           </div>
         </section>
 
@@ -1188,7 +1187,7 @@
               <h2 data-i18n="output.title">Match report</h2>
               <p data-i18n="output.subtitle">Your structured report will appear here.</p>
             </div>
-            <button class="copy-btn" type="button" id="copyButton" data-i18n="output.copy">Copy report</button>
+            <button class="copy-btn ds-btn ds-btn-ghost" type="button" id="copyButton" data-i18n="output.copy">Copy report</button>
           </div>
 
           <div class="report-body" id="reportBody">
@@ -1625,7 +1624,7 @@
       const jobCards = jobs.map(job => `
         <div class="insight-card">
           <h3>${escapeHtml(job.role || "")}</h3>
-          <p><strong>${escapeHtml(t("result.fitScore"))}: ${Number(job.fit_score) || 0}% · ${escapeHtml(t("result.priority"))}: ${escapeHtml(job.priority || "")}</strong></p>
+          <p><strong>${escapeHtml(t("result.fitScore"))}: <span class="ds-num">${Number(job.fit_score) || 0}%</span> · ${escapeHtml(t("result.priority"))}: ${escapeHtml(job.priority || "")}</strong></p>
           <p>${escapeHtml(t("result.risk"))}: ${escapeHtml(job.main_risk || "")}</p>
           <p>${escapeHtml(t("result.reason"))}: ${escapeHtml(job.reason || "")}</p>
           <p>${escapeHtml(t("result.nextStep"))}: ${escapeHtml(job.suggested_action || "")}</p>
@@ -1635,7 +1634,7 @@
         <div class="report-grid">
           <div class="report-top">
             <div class="report-score-card">
-              <div class="report-score-ring" style="${scoreRingStyle(bestScore)}"><strong>${bestScore}%</strong></div>
+              <div class="report-score-ring" style="${scoreRingStyle(bestScore)}"><strong class="ds-num">${bestScore}%</strong></div>
               <p>${escapeHtml(t("result.score"))}</p>
             </div>
 

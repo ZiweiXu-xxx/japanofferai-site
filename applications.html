@@ -19,49 +19,47 @@
   <link rel="alternate" hreflang="en" href="https://www.japanofferai.com/applications?lang=en" />
   <link rel="alternate" hreflang="ja" href="https://www.japanofferai.com/applications?lang=ja" />
   <title>申请中心 | JapanOffer AI</title>
+  <link rel="stylesheet" href="assets/css/design-tokens.css?v=2" />
+  <link rel="stylesheet" href="assets/css/components.css?v=2" />
+  <link rel="stylesheet" href="assets/css/design-system.css?v=5" />
   <link rel="stylesheet" href="styles.css?v=3" />
   <script src="site-lang.js"></script>
   <style>
+    /* Page tokens. --ink / --muted / --line / --blue / --shadow are
+       owned by styles.css + design-tokens.css (loaded after this
+       block, with light-theme flips) - do not re-declare them here;
+       the old hardcoded dark values would pin the page dark and
+       break light mode. --card / --soft point at the flipping
+       surface tokens so the cards follow the theme; --blue-dark /
+       --green / --red point at never-flipping action/meaning tokens.
+       (--orange was unused and is gone.) */
     :root {
-      --blue: #3B74E8;
-      --blue-dark: #1F57C8;
-      --ink: #EAF0FB;
-      --muted: #93A5C4;
-      --line: rgba(255,255,255,.12);
-      --card: rgba(12,33,72,.85);
-      --soft: rgba(16,41,90,.85);
-      --shadow: 0 24px 80px rgba(0,0,0,0.3);
-      --green: #34D399;
-      --orange: #FBBF24;
-      --red: #F87171;
+      --blue-dark: var(--ds-action);
+      --card: var(--ds-surface);
+      --soft: var(--ds-surface-2);
+      --green: var(--ds-up);
+      --red: var(--ds-down);
     }
 
     * { box-sizing: border-box; }
 
-    body {
-      margin: 0;
-      color: var(--ink);
-      background:
-        radial-gradient(circle at 8% 8%, rgba(10,102,194,.13), transparent 32%),
-        radial-gradient(circle at 90% 0%, rgba(80,167,255,.13), transparent 30%),
-        linear-gradient(135deg, #060F22 0%, #0A1F44 46%, #071633 100%);
-      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
-    }
+    /* Body background + type come from styles.css (which already
+       flips the page gradient off in light mode); the old local body
+       rule only duplicated it. */
 
-    .topbar {
-      position: sticky;
-      top: 0;
-      z-index: 50;
+    /* The topbar frame is owned by styles.css (grid, padding) +
+       design-system.css (navy background, border); this page only
+       keeps its height and pins the flipping tokens for this
+       permanently-navy block. --ink is pinned so this page's .search
+       input stays light in light mode (platform-nav.css only pins
+       .top-search, not .search); --blue stays the brighter blue on
+       navy; --line keeps the search borders visible. The brand text
+       is pinned light by platform-nav.css (injected last). */
+    header.topbar {
       min-height: 76px;
-      display: grid;
-      grid-template-columns: auto minmax(230px, 390px) 1fr auto;
-      gap: 18px;
-      align-items: center;
-      padding: 15px 30px;
-      background: #0A1F44;
-      border-bottom: 1px solid var(--line);
-      backdrop-filter: none;
-      -webkit-backdrop-filter: none;
+      --ink: #EAF0FB;
+      --blue: var(--ds-blue);
+      --line: rgba(255, 255, 255, 0.12);
     }
 
     .brand {
@@ -76,38 +74,38 @@
     .logo {
       width: 44px;
       height: 44px;
-      border-radius: 14px;
+      border-radius: var(--ds-radius-sm);
       display: grid;
       place-items: center;
       color: #fff;
       font-weight: 950;
-      font-size: 23px;
+      font-size: var(--ds-text-h3);
       background: linear-gradient(135deg, var(--blue), var(--blue-dark));
-      box-shadow: 0 14px 34px rgba(10,102,194,.24);
+      box-shadow: var(--ds-shadow-action);
     }
 
     .brand strong {
       display: block;
-      font-size: 18px;
-      letter-spacing: -.035em;
+      font-size: var(--ds-text-lg);
+      letter-spacing: var(--ds-tracking-tight);
     }
 
     .brand small {
       display: block;
       color: var(--muted);
-      font-size: 12px;
+      font-size: var(--ds-text-caption);
       font-weight: 760;
     }
 
     .search {
       height: 44px;
-      border-radius: 999px;
+      border-radius: var(--ds-radius-full);
       border: 1px solid var(--line);
       background: rgba(12,33,72,0.76);
       display: flex;
       align-items: center;
-      padding: 0 16px;
-      gap: 8px;
+      padding: 0 var(--space-4);
+      gap: var(--space-2);
     }
 
     .search input {
@@ -117,21 +115,24 @@
       width: 100%;
       color: var(--ink);
       font: inherit;
-      font-size: 14px;
+      font-size: var(--ds-text-body);
       font-weight: 720;
     }
 
     .nav {
       display: flex;
       justify-content: flex-end;
-      gap: 18px;
+      gap: var(--space-4);
       align-items: center;
     }
 
+    /* Note: platform-nav.css hides these links everywhere (the
+       sidebar / tab bar replaces them); the rules stay so the row is
+       still correct if that sheet is ever absent. */
     .nav a {
       color: #DCE6F7;
       text-decoration: none;
-      font-size: 14px;
+      font-size: var(--ds-text-body);
       font-weight: 850;
       white-space: nowrap;
     }
@@ -143,21 +144,21 @@
     .primary-link {
       color: #fff !important;
       background: linear-gradient(135deg, var(--blue), var(--blue-dark));
-      padding: 11px 16px;
-      border-radius: 999px;
-      box-shadow: 0 12px 26px rgba(10,102,194,.22);
+      padding: var(--space-2) var(--space-4);
+      border-radius: var(--ds-radius-full);
+      box-shadow: var(--ds-shadow-action);
     }
 
     main {
-      width: min(1240px, calc(100% - 44px));
+      width: min(var(--ds-content-max), calc(100% - var(--ds-page-gutter)));
       margin: 0 auto;
-      padding: 50px 0 92px;
+      padding: var(--space-12) 0 var(--space-20);
     }
 
     .hero {
       display: grid;
       grid-template-columns: minmax(0, 1fr) minmax(340px, 440px);
-      gap: 24px;
+      gap: var(--space-6);
       align-items: stretch;
     }
 
@@ -174,8 +175,8 @@
     }
 
     .hero-card {
-      border-radius: 36px;
-      padding: 38px;
+      border-radius: var(--ds-radius-2xl);
+      padding: var(--space-10);
       min-height: 350px;
       position: relative;
       overflow: hidden;
@@ -195,17 +196,17 @@
     .eyebrow {
       color: var(--blue);
       text-transform: uppercase;
-      letter-spacing: .18em;
-      font-size: 12px;
+      letter-spacing: var(--ds-tracking-wide);
+      font-size: var(--ds-text-caption);
       font-weight: 950;
-      margin-bottom: 14px;
+      margin-bottom: var(--space-4);
     }
 
     h1 {
       margin: 0;
-      font-size: clamp(44px, 5.8vw, 76px);
-      line-height: 1.12;
-      letter-spacing: -.075em;
+      font-size: var(--ds-text-display);
+      line-height: var(--ds-leading-tight);
+      letter-spacing: var(--ds-tracking-tight);
       font-weight: 950;
     }
 
@@ -215,60 +216,30 @@
     }
 
     .hero-card p {
-      margin: 22px 0 0;
+      margin: var(--space-6) 0 0;
       max-width: 760px;
-      color: #AEBCD8;
-      font-size: 17px;
-      line-height: 1.75;
+      color: var(--ds-body);
+      font-size: var(--ds-text-lg);
+      line-height: var(--ds-leading-body);
       font-weight: 680;
     }
 
     .btn-row {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 22px;
+      gap: var(--space-3);
+      margin-top: var(--space-6);
     }
 
-    .btn {
-      min-height: 44px;
-      border-radius: 999px;
-      padding: 0 16px;
-      border: 1px solid rgba(10,102,194,.18);
-      background: rgba(12,33,72,0.78);
-      color: var(--blue);
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font: inherit;
-      font-weight: 920;
-      font-size: 14px;
-      cursor: pointer;
-      white-space: nowrap;
-    }
-
-    .btn.primary {
-      color: #fff;
-      border-color: transparent;
-      background: linear-gradient(135deg, var(--blue), var(--blue-dark));
-      box-shadow: 0 16px 36px rgba(10,102,194,.24);
-    }
-
-    .btn.green {
-      color: #fff;
-      border-color: transparent;
-      background: linear-gradient(135deg, #0f8a5f, #047857);
-    }
-
-    .btn.danger {
-      color: var(--red);
-      border-color: rgba(180,35,24,.22);
-    }
+    /* Buttons are .ds-btn-* now (classes in the markup): primary
+       for Generate / Back to jobs, secondary for Save draft /
+       Update CV / Copy, ghost for Clear. The old local .btn set is
+       gone - it also lost to styles.css .btn in the cascade, so the
+       page buttons were dark-on-dark in light mode. */
 
     .profile-card {
-      border-radius: 36px;
-      padding: 28px;
+      border-radius: var(--ds-radius-2xl);
+      padding: var(--space-8);
     }
 
     .profile-card h2,
@@ -277,9 +248,9 @@
     .editor-card h2,
     .draft-card h2 {
       margin: 0;
-      font-size: 28px;
-      line-height: 1.05;
-      letter-spacing: -.055em;
+      font-size: var(--ds-text-h3);
+      line-height: var(--ds-leading-heading);
+      letter-spacing: var(--ds-tracking-tight);
     }
 
     .profile-card p,
@@ -288,28 +259,28 @@
     .editor-card p,
     .draft-card p {
       color: var(--muted);
-      font-size: 14px;
-      line-height: 1.7;
+      font-size: var(--ds-text-body);
+      line-height: var(--ds-leading-body);
       font-weight: 650;
     }
 
     .profile-grid {
       display: grid;
-      gap: 10px;
-      margin-top: 18px;
+      gap: var(--space-2);
+      margin-top: var(--space-4);
     }
 
     .profile-row {
       display: flex;
       justify-content: space-between;
-      gap: 12px;
+      gap: var(--space-3);
       align-items: center;
-      padding: 13px 14px;
-      border-radius: 18px;
+      padding: var(--space-3) var(--space-4);
+      border-radius: var(--ds-radius);
       background: var(--soft);
-      border: 1px solid rgba(255,255,255,0.08);
-      color: #C6D2E8;
-      font-size: 13px;
+      border: 1px solid var(--ds-line);
+      color: var(--ds-body);
+      font-size: var(--ds-text-small);
       font-weight: 780;
     }
 
@@ -321,37 +292,37 @@
     .workflow {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 14px;
-      margin: 28px 0;
+      gap: var(--space-4);
+      margin: var(--space-8) 0;
     }
 
     .step-card {
-      padding: 20px;
-      border-radius: 28px;
-      background: rgba(12,33,72,0.82);
+      padding: var(--space-5);
+      border-radius: var(--ds-radius-2xl);
+      background: var(--ds-surface);
       border: 1px solid var(--line);
-      box-shadow: 0 14px 44px rgba(0,0,0,0.27);
+      box-shadow: var(--ds-shadow-sm);
     }
 
     .step-card span {
       color: var(--blue);
-      font-size: 13px;
+      font-size: var(--ds-text-small);
       font-weight: 950;
-      letter-spacing: .12em;
+      letter-spacing: var(--ds-tracking-wide);
     }
 
     .step-card strong {
       display: block;
-      margin-top: 24px;
-      font-size: 19px;
-      line-height: 1.1;
-      letter-spacing: -.04em;
+      margin-top: var(--space-6);
+      font-size: var(--ds-text-h3);
+      line-height: var(--ds-leading-heading);
+      letter-spacing: var(--ds-tracking-tight);
     }
 
     .step-card p {
-      margin: 10px 0 0;
+      margin: var(--space-2) 0 0;
       color: var(--muted);
-      font-size: 13px;
+      font-size: var(--ds-text-small);
       line-height: 1.6;
       font-weight: 650;
     }
@@ -359,37 +330,37 @@
     .layout {
       display: grid;
       grid-template-columns: minmax(320px, 420px) minmax(0, 1fr);
-      gap: 22px;
+      gap: var(--space-6);
       align-items: start;
     }
 
     .left-col,
     .right-col {
       display: grid;
-      gap: 16px;
+      gap: var(--space-4);
     }
 
     .job-list-card,
     .editor-card,
     .draft-card,
     .panel {
-      border-radius: 30px;
-      padding: 24px;
+      border-radius: var(--ds-radius-2xl);
+      padding: var(--space-6);
     }
 
     .saved-jobs {
       display: grid;
-      gap: 10px;
-      margin-top: 14px;
+      gap: var(--space-2);
+      margin-top: var(--space-4);
     }
 
     .job-item {
       width: 100%;
       text-align: left;
-      border: 1px solid rgba(255,255,255,0.08);
-      background: rgba(16,41,90,0.92);
-      border-radius: 20px;
-      padding: 14px;
+      border: 1px solid var(--ds-line);
+      background: var(--ds-surface-2);
+      border-radius: var(--ds-radius-xl);
+      padding: var(--space-4);
       color: var(--ink);
       font: inherit;
       cursor: pointer;
@@ -399,21 +370,21 @@
     .job-item:hover,
     .job-item.active {
       transform: translateY(-1px);
-      border-color: rgba(10,102,194,.32);
-      background: rgba(16,41,90,0.96);
+      border-color: var(--ds-action);
+      background: var(--ds-surface-2);
     }
 
     .job-item strong {
       display: block;
-      font-size: 14px;
+      font-size: var(--ds-text-body);
       line-height: 1.35;
     }
 
     .job-item span {
       display: block;
-      margin-top: 5px;
+      margin-top: var(--space-1);
       color: var(--muted);
-      font-size: 12px;
+      font-size: var(--ds-text-caption);
       line-height: 1.45;
       font-weight: 650;
     }
@@ -425,24 +396,24 @@
       align-items: center;
       margin-top: 8px !important;
       padding: 0 9px;
-      border-radius: 999px;
-      background: rgba(10,102,194,.09);
-      color: #93B8FD !important;
+      border-radius: var(--ds-radius-full);
+      background: var(--ds-action-soft);
+      color: var(--ds-action-ink) !important;
       font-size: 11px !important;
       font-weight: 850 !important;
     }
 
     .field-grid {
       display: grid;
-      gap: 12px;
-      margin-top: 18px;
+      gap: var(--space-3);
+      margin-top: var(--space-4);
     }
 
     label.field span {
       display: block;
-      margin-bottom: 8px;
-      color: #C6D2E8;
-      font-size: 13px;
+      margin-bottom: var(--space-2);
+      color: var(--ds-body);
+      font-size: var(--ds-text-small);
       font-weight: 880;
     }
 
@@ -450,21 +421,22 @@
     .textarea,
     .select {
       width: 100%;
-      border: 1px solid rgba(255,255,255,0.12);
-      border-radius: 18px;
-      background: rgba(12,33,72,0.9);
+      border: 1px solid var(--ds-line-strong);
+      /* 14px matches the shared input radius in design-system.css. */
+      border-radius: 14px;
+      background: var(--ds-surface);
       color: var(--ink);
       font: inherit;
-      font-size: 14px;
+      font-size: var(--ds-text-body);
       font-weight: 650;
       outline: none;
-      padding: 13px 14px;
+      padding: 12px 14px;
     }
 
     .textarea {
       min-height: 160px;
       resize: vertical;
-      line-height: 1.65;
+      line-height: var(--ds-leading-body);
     }
 
     .textarea.large {
@@ -474,72 +446,72 @@
     .input:focus,
     .textarea:focus,
     .select:focus {
-      border-color: rgba(10,102,194,.48);
-      box-shadow: 0 0 0 4px rgba(10,102,194,.10);
+      border-color: var(--ds-action);
+      box-shadow: 0 0 0 3px var(--ds-action-soft);
     }
 
     .insight-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 12px;
-      margin-top: 14px;
+      gap: var(--space-3);
+      margin-top: var(--space-4);
     }
 
     .insight {
-      padding: 14px;
-      border-radius: 20px;
+      padding: var(--space-4);
+      border-radius: var(--ds-radius-xl);
       background: var(--soft);
-      border: 1px solid rgba(255,255,255,0.08);
+      border: 1px solid var(--ds-line);
     }
 
     .insight span {
       display: block;
       color: var(--muted);
-      font-size: 12px;
+      font-size: var(--ds-text-caption);
       font-weight: 780;
     }
 
     .insight strong {
       display: block;
-      margin-top: 7px;
-      font-size: 24px;
+      margin-top: var(--space-2);
+      font-size: var(--ds-text-h2);
       line-height: 1;
       color: var(--blue);
-      letter-spacing: -.05em;
+      letter-spacing: var(--ds-tracking-tight);
     }
 
     .draft-list {
       display: grid;
-      gap: 10px;
-      margin-top: 14px;
+      gap: var(--space-2);
+      margin-top: var(--space-4);
     }
 
     .draft-item {
-      padding: 13px;
-      border-radius: 18px;
+      padding: var(--space-3);
+      border-radius: var(--ds-radius);
       background: var(--soft);
-      border: 1px solid rgba(255,255,255,0.08);
+      border: 1px solid var(--ds-line);
     }
 
     .draft-item strong {
       display: block;
-      font-size: 13px;
+      font-size: var(--ds-text-small);
       line-height: 1.35;
     }
 
     .draft-item span {
       display: block;
-      margin-top: 4px;
+      margin-top: var(--space-1);
       color: var(--muted);
-      font-size: 12px;
+      font-size: var(--ds-text-caption);
       font-weight: 650;
     }
 
     .deadline-line {
       display: block;
-      margin-top: 4px;
+      margin-top: var(--space-1);
       color: var(--muted);
-      font-size: 12px;
+      font-size: var(--ds-text-caption);
       font-weight: 650;
     }
 
@@ -550,24 +522,24 @@
 
     .filter-row {
       display: flex;
-      gap: 10px;
+      gap: var(--space-2);
       align-items: center;
       flex-wrap: wrap;
-      margin-top: 14px;
+      margin-top: var(--space-4);
     }
 
     .filter-row label {
       color: var(--muted);
-      font-size: 13px;
+      font-size: var(--ds-text-small);
       font-weight: 780;
     }
 
     .filter-row .select {
       width: auto;
       min-width: 150px;
-      padding: 9px 12px;
+      padding: var(--space-2) var(--space-3);
       border-radius: 14px;
-      font-size: 13px;
+      font-size: var(--ds-text-small);
     }
 
     .empty a {
@@ -575,23 +547,26 @@
       font-weight: 850;
     }
 
+    /* Same values as the shared .ds-empty (components.css); the
+       class stays .empty because applications.js renders it for the
+       JS-driven states too. */
     .empty {
-      padding: 24px;
-      border-radius: 24px;
-      background: rgba(12,33,72,0.72);
-      border: 1px dashed rgba(255,255,255,0.18);
+      padding: var(--space-8) var(--space-6);
+      border-radius: var(--ds-radius-lg);
+      border: 1px dashed var(--ds-line-strong);
+      background: var(--ds-surface-dim);
       color: var(--muted);
-      font-size: 14px;
-      line-height: 1.7;
+      font-size: var(--ds-text-body);
+      line-height: var(--ds-leading-body);
       font-weight: 700;
     }
 
     .status {
       display: none;
-      margin-top: 12px;
-      padding: 13px 15px;
-      border-radius: 16px;
-      font-size: 13px;
+      margin-top: var(--space-3);
+      padding: var(--space-3) var(--space-4);
+      border-radius: var(--ds-radius);
+      font-size: var(--ds-text-small);
       line-height: 1.55;
       font-weight: 820;
     }
@@ -599,7 +574,7 @@
     .status.show { display: block; }
     .status.success { color: var(--green); background: rgba(16,185,129,.10); }
     .status.error { color: var(--red); background: rgba(180,35,24,.10); }
-    .status.info { color: #93B8FD; background: rgba(10,102,194,.09); }
+    .status.info { color: var(--ds-action-ink); background: var(--ds-action-soft); }
 
     @keyframes breathe {
       from { transform: translate3d(-1%, -1%, 0) scale(1); }
@@ -618,11 +593,8 @@
     }
 
     @media (max-width: 760px) {
-      .topbar {
-        grid-template-columns: auto 1fr auto;
-        padding: 13px 16px;
-      }
-
+      /* The topbar grid + padding here are owned by design-system.css
+         (!important mobile rules); the local copies are gone. */
       .search {
         display: none;
       }
@@ -633,8 +605,8 @@
       }
 
       main {
-        width: min(100% - 28px, 1240px);
-        padding: 38px 0 70px;
+        width: calc(100% - var(--ds-page-gutter-sm));
+        padding: var(--space-10) 0 var(--space-16);
       }
 
       .hero-card,
@@ -643,18 +615,41 @@
       .job-list-card,
       .editor-card,
       .draft-card {
-        border-radius: 26px;
-        padding: 22px;
+        border-radius: var(--ds-radius-2xl);
+        padding: var(--space-6);
       }
 
-      h1 {
-        font-size: 46px;
-      }
 
       .workflow,
       .insight-grid {
         grid-template-columns: 1fr;
       }
+    }
+
+    @media (max-width: 430px) {
+      .hero-card,
+      .profile-card,
+      .panel,
+      .job-list-card,
+      .editor-card,
+      .draft-card {
+        padding: var(--space-5);
+      }
+
+      .filter-row .select {
+        min-width: 0;
+        flex: 1 1 160px;
+      }
+    }
+
+    /* ---- light theme: hero glow ----
+       .hero-card::before carries a near-opaque navy radial that is a
+       subtle dark-on-dark glow in dark mode but a dark smudge on the
+       white card in light mode; swap it for a light blue tint. */
+    html[data-theme="light"] .hero-card::before {
+      background:
+        radial-gradient(circle at 22% 28%, rgba(10,102,194,.14), transparent 30%),
+        radial-gradient(circle at 76% 24%, rgba(31,87,200,.10), transparent 28%);
     }
   </style>
 </head>
@@ -692,8 +687,8 @@
           这里把用户保存的岗位变成申请工作台：选择岗位，生成申请理由、Cover Letter 初稿、CV 修改方向，并记录申请状态。
         </p>
         <div class="btn-row">
-          <a class="btn primary" href="jobs.html" data-i18n="hero.back">回到职位推荐</a>
-          <a class="btn" href="profile.html" data-i18n="hero.update">更新 CV / Profile</a>
+          <a class="ds-btn ds-btn-primary" href="jobs.html" data-i18n="hero.back">回到职位推荐</a>
+          <a class="ds-btn ds-btn-secondary" href="profile.html" data-i18n="hero.update">更新 CV / Profile</a>
         </div>
       </div>
 
@@ -752,7 +747,7 @@
             </select>
           </div>
           <div class="saved-jobs" id="savedJobsList">
-            <div class="empty" data-i18n="saved.loading">正在读取已保存岗位...</div>
+            <div class="empty ds-empty" data-i18n="saved.loading">正在读取已保存岗位...</div>
           </div>
           <div class="status" id="savedStatus"></div>
         </section>
@@ -761,7 +756,7 @@
           <h2 data-i18n="drafts.title">申请进度</h2>
           <p data-i18n="drafts.copy">这里显示已生成或已保存的申请草稿。</p>
           <div class="draft-list" id="draftList">
-            <div class="empty" data-i18n="drafts.empty">还没有申请草稿。</div>
+            <div class="empty ds-empty" data-i18n="drafts.empty">还没有申请草稿。</div>
           </div>
         </section>
       </div>
@@ -774,7 +769,7 @@
           <div class="insight-grid">
             <div class="insight">
               <span data-i18n="insight.score">匹配分</span>
-              <strong id="matchScore">--</strong>
+              <strong id="matchScore" class="ds-num">--</strong>
             </div>
             <div class="insight">
               <span data-i18n="insight.market">市场</span>
@@ -811,8 +806,8 @@
             </label>
 
             <div class="btn-row">
-              <button class="btn primary" id="generateButton" type="button" data-i18n="btn.generate">生成申请材料</button>
-              <button class="btn green" id="saveDraftButton" type="button" data-i18n="btn.saveDraft">保存申请草稿</button>
+              <button class="ds-btn ds-btn-primary" id="generateButton" type="button" data-i18n="btn.generate">生成申请材料</button>
+              <button class="ds-btn ds-btn-secondary" id="saveDraftButton" type="button" data-i18n="btn.saveDraft">保存申请草稿</button>
             </div>
             <div class="status" id="editorStatus"></div>
           </div>
@@ -827,8 +822,8 @@
               <textarea class="textarea large" id="coverLetterOutput" data-i18n-placeholder="cover.placeholder" placeholder="点击“生成申请材料”后，这里会出现申请理由、Cover Letter 初稿和 CV 修改方向。"></textarea>
             </label>
             <div class="btn-row">
-              <button class="btn" id="copyButton" type="button" data-i18n="btn.copy">复制内容</button>
-              <button class="btn" id="clearButton" type="button" data-i18n="btn.clear">清空</button>
+              <button class="ds-btn ds-btn-secondary" id="copyButton" type="button" data-i18n="btn.copy">复制内容</button>
+              <button class="ds-btn ds-btn-ghost" id="clearButton" type="button" data-i18n="btn.clear">清空</button>
             </div>
             <div class="status" id="copyStatus"></div>
           </div>
