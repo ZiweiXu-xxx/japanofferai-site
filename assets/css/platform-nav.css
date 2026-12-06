@@ -44,8 +44,8 @@ html[data-theme="light"] {
   --jo-nav-active-ink: #1f57c8;
   --jo-nav-accent: #c9a227;
   --jo-nav-accent-soft: #8a6d1b;
-  --jo-nav-badge-bg: #eef1f6;
-  --jo-nav-badge-ink: #5a6b84;
+  --jo-nav-badge-bg: #dde4ef;
+  --jo-nav-badge-ink: #12233f;
 }
 
 /* ---------- light theme: page tokens (homepage + design system) ------- */
@@ -350,6 +350,19 @@ body .topbar .nav a {
      overflow. Pull it flush at desktop widths. */
   .badge-b {
     right: 0;
+  }
+}
+
+/* Desktop topbar re-grid: with the brand + nav links hidden, the legacy
+   5-track grid (216px 1fr auto auto auto) strands the search in the
+   216px brand track and wastes the flexible track on the empty nav
+   column, squeezing the search input to ~160px so its placeholder
+   truncates mid-word. Give the search the flex track instead.
+   Scoped to >=1121px so the <=1120px single-column stacking in
+   index.html is untouched. */
+@media (min-width: 1121px) {
+  header .topbar-inner {
+    grid-template-columns: minmax(200px, 1fr) auto auto;
   }
 }
 
