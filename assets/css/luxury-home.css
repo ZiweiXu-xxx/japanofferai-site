@@ -686,14 +686,18 @@ html[data-theme="light"] .final-card .btn.secondary {
      !important — so those three rules use a higher-specificity
      selector AND !important. The banner button also needs !important
      because the injected rule sets `color: white !important`.
-   - Coming Soon / static dimming is untouched: the LIVE-module rule
-     uses :not(.ds-card--static), so .ds-card--static keeps its muted
-     --ds-surface-dim surface, dashed border and muted heading.
+   - Coming Soon / static cards (§13.1, round 2, 2026-12-06): the
+     LIVE-module rule uses :not(.ds-card--static), but the static cards
+     NO LONGER keep their muted --ds-surface-dim surface — that token
+     is #081426 (navy) in dark mode, and round-1 verification caught
+     all ten Coming Soon cards still rendering navy. They now get an
+     Obsidian surface like LIVE cards; the distinction rests on the
+     dashed weaker border + muted heading/number + fainter description.
    - Small deliberate survivals (NOT navy surfaces, left as-is): the
      40–47px brand-mark logo tiles (deep-space, §3), the gold/blue
-     text accents (kickers, numbers, text links), the featured price
-     card's 2px action-coloured border, and the pale-blue match-tag
-     chips inside the preview window. */
+     text accents (kickers, numbers, text links), and the featured
+     price card's 2px action-coloured border. The pale-blue match-tag
+     chips were a survival in round 1; §13.1 makes them neutral. */
 html[data-theme="dark"] body {
   background: var(--ds-obsidian);
   background-color: var(--ds-obsidian);
@@ -804,4 +808,32 @@ html[data-theme="dark"] .jo-legal-banner .jo-legal-button {
   border-color: var(--ds-accent) !important;
   color: var(--ds-obsidian) !important;
   box-shadow: none !important;
+}
+
+/* ---- 13.1 Dark theme, round 2: static cards + match-tag pills -------
+   Round-1 live-browser verification (2026-12-06) found the last two
+   navy surfaces on this page: the Coming Soon cards (their muted
+   --ds-surface-dim is #081426 in dark mode) and the pale-blue
+   match-tag chips in the preview window (--ds-action-soft wash).
+   Both go neutral here. Dark-scoped only; light mode untouched.
+   - Static cards: Obsidian surface, same as LIVE cards. The
+     Coming Soon / Live distinction now rests on the dashed, weaker
+     border + muted heading/number (existing rules) + the fainter
+     description below — never on a navy surface. Badges are
+     untouched and stay full-strength.
+   - Match-tag pills: neutral 6% white wash + hairline border +
+     lunar-silver text, replacing the blue --ds-action-soft wash. */
+html[data-theme="dark"] main .module-card.ds-card--static {
+  background: var(--ds-obsidian);
+  border-color: rgba(255, 255, 255, 0.05);
+}
+
+html[data-theme="dark"] main .module-card.ds-card--static p {
+  color: var(--ds-faint);
+}
+
+html[data-theme="dark"] .match-tags span {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: var(--ds-lunar);
 }
