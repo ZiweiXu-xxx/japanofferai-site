@@ -1581,6 +1581,7 @@
     }
   </style>
   <link rel="stylesheet" href="assets/css/design-system.css?v=4" />
+  <link rel="stylesheet" href="assets/css/dashboard.css?v=1" />
   <script src="site-lang.js"></script>
 </head>
 
@@ -1757,6 +1758,98 @@
             <strong>Live</strong>
           </div>
         </aside>
+      </div>
+    </section>
+
+    <section class="section shell dash" id="dashboard" aria-label="Global Dashboard">
+      <div class="dash-head-row reveal">
+        <div class="dash-head-text">
+          <p class="eyebrow" data-i18n="dash.kicker">Global Dashboard</p>
+          <h2 data-i18n="dash.title">Today, at a glance.</h2>
+          <p class="dash-copy" data-i18n="dash.copy">Your markets, jobs and English for today — live where connected, clearly labelled where not yet.</p>
+        </div>
+        <div class="dash-head-side">
+          <p class="dash-date" id="dashDate"></p>
+          <button class="dash-theme-toggle jo-theme-toggle" type="button">Theme</button>
+        </div>
+      </div>
+
+      <div class="dash-grid stagger reveal">
+        <article class="dash-card dash-card-wide" aria-label="Markets">
+          <div class="dash-card-head">
+            <h3 data-i18n="dash.marketsTitle">Today's markets</h3>
+            <span class="dash-badge dash-badge-live" data-i18n="dash.live">Live</span>
+          </div>
+          <div class="dash-tickers" id="dashTickers"></div>
+          <p class="dash-note" id="dashMarketsNote"></p>
+          <a class="dash-link" href="https://finance-board-ziwei-xu-s-projects.vercel.app" target="_blank" rel="noopener" data-i18n="dash.marketsOpen">Open the finance board →</a>
+        </article>
+
+        <article class="dash-card" aria-label="Jobs">
+          <div class="dash-card-head">
+            <h3 data-i18n="dash.jobsTitle">New matching jobs</h3>
+            <span class="dash-badge dash-badge-live" data-i18n="dash.live">Live</span>
+          </div>
+          <div class="dash-jobs" id="dashJobsList"></div>
+          <a class="dash-link" href="jobs-search.html" data-i18n="dash.jobsOpen">Search all jobs →</a>
+        </article>
+
+        <article class="dash-card" aria-label="English">
+          <div class="dash-card-head">
+            <h3 data-i18n="dash.englishTitle">Today's English</h3>
+            <span class="dash-badge dash-badge-live" data-i18n="dash.live">Live</span>
+          </div>
+          <p data-i18n="dash.englishCopy">20 sentences a day — flashcards, read-aloud and quiz, with review on day 1, 3, 7 and 14.</p>
+          <a class="dash-link" href="https://english-3000-ziwei-xu-s-projects.vercel.app" target="_blank" rel="noopener" data-i18n="dash.englishOpen">Start today's 20 →</a>
+        </article>
+
+        <article class="dash-card" aria-label="News">
+          <div class="dash-card-head">
+            <h3 data-i18n="dash.newsTitle">Today's top news</h3>
+            <span class="dash-badge dash-badge-soon" data-i18n="dash.soon">Not connected</span>
+          </div>
+          <p data-i18n="dash.newsCopy">Once the news source is connected, the day's most important global stories will appear here with an AI summary.</p>
+        </article>
+
+        <article class="dash-card" aria-label="AI briefing">
+          <div class="dash-card-head">
+            <h3 data-i18n="dash.briefingTitle">AI daily briefing</h3>
+            <span class="dash-badge dash-badge-soon" data-i18n="dash.soon">Not connected</span>
+          </div>
+          <p data-i18n="dash.briefingCopy">A short daily brief on markets, news and your goals, generated each morning. Needs the news source and a daily run first.</p>
+        </article>
+
+        <article class="dash-card" aria-label="Economic calendar">
+          <div class="dash-card-head">
+            <h3 data-i18n="dash.calendarTitle">Today's economic data</h3>
+            <span class="dash-badge dash-badge-soon" data-i18n="dash.soon">Not connected</span>
+          </div>
+          <p data-i18n="dash.calendarCopy">CPI, jobs data, Fed decisions and the global economic calendar will show here once the calendar source is connected.</p>
+        </article>
+
+        <article class="dash-card" aria-label="Learning progress">
+          <div class="dash-card-head">
+            <h3 data-i18n="dash.progressTitle">Learning progress</h3>
+            <span class="dash-badge dash-badge-soon" data-i18n="dash.soon">Not connected</span>
+          </div>
+          <p data-i18n="dash.progressCopy">Your English progress lives in the English module's browser storage for now. Cross-device sync comes with the unified account.</p>
+        </article>
+
+        <article class="dash-card" aria-label="Goals">
+          <div class="dash-card-head">
+            <h3 data-i18n="dash.goalsTitle">Your goals today</h3>
+            <span class="dash-badge dash-badge-soon" data-i18n="dash.soon">Not connected</span>
+          </div>
+          <p data-i18n="dash.goalsCopy">Daily tasks and goal progress will live here once goal tracking is connected.</p>
+        </article>
+
+        <article class="dash-card" aria-label="AI suggestions">
+          <div class="dash-card-head">
+            <h3 data-i18n="dash.adviceTitle">AI suggestions for you</h3>
+            <span class="dash-badge dash-badge-soon" data-i18n="dash.soon">Not connected</span>
+          </div>
+          <p data-i18n="dash.adviceCopy">Personalised suggestions across jobs, learning and markets — coming with the Personal AI assistant.</p>
+        </article>
       </div>
     </section>
 
@@ -2140,6 +2233,32 @@
           note: "Free job search · First match report free · No card needed to start"
         },
         ticker: { jobs: "Global job search", report: "Match report", network: "Member network", chat: "Private chat", posts: "Member updates", visa: "Visa-aware scoring", english: "English learning" },
+        dash: {
+          kicker: "Global Dashboard",
+          title: "Today, at a glance.",
+          copy: "Your markets, jobs and English for today — live where connected, clearly labelled where not yet.",
+          marketsTitle: "Today's markets",
+          live: "Live",
+          soon: "Not connected",
+          marketsOpen: "Open the finance board →",
+          jobsTitle: "New matching jobs",
+          jobsOpen: "Search all jobs →",
+          englishTitle: "Today's English",
+          englishCopy: "20 sentences a day — flashcards, read-aloud and quiz, with review on day 1, 3, 7 and 14.",
+          englishOpen: "Start today's 20 →",
+          newsTitle: "Today's top news",
+          newsCopy: "Once the news source is connected, the day's most important global stories will appear here with an AI summary.",
+          briefingTitle: "AI daily briefing",
+          briefingCopy: "A short daily brief on markets, news and your goals, generated each morning. Needs the news source and a daily run first.",
+          calendarTitle: "Today's economic data",
+          calendarCopy: "CPI, jobs data, Fed decisions and the global economic calendar will show here once the calendar source is connected.",
+          progressTitle: "Learning progress",
+          progressCopy: "Your English progress lives in the English module's browser storage for now. Cross-device sync comes with the unified account.",
+          goalsTitle: "Your goals today",
+          goalsCopy: "Daily tasks and goal progress will live here once goal tracking is connected.",
+          adviceTitle: "AI suggestions for you",
+          adviceCopy: "Personalised suggestions across jobs, learning and markets — coming with the Personal AI assistant."
+        },
         platform: {
           kicker: "Platform architecture", title: "Four layers, one cross-border career system.",
           copy: "The homepage now leads into real product routes: search, report, network and employer discovery."
@@ -2291,6 +2410,32 @@
           note: "免费搜索岗位 · 第一份匹配报告免费 · 开始使用不需要银行卡"
         },
         ticker: { jobs: "全球岗位搜索", report: "匹配报告", network: "会员网络", chat: "私聊", posts: "会员动态", visa: "签证风险评分", english: "英语学习" },
+        dash: {
+          kicker: "今日总览",
+          title: "今天，一眼看清。",
+          copy: "今天的市场、岗位和英语——已接通的显示实时数据，未接通的明确标注。",
+          marketsTitle: "今日市场",
+          live: "实时",
+          soon: "暂未接入",
+          marketsOpen: "打开金融看板 →",
+          jobsTitle: "新增匹配岗位",
+          jobsOpen: "搜索全部岗位 →",
+          englishTitle: "今日英语",
+          englishCopy: "每天 20 句——闪卡、朗读、自测，第 1、3、7、14 天复习。",
+          englishOpen: "开始今日 20 句 →",
+          newsTitle: "今日重要新闻",
+          newsCopy: "新闻源接通后，这里会显示当天最重要的全球新闻和 AI 摘要。",
+          briefingTitle: "AI 每日简报",
+          briefingCopy: "每天早上生成一份关于市场、新闻和目标的简短简报。需要先接通新闻源和每日定时任务。",
+          calendarTitle: "今日经济数据",
+          calendarCopy: "CPI、就业数据、美联储决议和全球经济日历，接通日历源后会显示在这里。",
+          progressTitle: "学习进度",
+          progressCopy: "你的英语进度目前只保存在学英语模块的浏览器里。统一账户上线后支持跨设备同步。",
+          goalsTitle: "今日目标",
+          goalsCopy: "每日任务和目标进度，接通目标管理后会显示在这里。",
+          adviceTitle: "AI 个性化建议",
+          adviceCopy: "跨求职、学习和市场的个性化建议——随私人 AI 助理一起上线。"
+        },
         platform: {
           kicker: "平台架构", title: "四个核心层，组成一套跨境职业系统。",
           copy: "首页现在会真正导向产品功能：搜索、报告、会员网络和企业发现。"
@@ -2442,6 +2587,32 @@
           note: "求人検索は無料 · 最初のマッチングレポートは無料 · 開始にカードは不要"
         },
         ticker: { jobs: "グローバル求人検索", report: "マッチングレポート", network: "メンバーネットワーク", chat: "プライベートチャット", posts: "メンバー投稿", visa: "ビザリスク評価", english: "英語学習" },
+        dash: {
+          kicker: "グローバルダッシュボード",
+          title: "今日をひと目で。",
+          copy: "今日のマーケット、求人、英語——接続済みはライブ表示、未接続は明記します。",
+          marketsTitle: "今日のマーケット",
+          live: "ライブ",
+          soon: "未接続",
+          marketsOpen: "ファイナンスボードを開く →",
+          jobsTitle: "新しいマッチング求人",
+          jobsOpen: "すべての求人を検索 →",
+          englishTitle: "今日の英語",
+          englishCopy: "1 日 20 文——フラッシュカード、音声読み上げ、クイズ、1・3・7・14 日後の復習。",
+          englishOpen: "今日の 20 文を始める →",
+          newsTitle: "今日の重要ニュース",
+          newsCopy: "ニュースソース接続後、その日最も重要な世界のニュースと AI 要約がここに表示されます。",
+          briefingTitle: "AI デイリーブリーフィング",
+          briefingCopy: "毎朝、マーケット、ニュース、目標についての短いブリーフィングを生成します。ニュースソースと毎日の実行が必要です。",
+          calendarTitle: "今日の経済指標",
+          calendarCopy: "CPI、雇用統計、FRB の決定、世界経済カレンダーは、カレンダーソース接続後に表示されます。",
+          progressTitle: "学習の進捗",
+          progressCopy: "英語の進捗は現在、英語モジュールのブラウザ内にのみ保存されています。統一アカウントでデバイス間の同期に対応予定です。",
+          goalsTitle: "今日の目標",
+          goalsCopy: "毎日のタスクと目標の進捗は、目標管理の接続後に表示されます。",
+          adviceTitle: "あなたへの AI 提案",
+          adviceCopy: "求職、学習、マーケットにまたがるパーソナライズ提案——パーソナル AI アシスタントとともに提供予定です。"
+        },
         platform: {
           kicker: "プラットフォーム構造", title: "4つの層で、一つのクロスボーダーキャリアシステムへ。",
           copy: "ホームページは、検索、レポート、ネットワーク、企業発見という実際の機能へつながります。"
@@ -2673,6 +2844,7 @@
   <script src="auth.js"></script>
   <script src="billing.js"></script>
   <script src="analytics.js"></script>
+  <script src="assets/js/dashboard.js?v=1"></script>
   <script src="mobile-header-fix.js?v=3"></script>
   <script src="legal-positioning.js?v=3"></script>
   <script src="mobile-text-fix.js"></script>
