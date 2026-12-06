@@ -391,6 +391,42 @@ body .topbar .nav a {
   }
 }
 
+/* Headers where .topbar itself is the grid (jobs / applications /
+   profile): with the brand display:none at >=1024px, auto-placement
+   strands .search in the fixed 200px brand track of the legacy
+   5-track grid and wastes the flex track on the nav, squeezing the
+   input to ~140px so its placeholder truncates mid-word. The
+   previous input-level flex fix could not help: the constraint is
+   the grid track, not the input. Give .search the flex track.
+   Scoped by :has(> .search), so .topbar-inner pages (index, report,
+   network) and their .top-search are untouched. Floor is 1081px
+   because styles.css single-column stacking ends at 1080px. */
+@media (min-width: 1081px) {
+  header.topbar:has(> .search) {
+    grid-template-columns: minmax(180px, 1fr) auto;
+  }
+}
+
+/* search.html only: its inline grid is `auto minmax(260px, 520px) 1fr`
+   and its search element is .searchbox, not .search, so neither the
+   .topbar-inner rule nor the :has(> .search) rule above reaches it.
+   With the brand display:none at >=1024px, auto-placement strands
+   .searchbox in the `auto` brand track (~200px: icon + input default
+   ~20ch), squeezing the input to ~140px so its placeholder clips its
+   last characters ("…site feature" at 1920px). Same root cause as the
+   grid-header pages, same fix: drop the phantom brand track so
+   .searchbox gets the minmax track and .nav keeps the 1fr track
+   (still right-aligned). Scoped by :has(> .searchbox); .searchbox
+   exists only in search.html. Floor is 1081px like the rule above:
+   below that, design-system.css's <=1080px mobile header block
+   (with !important) already puts .searchbox on its own full-width
+   row. */
+@media (min-width: 1081px) {
+  header.topbar:has(> .searchbox) {
+    grid-template-columns: minmax(260px, 520px) 1fr;
+  }
+}
+
 /* ---------- mobile: bottom tab bar -------------------------------------- */
 .jo-tabbar {
   display: none;

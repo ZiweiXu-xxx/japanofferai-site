@@ -107,6 +107,18 @@
         backdrop-filter: blur(18px);
       }
 
+      /* Light theme: the base gradient starts at 10% opacity, so on a
+         light page the banner is mostly pale page background and the
+         near-white h2 (#EAF0FB) / p (#AEBCD8) text is unreadable
+         (Wave 3 retest 2026-12-06). Use a fully opaque dark gradient so
+         the light text keeps the same contrast as in dark mode. The
+         h2/p colours are unchanged. This rule is (0,2,1) vs the base
+         (0,1,0), sits later in this same injected <style>, and no other
+         sheet targets .jo-legal-banner-inner, so it wins. */
+      html[data-theme="light"] .jo-legal-banner-inner {
+        background: linear-gradient(135deg, #2456c9, #0c2148);
+      }
+
       .jo-legal-banner h2,
       .jo-legal-section h2 {
         margin: 0;
