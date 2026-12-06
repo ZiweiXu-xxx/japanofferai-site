@@ -27,52 +27,33 @@
        45° geometry + type — never a fake product photo. Brand colours
        are constants; surfaces and text use the --ds-* tokens so the
        light theme flips them. The hero stays Obsidian in both themes. */
-    /* Light-theme root cause (same as fashion.html): styles.css paints
-       a fixed dark gradient on <body>, which design-system.css's
-       background-color cannot override — the gradient stays dark while
-       the --ds-* text tokens flip dark, so body text (and the bare
-       waitlist summary line, which has no card behind it) is
-       dark-on-dark. Neutralise the gradient on this page in light
-       mode only; dark theme keeps it. */
-    html[data-theme="light"] body {
-      background-image: none;
-      background-color: var(--ds-bg);
-    }
-    /* Site column, same as fashion.html: without this, <main> spans
-       the full content width and the product row runs flush to the
-       viewport's right edge at 1920px, while the 1200px sticky topbar
-       floats over the middle of the extra-wide cards. */
-    main {
-      width: min(1200px, calc(100% - 32px));
-      margin-inline: auto;
-    }
     .nx-hero {
-      background: #101113;
+      background: var(--ds-obsidian);
       background-image: repeating-linear-gradient(45deg, rgba(165,169,175,.07) 0 1px, transparent 1px 26px);
-      color: #f0f1f3;
+      color: var(--ds-glacier);
       border: 1px solid rgba(255,255,255,.08);
-      border-radius: 26px;
+      border-radius: var(--ds-radius-2xl);
       padding: clamp(28px, 5vw, 56px);
-      margin-bottom: 28px;
+      margin-bottom: 40px;
     }
     .nx-hero .eyebrow { color: #a5a9af; }
-    .nx-hero h1 { color: #f0f1f3; font-size: clamp(30px, 5vw, 52px); letter-spacing: .04em; line-height: 1.15; margin: .35em 0 .5em; }
+    .nx-hero h1 { color: var(--ds-glacier); font-size: clamp(40px, 6vw, 64px); letter-spacing: -0.02em; line-height: 1.15; margin: .35em 0 .5em; }
     .nx-hero p { color: #c6c9cf; max-width: 62ch; }
     .nx-hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
     .nx-btn {
       display: inline-block; padding: 12px 22px; border-radius: 999px;
-      background: #f0f1f3; color: #101113; font-weight: 800; text-decoration: none;
+      background: var(--ds-glacier); color: var(--ds-obsidian); font-weight: 800; text-decoration: none;
     }
-    .nx-btn:hover { background: #fff; color: #101113; }
+    .nx-btn:hover { background: var(--ds-pure-white); color: var(--ds-obsidian); }
     .nx-btn-ghost {
       display: inline-block; padding: 12px 22px; border-radius: 999px;
-      border: 1px solid rgba(240,241,243,.45); color: #f0f1f3; font-weight: 700; text-decoration: none;
+      border: 1px solid rgba(240,241,243,.45); color: var(--ds-glacier); font-weight: 700; text-decoration: none;
     }
-    .nx-btn-ghost:hover { border-color: #f0f1f3; color: #fff; }
-    .nx-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+    .nx-btn-ghost:hover { border-color: var(--ds-glacier); color: var(--ds-pure-white); }
+    .nx-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; align-items: start; }
     .nx-product {
       background: var(--ds-surface); border: 1px solid var(--ds-line);
-      border-radius: 18px; overflow: hidden;
+      border-radius: var(--ds-radius-lg); box-shadow: var(--ds-shadow-sm); overflow: hidden;
     }
     .nx-pv {
       position: relative; aspect-ratio: 4 / 3; overflow: hidden;
@@ -85,12 +66,12 @@
     }
     .nx-pv-code {
       position: relative; z-index: 1; font-size: clamp(34px, 4vw, 46px);
-      font-weight: 800; letter-spacing: .02em; line-height: 1; color: #f0f1f3;
+      font-weight: 800; letter-spacing: .02em; line-height: 1; color: var(--ds-glacier);
     }
-    .nx-pv-dark .nx-pv-code { color: #101113; }
+    .nx-pv-dark .nx-pv-code { color: var(--ds-obsidian); }
     .nx-pv-tag {
       position: absolute; top: 14px; left: 14px; z-index: 1;
-      background: rgba(16,17,19,.82); color: #f0f1f3; font-size: 11px; font-weight: 800;
+      background: rgba(16,17,19,.82); color: var(--ds-glacier); font-size: 11px; font-weight: 800;
       letter-spacing: .12em; text-transform: uppercase; padding: 6px 10px; border-radius: 999px;
     }
     /* The Concept badge sits on the top row (top: 14px, left: 14px) and
@@ -120,21 +101,24 @@
     .nx-price { font-size: 22px; font-weight: 800; margin: 0 0 4px; }
     .nx-price small { font-size: 12px; font-weight: 700; color: var(--ds-muted); margin-left: 6px; }
     .nx-wait {
-      width: 100%; padding: 12px 18px; border-radius: 999px; cursor: pointer;
+      width: 100%; min-height: 50px; display: inline-flex; align-items: center; justify-content: center;
+      padding: 12px 18px; border-radius: 999px; cursor: pointer;
       border: 1px solid var(--ds-ink); background: var(--ds-ink); color: var(--ds-bg);
-      font-weight: 800; font-size: 14.5px;
+      font-weight: 800; font-size: 15px;
     }
     .nx-wait:hover:not(:disabled) { opacity: .88; }
     .nx-wait:disabled { cursor: default; background: transparent; color: var(--ds-muted); border-color: var(--ds-line-strong); }
     .nx-note {
-      border: 1px dashed var(--ds-line-strong); border-radius: 18px; padding: 18px 20px;
+      border: 1px dashed var(--ds-line-strong); border-radius: var(--ds-radius-lg); padding: 18px 20px;
       color: var(--ds-body); font-size: 14.5px; background: var(--ds-surface); margin-top: 20px;
     }
     .nx-note strong { color: var(--ds-ink); }
-    .nx-section { margin-bottom: 28px; }
+    .nx-section { margin-bottom: 48px; }
     .nx-section > p { color: var(--ds-body); max-width: 72ch; }
   </style>
-  <link rel="stylesheet" href="assets/css/design-system.css?v=4" />
+  <link rel="stylesheet" href="assets/css/design-tokens.css?v=2" />
+  <link rel="stylesheet" href="assets/css/components.css?v=2" />
+  <link rel="stylesheet" href="assets/css/design-system.css?v=5" />
   <script src="site-lang.js"></script>
 </head>
 <body class="auth-body">
@@ -147,7 +131,7 @@
       </span>
     </a>
     <div class="top-search" aria-label="Global platform search">
-      <span>⌕</span>
+      <span aria-hidden="true"><svg class="ds-icon ds-icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg></span>
       <input data-i18n-value="search.value" value="Search roles, talent or companies" />
     </div>
     <nav class="nav">
@@ -163,7 +147,7 @@
     </div>
   </header>
 
-  <main>
+  <main class="ds-page">
     <section class="nx-hero">
       <p class="eyebrow" data-i18n="hero.eyebrow">NEXFORM · GENESIS 001</p>
       <h1 data-i18n="hero.title">GENESIS 001</h1>
@@ -177,7 +161,7 @@
       <p data-i18n="waitlist.summary" id="nxWaitlistSummary">You haven't joined any waitlist yet.</p>
       <div class="nx-grid" style="margin-top:16px">
         <article class="nx-product">
-          <div class="nx-pv" style="background:#101113">
+          <div class="nx-pv" style="background:var(--ds-obsidian)">
             <span class="nx-pv-tag" data-i18n="product.badge">Concept · Coming Soon</span>
             <span class="nx-pv-word">NEXFORM</span>
             <span class="nx-pv-code">NF-001</span>
@@ -191,13 +175,13 @@
               <li data-i18n="p1.d3">Tiny titanium-silver logo — for commuting, everyday and light training</li>
             </ul>
             <div class="nx-meta-row"><span data-i18n="p1.colors"><strong>Colours:</strong> Black / Grey / White</span><span data-i18n="product.sizes"><strong>Sizes:</strong> S / M / L / XL (planned)</span></div>
-            <p class="nx-price">£39<small data-i18n="product.priceNote">Provisional price</small></p>
+            <p class="nx-price ds-num">£39<small data-i18n="product.priceNote">Provisional price</small></p>
             <button class="nx-wait" type="button" data-waitlist="NF-001"><span data-waitlist-label>Join the waitlist</span></button>
           </div>
         </article>
 
         <article class="nx-product">
-          <div class="nx-pv" style="background:#42464B">
+          <div class="nx-pv" style="background:var(--ds-titanium)">
             <span class="nx-pv-tag" data-i18n="product.badge">Concept · Coming Soon</span>
             <span class="nx-pv-word">NEXFORM</span>
             <span class="nx-pv-code">NF-002</span>
@@ -211,13 +195,13 @@
               <li data-i18n="p2.d3">Business, commuting and light training in one pair</li>
             </ul>
             <div class="nx-meta-row"><span data-i18n="p2.colors"><strong>Colours:</strong> Black / Charcoal / Deep Space Blue</span><span data-i18n="product.sizes"><strong>Sizes:</strong> S / M / L / XL (planned)</span></div>
-            <p class="nx-price">£79<small data-i18n="product.priceNote">Provisional price</small></p>
+            <p class="nx-price ds-num">£79<small data-i18n="product.priceNote">Provisional price</small></p>
             <button class="nx-wait" type="button" data-waitlist="NF-002"><span data-waitlist-label>Join the waitlist</span></button>
           </div>
         </article>
 
         <article class="nx-product">
-          <div class="nx-pv" style="background:#19283B">
+          <div class="nx-pv" style="background:var(--ds-deep-space)">
             <span class="nx-pv-tag" data-i18n="product.badge">Concept · Coming Soon</span>
             <span class="nx-pv-word">NEXFORM</span>
             <span class="nx-pv-code">NF-003</span>
@@ -231,13 +215,13 @@
               <li data-i18n="p3.d3">Urban futurist style with a signature slash seam and titanium details</li>
             </ul>
             <div class="nx-meta-row"><span data-i18n="p3.colors"><strong>Colours:</strong> Black / Deep Space Blue</span><span data-i18n="product.sizes"><strong>Sizes:</strong> S / M / L / XL (planned)</span></div>
-            <p class="nx-price">£129<small data-i18n="product.priceNote">Provisional price</small></p>
+            <p class="nx-price ds-num">£129<small data-i18n="product.priceNote">Provisional price</small></p>
             <button class="nx-wait" type="button" data-waitlist="NF-003"><span data-waitlist-label>Join the waitlist</span></button>
           </div>
         </article>
 
         <article class="nx-product">
-          <div class="nx-pv nx-pv-dark" style="background:#F0F1F3">
+          <div class="nx-pv nx-pv-dark" style="background:var(--ds-glacier)">
             <span class="nx-pv-tag" data-i18n="product.badge">Concept · Coming Soon</span>
             <span class="nx-pv-word">NEXFORM</span>
             <span class="nx-pv-code">NF-004</span>
@@ -251,13 +235,13 @@
               <li data-i18n="p4.d3">For young founders, tech professionals and the office</li>
             </ul>
             <div class="nx-meta-row"><span data-i18n="p4.colors"><strong>Colours:</strong> Black / Grey / White</span><span data-i18n="product.sizes"><strong>Sizes:</strong> S / M / L / XL (planned)</span></div>
-            <p class="nx-price">£59<small data-i18n="product.priceNote">Provisional price</small></p>
+            <p class="nx-price ds-num">£59<small data-i18n="product.priceNote">Provisional price</small></p>
             <button class="nx-wait" type="button" data-waitlist="NF-004"><span data-waitlist-label>Join the waitlist</span></button>
           </div>
         </article>
 
         <article class="nx-product">
-          <div class="nx-pv" style="background:#101113">
+          <div class="nx-pv" style="background:var(--ds-obsidian)">
             <span class="nx-pv-accent"></span>
             <span class="nx-pv-tag" data-i18n="product.badge">Concept · Coming Soon</span>
             <span class="nx-pv-word">NEXFORM</span>
@@ -272,7 +256,7 @@
               <li data-i18n="p5.d3">Urban tech feel — for training and everyday wear</li>
             </ul>
             <div class="nx-meta-row"><span data-i18n="p5.colors"><strong>Colours:</strong> Black / Grey</span><span data-i18n="product.sizes"><strong>Sizes:</strong> S / M / L / XL (planned)</span></div>
-            <p class="nx-price">£109<small data-i18n="product.priceNote">Provisional price</small></p>
+            <p class="nx-price ds-num">£109<small data-i18n="product.priceNote">Provisional price</small></p>
             <button class="nx-wait" type="button" data-waitlist="NF-005"><span data-waitlist-label>Join the waitlist</span></button>
           </div>
         </article>
