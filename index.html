@@ -503,8 +503,10 @@
 
     .search-button:hover { transform: translateY(-2px); }
 
-    /* The upper search-form button stays hidden (also enforced by
-       hero-cleanup.js): the Start job search CTA lives in .hero-actions. */
+    /* Legacy: the hero search block was removed in the 2026-12-06 homepage
+       simplify (hero-cleanup.js is no longer loaded). These rules match
+       nothing on the page now and are kept only to avoid touching the
+       shared stylesheet. */
     .hero-search .search-button,
     .hero-search button[type="submit"],
     .hero-search a.search-button,
@@ -1639,52 +1641,21 @@
       <div class="hero-grid">
         <div class="reveal">
           <p class="eyebrow" data-i18n="hero.eyebrow">One platform · Jobs + English · More on the way</p>
-          <!-- Shield for hero-cleanup.js: it rewrites the first h1 /
-               .hero-title / .mega-title whose text matches "Search globally"
-               (etc.) back to its own headline copy. This hidden span matches
-               first, so the H1 below keeps the approved report headline.
-               Do not remove. -->
-          <span class="mega-title" aria-hidden="true" hidden>Search globally</span>
           <h1><span data-i18n="hero.reportA">One platform for life abroad.</span> <span class="gold" data-i18n="hero.reportB">Jobs and English, in one place.</span></h1>
           <p class="motto" data-i18n-html="hero.title">Jobs. English. <span>More to come.</span></p>
-          <!-- div, not p: hero-cleanup.js overwrites the first two long <p>
-               in .hero with its own copy at runtime; a div keeps the
-               approved lead/sublead text. -->
           <div class="lede" data-i18n="hero.lead">
-            JapanOffer AI is one platform with many tools. Start with the Jobs module — real job search and AI match reports — or the English module — 3,000 everyday British English sentences, 20 a day for 150 days. More modules are on the way.
+            JapanOffer AI is one platform with many tools: real job search and AI match reports, 3,000 everyday British English sentences, live markets — and more modules on the way.
           </div>
           <div class="lede sublead" data-i18n="hero.sublead">
             Pick a module below and start — one account works across the whole platform.
           </div>
 
           <div class="hero-actions">
-            <a class="btn primary gold" href="report.html" data-i18n="hero.report">Generate your first match report — free</a>
-            <a class="btn primary" href="jobs-search.html" data-i18n="hero.primary">Start job search</a>
             <a class="btn primary" href="https://english-3000-ziwei-xu-s-projects.vercel.app" target="_blank" rel="noopener" data-i18n="hero.english">Learn English →</a>
             <a class="btn ghost" href="network.html" data-i18n="hero.network">Enter member network →</a>
             <a class="btn ghost" href="signup.html" data-i18n="hero.signup">Create free account</a>
           </div>
 
-          <div class="hero-search">
-            <div class="hero-search-row">
-              <div class="field">
-                <label data-i18n="search.roleLabel">Role, skill or background</label>
-                <input id="roleInput" data-i18n-value="search.roleValue" value="Legal, compliance, AML, business" />
-              </div>
-              <div class="field">
-                <label data-i18n="search.marketLabel">Target market</label>
-                <input id="marketInput" data-i18n-value="search.marketValue" value="Japan, Singapore, UK" />
-              </div>
-              <button class="search-button" id="heroSearchButton" type="button" data-i18n="search.button">Search jobs</button>
-            </div>
-
-            <div class="quick-tags">
-              <button type="button" data-query="UK legal graduate" data-i18n="tags.ukLegal">UK legal graduate</button>
-              <button type="button" data-query="Japan legal compliance" data-i18n="tags.japanLegal">Japan legal</button>
-              <button type="button" data-query="Singapore compliance AML" data-i18n="tags.sgCompliance">Singapore compliance</button>
-              <button type="button" data-query="Hong Kong AML analyst" data-i18n="tags.hkAml">Hong Kong AML</button>
-            </div>
-          </div>
         </div>
 
         <aside class="cinematic reveal" id="cinematic">
@@ -1704,22 +1675,6 @@
               </div>
 
               <div class="os-feed">
-                <article class="match-card featured">
-                  <div class="match-card-top">
-                    <span class="icon">J</span>
-                    <div>
-                      <h3 data-i18n="preview.jobTitle">Legal Compliance Analyst</h3>
-                      <p data-i18n="preview.jobMeta">Tokyo · Entry level · English and Japanese preferred</p>
-                    </div>
-                    <strong class="score">86%</strong>
-                  </div>
-                  <div class="match-tags">
-                    <span data-i18n="preview.education">Strong education fit</span>
-                    <span data-i18n="preview.visa">Medium visa risk</span>
-                    <span data-i18n="preview.apply">Apply first</span>
-                  </div>
-                </article>
-
                 <article class="match-card">
                   <div class="match-card-top">
                     <span class="icon dark">S</span>
@@ -1748,11 +1703,6 @@
             </div>
           </div>
 
-          <div class="float-badge badge-a">
-            <span data-i18n="proof.score">Match score</span>
-            <strong>86%</strong>
-          </div>
-
           <div class="float-badge badge-b">
             <span data-i18n="proof.network">Network layer</span>
             <strong>Live</strong>
@@ -1766,7 +1716,7 @@
         <div class="dash-head-text">
           <p class="eyebrow" data-i18n="dash.kicker">Global Dashboard</p>
           <h2 data-i18n="dash.title">Today, at a glance.</h2>
-          <p class="dash-copy" data-i18n="dash.copy">Your markets, jobs and English for today — live where connected, clearly labelled where not yet.</p>
+          <p class="dash-copy" data-i18n="dash.copy">Your markets and English for today — live where connected, clearly labelled where not yet.</p>
         </div>
         <div class="dash-head-side">
           <p class="dash-date" id="dashDate"></p>
@@ -1783,15 +1733,6 @@
           <div class="dash-tickers" id="dashTickers"></div>
           <p class="dash-note" id="dashMarketsNote"></p>
           <a class="dash-link" href="https://finance-board-ziwei-xu-s-projects.vercel.app" target="_blank" rel="noopener" data-i18n="dash.marketsOpen">Open the finance board →</a>
-        </article>
-
-        <article class="dash-card" aria-label="Jobs">
-          <div class="dash-card-head">
-            <h3 data-i18n="dash.jobsTitle">New matching jobs</h3>
-            <span class="dash-badge dash-badge-live" data-i18n="dash.live">Live</span>
-          </div>
-          <div class="dash-jobs" id="dashJobsList"></div>
-          <a class="dash-link" href="jobs-search.html" data-i18n="dash.jobsOpen">Search all jobs →</a>
         </article>
 
         <article class="dash-card" aria-label="English">
@@ -1848,7 +1789,7 @@
             <h3 data-i18n="dash.adviceTitle">AI suggestions for you</h3>
             <span class="dash-badge dash-badge-soon" data-i18n="dash.soon">Not connected</span>
           </div>
-          <p data-i18n="dash.adviceCopy">Personalised suggestions across jobs, learning and markets — coming with the Personal AI assistant.</p>
+          <p data-i18n="dash.adviceCopy">Personalised suggestions across learning, markets and your goals — coming with the Personal AI assistant.</p>
         </article>
       </div>
     </section>
@@ -1867,31 +1808,12 @@
       </div>
     </section>
 
-    <div class="ticker shell reveal">
-      <div class="ticker-track">
-        <span data-i18n="ticker.jobs">Global job search</span>
-        <span data-i18n="ticker.report">Match report</span>
-        <span data-i18n="ticker.network">Member network</span>
-        <span data-i18n="ticker.chat">Private chat</span>
-        <span data-i18n="ticker.posts">Member updates</span>
-        <span data-i18n="ticker.visa">Visa-aware scoring</span>
-        <span data-i18n="ticker.english">English learning</span>
-        <span data-i18n="ticker.jobs">Global job search</span>
-        <span data-i18n="ticker.report">Match report</span>
-        <span data-i18n="ticker.network">Member network</span>
-        <span data-i18n="ticker.chat">Private chat</span>
-        <span data-i18n="ticker.posts">Member updates</span>
-        <span data-i18n="ticker.visa">Visa-aware scoring</span>
-        <span data-i18n="ticker.english">English learning</span>
-      </div>
-    </div>
-
     <section class="section shell" id="modules">
       <div class="section-head center reveal">
         <p class="eyebrow" data-i18n="modules.kicker">Modules</p>
         <h2 data-i18n="modules.title">One platform. Pick the module you need.</h2>
         <p data-i18n="modules.copy">
-          Jobs and English are live now. More modules are on the way — one account works across all of them.
+          Jobs, English and Markets are live now. More modules are on the way — one account works across all of them.
         </p>
       </div>
 
@@ -1981,61 +1903,7 @@
       </div>
     </section>
 
-    <section class="section shell">
-      <div class="story-grid">
-        <article class="story-card large reveal">
-          <span data-i18n="story.kicker">Application journey</span>
-          <h2 data-i18n="story.title">Understand cross-border opportunities before you apply.</h2>
-          <p data-i18n="story.copy">
-            JapanOffer AI helps you search overseas roles, compare fit and risk, and turn scattered opportunities into a clearer application path.
-          </p>
-          <div class="hero-actions">
-            <a class="btn primary" href="jobs-search.html" data-i18n="story.search">Search jobs</a>
-            <a class="btn" href="report.html" data-i18n="story.report">Generate report</a>
-          </div>
-        </article>
 
-        <div class="timeline reveal">
-          <article class="timeline-item">
-            <strong data-i18n="timeline.one">Step 1</strong>
-            <p data-i18n="timeline.oneCopy">Search real jobs across countries and sectors.</p>
-          </article>
-          <article class="timeline-item">
-            <strong data-i18n="timeline.two">Step 2</strong>
-            <p data-i18n="timeline.twoCopy">Generate a match report to understand fit and risk.</p>
-          </article>
-          <article class="timeline-item">
-            <strong data-i18n="timeline.three">Step 3</strong>
-            <p data-i18n="timeline.threeCopy">Enter the member network, share progress and chat with similar candidates.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section shell">
-      <div class="section-head center reveal">
-        <p class="eyebrow" data-i18n="institution.kicker">Professional clarity</p>
-        <h2 data-i18n="institution.title">A clear and practical tool for cross-border job search.</h2>
-        <p data-i18n="institution.copy">
-          The experience is designed around the real job-search journey: find roles, assess fit, prepare applications and connect with others.
-        </p>
-      </div>
-
-      <div class="institution-row stagger reveal">
-        <article class="institution-card">
-          <h3 data-i18n="institution.card1Title">Compare opportunities</h3>
-          <p data-i18n="institution.card1Copy">Review roles, target markets, language requirements and visa risk in one place.</p>
-        </article>
-        <article class="institution-card">
-          <h3 data-i18n="institution.card2Title">Prepare applications</h3>
-          <p data-i18n="institution.card2Copy">Use match reports to clarify target market, application priority and cover letter direction.</p>
-        </article>
-        <article class="institution-card">
-          <h3 data-i18n="institution.card3Title">Connect with peers</h3>
-          <p data-i18n="institution.card3Copy">Members can post updates, add connections and chat with similar cross-border candidates.</p>
-        </article>
-      </div>
-    </section>
 
     <section class="section shell ds-pricing-preview" id="pricing-preview" aria-label="Pricing preview">
       <div class="section-head center reveal">
@@ -2134,9 +2002,8 @@
       <div class="final-card reveal">
         <p class="eyebrow" data-i18n="final.kicker">Beta access</p>
         <h2 data-i18n="final.title">Build your cross-border match profile.</h2>
-        <p data-i18n="final.copy">Start with one real job search. Then generate a report, create your profile, post updates and connect with other members.</p>
+        <p data-i18n="final.copy">Pick a module and start — learn English, track markets, build your profile and connect with other members.</p>
         <div class="hero-actions">
-          <a class="btn primary" href="jobs-search.html?q=UK%20legal%20graduate" data-i18n="final.search">Search jobs</a>
           <a class="btn secondary" href="https://english-3000-ziwei-xu-s-projects.vercel.app" target="_blank" rel="noopener" data-i18n="final.english">Learn English →</a>
           <a class="btn secondary" href="network.html" data-i18n="final.network">Enter network</a>
           <a class="btn secondary" href="signup.html" data-i18n="final.profile">Create profile</a>
@@ -2195,22 +2062,14 @@
         nav: { jobs: "Jobs", report: "Report", english: "English", network: "Network", companies: "Companies", feedback: "Feedback" },
         auth: { signIn: "Sign in", signUp: "Sign up" },
         search: {
-          topPlaceholder: "Search legal, compliance, AML jobs…",
-          roleLabel: "Role, skill or background",
-          roleValue: "Legal, compliance, AML, business",
-          marketLabel: "Target market",
-          marketValue: "Japan, Singapore, UK",
-          button: "Search jobs"
+          topPlaceholder: "Search legal, compliance, AML jobs…"
         },
-        tags: { ukLegal: "UK legal graduate", japanLegal: "Japan legal", sgCompliance: "Singapore compliance", hkAml: "Hong Kong AML" },
         hero: {
           eyebrow: "One platform · Jobs + English · More on the way",
           title: "Jobs. English. <span>More to come.</span>",
-          lead: "JapanOffer AI is one platform with many tools. Start with the Jobs module — real job search and AI match reports — or the English module — 3,000 everyday British English sentences, 20 a day for 150 days. More modules are on the way.",
+          lead: "JapanOffer AI is one platform with many tools: real job search and AI match reports, 3,000 everyday British English sentences, live markets — and more modules on the way.",
           sublead: "Pick a module below and start — one account works across the whole platform.",
-          primary: "Start job search",
           network: "Enter member network",
-          report: "Generate your first match report — free",
           reportA: "One platform for life abroad.",
           reportB: "Jobs and English, in one place.",
           signup: "Create free account",
@@ -2218,13 +2077,11 @@
         },
         preview: {
           title: "JapanOffer Intelligence OS", live: "Live beta", matches: "Matches", jobs: "Jobs", network: "Network", report: "Report",
-          jobTitle: "Legal Compliance Analyst", jobMeta: "Tokyo · Entry level · English and Japanese preferred",
-          education: "Strong education fit", visa: "Medium visa risk", apply: "Apply first",
           communityTitle: "Member network signal", communityMeta: "2 similar members targeting Japan and Singapore",
           chat: "Private chat", posts: "Member posts", connect: "Connections",
           profileTitle: "Candidate profile", profileMeta: "LLB · English / Japanese / Mandarin · Compliance target", view: "View network"
         },
-        proof: { score: "Match score", network: "Network layer" },
+        proof: { network: "Network layer" },
         trust: {
           marketsLabel: "Target markets",
           markets: "Japan · United Kingdom · Hong Kong · Singapore · Canada · Australia · Remote",
@@ -2232,17 +2089,14 @@
           industries: "Legal · Compliance · Finance · AML · KYC · Web3 · International Business",
           note: "Free job search · First match report free · No card needed to start"
         },
-        ticker: { jobs: "Global job search", report: "Match report", network: "Member network", chat: "Private chat", posts: "Member updates", visa: "Visa-aware scoring", english: "English learning" },
         dash: {
           kicker: "Global Dashboard",
           title: "Today, at a glance.",
-          copy: "Your markets, jobs and English for today — live where connected, clearly labelled where not yet.",
+          copy: "Your markets and English for today — live where connected, clearly labelled where not yet.",
           marketsTitle: "Today's markets",
           live: "Live",
           soon: "Not connected",
           marketsOpen: "Open the finance board →",
-          jobsTitle: "New matching jobs",
-          jobsOpen: "Search all jobs →",
           englishTitle: "Today's English",
           englishCopy: "20 sentences a day — flashcards, read-aloud and quiz, with review on day 1, 3, 7 and 14.",
           englishOpen: "Start today's 20 →",
@@ -2257,7 +2111,7 @@
           goalsTitle: "Your goals today",
           goalsCopy: "Daily tasks and goal progress will live here once goal tracking is connected.",
           adviceTitle: "AI suggestions for you",
-          adviceCopy: "Personalised suggestions across jobs, learning and markets — coming with the Personal AI assistant."
+          adviceCopy: "Personalised suggestions across learning, markets and your goals — coming with the Personal AI assistant."
         },
         platform: {
           kicker: "Platform architecture", title: "Four layers, one cross-border career system.",
@@ -2306,23 +2160,6 @@
           member2: "Singapore operations target", meta2: "Singapore · Business · Mandarin / English", chat: "Chat",
           copy2: "Can share notes on graduate roles, sponsorship risk and how to explain international experience clearly."
         },
-        story: {
-          kicker: "Application journey", title: "Understand cross-border opportunities before you apply.",
-          copy: "JapanOffer AI helps you search overseas roles, compare fit and risk, and turn scattered opportunities into a clearer application path.",
-          search: "Search jobs", report: "Generate report"
-        },
-        timeline: {
-          one: "Step 1", oneCopy: "Search real jobs across countries and sectors.",
-          two: "Step 2", twoCopy: "Generate a match report to understand fit and risk.",
-          three: "Step 3", threeCopy: "Enter the member network, share progress and chat with similar candidates."
-        },
-        institution: {
-          kicker: "Professional clarity", title: "A clear and practical tool for cross-border job search.",
-          copy: "The experience is designed around the real job-search journey: find roles, assess fit, prepare applications and connect with others.",
-          card1Title: "Compare opportunities", card1Copy: "Review roles, target markets, language requirements and visa risk in one place.",
-          card2Title: "Prepare applications", card2Copy: "Use match reports to clarify target market, application priority and cover letter direction.",
-          card3Title: "Connect with peers", card3Copy: "Members can post updates, add connections and chat with similar cross-border candidates."
-        },
         pricing: {
           kicker: "Pricing", title: "Start free. Pay only for more reports.",
           copy: "Job search is always free, and your first match report is free too. Need more? Buy one report, a pack, or go Premium.",
@@ -2356,8 +2193,8 @@
         },
         final: {
           kicker: "Beta access", title: "Build your cross-border match profile.",
-          copy: "Start with one real job search. Then generate a report, create your profile, post updates and connect with other members.",
-          search: "Search jobs", network: "Enter network", profile: "Create profile", english: "Learn English →"
+          copy: "Pick a module and start — learn English, track markets, build your profile and connect with other members.",
+          network: "Enter network", profile: "Create profile", english: "Learn English →"
         },
         footer: {
           copy: "Cross-border talent intelligence network.", status: "Jobs · English · Network · Employers",
@@ -2372,22 +2209,14 @@
         nav: { jobs: "岗位", report: "报告", english: "学英语", network: "网络", companies: "企业", feedback: "反馈" },
         auth: { signIn: "登录", signUp: "注册" },
         search: {
-          topPlaceholder: "搜索法律、合规、AML 岗位…",
-          roleLabel: "岗位、技能或背景",
-          roleValue: "法律、合规、AML、商务",
-          marketLabel: "目标市场",
-          marketValue: "日本、新加坡、英国",
-          button: "搜索岗位"
+          topPlaceholder: "搜索法律、合规、AML 岗位…"
         },
-        tags: { ukLegal: "英国法律毕业生", japanLegal: "日本法务", sgCompliance: "新加坡合规", hkAml: "香港 AML" },
         hero: {
           eyebrow: "一个平台 · 求职 + 学英语 · 更多模块在路上",
           title: "求职。英语。<span>更多即将上线。</span>",
-          lead: "JapanOffer AI 是一个什么都能往里加的平台。先从求职模块开始——真实岗位搜索和 AI 匹配报告；或者学英语模块——3000 句英国日常高级英语口语，每天 20 句，150 天学完。更多模块在路上。",
+          lead: "JapanOffer AI 是一个平台、多个工具：真实求职与 AI 匹配报告、3000 句英国日常英语、实时金融看板——更多模块还在路上。",
           sublead: "下面选一个模块就能开始——一个账号，全平台通用。",
-          primary: "开始搜索岗位",
           network: "进入会员网络",
-          report: "免费生成第一份匹配报告",
           reportA: "一个平台，搞定出海生活。",
           reportB: "求职和英语，都在这里。",
           signup: "免费注册",
@@ -2395,13 +2224,11 @@
         },
         preview: {
           title: "JapanOffer 智能系统", live: "测试版", matches: "匹配", jobs: "岗位", network: "网络", report: "报告",
-          jobTitle: "法务合规分析师", jobMeta: "东京 · 入门级 · 英语和日语优先",
-          education: "教育背景匹配度高", visa: "中等签证风险", apply: "优先申请",
           communityTitle: "会员网络信号", communityMeta: "2 位类似会员正在申请日本和新加坡",
           chat: "私聊", posts: "会员动态", connect: "互相连接",
           profileTitle: "候选人档案", profileMeta: "LLB · 英语 / 日语 / 中文 · 合规方向", view: "查看网络"
         },
-        proof: { score: "匹配分数", network: "会员网络层" },
+        proof: { network: "会员网络层" },
         trust: {
           marketsLabel: "目标市场",
           markets: "日本 · 英国 · 香港 · 新加坡 · 加拿大 · 澳大利亚 · 远程",
@@ -2409,17 +2236,14 @@
           industries: "法律 · 合规 · 金融 · AML · KYC · Web3 · 国际商务",
           note: "免费搜索岗位 · 第一份匹配报告免费 · 开始使用不需要银行卡"
         },
-        ticker: { jobs: "全球岗位搜索", report: "匹配报告", network: "会员网络", chat: "私聊", posts: "会员动态", visa: "签证风险评分", english: "英语学习" },
         dash: {
           kicker: "今日总览",
           title: "今天，一眼看清。",
-          copy: "今天的市场、岗位和英语——已接通的显示实时数据，未接通的明确标注。",
+          copy: "今天的市场和英语——已接通的显示实时数据，未接通的明确标注。",
           marketsTitle: "今日市场",
           live: "实时",
           soon: "暂未接入",
           marketsOpen: "打开金融看板 →",
-          jobsTitle: "新增匹配岗位",
-          jobsOpen: "搜索全部岗位 →",
           englishTitle: "今日英语",
           englishCopy: "每天 20 句——闪卡、朗读、自测，第 1、3、7、14 天复习。",
           englishOpen: "开始今日 20 句 →",
@@ -2434,7 +2258,7 @@
           goalsTitle: "今日目标",
           goalsCopy: "每日任务和目标进度，接通目标管理后会显示在这里。",
           adviceTitle: "AI 个性化建议",
-          adviceCopy: "跨求职、学习和市场的个性化建议——随私人 AI 助理一起上线。"
+          adviceCopy: "跨学习、市场和目标的个性化建议——随私人 AI 助理一起上线。"
         },
         platform: {
           kicker: "平台架构", title: "四个核心层，组成一套跨境职业系统。",
@@ -2483,23 +2307,6 @@
           member2: "新加坡运营方向", meta2: "新加坡 · 商务 · 中文 / 英文", chat: "聊天",
           copy2: "可以分享毕业生岗位、签证风险和国际经历表达方式。"
         },
-        story: {
-          kicker: "跨境申请流程", title: "把跨境机会看清楚，再决定投哪里。",
-          copy: "JapanOffer AI 帮你集中搜索海外岗位，比较不同机会的匹配度和风险，并把申请路径整理得更清楚。",
-          search: "搜索岗位", report: "生成报告"
-        },
-        timeline: {
-          one: "第一步", oneCopy: "跨国家和行业搜索真实岗位。",
-          two: "第二步", twoCopy: "生成匹配报告，理解适配度和风险。",
-          three: "第三步", threeCopy: "进入会员网络，发布进度，并和相似候选人聊天。"
-        },
-        institution: {
-          kicker: "专业可信", title: "清晰、可信、可执行的跨境求职工具。",
-          copy: "页面围绕真实求职流程设计，让用户快速进入岗位搜索、匹配报告和会员网络。",
-          card1Title: "看清机会", card1Copy: "把岗位、市场、语言和签证风险放在同一个页面里比较。",
-          card2Title: "准备申请", card2Copy: "用匹配报告整理目标市场、申请优先级和 Cover Letter 开头。",
-          card3Title: "连接同路人", card3Copy: "登录后可以发布动态、添加联系，并和相似背景的候选人私聊。"
-        },
         pricing: {
           kicker: "价格", title: "免费开始，只为更多报告付费。",
           copy: "搜索岗位一直免费，第一份匹配报告也免费。需要更多？可以单买一份、买 5 次套餐，或者开通 Premium。",
@@ -2533,8 +2340,8 @@
         },
         final: {
           kicker: "测试版入口", title: "建立你的跨境匹配档案。",
-          copy: "从一次真实岗位搜索开始，然后生成报告、创建档案、发布动态，并和其他会员连接。",
-          search: "搜索岗位", network: "进入网络", profile: "创建档案", english: "开始学英语 →"
+          copy: "选一个模块就能开始——学英语、看市场、建档案、连接其他会员。",
+          network: "进入网络", profile: "创建档案", english: "开始学英语 →"
         },
         footer: {
           copy: "跨境人才智能网络。", status: "岗位 · 英语 · 网络 · 企业",
@@ -2549,22 +2356,14 @@
         nav: { jobs: "求人", report: "レポート", english: "英語学習", network: "ネットワーク", companies: "企業", feedback: "フィードバック" },
         auth: { signIn: "ログイン", signUp: "登録" },
         search: {
-          topPlaceholder: "法務・コンプライアンス求人を検索…",
-          roleLabel: "職種・スキル・背景",
-          roleValue: "法務、コンプライアンス、AML、ビジネス",
-          marketLabel: "対象市場",
-          marketValue: "日本、シンガポール、英国",
-          button: "求人を検索"
+          topPlaceholder: "法務・コンプライアンス求人を検索…"
         },
-        tags: { ukLegal: "英国 法務卒業生", japanLegal: "日本 法務", sgCompliance: "シンガポール コンプライアンス", hkAml: "香港 AML" },
         hero: {
           eyebrow: "一つのプラットフォーム · 求職 + 英語学習 · さらに追加予定",
           title: "求職。英語。<span>さらに追加予定。</span>",
-          lead: "JapanOffer AI は、さまざまなツールを追加できる一つのプラットフォームです。求職モジュール（実際の求人検索と AI マッチングレポート）や、英語学習モジュール（英国日常英語 3000 文を 1 日 20 文、150 日で学ぶ）から始められます。さらに追加予定です。",
+          lead: "JapanOffer AI は一つのプラットフォームに多くのツールを集めました。求人検索と AI マッチングレポート、英国日常英語 3000 文、ライブマーケット——さらにモジュール追加予定です。",
           sublead: "下のモジュールから選んですぐに始められます——一つのアカウントで全モジュールが使えます。",
-          primary: "求人検索を始める",
           network: "ネットワークへ",
-          report: "最初のマッチングレポートを無料で作成",
           reportA: "海外生活のための一つのプラットフォーム。",
           reportB: "求職も英語も、ここに。",
           signup: "無料登録",
@@ -2572,13 +2371,11 @@
         },
         preview: {
           title: "JapanOffer Intelligence OS", live: "ベータ版", matches: "マッチ", jobs: "求人", network: "ネットワーク", report: "レポート",
-          jobTitle: "法務コンプライアンスアナリスト", jobMeta: "東京 · エントリーレベル · 英語・日本語歓迎",
-          education: "学歴適性が高い", visa: "中程度のビザリスク", apply: "優先応募",
           communityTitle: "メンバーネットワーク信号", communityMeta: "日本とシンガポールを狙う類似メンバー 2 名",
           chat: "プライベートチャット", posts: "メンバー投稿", connect: "接続",
           profileTitle: "候補者プロフィール", profileMeta: "LLB · 英語 / 日本語 / 中国語 · コンプライアンス志向", view: "ネットワークを見る"
         },
-        proof: { score: "マッチスコア", network: "ネットワーク層" },
+        proof: { network: "ネットワーク層" },
         trust: {
           marketsLabel: "対象マーケット",
           markets: "日本 · 英国 · 香港 · シンガポール · カナダ · オーストラリア · リモート",
@@ -2586,17 +2383,14 @@
           industries: "法務 · コンプライアンス · 金融 · AML · KYC · Web3 · 国際ビジネス",
           note: "求人検索は無料 · 最初のマッチングレポートは無料 · 開始にカードは不要"
         },
-        ticker: { jobs: "グローバル求人検索", report: "マッチングレポート", network: "メンバーネットワーク", chat: "プライベートチャット", posts: "メンバー投稿", visa: "ビザリスク評価", english: "英語学習" },
         dash: {
           kicker: "グローバルダッシュボード",
           title: "今日をひと目で。",
-          copy: "今日のマーケット、求人、英語——接続済みはライブ表示、未接続は明記します。",
+          copy: "今日のマーケットと英語——接続済みはライブ表示、未接続は明記します。",
           marketsTitle: "今日のマーケット",
           live: "ライブ",
           soon: "未接続",
           marketsOpen: "ファイナンスボードを開く →",
-          jobsTitle: "新しいマッチング求人",
-          jobsOpen: "すべての求人を検索 →",
           englishTitle: "今日の英語",
           englishCopy: "1 日 20 文——フラッシュカード、音声読み上げ、クイズ、1・3・7・14 日後の復習。",
           englishOpen: "今日の 20 文を始める →",
@@ -2611,7 +2405,7 @@
           goalsTitle: "今日の目標",
           goalsCopy: "毎日のタスクと目標の進捗は、目標管理の接続後に表示されます。",
           adviceTitle: "あなたへの AI 提案",
-          adviceCopy: "求職、学習、マーケットにまたがるパーソナライズ提案——パーソナル AI アシスタントとともに提供予定です。"
+          adviceCopy: "学習、マーケット、目標にまたがるパーソナライズ提案——パーソナル AI アシスタントとともに提供予定です。"
         },
         platform: {
           kicker: "プラットフォーム構造", title: "4つの層で、一つのクロスボーダーキャリアシステムへ。",
@@ -2660,23 +2454,6 @@
           member2: "シンガポール運営志望", meta2: "シンガポール · ビジネス · 中国語 / 英語", chat: "チャット",
           copy2: "卒業生向け求人、ビザリスク、国際経験の説明方法を共有できます。"
         },
-        story: {
-          kicker: "応募プロセス", title: "応募する前に、海外の機会をより明確に理解する。",
-          copy: "JapanOffer AI は海外求人の検索、適性とリスクの比較、応募準備を一つの流れに整理します。",
-          search: "求人検索", report: "レポート生成"
-        },
-        timeline: {
-          one: "Step 1", oneCopy: "国や業界をまたいで実際の求人を検索。",
-          two: "Step 2", twoCopy: "マッチングレポートで適性とリスクを理解。",
-          three: "Step 3", threeCopy: "メンバーネットワークで進捗を共有し、類似候補者とチャット。"
-        },
-        institution: {
-          kicker: "信頼できる設計", title: "クロスボーダー就職のための明確で実用的なツール。",
-          copy: "求人検索、適性確認、応募準備、メンバーとの接続まで、実際の就職活動に沿って設計されています。",
-          card1Title: "機会を比較", card1Copy: "職種、市場、言語要件、ビザリスクを一つの画面で確認できます。",
-          card2Title: "応募準備", card2Copy: "マッチングレポートで市場、優先順位、カバーレターの方向性を整理できます。",
-          card3Title: "仲間とつながる", card3Copy: "メンバーは投稿、接続、類似候補者とのチャットができます。"
-        },
         pricing: {
           kicker: "料金", title: "無料で始めて、必要な分だけ支払う。",
           copy: "求人検索はずっと無料で、最初のマッチングレポートも無料です。さらに必要な場合は、1件ずつ、5件パック、または Premium をご利用ください。",
@@ -2710,8 +2487,8 @@
         },
         final: {
           kicker: "ベータ版アクセス", title: "クロスボーダー向けマッチプロフィールを作成。",
-          copy: "まずは実際の求人検索から始め、レポート生成、プロフィール作成、投稿、メンバーとの接続へ進みます。",
-          search: "求人検索", network: "ネットワークへ", profile: "プロフィール作成", english: "英語を学ぶ →"
+          copy: "モジュールを選んですぐに始められます——英語を学び、マーケットを確認し、プロフィールを作成し、メンバーとつながりましょう。",
+          network: "ネットワークへ", profile: "プロフィール作成", english: "英語を学ぶ →"
         },
         footer: {
           copy: "クロスボーダー人材インテリジェンスネットワーク。", status: "求人 · 英語 · ネットワーク · 企業",
@@ -2768,12 +2545,6 @@
       location.href = "jobs-search.html?q=" + encodeURIComponent(q);
     }
 
-    function buildHeroQuery() {
-      const market = document.getElementById("marketInput").value || "";
-      const role = document.getElementById("roleInput").value || "";
-      return [market, role].filter(Boolean).join(" ");
-    }
-
     function setupReveal() {
       const targets = document.querySelectorAll(".reveal, .stagger");
       if (!("IntersectionObserver" in window)) {
@@ -2827,12 +2598,6 @@
       goSearch(document.getElementById("topSearchInput").value);
     });
 
-    document.getElementById("heroSearchButton").addEventListener("click", () => goSearch(buildHeroQuery()));
-
-    document.querySelectorAll("[data-query]").forEach(button => {
-      button.addEventListener("click", () => goSearch(button.dataset.query));
-    });
-
     applyLang(getLang());
     setupReveal();
     setupProgress();
@@ -2848,6 +2613,5 @@
   <script src="mobile-header-fix.js?v=3"></script>
   <script src="legal-positioning.js?v=3"></script>
   <script src="mobile-text-fix.js"></script>
-  <script src="hero-cleanup.js?v=4"></script>
 </body>
 </html>
