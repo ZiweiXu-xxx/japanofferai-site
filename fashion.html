@@ -26,6 +26,28 @@
        themes); page surfaces and text use the --ds-* tokens so the
        light theme flips them. The hero stays Obsidian in both themes,
        like the site's other designed dark blocks. */
+    /* Light-theme root cause: styles.css paints a fixed dark gradient
+       on <body> (background shorthand with image layers), which
+       design-system.css's background-color cannot override — the
+       gradient stays dark while the --ds-* text tokens flip dark, so
+       body text is dark-on-dark. Neutralise the gradient on this page
+       in light mode only; dark theme keeps it. */
+    html[data-theme="light"] body {
+      background-image: none;
+      background-color: var(--ds-bg);
+    }
+    /* Site column: without this, <main> spans the full content width
+       and the card rows run flush to the viewport's right edge at
+       1920px, while the 1200px sticky topbar floats over the middle
+       of the extra-wide cards. Align <main> with the topbar/footer
+       (1200px centred). Anchor jumps land below the sticky topbar. */
+    main {
+      width: min(1200px, calc(100% - 32px));
+      margin-inline: auto;
+    }
+    html {
+      scroll-padding-top: 104px;
+    }
     .nx-hero {
       background: #101113;
       background-image: repeating-linear-gradient(45deg, rgba(165,169,175,.07) 0 1px, transparent 1px 26px);
@@ -54,7 +76,7 @@
     .nx-section { margin-bottom: 28px; }
     .nx-section h2 { font-size: clamp(22px, 3vw, 30px); margin: .3em 0 .5em; }
     .nx-section > p { color: var(--ds-body); max-width: 72ch; }
-    .nx-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-top: 16px; }
+    .nx-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-top: 16px; }
     .nx-card {
       background: var(--ds-surface); border: 1px solid var(--ds-line);
       border-radius: 18px; padding: 20px;
