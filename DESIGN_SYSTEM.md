@@ -28,10 +28,17 @@ The site must feel like Apple × CHANEL × Porsche × Palantir: precise,
 quiet, expensive. Luxury comes from proportion, whitespace, type, material
 and detail — never from decoration. Rules that follow from this:
 
-- One accent only: gold `#C9A227`. Blue `#1F57C8` is for actions.
+- One accent only: gold `#C9A227` — and gold is the action colour.
+  Primary buttons are gold in dark theme (user decision 2026-12-06,
+  PR #37/#38; the homepage hero CTA is gold in both themes and the
+  topbar Sign up pill is gold in both themes). Blue `#1F57C8` is no
+  longer the action colour: it survives only as the base
+  `.btn.primary` / `--ds-action` token and in light-theme primary
+  buttons — an open decision (keep blue vs go gold in light theme,
+  pending the user). Do not add new blue CTAs.
 - No large cheap purple-blue gradients, no rainbow buttons, no neon, no
-  gratuitous glassmorphism, no glowing borders. (The two existing
-  navy-on-navy hero gradients are brand blocks, not decoration, and stay.)
+  gratuitous glassmorphism, no glowing borders. The homepage hero is a
+  flat Obsidian brand block (no gradient).
 - Red/green exist only where a number or a state *means* up/down.
 - Never put everything in a rounded card. Use open layouts, editorial
   rules and whitespace where a card adds nothing.
@@ -91,12 +98,17 @@ than ~4 sizes on one page, CJK/JA text must not break layout on switch
 
 ## 4. Colour
 
-Dark: navy page `#060F22`, surfaces `#0C2148 / #10295A`, ink `#EAF0FB`,
-muted `#93A5C4`, gold text `#E9CE7A` (7.2:1 on white, 6.5:1 on gold-soft).
-Light: page `#F3F5FA`, surface `#FFFFFF`, ink `#12233F`, muted `#5A6B84`,
-gold text `#8A6D1B` (~4.9:1 on white). All body text ≥ 4.5:1 in both
+Dark: Obsidian page `#101113`, surfaces `#101113 / #08090A` (Carbon),
+ink `#EAF0FB`, muted `#93A5C4`, gold text `#E9CE7A` (on Obsidian).
+Light: page `#F3F5FA`, surface `#FFFFFF`, ink `#12233F`, muted `#4C5D76`,
+gold text `#83651A` (5.47:1 on white). All body text ≥ 4.5:1 in both
 themes. Up `#34D399` / `#047857`, down `#F87171` / `#B91C1C`
 (dark / light). Never use up/down colours decoratively.
+(Navy survives only as legacy values: `--ds-bg #060F22`,
+`--ds-surface #0C2148` and `--ds-surface-2 #10295A` in
+`design-tokens.css` still carry the pre-Obsidian numbers as the
+fallback for unmigrated pages, and `--ds-navy #0A1F44` is a legacy
+brand constant. New surfaces use Obsidian, never navy.)
 
 ## 5. Spacing & grid
 

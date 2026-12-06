@@ -896,3 +896,236 @@ html[data-theme="light"] .module-links a,
 html[data-theme="light"] .module-foot a {
   color: #83651a;
 }
+
+/* ---- 15. Round 2 brand hero + brand/dashboard layering (2026-12-06) ----
+   Mockup direction: a flat Obsidian brand hero, centred display type,
+   one white pill CTA, one original hero visual, one letterspaced motto
+   line, and a six-item line-icon module grid (no cards). The hero is a
+   designed dark brand block: it stays Obsidian in BOTH themes (the §12
+   light flip targets .hero, not .brand-hero — deliberate, like the
+   NEXFORM black hero). The white pill and gold rule read on Obsidian
+   in both themes, so no light overrides are needed here.
+   Auth layering (same URL): body[data-auth] is set by the small inline
+   script in index.html (reuses window.japanOfferAuth, no new auth).
+   Signed out → brand homepage, dashboard visible below the hero: the
+   public cards (news / briefing / econ) show live content and the
+   login-gated cards (progress / goals / suggestions) show the
+   "Sign in required" badge + sign-in link (dashboard.js, never
+   "Not connected" for a built feature). Signed in → Personal
+   Dashboard first, brand-only sections hidden. Modules / pricing / FAQ
+   stay visible in both states: they are real functionality, not brand
+   promotion.
+   The dashboard is never display:none in either state, so the
+   #dashboard anchor (sidebar Intelligence, module and Explore links)
+   always has a target. scroll-margin-top keeps the anchor landing
+   clear of the sticky topbar — same formula as explore.html. */
+#dashboard {
+  scroll-margin-top: calc(var(--ds-topbar-h, 72px) + 16px);
+}
+
+body[data-auth="signed-in"] .brand-only {
+  display: none;
+}
+
+.brand-hero {
+  background: var(--ds-obsidian);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 96px 0 88px;
+  text-align: center;
+}
+
+.brand-hero-inner {
+  max-width: 1080px;
+  margin: 0 auto;
+}
+
+.brand-rule {
+  display: block;
+  width: 40px;
+  height: 2px;
+  margin: 0 auto 32px;
+  background: var(--ds-accent);
+}
+
+.brand-hero h1 {
+  margin: 0;
+  font-size: clamp(36px, 8vw, 76px);
+  font-weight: 700;
+  line-height: 1.06;
+  letter-spacing: -0.03em;
+  overflow-wrap: break-word;
+}
+
+.brand-line-1,
+.brand-line-2 {
+  display: block;
+}
+
+.brand-line-1 {
+  color: var(--ds-pure-white);
+}
+
+.brand-line-2 {
+  color: var(--ds-lunar);
+}
+
+.brand-lead {
+  margin: 28px auto 0;
+  max-width: 620px;
+  font-size: 18px;
+  line-height: 1.65;
+  color: var(--ds-glacier);
+}
+
+.brand-actions {
+  margin-top: 36px;
+}
+
+/* White pill CTA (mockup). Gold is kept to the rule above and the
+   grid hover — the button itself is white on Obsidian, per the
+   2026-12-06 user decision (white pill, gold only as accent). */
+.brand-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  padding: 0 32px;
+  border-radius: 999px;
+  background: var(--ds-pure-white);
+  border: 1px solid var(--ds-pure-white);
+  color: var(--ds-obsidian);
+  font-size: 16px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color 150ms ease, border-color 150ms ease;
+}
+
+.brand-cta:hover {
+  background: var(--ds-glacier);
+  border-color: var(--ds-glacier);
+  color: var(--ds-obsidian);
+}
+
+.brand-cta:focus-visible {
+  outline: 2px solid var(--ds-accent);
+  outline-offset: 3px;
+}
+
+.brand-visual {
+  margin: 56px auto 0;
+  max-width: 960px;
+}
+
+.brand-visual img {
+  display: block;
+  width: 100%;
+  height: auto;
+  /* The visual is an original render on a pure-black field; lighten
+     blends that field into the Obsidian hero so no rectangle edge
+     shows, while the metalwork itself is untouched. */
+  mix-blend-mode: lighten;
+}
+
+.brand-motto {
+  margin: 48px 0 0;
+  padding-left: 0.34em; /* re-centre letterspaced text */
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+  color: var(--ds-lunar);
+}
+
+.brand-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 32px 16px;
+  max-width: 1080px;
+  margin: 56px auto 0;
+  padding-top: 48px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.brand-grid-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  color: var(--ds-glacier);
+  text-decoration: none;
+}
+
+.brand-grid-item .ds-icon {
+  width: 28px;
+  height: 28px;
+  color: var(--ds-lunar);
+  transition: color 150ms ease;
+}
+
+.brand-grid-item:hover .ds-icon {
+  color: var(--ds-pure-white);
+}
+
+.brand-grid-name {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--ds-pure-white);
+}
+
+.brand-grid-status {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.brand-grid-status.is-live {
+  color: var(--ds-success-ink);
+}
+
+.brand-grid-status.is-soon {
+  color: var(--ds-faint);
+}
+
+@media (max-width: 900px) {
+  .brand-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 760px) {
+  .brand-hero {
+    padding: 72px 0 64px;
+  }
+
+  .brand-lead {
+    font-size: 17px;
+  }
+
+  .brand-visual {
+    margin-top: 40px;
+  }
+
+  .brand-motto {
+    margin-top: 36px;
+  }
+
+  .brand-grid {
+    margin-top: 40px;
+    padding-top: 36px;
+  }
+}
+
+@media (max-width: 430px) {
+  .brand-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 28px 12px;
+  }
+
+  .brand-cta {
+    min-height: 48px;
+    padding: 0 28px;
+  }
+}
