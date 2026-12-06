@@ -1,0 +1,575 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="canonical" href="https://www.japanofferai.com/fashion-genesis" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="JapanOffer AI" />
+  <meta property="og:title" content="GENESIS 001 | NEXFORM | JapanOffer AI" />
+  <meta property="og:description" content="GENESIS 001 — the first NEXFORM concept collection. Five pieces, clearly marked Concept / Coming Soon. No checkout, no stock, no sales yet — join the waitlist." />
+  <meta property="og:url" content="https://www.japanofferai.com/fashion-genesis" />
+  <meta property="og:image" content="https://www.japanofferai.com/assets/images/dashboard-preview.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="GENESIS 001 | NEXFORM | JapanOffer AI" />
+  <meta name="twitter:description" content="GENESIS 001 — the first NEXFORM concept collection. Five pieces, clearly marked Concept / Coming Soon. No checkout, no stock, no sales yet — join the waitlist." />
+  <meta name="twitter:image" content="https://www.japanofferai.com/assets/images/dashboard-preview.png" />
+  <link rel="alternate" hreflang="x-default" href="https://www.japanofferai.com/fashion-genesis" />
+  <link rel="alternate" hreflang="zh-CN" href="https://www.japanofferai.com/fashion-genesis?lang=zh" />
+  <link rel="alternate" hreflang="en" href="https://www.japanofferai.com/fashion-genesis?lang=en" />
+  <link rel="alternate" hreflang="ja" href="https://www.japanofferai.com/fashion-genesis?lang=ja" />
+  <title>GENESIS 001 | NEXFORM | JapanOffer AI</title>
+  <meta name="description" content="GENESIS 001 — the first NEXFORM concept collection. Five pieces, clearly marked Concept / Coming Soon. No checkout, no stock, no sales yet — join the waitlist." />
+  <link rel="stylesheet" href="styles.css?v=3" />
+  <style>
+    /* GENESIS 001 concept collection. No product photos exist yet, so
+       each piece is shown as a concept board: brand colour block +
+       45° geometry + type — never a fake product photo. Brand colours
+       are constants; surfaces and text use the --ds-* tokens so the
+       light theme flips them. The hero stays Obsidian in both themes. */
+    /* Light-theme root cause (same as fashion.html): styles.css paints
+       a fixed dark gradient on <body>, which design-system.css's
+       background-color cannot override — the gradient stays dark while
+       the --ds-* text tokens flip dark, so body text (and the bare
+       waitlist summary line, which has no card behind it) is
+       dark-on-dark. Neutralise the gradient on this page in light
+       mode only; dark theme keeps it. */
+    html[data-theme="light"] body {
+      background-image: none;
+      background-color: var(--ds-bg);
+    }
+    /* Site column, same as fashion.html: without this, <main> spans
+       the full content width and the product row runs flush to the
+       viewport's right edge at 1920px, while the 1200px sticky topbar
+       floats over the middle of the extra-wide cards. */
+    main {
+      width: min(1200px, calc(100% - 32px));
+      margin-inline: auto;
+    }
+    .nx-hero {
+      background: #101113;
+      background-image: repeating-linear-gradient(45deg, rgba(165,169,175,.07) 0 1px, transparent 1px 26px);
+      color: #f0f1f3;
+      border: 1px solid rgba(255,255,255,.08);
+      border-radius: 26px;
+      padding: clamp(28px, 5vw, 56px);
+      margin-bottom: 28px;
+    }
+    .nx-hero .eyebrow { color: #a5a9af; }
+    .nx-hero h1 { color: #f0f1f3; font-size: clamp(30px, 5vw, 52px); letter-spacing: .04em; line-height: 1.15; margin: .35em 0 .5em; }
+    .nx-hero p { color: #c6c9cf; max-width: 62ch; }
+    .nx-hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
+    .nx-btn {
+      display: inline-block; padding: 12px 22px; border-radius: 999px;
+      background: #f0f1f3; color: #101113; font-weight: 800; text-decoration: none;
+    }
+    .nx-btn:hover { background: #fff; color: #101113; }
+    .nx-btn-ghost {
+      display: inline-block; padding: 12px 22px; border-radius: 999px;
+      border: 1px solid rgba(240,241,243,.45); color: #f0f1f3; font-weight: 700; text-decoration: none;
+    }
+    .nx-btn-ghost:hover { border-color: #f0f1f3; color: #fff; }
+    .nx-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+    .nx-product {
+      background: var(--ds-surface); border: 1px solid var(--ds-line);
+      border-radius: 18px; overflow: hidden;
+    }
+    .nx-pv {
+      position: relative; aspect-ratio: 4 / 3; overflow: hidden;
+      display: flex; align-items: flex-end; padding: 18px;
+    }
+    .nx-pv::after {
+      content: ""; position: absolute; inset: 0;
+      background: repeating-linear-gradient(45deg, rgba(255,255,255,.09) 0 1px, transparent 1px 22px);
+      pointer-events: none;
+    }
+    .nx-pv-code {
+      position: relative; z-index: 1; font-size: clamp(34px, 4vw, 46px);
+      font-weight: 800; letter-spacing: .02em; line-height: 1; color: #f0f1f3;
+    }
+    .nx-pv-dark .nx-pv-code { color: #101113; }
+    .nx-pv-tag {
+      position: absolute; top: 14px; left: 14px; z-index: 1;
+      background: rgba(16,17,19,.82); color: #f0f1f3; font-size: 11px; font-weight: 800;
+      letter-spacing: .12em; text-transform: uppercase; padding: 6px 10px; border-radius: 999px;
+    }
+    /* The Concept badge sits on the top row (top: 14px, left: 14px) and
+       is ~184px wide in EN, so the NEXFORM wordmark cannot share that
+       row — it overlapped the badge on every card, all themes and
+       languages. The wordmark now sits one row below the badge,
+       right-aligned as before: badge bottom edge is ~39px, wordmark
+       top is 46px, clear at every card width. */
+    .nx-pv-word { position: absolute; top: 46px; right: 16px; z-index: 1; font-size: 11px; font-weight: 800; letter-spacing: .3em; color: rgba(240,241,243,.75); }
+    .nx-pv-dark .nx-pv-word { color: rgba(16,17,19,.6); }
+    .nx-pv-accent { position: absolute; bottom: 0; left: 0; right: 0; height: 4px; background: #bfe9ff; z-index: 1; }
+    .nx-pbody { padding: 20px; }
+    .nx-pbody h3 { margin: 0; font-size: 19px; }
+    /* keep-all stays: it is the round-1 fix that keeps ZH "Polo衫" from
+       orphaning "衫" on its own line. overflow-wrap: anywhere only
+       breaks an otherwise-unbreakable run when it would overflow the
+       card — the 16-char JA katakana in NF-003 (~216px vs ~187px body
+       width at 5-across) now wraps between kana instead of being
+       clipped by the card's overflow:hidden. The other four subtitles
+       fit, so their layout is unchanged; p2/p5's borderline 13-char
+       runs get the same safety net at narrower widths. */
+    .nx-pbody .nx-sub { color: var(--ds-muted); font-size: 13.5px; margin: 2px 0 10px; word-break: keep-all; overflow-wrap: anywhere; }
+    .nx-pbody ul { margin: 0 0 12px; padding-left: 1.1rem; color: var(--ds-body); font-size: 14.5px; }
+    .nx-pbody ul li { margin: 3px 0; }
+    .nx-meta-row { display: flex; flex-wrap: wrap; gap: 8px 16px; font-size: 13.5px; color: var(--ds-muted); margin-bottom: 14px; }
+    .nx-meta-row strong { color: var(--ds-ink); font-weight: 800; }
+    .nx-price { font-size: 22px; font-weight: 800; margin: 0 0 4px; }
+    .nx-price small { font-size: 12px; font-weight: 700; color: var(--ds-muted); margin-left: 6px; }
+    .nx-wait {
+      width: 100%; padding: 12px 18px; border-radius: 999px; cursor: pointer;
+      border: 1px solid var(--ds-ink); background: var(--ds-ink); color: var(--ds-bg);
+      font-weight: 800; font-size: 14.5px;
+    }
+    .nx-wait:hover:not(:disabled) { opacity: .88; }
+    .nx-wait:disabled { cursor: default; background: transparent; color: var(--ds-muted); border-color: var(--ds-line-strong); }
+    .nx-note {
+      border: 1px dashed var(--ds-line-strong); border-radius: 18px; padding: 18px 20px;
+      color: var(--ds-body); font-size: 14.5px; background: var(--ds-surface); margin-top: 20px;
+    }
+    .nx-note strong { color: var(--ds-ink); }
+    .nx-section { margin-bottom: 28px; }
+    .nx-section > p { color: var(--ds-body); max-width: 72ch; }
+  </style>
+  <link rel="stylesheet" href="assets/css/design-system.css?v=4" />
+  <script src="site-lang.js"></script>
+</head>
+<body class="auth-body">
+  <header class="topbar">
+    <a class="brand" href="index.html" aria-label="JapanOffer AI home">
+      <span class="brand-mark">J</span>
+      <span class="brand-copy">
+        <strong>JapanOffer AI</strong>
+        <small data-i18n="brand.subtitle">Cross-border Talent Network</small>
+      </span>
+    </a>
+    <div class="top-search" aria-label="Global platform search">
+      <span>⌕</span>
+      <input data-i18n-value="search.value" value="Search roles, talent or companies" />
+    </div>
+    <nav class="nav">
+      <a href="report.html" data-i18n="nav.report">Match Report</a>
+      <a href="jobs.html" data-i18n="nav.jobs">Jobs</a>
+      <a href="talent.html" data-i18n="nav.talent">Talent</a>
+      <a href="companies.html" data-i18n="nav.companies">Companies</a>
+      <a href="pricing.html" data-i18n="nav.pricing">Pricing</a>
+    </nav>
+    <div class="auth-links">
+      <a class="signin-link" href="login.html" data-i18n="auth.signIn">Sign in</a>
+      <a class="nav-cta" href="signup.html" data-i18n="auth.signUp">Sign up</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="nx-hero">
+      <p class="eyebrow" data-i18n="hero.eyebrow">NEXFORM · GENESIS 001</p>
+      <h1 data-i18n="hero.title">GENESIS 001</h1>
+      <p data-i18n="hero.copy">The first NEXFORM collection — five concept pieces. Every piece is marked Concept / Coming Soon. Prices are provisional, fabrics are untested, and nothing is for sale yet. Join the waitlist for the pieces you want.</p>
+      <div class="nx-hero-actions">
+        <a class="nx-btn-ghost" href="fashion.html" data-i18n="hero.brand">Back to the NEXFORM brand →</a>
+      </div>
+    </section>
+
+    <section class="nx-section">
+      <p data-i18n="waitlist.summary" id="nxWaitlistSummary">You haven't joined any waitlist yet.</p>
+      <div class="nx-grid" style="margin-top:16px">
+        <article class="nx-product">
+          <div class="nx-pv" style="background:#101113">
+            <span class="nx-pv-tag" data-i18n="product.badge">Concept · Coming Soon</span>
+            <span class="nx-pv-word">NEXFORM</span>
+            <span class="nx-pv-code">NF-001</span>
+          </div>
+          <div class="nx-pbody">
+            <h3>CORE TEE</h3>
+            <p class="nx-sub" data-i18n="p1.sub">Tech basic tee · 科技基础短袖</p>
+            <ul>
+              <li data-i18n="p1.d1">Minimal black / grey / white, slightly slim fit, clean shoulder line</li>
+              <li data-i18n="p1.d2">Stretch, breathable fabric with hidden seams</li>
+              <li data-i18n="p1.d3">Tiny titanium-silver logo — for commuting, everyday and light training</li>
+            </ul>
+            <div class="nx-meta-row"><span data-i18n="p1.colors"><strong>Colours:</strong> Black / Grey / White</span><span data-i18n="product.sizes"><strong>Sizes:</strong> S / M / L / XL (planned)</span></div>
+            <p class="nx-price">£39<small data-i18n="product.priceNote">Provisional price</small></p>
+            <button class="nx-wait" type="button" data-waitlist="NF-001"><span data-waitlist-label>Join the waitlist</span></button>
+          </div>
+        </article>
+
+        <article class="nx-product">
+          <div class="nx-pv" style="background:#42464B">
+            <span class="nx-pv-tag" data-i18n="product.badge">Concept · Coming Soon</span>
+            <span class="nx-pv-word">NEXFORM</span>
+            <span class="nx-pv-code">NF-002</span>
+          </div>
+          <div class="nx-pbody">
+            <h3>URBAN TECH PANTS</h3>
+            <p class="nx-sub" data-i18n="p2.sub">Urban tech trousers · 都市科技长裤</p>
+            <ul>
+              <li data-i18n="p2.d1">Tapered cut, stretch and wrinkle-resistant fabric</li>
+              <li data-i18n="p2.d2">Hidden-zip pockets and a 45° slash structure</li>
+              <li data-i18n="p2.d3">Business, commuting and light training in one pair</li>
+            </ul>
+            <div class="nx-meta-row"><span data-i18n="p2.colors"><strong>Colours:</strong> Black / Charcoal / Deep Space Blue</span><span data-i18n="product.sizes"><strong>Sizes:</strong> S / M / L / XL (planned)</span></div>
+            <p class="nx-price">£79<small data-i18n="product.priceNote">Provisional price</small></p>
+            <button class="nx-wait" type="button" data-waitlist="NF-002"><span data-waitlist-label>Join the waitlist</span></button>
+          </div>
+        </article>
+
+        <article class="nx-product">
+          <div class="nx-pv" style="background:#19283B">
+            <span class="nx-pv-tag" data-i18n="product.badge">Concept · Coming Soon</span>
+            <span class="nx-pv-word">NEXFORM</span>
+            <span class="nx-pv-code">NF-003</span>
+          </div>
+          <div class="nx-pbody">
+            <h3>AERO JACKET</h3>
+            <p class="nx-sub" data-i18n="p3.sub">Future tech shell jacket · 未来科技机能夹克</p>
+            <ul>
+              <li data-i18n="p3.d1">Stand collar, hidden zips, sculpted cut, minimal functional pockets</li>
+              <li data-i18n="p3.d2">Lightweight fabric, moderately wind- and water-resistant</li>
+              <li data-i18n="p3.d3">Urban futurist style with a signature slash seam and titanium details</li>
+            </ul>
+            <div class="nx-meta-row"><span data-i18n="p3.colors"><strong>Colours:</strong> Black / Deep Space Blue</span><span data-i18n="product.sizes"><strong>Sizes:</strong> S / M / L / XL (planned)</span></div>
+            <p class="nx-price">£129<small data-i18n="product.priceNote">Provisional price</small></p>
+            <button class="nx-wait" type="button" data-waitlist="NF-003"><span data-waitlist-label>Join the waitlist</span></button>
+          </div>
+        </article>
+
+        <article class="nx-product">
+          <div class="nx-pv nx-pv-dark" style="background:#F0F1F3">
+            <span class="nx-pv-tag" data-i18n="product.badge">Concept · Coming Soon</span>
+            <span class="nx-pv-word">NEXFORM</span>
+            <span class="nx-pv-code">NF-004</span>
+          </div>
+          <div class="nx-pbody">
+            <h3>EXECUTIVE POLO</h3>
+            <p class="nx-sub" data-i18n="p4.sub">Elite light-business polo · 精英轻商务 Polo 衫</p>
+            <ul>
+              <li data-i18n="p4.d1">Hidden buttons, refined collar, clean cut</li>
+              <li data-i18n="p4.d2">Breathable stretch fabric with a discreet brand mark</li>
+              <li data-i18n="p4.d3">For young founders, tech professionals and the office</li>
+            </ul>
+            <div class="nx-meta-row"><span data-i18n="p4.colors"><strong>Colours:</strong> Black / Grey / White</span><span data-i18n="product.sizes"><strong>Sizes:</strong> S / M / L / XL (planned)</span></div>
+            <p class="nx-price">£59<small data-i18n="product.priceNote">Provisional price</small></p>
+            <button class="nx-wait" type="button" data-waitlist="NF-004"><span data-waitlist-label>Join the waitlist</span></button>
+          </div>
+        </article>
+
+        <article class="nx-product">
+          <div class="nx-pv" style="background:#101113">
+            <span class="nx-pv-accent"></span>
+            <span class="nx-pv-tag" data-i18n="product.badge">Concept · Coming Soon</span>
+            <span class="nx-pv-word">NEXFORM</span>
+            <span class="nx-pv-code">NF-005</span>
+          </div>
+          <div class="nx-pbody">
+            <h3>PERFORMANCE SET</h3>
+            <p class="nx-sub" data-i18n="p5.sub">Premium training set · 高端运动训练套装</p>
+            <ul>
+              <li data-i18n="p5.d1">Quick-dry fabric, stretch design, breathable structure</li>
+              <li data-i18n="p5.d2">Cut to show the body's lines, in minimal black and grey</li>
+              <li data-i18n="p5.d3">Urban tech feel — for training and everyday wear</li>
+            </ul>
+            <div class="nx-meta-row"><span data-i18n="p5.colors"><strong>Colours:</strong> Black / Grey</span><span data-i18n="product.sizes"><strong>Sizes:</strong> S / M / L / XL (planned)</span></div>
+            <p class="nx-price">£109<small data-i18n="product.priceNote">Provisional price</small></p>
+            <button class="nx-wait" type="button" data-waitlist="NF-005"><span data-waitlist-label>Join the waitlist</span></button>
+          </div>
+        </article>
+      </div>
+
+      <p class="nx-note" data-i18n="waitlist.note"><strong>How the waitlist works.</strong> Your waitlist is stored in this browser only (localStorage). No account, no email — when GENESIS 001 goes on sale, we will open a proper sign-up for launch notifications.</p>
+      <p class="nx-note" data-i18n="status.copy"><strong>Concept collection.</strong> All five pieces are marked Concept / Coming Soon. Prices are provisional; fabric performance claims wait for real sampling and testing. NEXFORM is a concept brand — trademark, domain and IP checks run before registration and production.</p>
+    </section>
+  </main>
+
+  <script src="auth-config.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="auth.js"></script>
+  <script src="billing.js"></script>
+  <script src="analytics.js"></script>
+  <footer class="ds-footer">
+    <div class="ds-footer-grid">
+      <div class="ds-footer-brand">
+        <strong>JapanOffer AI</strong>
+        <p>Cross-border talent intelligence network.</p>
+      </div>
+      <div>
+        <h3>Product</h3>
+        <ul>
+          <li><a href="jobs-search.html">Search jobs</a></li>
+          <li><a href="report.html">Match report</a></li>
+          <li><a href="pricing.html">Pricing</a></li>
+          <li><a href="network.html">Member network</a></li>
+          <li><a href="fashion.html">NEXFORM</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Account</h3>
+        <ul>
+          <li><a href="signup.html">Create free account</a></li>
+          <li><a href="login.html">Sign in</a></li>
+          <li><a href="account.html">Your account</a></li>
+          <li><a href="feedback.html">Feedback</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Legal</h3>
+        <ul>
+          <li><a href="terms.html">Terms of Service</a></li>
+          <li><a href="privacy.html">Privacy Policy</a></li>
+          <li><a href="refund.html">Refund Policy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="ds-footer-bottom">
+      <span>© 2026 JapanOffer AI</span>
+      <span>Secure checkout by Stripe. JapanOffer AI never sees or stores your card details.</span>
+    </div>
+  </footer>
+
+  <script>
+  // GENESIS 001 page language. Follows the shared language (window.JOLang).
+  (function () {
+    var dict = {
+      en: {
+        "brand.subtitle": "Cross-border Talent Network",
+        "search.value": "Search roles, talent or companies",
+        "nav.report": "Match Report",
+        "nav.jobs": "Jobs",
+        "nav.talent": "Talent",
+        "nav.companies": "Companies",
+        "nav.pricing": "Pricing",
+        "auth.signIn": "Sign in",
+        "auth.signUp": "Sign up",
+        "hero.eyebrow": "NEXFORM · GENESIS 001",
+        "hero.title": "GENESIS 001",
+        "hero.copy": "The first NEXFORM collection — five concept pieces. Every piece is marked Concept / Coming Soon. Prices are provisional, fabrics are untested, and nothing is for sale yet. Join the waitlist for the pieces you want.",
+        "hero.brand": "Back to the NEXFORM brand →",
+        "product.badge": "Concept · Coming Soon",
+        "product.priceNote": "Provisional price",
+        "product.sizes": "Sizes: S / M / L / XL (planned)",
+        "p1.sub": "Tech basic tee · 科技基础短袖",
+        "p1.d1": "Minimal black / grey / white, slightly slim fit, clean shoulder line",
+        "p1.d2": "Stretch, breathable fabric with hidden seams",
+        "p1.d3": "Tiny titanium-silver logo — for commuting, everyday and light training",
+        "p1.colors": "Colours: Black / Grey / White",
+        "p2.sub": "Urban tech trousers · 都市科技长裤",
+        "p2.d1": "Tapered cut, stretch and wrinkle-resistant fabric",
+        "p2.d2": "Hidden-zip pockets and a 45° slash structure",
+        "p2.d3": "Business, commuting and light training in one pair",
+        "p2.colors": "Colours: Black / Charcoal / Deep Space Blue",
+        "p3.sub": "Future tech shell jacket · 未来科技机能夹克",
+        "p3.d1": "Stand collar, hidden zips, sculpted cut, minimal functional pockets",
+        "p3.d2": "Lightweight fabric, moderately wind- and water-resistant",
+        "p3.d3": "Urban futurist style with a signature slash seam and titanium details",
+        "p3.colors": "Colours: Black / Deep Space Blue",
+        "p4.sub": "Elite light-business polo · 精英轻商务 Polo衫",
+        "p4.d1": "Hidden buttons, refined collar, clean cut",
+        "p4.d2": "Breathable stretch fabric with a discreet brand mark",
+        "p4.d3": "For young founders, tech professionals and the office",
+        "p4.colors": "Colours: Black / Grey / White",
+        "p5.sub": "Premium training set · 高端运动训练套装",
+        "p5.d1": "Quick-dry fabric, stretch design, breathable structure",
+        "p5.d2": "Cut to show the body's lines, in minimal black and grey",
+        "p5.d3": "Urban tech feel — for training and everyday wear",
+        "p5.colors": "Colours: Black / Grey",
+        "waitlist.join": "Join the waitlist",
+        "waitlist.joined": "On the waitlist",
+        "waitlist.summary": "You are on the waitlist for {n} piece(s).",
+        "waitlist.empty": "You haven't joined any waitlist yet.",
+        "waitlist.note": "How the waitlist works. Your waitlist is stored in this browser only (localStorage). No account, no email — when GENESIS 001 goes on sale, we will open a proper sign-up for launch notifications.",
+        "status.copy": "Concept collection. All five pieces are marked Concept / Coming Soon. Prices are provisional; fabric performance claims wait for real sampling and testing. NEXFORM is a concept brand — trademark, domain and IP checks run before registration and production."
+      },
+      zh: {
+        "brand.subtitle": "跨境人才匹配网络",
+        "search.value": "搜索岗位、人才或公司",
+        "nav.report": "匹配报告",
+        "nav.jobs": "岗位",
+        "nav.talent": "人才",
+        "nav.companies": "公司",
+        "nav.pricing": "价格",
+        "auth.signIn": "登录",
+        "auth.signUp": "注册",
+        "hero.eyebrow": "NEXFORM · GENESIS 001",
+        "hero.title": "GENESIS 001",
+        "hero.copy": "NEXFORM 第一代系列——五款概念产品。每款都标注 Concept / Coming Soon。价格为暂定价，面料未经检测，暂未开售。喜欢哪款，就加入它的等候名单。",
+        "hero.brand": "回到 NEXFORM 品牌页 →",
+        "product.badge": "概念 · 即将推出",
+        "product.priceNote": "暂定价",
+        "product.sizes": "尺码：S / M / L / XL（计划中）",
+        "p1.sub": "科技基础短袖 · Tech basic tee",
+        "p1.d1": "极简黑 / 灰 / 白，微修身版型，利落肩线",
+        "p1.d2": "弹力透气面料，隐藏式接缝",
+        "p1.d3": "钛银色微型 Logo——通勤、日常、轻运动都适合",
+        "p1.colors": "颜色：黑色 / 灰色 / 白色",
+        "p2.sub": "都市科技长裤 · Urban tech trousers",
+        "p2.d1": "锥形剪裁，微弹抗皱面料",
+        "p2.d2": "隐藏式拉链口袋，45° 斜线结构",
+        "p2.d3": "一条裤子兼顾商务、通勤与轻运动",
+        "p2.colors": "颜色：黑色 / 炭灰色 / 深空蓝",
+        "p3.sub": "未来科技机能夹克 · Future tech shell jacket",
+        "p3.d1": "立领、隐藏式拉链、立体剪裁、极简功能性口袋",
+        "p3.d2": "轻量化面料，适度防风防泼水",
+        "p3.d3": "都市未来主义风格，独特斜线接缝与钛银色细节",
+        "p3.colors": "颜色：黑色 / 深空蓝",
+        "p4.sub": "精英轻商务 Polo衫 · Elite light-business polo",
+        "p4.d1": "隐藏式纽扣，精致领口，利落剪裁",
+        "p4.d2": "透气弹力面料，低调品牌标志",
+        "p4.d3": "适合年轻创业者、科技从业者与职场",
+        "p4.colors": "颜色：黑色 / 灰色 / 白色",
+        "p5.sub": "高端运动训练套装 · Premium training set",
+        "p5.d1": "速干面料，弹力设计，透气结构",
+        "p5.d2": "强调身体线条，极简黑灰色调",
+        "p5.d3": "都市科技感——健身与日常穿搭兼顾",
+        "p5.colors": "颜色：黑色 / 灰色",
+        "waitlist.join": "加入等候名单",
+        "waitlist.joined": "已加入等候名单",
+        "waitlist.summary": "你已加入 {n} 款产品的等候名单。",
+        "waitlist.empty": "你还没有加入任何产品的等候名单。",
+        "waitlist.note": "等候名单的运作方式。等候名单只保存在本设备浏览器（localStorage），不建账号、不发邮件。GENESIS 001 正式发售前，会开放正式的发售通知登记。",
+        "status.copy": "概念系列。五款产品全部标注 Concept / Coming Soon。价格为暂定价；面料功能宣传以实际打样检测结果为准。NEXFORM 是概念品牌——商标、域名及知识产权调查在正式注册与生产前完成。"
+      },
+      ja: {
+        "brand.subtitle": "クロスボーダー人材ネットワーク",
+        "search.value": "求人、人材、企業を検索",
+        "nav.report": "マッチングレポート",
+        "nav.jobs": "求人",
+        "nav.talent": "人材",
+        "nav.companies": "企業",
+        "nav.pricing": "料金",
+        "auth.signIn": "ログイン",
+        "auth.signUp": "登録",
+        "hero.eyebrow": "NEXFORM · GENESIS 001",
+        "hero.title": "GENESIS 001",
+        "hero.copy": "NEXFORM のファーストコレクション——5つのコンセプトアイテム。すべて Concept / Coming Soon と表示しています。価格は暫定価格、生地は未検査、販売はまだ開始していません。気になるアイテムのウェイトリストに参加してください。",
+        "hero.brand": "NEXFORM ブランドページに戻る →",
+        "product.badge": "コンセプト · 近日公開",
+        "product.priceNote": "暫定価格",
+        "product.sizes": "サイズ：S / M / L / XL（予定）",
+        "p1.sub": "テックベーシックTシャツ · 科技基础短袖",
+        "p1.d1": "ミニマルなブラック/グレー/ホワイト、ややスリムなフィット、すっきりした肩のライン",
+        "p1.d2": "ストレッチで通気性のある生地、隠しシーム",
+        "p1.d3": "小さなチタンシルバーのロゴ——通勤、日常、軽いトレーニングに",
+        "p1.colors": "カラー：ブラック / グレー / ホワイト",
+        "p2.sub": "アーバンテックトラウザーズ · 都市科技长裤",
+        "p2.d1": "テーパードカット、ストレッチでシワになりにくい生地",
+        "p2.d2": "隠しジップポケットと45°のスラッシュ構造",
+        "p2.d3": "ビジネス、通勤、軽いトレーニングを1本で",
+        "p2.colors": "カラー：ブラック / チャコール / ディープスペースブルー",
+        "p3.sub": "フューチャーテックシェルジャケット · 未来科技机能夹克",
+        "p3.d1": "スタンドカラー、隠しジップ、立体的なカット、ミニマルな機能ポケット",
+        "p3.d2": "軽量生地、適度な防風・撥水性",
+        "p3.d3": "アーバンフューチャリストスタイル、シグネチャーのスラッシュシームとチタンのディテール",
+        "p3.colors": "カラー：ブラック / ディープスペースブルー",
+        "p4.sub": "エリートライトビジネス ポロ · 精英轻商务 Polo衫",
+        "p4.d1": "隠しボタン、上品な襟、すっきりしたカット",
+        "p4.d2": "通気性のあるストレッチ生地、控えめなブランドマーク",
+        "p4.d3": "若い起業家、テクノロジーのプロフェッショナル、オフィスに",
+        "p4.colors": "カラー：ブラック / グレー / ホワイト",
+        "p5.sub": "プレミアムトレーニングセット · 高端运动训练套装",
+        "p5.d1": "速乾生地、ストレッチデザイン、通気性のある構造",
+        "p5.d2": "体のラインを際立たせるカット、ミニマルなブラックとグレー",
+        "p5.d3": "アーバンテックな雰囲気——トレーニングにも日常にも",
+        "p5.colors": "カラー：ブラック / グレー",
+        "waitlist.join": "ウェイトリストに参加",
+        "waitlist.joined": "ウェイトリスト参加済み",
+        "waitlist.summary": "{n}点のウェイトリストに参加しています。",
+        "waitlist.empty": "まだウェイトリストに参加していません。",
+        "waitlist.note": "ウェイトリストの仕組み。ウェイトリストはこのブラウザ内にのみ保存されます（localStorage）。アカウント登録やメール送信はありません。GENESIS 001 の発売前に、正式な発売通知の登録を開始します。",
+        "status.copy": "コンセプトコレクション。5つのアイテムはすべて Concept / Coming Soon と表示しています。価格は暫定価格です。生地の機能に関する表示は、実際のサンプルと検査の結果を待ちます。NEXFORM はコンセプトブランドです。商標、ドメイン、知的財産の調査は正式な登録と生産の前に行います。"
+      }
+    };
+    function lang() {
+      if (window.JOLang) return window.JOLang.get();
+      return localStorage.getItem("japanoffer_lang") || "en";
+    }
+    function apply() {
+      var t = dict[lang()] || dict.en;
+      window.__nxWaitlistTexts = {
+        join: t["waitlist.join"],
+        joined: t["waitlist.joined"],
+        summary: t["waitlist.summary"],
+        empty: t["waitlist.empty"]
+      };
+      document.documentElement.lang = lang() === "zh" ? "zh-CN" : lang();
+      document.querySelectorAll("[data-i18n]").forEach(function (el) {
+        var v = t[el.dataset.i18n];
+        if (v !== undefined) el.textContent = v;
+      });
+      document.querySelectorAll("[data-i18n-html]").forEach(function (el) {
+        var v = t[el.dataset.i18nHtml];
+        if (v !== undefined) el.innerHTML = v;
+      });
+      document.querySelectorAll("[data-i18n-value]").forEach(function (el) {
+        var v = t[el.dataset.i18nValue];
+        if (v !== undefined) el.value = v;
+      });
+      if (window.__nxSyncWaitlist) window.__nxSyncWaitlist();
+    }
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", apply);
+    else apply();
+    window.addEventListener("japanoffer:languagechange", apply);
+    window.addEventListener("storage", apply);
+    setTimeout(apply, 300);
+    setTimeout(apply, 1000);
+  })();
+  </script>
+  <script>
+  // GENESIS 001 waitlist: localStorage only (Phase 1). No backend table,
+  // no account, no email. The backend table + launch notifications are a
+  // later-phase item (strategy.md §12.19).
+  (function () {
+    var KEY = "nexform_waitlist";
+    function read() {
+      try {
+        var v = JSON.parse(localStorage.getItem(KEY) || "[]");
+        return Array.isArray(v) ? v : [];
+      } catch (e) { return []; }
+    }
+    function write(list) {
+      try { localStorage.setItem(KEY, JSON.stringify(list)); } catch (e) {}
+    }
+    function texts() {
+      return window.__nxWaitlistTexts || {
+        join: "Join the waitlist",
+        joined: "On the waitlist",
+        summary: "You are on the waitlist for {n} piece(s).",
+        empty: "You haven't joined any waitlist yet."
+      };
+    }
+    function sync() {
+      var list = read();
+      var t = texts();
+      document.querySelectorAll("[data-waitlist]").forEach(function (btn) {
+        var code = btn.getAttribute("data-waitlist");
+        var joined = list.indexOf(code) !== -1;
+        btn.disabled = joined;
+        var label = btn.querySelector("[data-waitlist-label]");
+        if (label) label.textContent = joined ? t.joined : t.join;
+      });
+      var summary = document.getElementById("nxWaitlistSummary");
+      if (summary) {
+        summary.textContent = list.length === 0
+          ? t.empty
+          : (t.summary || "").replace("{n}", String(list.length));
+      }
+    }
+    window.__nxSyncWaitlist = sync;
+    document.addEventListener("click", function (e) {
+      var btn = e.target && e.target.closest ? e.target.closest("[data-waitlist]") : null;
+      if (!btn || btn.disabled) return;
+      var list = read();
+      var code = btn.getAttribute("data-waitlist");
+      if (list.indexOf(code) === -1) list.push(code);
+      write(list);
+      sync();
+    });
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", sync);
+    else sync();
+    setTimeout(sync, 350);
+    setTimeout(sync, 1100);
+  })();
+  </script>
+</body>
+</html>

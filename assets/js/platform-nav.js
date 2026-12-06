@@ -11,6 +11,10 @@
 // - Intelligence and Business are not built yet: they render as disabled
 //   items with a "Not connected" badge — never as dead links, never with
 //   invented content.
+// - Fashion lives in a "Lifestyle" sidebar section (Health and
+//   Productivity will join it later). The mobile tab bar stays at five
+//   items (Home | Career | Markets | Learn | AI); Fashion is reached
+//   from the homepage module card on mobile.
 // - The "Fit Check" link (legal-fit.html) lives in the sidebar's More
 //   section; the legacy topbar link rows are hidden by platform-nav.css.
 
@@ -32,6 +36,7 @@
       intelligence: "Intelligence", business: "Business",
       pricing: "Pricing", feedback: "Feedback", fitcheck: "Fit Check",
       soon: "Not connected", light: "Light mode", dark: "Dark mode",
+      fashion: "Fashion", lifestyle: "Lifestyle",
     },
     zh: {
       home: "首页", career: "求职", markets: "市场", learn: "学习",
@@ -39,6 +44,7 @@
       intelligence: "情报", business: "创业",
       pricing: "价格", feedback: "反馈", fitcheck: "适配检查",
       soon: "暂未接入", light: "浅色模式", dark: "深色模式",
+      fashion: "时尚", lifestyle: "生活方式",
     },
     ja: {
       home: "ホーム", career: "キャリア", markets: "マーケット", learn: "学習",
@@ -46,6 +52,7 @@
       intelligence: "インテリジェンス", business: "ビジネス",
       pricing: "料金", feedback: "フィードバック", fitcheck: "適性チェック",
       soon: "未接続", light: "ライトモード", dark: "ダークモード",
+      fashion: "ファッション", lifestyle: "ライフスタイル",
     },
   };
 
@@ -61,6 +68,7 @@
     pricing: '<svg class="jo-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><path d="M7 7h.01"/></svg>',
     feedback: '<svg class="jo-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>',
     fitcheck: '<svg class="jo-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="M22 4L12 14.01l-3-3"/></svg>',
+    fashion: '<svg class="jo-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"/></svg>',
     sun: '<svg class="jo-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>',
     moon: '<svg class="jo-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>',
   };
@@ -132,6 +140,8 @@
     if (page === "pricing.html") return "pricing";
     if (page === "feedback.html") return "feedback";
     if (page === "legal-fit.html") return "fitcheck";
+    if (page === "fashion.html" || page === "fashion-genesis.html")
+      return "fashion";
     return "";
   }
 
@@ -190,6 +200,10 @@
       item("markets", FINANCE_BOARD_URL, { external: true }) +
       item("learn", ENGLISH_URL, { external: true }) +
       item("ai", "report.html") +
+      "</nav>" +
+      '<nav class="jo-nav-section" aria-label="Lifestyle">' +
+      '<span class="jo-nav-section-label">' + t("lifestyle") + "</span>" +
+      item("fashion", "fashion.html") +
       "</nav>" +
       '<nav class="jo-nav-section" aria-label="More">' +
       '<span class="jo-nav-section-label">' + t("more") + "</span>" +
