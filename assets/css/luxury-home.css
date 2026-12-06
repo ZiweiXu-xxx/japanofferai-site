@@ -31,11 +31,13 @@
       static dimming is untouched (components.css .ds-card--static
       still owns it) — this file never sets a background on a static
       card and never re-enables its hover lift.
-   5. Light mode: the designed dark blocks (hero, topbar, black
-      section, final card, preview window) stay dark in both themes,
-      exactly as before — only the navy becomes obsidian / deep-space.
-      The --jo-nav-bg override is scoped to html[data-theme="dark"] so
-      the light-mode white sidebar/tabbar are untouched.
+   5. Light mode (fixed 2026-12-06 after user feedback): the topbar,
+      hero, black section, final card and preview window FLIP to
+      light (Glacier White surfaces, dark text, dark-gold accents) —
+      no large dark block survives in light mode. Dark mode keeps the
+      obsidian / deep-space blocks. The --jo-nav-bg override is scoped
+      to html[data-theme="dark"] so the light-mode white sidebar/
+      tabbar are untouched. See §12 for the light overrides.
    ========================================================================== */
 
 /* ---- 1. Real fonts (webfonts loaded by index.html <head>) ---- */
@@ -135,6 +137,23 @@ header.topbar {
   justify-content: center;
 }
 
+/* Hero primary button: gold solid, not the component blue gradient.
+   Coordinates with the gold Sign up pill in the topbar. Applies in
+   both themes (gold reads on obsidian and on glacier alike). Scoped
+   to the hero only — the final card / black-section / pricing CTAs
+   keep the system blue, which is out of this fix's scope. */
+.hero .hero-actions .btn.primary {
+  background: var(--ds-accent);
+  border-color: var(--ds-accent);
+  color: var(--ds-obsidian);
+  box-shadow: none;
+}
+
+.hero .hero-actions .btn.primary:hover {
+  color: var(--ds-obsidian);
+  filter: brightness(1.08);
+}
+
 /* Product preview: flat deep-space band below the copy, no tilt,
    no float. The !important transform/animation beat both the inline
    float animation and the JS tilt, which writes an inline transform. */
@@ -209,6 +228,17 @@ main .dash-card {
   padding: 28px;
   border-radius: 20px;
   box-shadow: none;
+}
+
+/* Dark mode: dashboard cards go obsidian, not the saturated navy
+   --ds-surface (#0c2148). The --ds-surface-2 re-scope turns the
+   inner tiles/rows/bars into a quiet 5% white wash on obsidian
+   instead of lighter navy. Light mode already flips to white
+   surfaces and is untouched. */
+html[data-theme="dark"] main .dash-card {
+  background: var(--ds-obsidian);
+  border-color: rgba(255, 255, 255, 0.09);
+  --ds-surface-2: rgba(255, 255, 255, 0.05);
 }
 
 main .dash-card-head h3 {
@@ -370,4 +400,245 @@ main .price-amount {
   .final {
     padding: 64px 0 80px;
   }
+}
+
+/* ---- 12. Light theme: no large dark blocks -------------------------
+   The designed dark blocks flip to Glacier White surfaces with dark
+   text and dark-gold accents (user feedback 2026-12-06: a black
+   topbar + hero over white content looked broken). Every rule here
+   is html[data-theme="light"]-scoped and beats the rules that keep
+   these blocks dark: the inline <style> block, design-system.css
+   (incl. its <=1080px !important navy header), platform-nav.css
+   (injected last by site-lang.js; its light rules force white brand
+   text for a dark bar), and mobile-header-fix.js (runtime-injected
+   <style>, <=760px, all !important, navy header/pills). Dark mode
+   is untouched — the rules above still own it. */
+
+html[data-theme="light"] header.topbar {
+  background: var(--ds-glacier) !important;
+  border-bottom-color: var(--ds-line) !important;
+}
+
+html[data-theme="light"] header .topbar-inner {
+  background: var(--ds-glacier) !important;
+  border-bottom-color: var(--ds-line) !important;
+}
+
+/* Topbar children: dark text on the light bar. The brand-mark tile
+   stays deep-space (a dark logo tile reads fine on glacier). The
+   gold Sign up pill is unchanged — gold + obsidian text works on
+   both themes. */
+html[data-theme="light"] body header.topbar .brand strong {
+  color: var(--ds-ink);
+}
+
+html[data-theme="light"] body header.topbar .brand small {
+  color: var(--ds-muted);
+}
+
+html[data-theme="light"] .brand-ai {
+  color: var(--ds-accent-ink);
+}
+
+html[data-theme="light"] .topbar .nav a {
+  color: var(--ds-body) !important;
+  background: rgba(18, 35, 63, 0.06) !important;
+  border-color: var(--ds-line) !important;
+}
+
+html[data-theme="light"] .topbar .nav a:hover {
+  color: var(--ds-ink) !important;
+  background: rgba(18, 35, 63, 0.1) !important;
+}
+
+html[data-theme="light"] header.topbar .lang-select {
+  background: var(--ds-surface) !important;
+  color: var(--ds-ink) !important;
+  border-color: var(--ds-line-strong) !important;
+}
+
+html[data-theme="light"] .topbar .auth-links a:not(:last-child) {
+  color: var(--ds-ink) !important;
+  border-color: var(--ds-line-strong) !important;
+  background: transparent !important;
+}
+
+/* Hero: glacier surface, dark text, dark-gold accents. */
+html[data-theme="light"] .hero {
+  background: var(--ds-glacier);
+  border-bottom-color: var(--ds-line);
+}
+
+html[data-theme="light"] .hero h1 {
+  color: var(--ds-ink);
+}
+
+html[data-theme="light"] .hero h1 .gold {
+  color: var(--ds-accent-ink);
+}
+
+html[data-theme="light"] .hero .eyebrow {
+  color: var(--ds-accent-ink);
+}
+
+html[data-theme="light"] .hero .motto {
+  color: var(--ds-ink);
+}
+
+html[data-theme="light"] .hero .motto span {
+  color: var(--ds-accent-ink);
+}
+
+html[data-theme="light"] .hero .lede {
+  color: var(--ds-body);
+}
+
+html[data-theme="light"] .hero .lede.sublead {
+  color: var(--ds-ink);
+}
+
+html[data-theme="light"] .hero .btn.ghost {
+  color: var(--ds-ink);
+  border-color: var(--ds-line-strong);
+}
+
+html[data-theme="light"] .hero .btn.ghost:hover {
+  border-color: var(--ds-ink);
+  background: rgba(18, 35, 63, 0.06);
+}
+
+/* Product preview window: light surface, dark text. The icon/avatar
+   tiles stay obsidian (dark logo tiles on a light window). */
+html[data-theme="light"] .os-window {
+  background: var(--ds-surface);
+  border-color: var(--ds-line);
+  box-shadow: 0 24px 64px rgba(18, 35, 63, 0.14);
+}
+
+html[data-theme="light"] .os-toolbar {
+  border-bottom-color: var(--ds-line);
+  color: var(--ds-muted);
+}
+
+html[data-theme="light"] .os-toolbar strong {
+  color: var(--ds-ink);
+}
+
+html[data-theme="light"] .os-toolbar em {
+  color: var(--ds-accent-ink);
+}
+
+html[data-theme="light"] .os-sidebar {
+  border-right-color: var(--ds-line);
+  color: var(--ds-muted);
+}
+
+html[data-theme="light"] .os-sidebar span.active {
+  color: var(--ds-accent-ink);
+}
+
+html[data-theme="light"] .match-card,
+html[data-theme="light"] .network-card-mini {
+  background: var(--ds-surface-2);
+  border-color: var(--ds-line);
+}
+
+html[data-theme="light"] .match-card h3,
+html[data-theme="light"] .network-card-mini h3 {
+  color: var(--ds-ink);
+}
+
+html[data-theme="light"] .match-card p,
+html[data-theme="light"] .network-card-mini p {
+  color: var(--ds-muted);
+}
+
+html[data-theme="light"] .match-tags span {
+  color: var(--ds-action);
+}
+
+html[data-theme="light"] .network-card-mini a {
+  color: var(--ds-action);
+}
+
+html[data-theme="light"] .score {
+  color: var(--ds-accent-ink);
+}
+
+html[data-theme="light"] .float-badge {
+  background: var(--ds-surface);
+  border-color: var(--ds-line);
+  box-shadow: 0 16px 40px rgba(18, 35, 63, 0.14);
+}
+
+html[data-theme="light"] .float-badge span {
+  color: var(--ds-muted);
+}
+
+html[data-theme="light"] .float-badge strong {
+  color: var(--ds-accent-ink);
+}
+
+/* Black section + final card: light surfaces, dark text. */
+html[data-theme="light"] .black-section {
+  background: var(--ds-surface);
+  border-color: var(--ds-line);
+  color: var(--ds-body);
+}
+
+html[data-theme="light"] .black-section .eyebrow {
+  color: var(--ds-accent-ink);
+}
+
+html[data-theme="light"] .black-section h2 {
+  color: var(--ds-ink);
+}
+
+html[data-theme="light"] .black-section p {
+  color: var(--ds-body);
+}
+
+html[data-theme="light"] .network-live article {
+  background: var(--ds-surface-2);
+  border-color: var(--ds-line);
+}
+
+html[data-theme="light"] .live-head h3 {
+  color: var(--ds-ink);
+}
+
+html[data-theme="light"] .live-head p {
+  color: var(--ds-muted);
+}
+
+html[data-theme="light"] .live-head em {
+  color: var(--ds-action);
+}
+
+html[data-theme="light"] .network-live article > p {
+  color: var(--ds-body);
+}
+
+html[data-theme="light"] .final-card {
+  background: var(--ds-surface);
+  border-color: var(--ds-line);
+  color: var(--ds-body);
+}
+
+html[data-theme="light"] .final-card .eyebrow {
+  color: var(--ds-accent-ink);
+}
+
+html[data-theme="light"] .final-card h2 {
+  color: var(--ds-ink);
+}
+
+html[data-theme="light"] .final-card p {
+  color: var(--ds-body);
+}
+
+html[data-theme="light"] .final-card .btn.secondary {
+  background: var(--ds-surface-2);
+  color: var(--ds-ink);
+  border-color: var(--ds-line-strong);
 }
