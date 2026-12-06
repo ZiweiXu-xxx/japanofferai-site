@@ -907,12 +907,20 @@ html[data-theme="light"] .module-foot a {
    in both themes, so no light overrides are needed here.
    Auth layering (same URL): body[data-auth] is set by the small inline
    script in index.html (reuses window.japanOfferAuth, no new auth).
-   Signed out → brand homepage, dashboard hidden. Signed in → Personal
+   Signed out → brand homepage, dashboard visible below the hero: the
+   public cards (news / briefing / econ) show live content and the
+   login-gated cards (progress / goals / suggestions) show the
+   "Sign in required" badge + sign-in link (dashboard.js, never
+   "Not connected" for a built feature). Signed in → Personal
    Dashboard first, brand-only sections hidden. Modules / pricing / FAQ
    stay visible in both states: they are real functionality, not brand
-   promotion. */
-body[data-auth="signed-out"] #dashboard {
-  display: none;
+   promotion.
+   The dashboard is never display:none in either state, so the
+   #dashboard anchor (sidebar Intelligence, module and Explore links)
+   always has a target. scroll-margin-top keeps the anchor landing
+   clear of the sticky topbar — same formula as explore.html. */
+#dashboard {
+  scroll-margin-top: calc(var(--ds-topbar-h, 72px) + 16px);
 }
 
 body[data-auth="signed-in"] .brand-only {

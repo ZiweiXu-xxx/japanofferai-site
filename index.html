@@ -1654,7 +1654,7 @@
   <link rel="stylesheet" href="assets/css/components.css?v=2" />
   <link rel="stylesheet" href="assets/css/design-system.css?v=5" />
   <link rel="stylesheet" href="assets/css/dashboard.css?v=2" />
-  <link rel="stylesheet" href="assets/css/luxury-home.css?v=5" />
+  <link rel="stylesheet" href="assets/css/luxury-home.css?v=6" />
   <script src="site-lang.js"></script>
 </head>
 
@@ -2854,10 +2854,11 @@
   <script src="auth.js"></script>
   <script>
     /* Round 2 homepage: brand site vs Personal Dashboard on one URL.
-       Signed out → brand homepage (the dashboard is hidden). Signed in
-       → Personal Dashboard first (brand-only sections hidden). Reuses
-       the Supabase client auth.js already created
-       (window.japanOfferAuth); no new auth logic. Links with
+       Signed out → brand homepage (the dashboard stays visible below
+       the hero: public cards live, login-gated cards show the sign-in
+       prompt). Signed in → Personal Dashboard first (brand-only
+       sections hidden). Reuses the Supabase client auth.js already
+       created (window.japanOfferAuth); no new auth logic. Links with
        data-authed-href point at the dashboard when signed in and keep
        their login href when signed out, so they are never dead anchors. */
     (function () {
