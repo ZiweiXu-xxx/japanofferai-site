@@ -38,10 +38,11 @@
   --ds-surface: #0C2148;
   --ds-surface-2: #10295A;
 
-  /* Shape + elevation */
-  --ds-radius-sm: 12px;
-  --ds-radius: 18px;
-  --ds-radius-lg: 26px;
+  /* Shape tokens live in design-tokens.css ONLY (Wave 7): the old
+     redefinitions --ds-radius-sm: 12px / --ds-radius: 18px /
+     --ds-radius-lg: 26px that shadowed the canonical scale are removed.
+     The canonical values now equal the old runtime values, so there is
+     no visual change. Never re-declare a --ds-* token here. */
   --ds-shadow-sm: 0 6px 20px rgba(0,0,0,0.26);
   --ds-shadow: 0 18px 48px rgba(0,0,0,0.28);
   --ds-shadow-lg: 0 28px 70px rgba(0,0,0,0.34);
@@ -167,7 +168,8 @@ a:hover {
 
 .ds-eyebrow {
   margin: 0 0 14px;
-  color: #E9CE7A;
+  color: var(--ds-accent-ink); /* theme-flipping gold: dark #E9CE7A,
+    light #83651a (5.47:1 on white, 5.01:1 on page bg) */
   font-size: var(--ds-text-xs);
   font-weight: 900;
   text-transform: uppercase;
@@ -426,7 +428,7 @@ main:has(> .page-hero) {
 }
 
 .kicker {
-  color: #E9CE7A;
+  color: var(--ds-accent-ink); /* theme-flipping gold, same as .ds-eyebrow */
   font-size: var(--ds-text-xs);
   font-weight: 900;
   text-transform: uppercase;
@@ -494,7 +496,7 @@ textarea {
 
 input::placeholder,
 textarea::placeholder {
-  color: #7E90B0;
+  color: var(--ds-faint); /* light #5f7089: 5.04:1 on white (was #7E90B0: 3.23:1) */
 }
 
 input:focus,
