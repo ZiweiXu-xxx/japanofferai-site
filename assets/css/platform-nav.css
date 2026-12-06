@@ -1,0 +1,407 @@
+/* ==========================================================================
+   JapanOffer AI — Platform navigation (shared component)
+   --------------------------------------------------------------------------
+   One shared nav for the whole site. Loaded by site-lang.js (which every
+   user-facing page already includes), so one change here reaches every
+   page — no per-page nav markup to maintain.
+   - Desktop (>=1024px): fixed left sidebar.
+   - Mobile (<=1023px): fixed bottom tab bar (Home | Career | Markets |
+     Learn | AI). Other modules are reached from the homepage Dashboard
+     and the sidebar's "More" section.
+   - The legacy topbar link rows are hidden everywhere: the new nav
+     replaces them. On desktop the topbar brand is hidden too (the
+     sidebar carries the brand); search, language and auth stay in the
+     topbar. (The topbar itself stays. The "Fit Check" link is preserved
+     in the sidebar's More section instead of the topbar.)
+   - Theme: dark is the default. html[data-theme="light"] flips the page
+     tokens below. The topbar and hero stay navy in both themes by design
+     (brand bar); only their token leaks are overridden (search input).
+   ========================================================================== */
+
+:root {
+  --jo-nav-w: 248px;
+  --jo-nav-bg: #0a1f44;
+  --jo-nav-bg-2: #071633;
+  --jo-nav-ink: #dce6f7;
+  --jo-nav-muted: #a9bbd9;
+  --jo-nav-line: rgba(255, 255, 255, 0.12);
+  --jo-nav-active-bg: rgba(255, 255, 255, 0.1);
+  --jo-nav-active-ink: #ffffff;
+  --jo-nav-accent: #c9a227;
+  --jo-nav-accent-soft: #e9ce7a;
+  --jo-nav-badge-bg: rgba(255, 255, 255, 0.12);
+  --jo-nav-badge-ink: #a9bbd9;
+}
+
+html[data-theme="light"] {
+  color-scheme: light;
+  --jo-nav-bg: #ffffff;
+  --jo-nav-bg-2: #f3f5fa;
+  --jo-nav-ink: #12233f;
+  --jo-nav-muted: #5a6b84;
+  --jo-nav-line: #e3e8f0;
+  --jo-nav-active-bg: #eaf0fb;
+  --jo-nav-active-ink: #1f57c8;
+  --jo-nav-accent: #c9a227;
+  --jo-nav-accent-soft: #8a6d1b;
+  --jo-nav-badge-bg: #eef1f6;
+  --jo-nav-badge-ink: #5a6b84;
+}
+
+/* ---------- light theme: page tokens (homepage + design system) ------- */
+/* The hero, topbar and the designed dark sections keep their navy
+   backgrounds in both themes; only page/surface/text tokens flip. */
+html[data-theme="light"] {
+  --bg: #f3f5fa;
+  --surface: #ffffff;
+  --surface-2: #e9eef7;
+  --ink: #12233f;
+  --ink-2: #4a5b74;
+  --line: #d9e0ec;
+  --line-dark: rgba(18, 35, 63, 0.14);
+  --chip-bg: #e9eef7;
+  --chip-ink: #1f57c8;
+  --link: #1f57c8;
+  --shadow: 0 18px 44px rgba(18, 35, 63, 0.12);
+  --shadow-blue: 0 18px 44px rgba(31, 87, 200, 0.18);
+  --ds-bg: #f3f5fa;
+  --ds-surface: #ffffff;
+  --ds-surface-2: #e9eef7;
+  --ds-ink: #12233f;
+  --ds-body: #33415c;
+  --ds-muted: #5a6b84;
+  --ds-faint: #7a8aa5;
+  --ds-line: rgba(18, 35, 63, 0.12);
+  --ds-line-strong: rgba(18, 35, 63, 0.2);
+  --ds-blue-ink: #1f57c8;
+  --ds-blue-soft: rgba(31, 87, 200, 0.12);
+  --ds-gold-soft: rgba(201, 162, 39, 0.16);
+  --ds-teal-soft: rgba(14, 116, 144, 0.12);
+}
+
+/* Topbar search sits on the navy brand bar in both themes: its text must
+   stay light even when the page tokens flip to dark-on-light. */
+html[data-theme="light"] header.topbar .top-search input {
+  color: #eaf0fb;
+}
+html[data-theme="light"] header.topbar .top-search input::placeholder {
+  color: #a9bbd9;
+}
+/* Same leak for the brand: design-system.css colours .topbar .brand
+   with var(--ds-ink)/var(--ds-muted), which flip dark in light mode
+   while the bar stays navy — force them light again. */
+html[data-theme="light"] header.topbar .brand strong,
+html[data-theme="light"] .topbar .brand strong {
+  color: #ffffff;
+}
+html[data-theme="light"] header.topbar .brand small,
+html[data-theme="light"] .topbar .brand small {
+  color: #a9bbd9;
+}
+
+/* ---------- light theme: hardcoded white text on flipping surfaces ----- */
+/* The homepage inline <style> hardcodes #fff headings on cards whose
+   background comes from the tokens (var(--surface)) — in light mode the
+   card goes white while the text would stay white. These overrides flip
+   just the text. Designed dark blocks (hero, black-section, final-card,
+   os-window, topbar) keep their dark backgrounds, so their #fff text is
+   left alone. */
+html[data-theme="light"] main .module-card h3,
+html[data-theme="light"] main .institution-card h3,
+html[data-theme="light"] main .page-card h2,
+html[data-theme="light"] main .price-amount,
+html[data-theme="light"] footer .ds-footer-brand strong,
+html[data-theme="light"] footer .ds-footer h3 {
+  color: #12233f;
+}
+html[data-theme="light"] .module-links a:hover,
+html[data-theme="light"] footer .ds-footer a:hover {
+  color: #12233f;
+}
+html[data-theme="light"] main section.jo-legal-section h2,
+html[data-theme="light"] main section.jo-legal-section .jo-legal-card h3 {
+  color: #12233f !important;
+}
+/* --gold-soft is a light gold made for dark backgrounds; on light cards
+   it is unreadable, so the usages that sit on flipping surfaces go dark. */
+html[data-theme="light"] .module-badge {
+  color: #8a6d1b;
+  border-color: #c9a227;
+}
+html[data-theme="light"] main .trust-row strong,
+html[data-theme="light"] main section.jo-legal-section .jo-legal-kicker {
+  color: #8a6d1b !important;
+}
+
+/* ---------- legacy topbar link rows: replaced by the new nav ----------- */
+body .topbar .nav a {
+  display: none !important;
+}
+/* A topbar .nav left with no links at all (and no language select inside)
+   is hidden by platform-nav.js (class jo-nav-empty). */
+.topbar .nav.jo-nav-empty {
+  display: none !important;
+}
+
+/* ---------- desktop: left sidebar + content shift ---------------------- */
+.jo-sidebar {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  body {
+    padding-left: var(--jo-nav-w);
+  }
+
+  .jo-sidebar {
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: var(--jo-nav-w);
+    z-index: 300;
+    background: var(--jo-nav-bg);
+    border-right: 1px solid var(--jo-nav-line);
+    color: var(--jo-nav-ink);
+    padding: 18px 12px 14px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  .jo-sidebar-brand {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 4px 8px 16px;
+    border-bottom: 1px solid var(--jo-nav-line);
+    margin-bottom: 14px;
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .jo-sidebar-brand .jo-brand-mark {
+    flex: 0 0 auto;
+    width: 40px;
+    height: 40px;
+    border-radius: 13px;
+    display: grid;
+    place-items: center;
+    color: #fff;
+    font-weight: 950;
+    font-size: 19px;
+    letter-spacing: -0.06em;
+    background: linear-gradient(135deg, #1f57c8, #3b74e8);
+    box-shadow: 0 10px 24px rgba(31, 87, 200, 0.28);
+  }
+
+  .jo-sidebar-brand strong {
+    display: block;
+    font-size: 15px;
+    font-weight: 950;
+    letter-spacing: -0.03em;
+    color: var(--jo-nav-active-ink);
+    white-space: nowrap;
+  }
+
+  .jo-sidebar-brand small {
+    display: block;
+    margin-top: 2px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: var(--jo-nav-muted);
+  }
+
+  .jo-nav-section {
+    margin: 2px 0 10px;
+  }
+
+  .jo-nav-section-label {
+    display: block;
+    padding: 0 10px 6px;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--jo-nav-muted);
+  }
+
+  .jo-nav-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 42px;
+    padding: 9px 8px;
+    border-radius: 10px;
+    color: var(--jo-nav-ink);
+    font-size: 14px;
+    font-weight: 750;
+    text-decoration: none;
+    cursor: pointer;
+    border: 1px solid transparent;
+    background: transparent;
+    width: 100%;
+    text-align: left;
+    font-family: inherit;
+  }
+
+  .jo-nav-item:hover {
+    background: var(--jo-nav-active-bg);
+    color: var(--jo-nav-active-ink);
+  }
+
+  .jo-nav-item.active {
+    background: var(--jo-nav-active-bg);
+    color: var(--jo-nav-active-ink);
+    border-color: var(--jo-nav-line);
+  }
+
+  .jo-nav-item.active .jo-nav-icon {
+    color: var(--jo-nav-accent-soft);
+  }
+
+  .jo-nav-item .jo-nav-icon {
+    flex: 0 0 auto;
+    width: 19px;
+    height: 19px;
+    color: var(--jo-nav-muted);
+  }
+
+  .jo-nav-item .jo-nav-label {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .jo-nav-badge {
+    flex: 0 0 auto;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+    padding: 2px 5px;
+    border-radius: 999px;
+    background: var(--jo-nav-badge-bg);
+    color: var(--jo-nav-badge-ink);
+    white-space: nowrap;
+  }
+
+  .jo-nav-item.jo-nav-soon {
+    cursor: default;
+    opacity: 0.75;
+  }
+
+  .jo-nav-item.jo-nav-soon:hover {
+    background: transparent;
+    color: var(--jo-nav-ink);
+  }
+
+  .jo-sidebar-foot {
+    margin-top: auto;
+    padding-top: 14px;
+    border-top: 1px solid var(--jo-nav-line);
+  }
+
+  .jo-theme-toggle {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    min-height: 40px;
+    padding: 8px 10px;
+    border-radius: 10px;
+    border: 1px solid var(--jo-nav-line);
+    background: transparent;
+    color: var(--jo-nav-ink);
+    font-size: 13px;
+    font-weight: 750;
+    font-family: inherit;
+    cursor: pointer;
+    text-align: left;
+  }
+
+  .jo-theme-toggle:hover {
+    background: var(--jo-nav-active-bg);
+  }
+
+  .jo-theme-toggle .jo-nav-icon {
+    width: 18px;
+    height: 18px;
+    color: var(--jo-nav-accent-soft);
+  }
+
+  /* Homepage scroll progress starts after the sidebar. */
+  .scroll-progress {
+    left: var(--jo-nav-w);
+  }
+
+  /* The sidebar carries the brand on desktop, so the topbar's own
+     brand link would duplicate it — hide it, keep search/lang/auth. */
+  header.topbar .brand {
+    display: none;
+  }
+
+  /* The hero's floating "Match score" badge sticks out 22px to the
+     right of the hero visual by design; with the sidebar shifting the
+     hero right it pokes past the viewport and creates a 6px horizontal
+     overflow. Pull it flush at desktop widths. */
+  .badge-b {
+    right: 0;
+  }
+}
+
+/* ---------- mobile: bottom tab bar -------------------------------------- */
+.jo-tabbar {
+  display: none;
+}
+
+@media (max-width: 1023px) {
+  body {
+    padding-bottom: calc(60px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .jo-tabbar {
+    display: flex;
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 300;
+    height: calc(60px + env(safe-area-inset-bottom, 0px));
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+    background: var(--jo-nav-bg);
+    border-top: 1px solid var(--jo-nav-line);
+    color: var(--jo-nav-ink);
+  }
+
+  .jo-tabbar a {
+    flex: 1 1 0;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    color: var(--jo-nav-muted);
+    font-size: 11px;
+    font-weight: 750;
+    text-decoration: none;
+    padding: 6px 0 4px;
+  }
+
+  .jo-tabbar a .jo-nav-icon {
+    width: 21px;
+    height: 21px;
+  }
+
+  .jo-tabbar a.active {
+    color: var(--jo-nav-active-ink);
+  }
+
+  .jo-tabbar a.active .jo-nav-icon {
+    color: var(--jo-nav-accent-soft);
+  }
+}

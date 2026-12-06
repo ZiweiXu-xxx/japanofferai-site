@@ -1,0 +1,324 @@
+/* ==========================================================================
+   JapanOffer AI — Global Dashboard (homepage section)
+   --------------------------------------------------------------------------
+   The daily view: markets, jobs and English are live; everything not yet
+   connected is labelled "Not connected" and shows no invented content.
+   Built on the homepage tokens (var(--surface), var(--ink), ...) so the
+   section follows the dark/light theme automatically.
+   ========================================================================== */
+
+.dash {
+  padding-top: 8px;
+}
+
+.dash-head-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.dash-head-text .eyebrow {
+  margin-bottom: 10px;
+}
+
+.dash-head-text h2 {
+  margin: 0 0 10px;
+  font-size: clamp(26px, 3.6vw, 38px);
+  line-height: 1.18;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+}
+
+.dash-copy {
+  margin: 0;
+  font-size: 15.5px;
+  line-height: 1.65;
+  color: var(--ink-2);
+  max-width: 640px;
+}
+
+.dash-head-side {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+.dash-date {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ink-2);
+  padding-bottom: 6px;
+}
+
+.dash-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 26px;
+}
+
+.dash-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 18px 18px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+.dash-card-wide {
+  grid-column: span 2;
+}
+
+.dash-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.dash-card-head h3 {
+  margin: 0;
+  font-size: 16.5px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.dash-badge {
+  flex: 0 0 auto;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  padding: 3px 9px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.dash-badge-live {
+  color: #0b7a4b;
+  background: rgba(22, 199, 132, 0.16);
+  border: 1px solid rgba(22, 199, 132, 0.4);
+}
+
+.dash-badge-soon {
+  color: var(--ink-2);
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+}
+
+.dash-card p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--ink-2);
+}
+
+.dash-link {
+  margin-top: auto;
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--link);
+}
+
+.dash-link:hover {
+  text-decoration: underline;
+}
+
+/* --- markets --- */
+.dash-tickers {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px 14px;
+}
+
+.dash-ticker {
+  min-width: 0;
+  padding: 10px 11px;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  background: var(--surface-2);
+}
+
+.dash-ticker .dash-ticker-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.dash-ticker .dash-ticker-code {
+  font-size: 13px;
+  font-weight: 900;
+  letter-spacing: 0.02em;
+  color: var(--ink);
+}
+
+.dash-ticker .dash-ticker-name {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--ink-2);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.dash-ticker .dash-ticker-price {
+  margin-top: 5px;
+  font-size: 16px;
+  font-weight: 850;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.dash-ticker .dash-ticker-chg {
+  margin-top: 2px;
+  font-size: 12.5px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.dash-ticker .dash-ticker-chg.up {
+  color: #16c784;
+}
+
+.dash-ticker .dash-ticker-chg.down {
+  color: #ea3943;
+}
+
+.dash-ticker.is-failed .dash-ticker-price,
+.dash-ticker.is-failed .dash-ticker-chg {
+  color: var(--ink-2);
+  font-weight: 700;
+}
+
+.dash-note {
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: var(--ink-2);
+}
+
+/* --- jobs --- */
+.dash-jobs {
+  display: grid;
+  gap: 10px;
+}
+
+.dash-job {
+  display: block;
+  padding: 10px 11px;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  background: var(--surface-2);
+  color: inherit;
+}
+
+.dash-job:hover {
+  border-color: var(--blue);
+}
+
+.dash-job-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.dash-job-title {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 1.4;
+  color: var(--ink);
+}
+
+.dash-job-score {
+  flex: 0 0 auto;
+  font-size: 12.5px;
+  font-weight: 900;
+  color: var(--gold-soft);
+  background: rgba(201, 162, 39, 0.16);
+  border: 1px solid rgba(201, 162, 39, 0.45);
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-variant-numeric: tabular-nums;
+}
+
+.dash-job-meta {
+  margin: 5px 0 0;
+  font-size: 12.5px;
+  color: var(--ink-2);
+}
+
+.dash-job-demo {
+  display: inline-block;
+  margin-left: 6px;
+  font-size: 10.5px;
+  font-weight: 800;
+  padding: 1px 7px;
+  border-radius: 999px;
+  color: var(--ink-2);
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  vertical-align: 1px;
+}
+
+.dash-empty,
+.dash-loading {
+  font-size: 14px;
+  color: var(--ink-2);
+}
+
+/* Light gold text is unreadable on a light card in light mode. */
+html[data-theme="light"] .dash-job-score {
+  color: #8a6d1b;
+}
+
+/* --- theme toggle inside the dashboard header --- */
+.dash-theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 38px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 800;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.dash-theme-toggle:hover {
+  border-color: var(--blue);
+}
+
+.dash-theme-toggle .jo-nav-icon {
+  width: 17px;
+  height: 17px;
+  color: var(--gold);
+}
+
+@media (max-width: 900px) {
+  .dash-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .dash-card-wide {
+    grid-column: span 1;
+  }
+
+  .dash-tickers {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
