@@ -117,9 +117,15 @@
 
   /* ---- shape ---- */
   --ds-radius-xs: 6px;
-  --ds-radius-sm: 8px;
+  --ds-radius-sm: 12px;        /* canonical: adopts the old runtime value
+     (design-system.css redefined 12px over the old 8px); Wave 7 removed
+     the redefinition, so this file is the only source again */
   --ds-radius-md: 12px;
-  --ds-radius-lg: 16px;
+  --ds-radius: 18px;           /* legacy mid radius (credits box, FAQ,
+     empty-state); previously defined only in design-system.css */
+  --ds-radius-lg: 26px;        /* canonical: adopts the old runtime value
+     (design-system.css redefined 26px over the old 16px); no visual
+     change — every card was already rendering at 26px */
   --ds-radius-xl: 20px;
   --ds-radius-2xl: 26px;
   --ds-radius-full: 999px;
@@ -187,8 +193,8 @@ html[data-theme="light"] {
   --ds-surface-overlay: #ffffff;
   --ds-ink: #12233f;
   --ds-body: #33415c;
-  --ds-muted: #5a6b84;
-  --ds-faint: #7a8aa5;
+  --ds-muted: #4c5d76;         /* 5.19:1 on --ds-surface-dim (was #5a6b84: 4.20:1), 6.70:1 on white */
+  --ds-faint: #5f7089;         /* 5.04:1 on white (was #7a8aa5: 3.50:1) */
   --ds-line: rgba(18, 35, 63, 0.12);
   --ds-line-strong: rgba(18, 35, 63, 0.2);
   --ds-action: #1f57c8;
@@ -196,7 +202,9 @@ html[data-theme="light"] {
   --ds-action-ink: #1f57c8;
   --ds-action-soft: rgba(31, 87, 200, 0.12);
   --ds-accent: #c9a227;
-  --ds-accent-ink: #8a6d1b;    /* dark gold: readable on white (~4.9:1) */
+  --ds-accent-ink: #83651a;    /* dark gold: 5.47:1 on white, 5.01:1 on page bg
+     (was #8a6d1b: 4.90:1 on white but 4.49:1 on page bg — hero eyebrows
+     sit on the page bg, so the token is darkened one step) */
   --ds-accent-soft: rgba(201, 162, 39, 0.16);
   --ds-up: #047857;
   --ds-down: #b91c1c;

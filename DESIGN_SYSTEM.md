@@ -55,7 +55,9 @@ used to hide the dashboard title under the topbar). No per-page hacks.
 
 ## 3. Typography
 
-Stacks (system fonts only; **no webfont is imported** — Inter / Manrope /
+Stacks (system fonts only; **no webfont is imported** — except on the
+homepage, where PR #35 loads Inter + Noto Sans SC/JP from Google Fonts
+(OFL, `display=swap`, via `index.html` `<head>`). Inter / Manrope /
 Geist are used only when installed or legally loaded by the page):
 
 - Sans: `Inter, Manrope, Geist, ui-sans-serif, system-ui, -apple-system,

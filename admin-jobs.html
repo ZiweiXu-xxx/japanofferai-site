@@ -19,35 +19,58 @@
   <link rel="alternate" hreflang="en" href="https://www.japanofferai.com/admin-jobs?lang=en" />
   <link rel="alternate" hreflang="ja" href="https://www.japanofferai.com/admin-jobs?lang=ja" />
   <title>公开岗位导入 | JapanOffer AI</title>
-  <link rel="stylesheet" href="styles.css?v=3" />
+  <link rel="stylesheet" href="styles.css?v=4" />
   <style>
-    :root {
-      --blue:#3B74E8;
-      --blue-dark:#1F57C8;
-      --ink:#EAF0FB;
-      --muted:#93A5C4;
-      --line:rgba(255,255,255,.12);
-      --card:rgba(12,33,72,.85);
-      --soft:rgba(16,41,90,.85);
-      --shadow:0 24px 80px rgba(0,0,0,0.3);
-      --green:#34D399;
-      --red:#F87171;
-      --orange:#FBBF24;
-    }
+    /* ===== Admin job import (Wave 7 design-system migration, 2026-12-06) =====
+       Colours, type sizes, spacing and radii come from
+       assets/css/design-tokens.css via var(--ds-*) / var(--space-*) —
+       this block defines NO :root tokens and NO raw hex for a tokenised
+       role (the old :root block is deleted; --blue/--blue-dark/--ink/
+       --muted/--line/--card/--soft/--shadow/--green/--red/--orange all
+       map to --ds-* below or to documented dark-block literals).
+       Load order: styles.css -> this block -> design-tokens.css ->
+       components.css -> design-system.css. The shared sheets load AFTER
+       this block, so any rule that must beat them uses a more specific
+       selector.
+       This page is a designed dark block (DESIGN_SYSTEM.md §2): the
+       whole importer stays navy in both themes, so it uses only
+       non-flipping brand tokens (--ds-navy, --ds-glacier, --ds-lunar,
+       --ds-blue, --ds-action, --ds-blue-ink) plus documented dark-block
+       literals (glass rgba surfaces, gradient end stops, status reds/
+       greens, the chart-bar blues). Same as admin.html: no site-lang.js
+       (deliberate — password-gated admin tool, no i18n strings;
+       site-lang.js would inject the shared sidebar + bottom tab bar).
+       Light mode is unreachable in practice; the html[data-theme=
+       "light"] pins below keep the page readable if data-theme is
+       ever set.
+       The body background is owned by styles.css (dark gradient / flat
+       light colour) — the old inline gradient here was dead code (the
+       styles.css html[data-theme] rules win it at (0,1,1)) and is
+       removed, not restyled, same as jobs.html. The light pin below
+       restores the navy gradient because styles.css would otherwise
+       flatten the page to #f3f5fa while the text stays light. */
 
     * { box-sizing:border-box; }
 
     body {
       margin:0;
-      color:var(--ink);
+      color:var(--ds-glacier);
+      font-family:var(--ds-font-sans);
+    }
+
+    html[data-theme="light"] body {
+      color:var(--ds-glacier);
       background:
         radial-gradient(circle at 8% 8%, rgba(10,102,194,.13), transparent 32%),
         radial-gradient(circle at 90% 0%, rgba(80,167,255,.13), transparent 30%),
-        linear-gradient(135deg, #060F22 0%, #0A1F44 46%, #071633 100%);
-      font-family:Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+        linear-gradient(135deg, #060F22 0%, var(--ds-navy) 46%, #071633 100%);
     }
 
-    .topbar {
+    /* header.topbar (0,1,1): this page KEEPS its glass topbar, unlike
+       jobs.html (which ceded the topbar surface to design-system.css).
+       design-system.css .topbar (0,1,0) would otherwise paint it solid
+       navy with no blur. Width/margin still come from styles.css. */
+    header.topbar {
       position:sticky;
       top:0;
       z-index:50;
@@ -57,7 +80,7 @@
       justify-content:space-between;
       padding:15px 30px;
       background:rgba(12,33,72,0.86);
-      border-bottom:1px solid var(--line);
+      border-bottom:1px solid rgba(255,255,255,.12);
       backdrop-filter:blur(18px);
     }
 
@@ -75,15 +98,19 @@
       border-radius:14px;
       display:grid;
       place-items:center;
-      color:#fff;
+      color:var(--ds-pure-white);
       font-weight:950;
       font-size:23px;
-      background:linear-gradient(135deg,var(--blue),var(--blue-dark));
-      box-shadow:0 14px 34px rgba(10,102,194,.24);
+      background:linear-gradient(135deg,var(--ds-action-bright),var(--ds-action));
+      box-shadow:var(--ds-shadow-action);
     }
 
-    .brand strong { display:block;font-size:18px;letter-spacing:-.035em; }
-    .brand small { display:block;color:var(--muted);font-size:12px;font-weight:760; }
+    /* header.topbar .brand (0,2,2): design-system.css colours
+       .topbar .brand with the flipping --ds-ink/--ds-muted (0,2,1),
+       which would go dark-on-navy in light mode — this bar stays navy
+       in both themes. */
+    header.topbar .brand strong { display:block;font-size:18px;letter-spacing:-.035em;color:var(--ds-glacier); }
+    header.topbar .brand small { display:block;color:var(--ds-lunar);font-size:12px;font-weight:760; }
 
     .nav {
       display:flex;
@@ -91,23 +118,26 @@
       align-items:center;
     }
 
-    .nav a {
-      color:#DCE6F7;
+    /* header.topbar .nav a (0,2,2): same pin as the brand — the
+       design-system.css .nav a rule (0,1,1) would flip --ds-body dark
+       in light mode on this navy bar. */
+    header.topbar .nav a {
+      color:var(--ds-glacier);
       text-decoration:none;
       font-size:14px;
       font-weight:850;
     }
 
     main {
-      width:min(1240px, calc(100% - 44px));
+      width:min(var(--ds-content-max-wide), calc(100% - 44px));
       margin:0 auto;
       padding:50px 0 90px;
     }
 
     .hero, .card {
-      background:var(--card);
-      border:1px solid var(--line);
-      box-shadow:var(--shadow);
+      background:rgba(12,33,72,.85);
+      border:1px solid rgba(255,255,255,.12);
+      box-shadow:var(--ds-shadow-lg);
       backdrop-filter:blur(16px);
     }
 
@@ -118,7 +148,7 @@
     }
 
     .eyebrow {
-      color:var(--blue);
+      color:var(--ds-blue);
       text-transform:uppercase;
       letter-spacing:.18em;
       font-size:12px;
@@ -134,12 +164,12 @@
       font-weight:950;
     }
 
-    h1 span { color:var(--blue); }
+    h1 span { color:var(--ds-blue); }
 
     .hero p {
       margin:22px 0 0;
       max-width:820px;
-      color:var(--muted);
+      color:var(--ds-lunar);
       font-size:16px;
       line-height:1.75;
       font-weight:680;
@@ -165,7 +195,7 @@
     }
 
     .card p {
-      color:var(--muted);
+      color:var(--ds-lunar);
       font-size:14px;
       line-height:1.7;
       font-weight:650;
@@ -178,18 +208,22 @@
 
     .field span {
       display:block;
-      color:#C6D2E8;
+      color:var(--ds-glacier);
       font-size:13px;
       font-weight:880;
       margin-bottom:8px;
     }
 
-    .input, .textarea {
+    /* .card .input (0,2,0): design-system.css loads after this block
+       and its input[type="text"]/textarea rules (0,1,1) would otherwise
+       paint these fields on the flipping --ds-surface with flipping
+       --ds-ink text and 14px radius. All fields live inside .card. */
+    .card .input, .card .textarea {
       width:100%;
       border:1px solid rgba(255,255,255,0.12);
       border-radius:18px;
       background:rgba(12,33,72,0.9);
-      color:var(--ink);
+      color:var(--ds-glacier);
       font:inherit;
       font-size:14px;
       font-weight:650;
@@ -197,15 +231,22 @@
       padding:13px 14px;
     }
 
-    .textarea {
+    .card .textarea {
       min-height:120px;
       resize:vertical;
       line-height:1.6;
     }
 
-    .input:focus, .textarea:focus {
+    .card .input:focus, .card .textarea:focus {
       border-color:rgba(10,102,194,.48);
       box-shadow:0 0 0 4px rgba(10,102,194,.10);
+    }
+
+    /* Placeholder stays light: the fields sit on a navy fill in both
+       themes, and design-system.css would paint it with the flipping
+       --ds-faint. */
+    .card .input::placeholder, .card .textarea::placeholder {
+      color:var(--ds-lunar);
     }
 
     .checks {
@@ -220,9 +261,9 @@
       gap:10px;
       padding:13px;
       border-radius:18px;
-      background:var(--soft);
+      background:rgba(16,41,90,.85);
       border:1px solid rgba(255,255,255,0.08);
-      color:#C6D2E8;
+      color:var(--ds-glacier);
       font-size:13px;
       font-weight:780;
     }
@@ -234,13 +275,17 @@
       margin-top:18px;
     }
 
-    .btn {
+    /* .card .btn (0,2,0): design-system.css .btn (0,1,0) loads after
+       this block and would otherwise restyle these buttons (50px
+       min-height, flipping --ds-surface background, flipping --ds-ink
+       text). All buttons live inside .card. */
+    .card .btn {
       min-height:44px;
       border-radius:999px;
       padding:0 16px;
       border:1px solid rgba(10,102,194,.18);
       background:rgba(12,33,72,0.78);
-      color:var(--blue);
+      color:var(--ds-blue);
       text-decoration:none;
       display:inline-flex;
       align-items:center;
@@ -252,14 +297,14 @@
       white-space:nowrap;
     }
 
-    .btn.primary {
-      color:#fff;
+    .card .btn.primary {
+      color:var(--ds-pure-white);
       border-color:transparent;
-      background:linear-gradient(135deg,var(--blue),var(--blue-dark));
-      box-shadow:0 16px 36px rgba(10,102,194,.24);
+      background:linear-gradient(135deg,var(--ds-action-bright),var(--ds-action));
+      box-shadow:var(--ds-shadow-action);
     }
 
-    .btn:disabled {
+    .card .btn:disabled {
       opacity:.55;
       cursor:not-allowed;
     }
@@ -275,10 +320,14 @@
     }
 
     .status.show { display:block; }
-    .status.success { color:var(--green); background:rgba(16,185,129,.10); }
-    .status.error { color:var(--red); background:rgba(180,35,24,.10); }
-    .status.info { color:#93B8FD; background:rgba(10,102,194,.09); }
-    .status.warn { color:var(--orange); background:rgba(183,107,0,.10); }
+    /* Status text keeps its dark-mode meaning colours in both themes:
+       there is no non-flipping green/red/amber token, and the page
+       stays navy. --ds-blue-ink does not flip on this page (no
+       platform-nav.css), so the info blue is a token. */
+    .status.success { color:#34D399; background:rgba(16,185,129,.10); }
+    .status.error { color:#F87171; background:rgba(180,35,24,.10); }
+    .status.info { color:var(--ds-blue-ink); background:rgba(10,102,194,.09); }
+    .status.warn { color:#FBBF24; background:rgba(183,107,0,.10); }
 
     .stats {
       display:grid;
@@ -290,13 +339,13 @@
     .stat {
       padding:16px;
       border-radius:20px;
-      background:var(--soft);
+      background:rgba(16,41,90,.85);
       border:1px solid rgba(255,255,255,0.08);
     }
 
     .stat span {
       display:block;
-      color:var(--muted);
+      color:var(--ds-lunar);
       font-size:12px;
       font-weight:780;
     }
@@ -304,10 +353,11 @@
     .stat strong {
       display:block;
       margin-top:7px;
-      color:var(--blue);
+      color:var(--ds-blue);
       font-size:30px;
       line-height:1;
       letter-spacing:-.06em;
+      font-variant-numeric:tabular-nums;
     }
 
     .results {
@@ -335,7 +385,7 @@
 
     .job p {
       margin:6px 0 0;
-      color:var(--muted);
+      color:var(--ds-lunar);
       font-size:13px;
       line-height:1.5;
       font-weight:650;
@@ -348,7 +398,7 @@
       padding:0 10px;
       border-radius:999px;
       background:rgba(10,102,194,.09);
-      color:#93B8FD;
+      color:var(--ds-blue-ink);
       font-size:12px;
       font-weight:900;
       white-space:nowrap;
@@ -356,7 +406,7 @@
 
     .note {
       margin-top:14px;
-      color:var(--muted);
+      color:var(--ds-lunar);
       font-size:12px;
       line-height:1.65;
       font-weight:650;
@@ -374,8 +424,25 @@
       .hero, .card { border-radius:26px; padding:22px; }
       h1 { font-size:42px; }
     }
+
+    /* 430px and below: tighter gutters, smaller figures, full-width
+       buttons, badge drops under the job title instead of squeezing
+       beside it. */
+    @media (max-width: 430px) {
+      main { width:calc(100% - 24px); padding-top:28px; }
+      header.topbar { padding:12px 14px; }
+      .hero, .card { border-radius:22px; padding:20px; }
+      h1 { font-size:34px; }
+      .card h2 { font-size:24px; }
+      .stat strong { font-size:26px; }
+      .job { grid-template-columns:1fr; }
+      .badge { justify-self:start; }
+      .card .btn { flex:1 1 100%; min-height:48px; }
+    }
   </style>
-  <link rel="stylesheet" href="assets/css/design-system.css?v=4" />
+  <link rel="stylesheet" href="assets/css/design-tokens.css?v=3" />
+  <link rel="stylesheet" href="assets/css/components.css?v=2" />
+  <link rel="stylesheet" href="assets/css/design-system.css?v=6" />
 </head>
 <body>
   <header class="topbar">
