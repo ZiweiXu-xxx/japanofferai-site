@@ -25,12 +25,12 @@
         z-index: 50 !important;
         padding: 0 !important;
         margin: 0 !important;
-        /* Solid navy (#0A1F44): the old translucent + blur let hero
+        /* Solid obsidian (#101113): the old translucent + blur let hero
            text show through the header while scrolling. This style
            element is appended to <head> at runtime, so it wins over
            the design system on equal importance — it must agree
            with it. */
-        background: #0A1F44 !important;
+        background: #101113 !important;
         backdrop-filter: none !important;
         -webkit-backdrop-filter: none !important;
       }
@@ -55,7 +55,7 @@
         border-left: 0 !important;
         border-right: 0 !important;
         border-bottom: 1px solid rgba(255,255,255,0.08) !important;
-        background: #0A1F44 !important;
+        background: #101113 !important;
         box-shadow: 0 8px 24px rgba(0,0,0,0.255) !important;
         display: grid !important;
         grid-template-columns: minmax(0, 1fr) auto !important;
@@ -103,7 +103,7 @@
         border-radius: 999px !important;
         font-size: 12px !important;
         padding: 0 8px !important;
-        background: rgba(12,33,72,0.94) !important;
+        background: rgba(16,17,19,0.94) !important;
       }
 
       .top-search {
@@ -137,7 +137,7 @@
         min-height: 32px !important;
         border-radius: 999px !important;
         border: 1px solid rgba(255,255,255,0.08) !important;
-        background: rgba(12,33,72,0.86) !important;
+        background: rgba(16,17,19,0.86) !important;
         box-shadow: none !important;
         color: #DCE6F7 !important;
         font-size: 12px !important;
@@ -179,9 +179,19 @@
       }
 
       .auth-links a:last-child {
-        background: #1f57c8 !important;
+        background: #c9a227 !important;
+        color: #101113 !important;
+        border: 1px solid #c9a227 !important;
+      }
+
+      /* Log out is a <button class="nav-cta"> (see auth.js), not a link:
+         white outline, neutral — never the gold Sign up pill. */
+      .auth-links button.nav-cta,
+      .auth-links button[data-logout],
+      .auth-links #signOutButton {
+        background: transparent !important;
         color: #fff !important;
-        border: 1px solid #1f57c8 !important;
+        border: 1px solid rgba(255, 255, 255, 0.45) !important;
       }
 
       main,

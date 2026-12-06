@@ -37,10 +37,11 @@
        does not add it, because styles.css's .topbar grid + width rules
        would restyle this page's header wrapper.
        This page is a designed dark block (DESIGN_SYSTEM.md §2): body,
-       hero, panels and the .output result panel all stay navy in both
-       themes, so they use only non-flipping brand tokens (--ds-navy,
-       --ds-navy-2, --ds-glacier, --ds-lunar, --ds-blue, --ds-action,
-       --ds-blue-ink, --ds-pure-white) plus documented dark-block
+       hero and panels all stay obsidian in both themes (deblue
+       2026-12-06); the .output result panel keeps its own dark design.
+       They use only non-flipping tokens and obsidian literals
+       (--ds-obsidian, --ds-carbon, --ds-glacier, --ds-lunar,
+       --ds-accent, --ds-accent-ink, --ds-pure-white) plus documented dark-block
        literals (glass rgba surfaces, bright panel borders, the gold
        washes, the .output literals — same treatment as report.html's
        deliberately dark .output). The .ds-footer at the bottom is a
@@ -65,16 +66,16 @@
       font-family:var(--ds-font-sans);
       color:var(--ds-glacier);
       background:
-        radial-gradient(circle at 8% 4%,rgba(93,141,255,.18),transparent 30%),
+        radial-gradient(circle at 8% 4%,rgba(201,162,39,.10),transparent 30%),
         radial-gradient(circle at 82% 10%,rgba(216,181,109,.16),transparent 30%),
-        linear-gradient(180deg,var(--ds-navy-2) 0%,var(--ds-navy-2) 54%,var(--ds-navy-2) 100%);
+        linear-gradient(180deg,#101113 0%,#101113 54%,#08090a 100%);
       overflow-x:hidden;
     }
 
     /* Body text stays light: design-system.css loads after this block
        and its body rule (0,0,1) ties this one, so in dark mode its
        --ds-ink (#EAF0FB) applies — the same value — and in light mode
-       this pin wins and keeps the glacier text on the navy gradient. */
+       this pin wins and keeps the glacier text on the obsidian gradient. */
     html[data-theme="light"] body {
       color:var(--ds-glacier);
     }
@@ -85,8 +86,8 @@
       inset:0;
       z-index:-2;
       background-image:
-        linear-gradient(rgba(31,87,200,.045) 1px,transparent 1px),
-        linear-gradient(90deg,rgba(31,87,200,.045) 1px,transparent 1px);
+        linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),
+        linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);
       background-size:46px 46px;
       mask-image:linear-gradient(to bottom,black,transparent 78%);
       pointer-events:none;
@@ -114,7 +115,7 @@
       gap:15px;
       align-items:center;
       border:1px solid rgba(255,255,255,.78);
-      background:rgba(12,33,72,0.7);
+      background:#101113;
       box-shadow:0 20px 70px rgba(0,0,0,0.28);
       border-radius:26px;
       padding:12px;
@@ -133,16 +134,17 @@
       border-radius:16px;
       display:grid;
       place-items:center;
-      color:var(--ds-pure-white);
+      color:var(--ds-accent);
       font-weight:950;
       letter-spacing:-.06em;
-      background:linear-gradient(135deg,var(--ds-action-bright),var(--ds-action));
-      box-shadow:var(--ds-shadow-action);
+      background:#101113;
+      border:1px solid rgba(255,255,255,.14);
+      box-shadow:0 18px 38px rgba(0,0,0,.35);
     }
 
     /* header.topbar .brand (0,2,2): design-system.css colours
        .topbar .brand with the flipping --ds-ink/--ds-muted (0,2,1),
-       which would go dark-on-navy in light mode — this bar stays navy
+       which would go dark-on-obsidian in light mode — this bar stays obsidian
        in both themes. */
     header.topbar .brand strong {
       display:block;
@@ -165,7 +167,7 @@
     .top-search {
       height:47px;
       border:1px solid rgba(255,255,255,.12);
-      background:rgba(12,33,72,0.82);
+      background:rgba(255,255,255,0.06);
       border-radius:999px;
       display:flex;
       align-items:center;
@@ -175,7 +177,7 @@
       box-shadow:0 12px 36px rgba(0,0,0,0.26);
     }
 
-    .top-search span { color:var(--ds-blue); font-weight:950; }
+    .top-search span { color:var(--ds-accent); font-weight:950; }
 
     .top-search input {
       width:100%;
@@ -188,7 +190,7 @@
       font-size:14px;
     }
 
-    /* Placeholder stays light: the search sits on the navy bar in both
+    /* Placeholder stays light: the search sits on the obsidian bar in both
        themes (platform-nav.css pins it too, but this rule does not
        depend on the injected sheet). */
     .top-search input::placeholder {
@@ -206,19 +208,19 @@
     }
 
     /* header.topbar .nav a (0,2,2): design-system.css .nav a (0,1,1)
-       would flip --ds-body dark in light mode on this navy bar.
+       would flip --ds-body dark in light mode on this obsidian bar.
        (platform-nav.css hides these links once the sidebar loads;
        the pin covers the no-JS / pre-injection state.) */
     header.topbar .nav a { color:var(--ds-glacier); }
 
-    header.topbar .nav a:hover { color:var(--ds-blue); }
+    header.topbar .nav a:hover { color:var(--ds-accent); }
 
     .lang-select {
       height:36px;
       width:88px;
       border-radius:999px;
       border:1px solid rgba(255,255,255,.12);
-      background:rgba(12,33,72,0.92);
+      background:rgba(16,17,19,0.92);
       color:var(--ds-glacier);
       padding:0 9px;
       outline:none;
@@ -243,9 +245,22 @@
     .auth-links a:last-child {
       padding:10px 15px;
       border-radius:999px;
-      background:var(--ds-blue);
+      background:var(--ds-accent);
+      color:var(--ds-obsidian);
+      box-shadow:0 16px 38px rgba(0,0,0,.35);
+    }
+
+    /* Log out is a <button class="nav-cta"> (see auth.js), not a link:
+       white outline, neutral — never the gold Sign up pill. */
+    .auth-links button.nav-cta,
+    .auth-links button[data-logout] {
+      padding:10px 15px;
+      border-radius:999px;
+      background:transparent;
       color:var(--ds-pure-white);
-      box-shadow:0 16px 38px rgba(31,87,200,.25);
+      border:1px solid rgba(255,255,255,.45);
+      box-shadow:none;
+      cursor:pointer;
     }
 
     .hero {
@@ -258,7 +273,7 @@
 
     .eyebrow {
       margin:0 0 18px;
-      color:var(--ds-blue);
+      color:var(--ds-accent);
       font-size:12px;
       font-weight:950;
       text-transform:uppercase;
@@ -274,7 +289,7 @@
 
     h1 span {
       display:block;
-      color:var(--ds-blue);
+      color:var(--ds-accent);
       position:relative;
     }
 
@@ -301,7 +316,7 @@
 
     .hero-card {
       border-radius:38px;
-      background:rgba(12,33,72,0.78);
+      background:#16181d;
       border:1px solid rgba(255,255,255,.80);
       box-shadow:0 42px 120px rgba(7,17,31,.24);
       backdrop-filter:blur(22px);
@@ -315,9 +330,9 @@
       border-radius:50%;
       display:grid;
       place-items:center;
-      background:conic-gradient(var(--ds-blue) 0deg 292deg,rgba(31,87,200,.12) 292deg 360deg);
+      background:conic-gradient(var(--ds-accent) 0deg 292deg,rgba(201,162,39,.12) 292deg 360deg);
       position:relative;
-      box-shadow:0 22px 60px rgba(31,87,200,.16);
+      box-shadow:0 22px 60px rgba(0,0,0,.35);
     }
 
     .hero-score::before {
@@ -325,12 +340,12 @@
       position:absolute;
       inset:13px;
       border-radius:50%;
-      background:var(--ds-navy);
+      background:#16181d;
     }
 
     .hero-score strong {
       position:relative;
-      color:var(--ds-blue);
+      color:var(--ds-accent);
       font-size:44px;
       letter-spacing:-.06em;
       font-variant-numeric:tabular-nums;
@@ -345,7 +360,7 @@
     .mini-grid div {
       padding:14px;
       border-radius:18px;
-      background:var(--ds-navy);
+      background:#16181d;
       border:1px solid rgba(255,255,255,.12);
     }
 
@@ -369,9 +384,9 @@
 
     .panel {
       border-radius:32px;
-      background:rgba(12,33,72,0.82);
+      background:#16181d;
       border:1px solid rgba(255,255,255,.78);
-      box-shadow:0 26px 80px rgba(31,87,200,.14);
+      box-shadow:0 26px 80px rgba(0,0,0,.35);
       backdrop-filter:blur(22px);
       overflow:hidden;
     }
@@ -401,8 +416,8 @@
     .badge {
       padding:8px 10px;
       border-radius:999px;
-      background:rgba(31,87,200,.09);
-      color:var(--ds-blue);
+      background:rgba(201,162,39,.14);
+      color:var(--ds-accent-ink);
       font-size:12px;
       font-weight:950;
       white-space:nowrap;
@@ -443,7 +458,7 @@
       width:100%;
       border:1px solid rgba(255,255,255,.12);
       border-radius:16px;
-      background:var(--ds-navy);
+      background:#0e0f12;
       color:var(--ds-glacier);
       outline:0;
       padding:13px 14px;
@@ -460,11 +475,11 @@
     }
 
     .form-body .field input:focus, .form-body .field select:focus, .form-body .field textarea:focus {
-      border-color:rgba(31,87,200,.48);
-      box-shadow:0 0 0 4px rgba(31,87,200,.10);
+      border-color:rgba(201,162,39,.55);
+      box-shadow:0 0 0 4px rgba(201,162,39,.12);
     }
 
-    /* Placeholder stays light: the fields sit on a navy fill in both
+    /* Placeholder stays light: the fields sit on an obsidian fill in both
        themes, and design-system.css would paint it with the flipping
        --ds-faint. */
     .form-body .field input::placeholder, .form-body .field textarea::placeholder {
@@ -475,11 +490,11 @@
       border:0;
       border-radius:18px;
       min-height:54px;
-      background:linear-gradient(135deg,var(--ds-action-bright),var(--ds-action));
-      color:var(--ds-pure-white);
+      background:var(--ds-accent);
+      color:var(--ds-obsidian);
       font-weight:950;
       cursor:pointer;
-      box-shadow:var(--ds-shadow-action);
+      box-shadow:0 16px 38px rgba(0,0,0,.35);
     }
 
     .output {
@@ -1166,7 +1181,7 @@
     applyLang(localStorage.getItem(LANG_KEY) || "en");
   </script>
 
-  <script src="mobile-header-fix.js?v=3"></script>
+  <script src="mobile-header-fix.js?v=4"></script>
   <script src="mobile-text-fix.js"></script>
   <footer class="ds-footer">
     <div class="ds-footer-grid">

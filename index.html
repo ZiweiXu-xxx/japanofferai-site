@@ -81,9 +81,9 @@
       left: 0;
       height: 3px;
       width: 0%;
-      background: linear-gradient(90deg, var(--ds-action), var(--ds-accent));
+      background: var(--ds-accent);
       z-index: 999;
-      box-shadow: 0 0 18px rgba(31, 87, 200, 0.42);
+      box-shadow: 0 0 18px rgba(201, 162, 39, 0.42);
     }
 
     .noise {
@@ -600,7 +600,7 @@
       position: absolute;
       inset: 0 0 auto;
       height: 4px;
-      background: linear-gradient(90deg, var(--ds-action), var(--ds-accent));
+      background: var(--ds-accent);
     }
 
     .match-card-top,
@@ -666,9 +666,9 @@
     }
 
     .network-card-mini a {
-      /* Pale blue kept literal: this link sits on the navy OS window in
-         both themes; the flipping --ds-action-ink would go dark-on-navy. */
-      color: #93B8FD;
+      /* Gold kept literal: this link sits on the obsidian OS window in
+         both themes; the flipping --ds-action-ink would go dark-on-obsidian. */
+      color: #e9ce7a;
       font-size: var(--ds-text-small);
       font-weight: 800;
     }
@@ -799,7 +799,7 @@
       position: absolute;
       inset: 0 0 auto;
       height: 4px;
-      background: linear-gradient(90deg, var(--ds-action), var(--ds-accent));
+      background: var(--ds-accent);
       opacity: .88;
     }
 
@@ -861,7 +861,7 @@
       position: absolute;
       inset: 0 0 auto;
       height: 4px;
-      background: linear-gradient(90deg, var(--ds-action), var(--ds-accent));
+      background: var(--ds-accent);
       opacity: .88;
     }
 
@@ -1114,7 +1114,7 @@
     }
 
     .live-head em {
-      color: #93C5FD;
+      color: #e9ce7a;
       font-style: normal;
       font-weight: 800;
       font-size: var(--ds-text-caption);
@@ -1268,7 +1268,7 @@
     main .price-card ul { color: var(--ds-body); }
 
     main .price-card.featured {
-      border: 2px solid var(--ds-action);
+      border: 2px solid var(--ds-accent);
       box-shadow: var(--ds-shadow-md);
       background: var(--ds-surface);
     }
@@ -1654,7 +1654,7 @@
   <link rel="stylesheet" href="assets/css/components.css?v=2" />
   <link rel="stylesheet" href="assets/css/design-system.css?v=5" />
   <link rel="stylesheet" href="assets/css/dashboard.css?v=2" />
-  <link rel="stylesheet" href="assets/css/luxury-home.css?v=3" />
+  <link rel="stylesheet" href="assets/css/luxury-home.css?v=4" />
   <script src="site-lang.js"></script>
 </head>
 
@@ -2183,7 +2183,7 @@
         </article>
 
         <article class="page-card price-card">
-          <span class="ds-badge ds-badge-teal ds-price-badge" data-i18n="pricing.bestValue">Best value</span>
+          <span class="ds-badge ds-badge-gold ds-price-badge" data-i18n="pricing.bestValue">Best value</span>
           <span class="kicker" data-i18n="pricing.packKicker">Report pack</span>
           <h2 data-i18n="pricing.packName">5-Report Pack</h2>
           <p class="price-amount" data-price="pack">…</p>
@@ -2990,8 +2990,8 @@
   <script src="billing.js"></script>
   <script src="analytics.js"></script>
   <script src="assets/js/dashboard.js?v=2"></script>
-  <script src="mobile-header-fix.js?v=3"></script>
-  <script src="legal-positioning.js?v=3"></script>
+  <script src="mobile-header-fix.js?v=4"></script>
+  <script src="legal-positioning.js?v=4"></script>
   <script src="mobile-text-fix.js"></script>
 </body>
 </html>
