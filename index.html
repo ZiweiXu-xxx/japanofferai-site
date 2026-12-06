@@ -961,6 +961,84 @@
     }
 
     .module-coming { border-style: dashed; }
+    /* ===== Modules: 15-module showcase, six groups (strategy §11 + §12) ===== */
+    /* One delimited block (2026-12-06): group heads, card index numbers,
+       Concept badge, static (non-clickable) cards, NEXFORM accent, wide AI
+       card, section foot. Tokens only — no hardcoded colours except the
+       NEXFORM obsidian/silver accent, which is a brand colour in both
+       themes. Light-mode text on flipping surfaces already flips via
+       platform-nav.css (module-card h3, badge, links). */
+    .module-group { margin-top: 12px; }
+    .module-group + .module-group { margin-top: 46px; }
+    .module-group-head {
+      display: flex;
+      align-items: baseline;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+    .module-group-kicker {
+      margin: 0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+    .module-group-kicker::before {
+      content: "";
+      width: 26px;
+      height: 2px;
+      background: var(--gold);
+      flex: 0 0 auto;
+    }
+    .module-group-idx { color: var(--ink-2); }
+    .module-group-rule { flex: 1 1 auto; height: 1px; background: var(--line); }
+    .module-group-copy { margin: 0; font-size: 13.5px; color: var(--ink-2); white-space: nowrap; }
+    .module-card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .module-num {
+      padding-top: 5px;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: .1em;
+      color: var(--ink-2);
+    }
+    .module-badge-concept {
+      border-color: #A5A9AF;
+      color: var(--ink-2);
+    }
+    /* Static cards are display-only: muted top bar, no lift on hover, so
+       they never look clickable. */
+    .module-card--static::before {
+      background: linear-gradient(90deg, var(--line), var(--line));
+    }
+    .module-card--static:hover {
+      transform: none;
+      box-shadow: var(--shadow);
+    }
+    /* NEXFORM accent: obsidian-to-silver top bar on the Fashion card. */
+    .module-card--nexform::before {
+      background: linear-gradient(90deg, #101113, #A5A9AF);
+    }
+    .module-card--wide { grid-column: span 2; }
+    .module-foot {
+      margin-top: 36px;
+      text-align: center;
+      font-size: 14px;
+    }
+    .module-foot a { color: var(--link); font-weight: 700; }
+    @media (max-width: 900px) {
+      .module-group-copy { display: none; }
+      .module-card--wide { grid-column: auto; }
+    }
 
     @media (max-width: 900px) {
       .module-grid { grid-template-columns: 1fr; }
@@ -1837,65 +1915,222 @@
         <p class="eyebrow" data-i18n="modules.kicker">Modules</p>
         <h2 data-i18n="modules.title">One platform. Pick the module you need.</h2>
         <p data-i18n="modules.copy">
-          Jobs, English and Markets are live now. More modules are on the way — one account works across all of them.
+          Fifteen modules, one account. Career, Language, Markets and Intelligence are live now; Fashion is a concept showcase — the rest are labelled honestly as coming soon.
         </p>
       </div>
 
-      <div class="module-grid stagger reveal">
-        <article class="module-card">
-          <span class="module-badge" data-i18n="modules.jobsBadge">Live · Jobs</span>
-          <h3 data-i18n="modules.jobsTitle">Find a job abroad</h3>
-          <p data-i18n="modules.jobsCopy">Real job search across Japan, the UK, Hong Kong, Singapore and more, plus AI match reports that score fit, visa risk and language gaps.</p>
-          <ul class="module-links">
-            <li><a href="report.html" data-i18n="modules.jobsReport">Generate a match report →</a></li>
-            <li><a href="jobs-search.html" data-i18n="modules.jobsSearch">Search real jobs →</a></li>
-            <li><a href="applications.html" data-i18n="modules.jobsWorkspace">Application workspace →</a></li>
-          </ul>
-          <p class="module-note"><a href="pricing.html" data-i18n="modules.jobsPricing">First report free · See pricing →</a></p>
-        </article>
+      <div class="module-group reveal">
+        <div class="module-group-head">
+          <p class="module-group-kicker"><span class="module-group-idx">01</span><span data-i18n="modules.growthName">Growth</span></p>
+          <span class="module-group-rule" aria-hidden="true"></span>
+          <p class="module-group-copy" data-i18n="modules.growthCopy">Language, knowledge, reading.</p>
+        </div>
+        <div class="module-grid">
+          <article class="module-card">
+            <div class="module-card-top">
+              <span class="module-badge" data-i18n="modules.englishBadge">Live</span>
+              <span class="module-num">02</span>
+            </div>
+            <h3 data-i18n="modules.englishTitle">Learn English, 20 sentences a day</h3>
+            <p data-i18n="modules.englishCopy">3,000 everyday British English sentences — 150 days, 20 a day — with flashcards, read-aloud, quizzes and review on the 1st, 3rd, 7th and 14th day.</p>
+            <ul class="module-links">
+              <li><a href="https://english-3000-ziwei-xu-s-projects.vercel.app" target="_blank" rel="noopener" data-i18n="modules.englishOpen">Open the English module →</a></li>
+            </ul>
+            <p class="module-note" data-i18n="modules.englishNote">Free to use · Progress saves in your browser</p>
+          </article>
 
-        <article class="module-card">
-          <span class="module-badge" data-i18n="modules.englishBadge">Live · English</span>
-          <h3 data-i18n="modules.englishTitle">Learn English, 20 sentences a day</h3>
-          <p data-i18n="modules.englishCopy">3,000 everyday British English sentences — 150 days, 20 a day — with flashcards, read-aloud, quizzes and review on the 1st, 3rd, 7th and 14th day.</p>
-          <ul class="module-links">
-            <li><a href="https://english-3000-ziwei-xu-s-projects.vercel.app" target="_blank" rel="noopener" data-i18n="modules.englishOpen">Open the English module →</a></li>
-          </ul>
-          <p class="module-note" data-i18n="modules.englishNote">Free to use · Progress saves in your browser</p>
-        </article>
+          <article class="module-card module-card--static">
+            <div class="module-card-top">
+              <span class="module-badge module-badge-soon" data-i18n="modules.acadBadge">Coming soon</span>
+              <span class="module-num">07</span>
+            </div>
+            <h3 data-i18n="modules.acadTitle">Academy — Elite academy</h3>
+            <p data-i18n="modules.acadCopy">A systematic AI university — economics, finance, law, philosophy and AI, from zero to professional.</p>
+          </article>
 
-        <article class="module-card">
-          <span class="module-badge" data-i18n="modules.marketsBadge">Live · Markets</span>
-          <h3 data-i18n="modules.marketsTitle">Track markets: 19 stocks + 7 crypto</h3>
-          <p data-i18n="modules.marketsCopy">19 stocks and 7 cryptocurrencies in one board — prices, daily/24h moves, EMA20/60/120, volume ratios and trend signals. Data from Nasdaq, Yahoo and Binance, about 15 minutes delayed.</p>
-          <ul class="module-links">
-            <li><a href="https://finance-board-ziwei-xu-s-projects.vercel.app" target="_blank" rel="noopener" data-i18n="modules.marketsOpen">Open the Markets module →</a></li>
-          </ul>
-          <p class="module-note" data-i18n="modules.marketsNote">Free to use · Prices in USD</p>
-        </article>
-
-        <!-- NEXFORM / Fashion module card (feature/fashion-nexform) -->
-        <article class="module-card">
-          <span class="module-badge" data-i18n="modules.fashionBadge">New · Fashion</span>
-          <h3 data-i18n="modules.fashionTitle">NEXFORM — Engineered for evolution</h3>
-          <p data-i18n="modules.fashionCopy">Our own performance lifestyle brand: future-elite tech apparel, starting with the GENESIS 001 concept collection. Concept pieces, clearly labelled — no sales yet.</p>
-          <ul class="module-links">
-            <li><a href="fashion.html" data-i18n="modules.fashionOpen">Explore NEXFORM →</a></li>
-            <li><a href="fashion-genesis.html" data-i18n="modules.fashionGenesis">GENESIS 001 concept collection →</a></li>
-          </ul>
-          <p class="module-note" data-i18n="modules.fashionNote">Concept showcase · Join the waitlist</p>
-        </article>
-        <!-- /NEXFORM / Fashion module card -->
-
-        <article class="module-card module-coming">
-          <span class="module-badge module-badge-soon" data-i18n="modules.moreBadge">Coming soon</span>
-          <h3 data-i18n="modules.moreTitle">More modules on the way</h3>
-          <p data-i18n="modules.moreCopy">New tools will plug into this same platform — same account, same place. Tell us what you want next.</p>
-          <ul class="module-links">
-            <li><a href="feedback.html" data-i18n="modules.moreFeedback">Suggest a module →</a></li>
-          </ul>
-        </article>
+          <article class="module-card module-card--static">
+            <div class="module-card-top">
+              <span class="module-badge module-badge-soon" data-i18n="modules.libBadge">Coming soon</span>
+              <span class="module-num">12</span>
+            </div>
+            <h3 data-i18n="modules.libTitle">Library — Global elite library</h3>
+            <p data-i18n="modules.libCopy">World classics, business, investing, philosophy and research — with AI summaries and notes.</p>
+          </article>
+        </div>
       </div>
+
+      <div class="module-group reveal">
+        <div class="module-group-head">
+          <p class="module-group-kicker"><span class="module-group-idx">02</span><span data-i18n="modules.careerName">Career &amp; Business</span></p>
+          <span class="module-group-rule" aria-hidden="true"></span>
+          <p class="module-group-copy" data-i18n="modules.careerCopy">Work, ventures, global moves and opportunities.</p>
+        </div>
+        <div class="module-grid">
+          <article class="module-card">
+            <div class="module-card-top">
+              <span class="module-badge" data-i18n="modules.jobsBadge">Live</span>
+              <span class="module-num">01</span>
+            </div>
+            <h3 data-i18n="modules.jobsTitle">Find a job abroad</h3>
+            <p data-i18n="modules.jobsCopy">Real job search across Japan, the UK, Hong Kong, Singapore and more, plus AI match reports that score fit, visa risk and language gaps.</p>
+            <ul class="module-links">
+              <li><a href="report.html" data-i18n="modules.jobsReport">Generate a match report →</a></li>
+              <li><a href="jobs-search.html" data-i18n="modules.jobsSearch">Search real jobs →</a></li>
+              <li><a href="applications.html" data-i18n="modules.jobsWorkspace">Application workspace →</a></li>
+            </ul>
+            <p class="module-note"><a href="pricing.html" data-i18n="modules.jobsPricing">First report free · See pricing →</a></p>
+          </article>
+
+          <article class="module-card module-card--static">
+            <div class="module-card-top">
+              <span class="module-badge module-badge-soon" data-i18n="modules.bizBadge">Coming soon</span>
+              <span class="module-num">05</span>
+            </div>
+            <h3 data-i18n="modules.bizTitle">Business — Startups &amp; business</h3>
+            <p data-i18n="modules.bizCopy">AI venture advisor, business models, pitch decks and funding opportunities — for founders.</p>
+          </article>
+
+          <article class="module-card module-card--static">
+            <div class="module-card-top">
+              <span class="module-badge module-badge-soon" data-i18n="modules.mobBadge">Coming soon</span>
+              <span class="module-num">11</span>
+            </div>
+            <h3 data-i18n="modules.mobTitle">Global Mobility — Global identity</h3>
+            <p data-i18n="modules.mobCopy">Visas, immigration, tax and living costs across the US, UK, Japan and Singapore — with official sources.</p>
+          </article>
+
+          <article class="module-card module-card--static">
+            <div class="module-card-top">
+              <span class="module-badge module-badge-soon" data-i18n="modules.oppBadge">Coming soon</span>
+              <span class="module-num">14</span>
+            </div>
+            <h3 data-i18n="modules.oppTitle">Opportunity — Global opportunity radar</h3>
+            <p data-i18n="modules.oppCopy">An AI radar for the world's valuable opportunities — jobs, scholarships, competitions and funding.</p>
+          </article>
+        </div>
+      </div>
+
+      <div class="module-group reveal">
+        <div class="module-group-head">
+          <p class="module-group-kicker"><span class="module-group-idx">03</span><span data-i18n="modules.financeName">Finance</span></p>
+          <span class="module-group-rule" aria-hidden="true"></span>
+          <p class="module-group-copy" data-i18n="modules.financeCopy">Today's markets, long-term wealth.</p>
+        </div>
+        <div class="module-grid">
+          <article class="module-card">
+            <div class="module-card-top">
+              <span class="module-badge" data-i18n="modules.marketsBadge">Live</span>
+              <span class="module-num">03</span>
+            </div>
+            <h3 data-i18n="modules.marketsTitle">Track markets: 19 stocks + 7 crypto</h3>
+            <p data-i18n="modules.marketsCopy">19 stocks and 7 cryptocurrencies in one board — prices, daily/24h moves, EMA20/60/120, volume ratios and trend signals. Data from Nasdaq, Yahoo and Binance, about 15 minutes delayed.</p>
+            <ul class="module-links">
+              <li><a href="https://finance-board-ziwei-xu-s-projects.vercel.app" target="_blank" rel="noopener" data-i18n="modules.marketsOpen">Open the Markets module →</a></li>
+            </ul>
+            <p class="module-note" data-i18n="modules.marketsNote">Free to use · Prices in USD</p>
+          </article>
+
+          <article class="module-card module-card--static">
+            <div class="module-card-top">
+              <span class="module-badge module-badge-soon" data-i18n="modules.wealthBadge">Coming soon</span>
+              <span class="module-num">09</span>
+            </div>
+            <h3 data-i18n="modules.wealthTitle">Wealth — Personal wealth</h3>
+            <p data-i18n="modules.wealthCopy">All your assets in one place — net worth, allocation, budgets and long-term scenarios.</p>
+          </article>
+        </div>
+      </div>
+
+      <div class="module-group reveal">
+        <div class="module-group-head">
+          <p class="module-group-kicker"><span class="module-group-idx">04</span><span data-i18n="modules.lifestyleName">Lifestyle</span></p>
+          <span class="module-group-rule" aria-hidden="true"></span>
+          <p class="module-group-copy" data-i18n="modules.lifestyleCopy">Health, focus — and what you wear.</p>
+        </div>
+        <div class="module-grid">
+          <article class="module-card module-card--static">
+            <div class="module-card-top">
+              <span class="module-badge module-badge-soon" data-i18n="modules.healthBadge">Coming soon</span>
+              <span class="module-num">10</span>
+            </div>
+            <h3 data-i18n="modules.healthTitle">Health — Health &amp; fitness</h3>
+            <p data-i18n="modules.healthCopy">Weight, body fat, food, training and sleep — scientific, safe and sustainable.</p>
+          </article>
+
+          <article class="module-card module-card--static">
+            <div class="module-card-top">
+              <span class="module-badge module-badge-soon" data-i18n="modules.prodBadge">Coming soon</span>
+              <span class="module-num">13</span>
+            </div>
+            <h3 data-i18n="modules.prodTitle">Productivity — Personal productivity</h3>
+            <p data-i18n="modules.prodCopy">Calendar, tasks, notes and projects in one workspace, with AI summaries and focus modes.</p>
+          </article>
+
+          <article class="module-card module-card--nexform">
+            <div class="module-card-top">
+              <span class="module-badge module-badge-concept" data-i18n="modules.fashionBadge">Concept</span>
+              <span class="module-num">15</span>
+            </div>
+            <h3 data-i18n="modules.fashionTitle">NEXFORM — Engineered for evolution</h3>
+            <p data-i18n="modules.fashionCopy">Our own performance lifestyle brand: future-elite tech apparel, starting with the GENESIS 001 concept collection. Concept pieces, clearly labelled — no sales yet.</p>
+            <ul class="module-links">
+              <li><a href="fashion.html" data-i18n="modules.fashionOpen">Explore NEXFORM →</a></li>
+              <li><a href="fashion-genesis.html" data-i18n="modules.fashionGenesis">GENESIS 001 concept collection →</a></li>
+            </ul>
+            <p class="module-note" data-i18n="modules.fashionNote">Concept showcase · Join the waitlist</p>
+          </article>
+        </div>
+      </div>
+
+      <div class="module-group reveal">
+        <div class="module-group-head">
+          <p class="module-group-kicker"><span class="module-group-idx">05</span><span data-i18n="modules.networkName">Network &amp; Intelligence</span></p>
+          <span class="module-group-rule" aria-hidden="true"></span>
+          <p class="module-group-copy" data-i18n="modules.networkCopy">People, and the world's signal.</p>
+        </div>
+        <div class="module-grid">
+          <article class="module-card module-card--static">
+            <div class="module-card-top">
+              <span class="module-badge module-badge-soon" data-i18n="modules.netBadge">Coming soon</span>
+              <span class="module-num">08</span>
+            </div>
+            <h3 data-i18n="modules.netTitle">Network — Global elite network</h3>
+            <p data-i18n="modules.netCopy">A high-quality global network — profiles, communities, partners, mentors and events.</p>
+          </article>
+
+          <article class="module-card">
+            <div class="module-card-top">
+              <span class="module-badge" data-i18n="modules.intelBadge">Live</span>
+              <span class="module-num">04</span>
+            </div>
+            <h3 data-i18n="modules.intelTitle">Intelligence — Global intelligence</h3>
+            <p data-i18n="modules.intelCopy">The day's most important global news, macro events and an AI briefing — live in the dashboard above.</p>
+            <ul class="module-links">
+              <li><a href="#dashboard" data-i18n="modules.intelOpen">See it in the dashboard →</a></li>
+            </ul>
+          </article>
+        </div>
+      </div>
+
+      <div class="module-group reveal">
+        <div class="module-group-head">
+          <p class="module-group-kicker"><span class="module-group-idx">06</span><span data-i18n="modules.aiName">AI</span></p>
+          <span class="module-group-rule" aria-hidden="true"></span>
+          <p class="module-group-copy" data-i18n="modules.aiCopy">One assistant across every module.</p>
+        </div>
+        <div class="module-grid">
+          <article class="module-card module-card--static module-card--wide">
+            <div class="module-card-top">
+              <span class="module-badge module-badge-soon" data-i18n="modules.aiBadge">Coming soon</span>
+              <span class="module-num">06</span>
+            </div>
+            <h3 data-i18n="modules.aiTitle">Personal AI — Your private AI</h3>
+            <p data-i18n="modules.aiCopy">One assistant across every module — long-term memory, daily plans and ten AI experts.</p>
+          </article>
+        </div>
+      </div>
+
+      <p class="module-foot reveal"><a href="feedback.html" data-i18n="modules.moreFeedback">Suggest a module →</a></p>
     </section>
 
     <section class="shell black-section reveal">
@@ -2153,33 +2388,76 @@
         modules: {
           kicker: "Modules",
           title: "One platform. Pick the module you need.",
-          copy: "Jobs, English and Markets are live now. More modules are on the way — one account works across all of them.",
-          jobsBadge: "Live · Jobs",
+          copy: "Fifteen modules, one account. Career, Language, Markets and Intelligence are live now; Fashion is a concept showcase — the rest are labelled honestly as coming soon.",
+          jobsBadge: "Live",
           jobsTitle: "Find a job abroad",
           jobsCopy: "Real job search across Japan, the UK, Hong Kong, Singapore and more, plus AI match reports that score fit, visa risk and language gaps.",
           jobsReport: "Generate a match report →",
           jobsSearch: "Search real jobs →",
           jobsWorkspace: "Application workspace →",
           jobsPricing: "First report free · See pricing →",
-          englishBadge: "Live · English",
+          englishBadge: "Live",
           englishTitle: "Learn English, 20 sentences a day",
           englishCopy: "3,000 everyday British English sentences — 150 days, 20 a day — with flashcards, read-aloud, quizzes and review on the 1st, 3rd, 7th and 14th day.",
           englishOpen: "Open the English module →",
           englishNote: "Free to use · Progress saves in your browser",
-          marketsBadge: "Live · Markets",
+          marketsBadge: "Live",
           marketsTitle: "Track markets: 19 stocks + 7 crypto",
           marketsCopy: "19 stocks and 7 cryptocurrencies in one board — prices, daily/24h moves, EMA20/60/120, volume ratios and trend signals. Data from Nasdaq, Yahoo and Binance, about 15 minutes delayed.",
           marketsOpen: "Open the Markets module →",
           marketsNote: "Free to use · Prices in USD",
-          fashionBadge: "New · Fashion",
+          fashionBadge: "Concept",
           fashionTitle: "NEXFORM — Engineered for evolution",
           fashionCopy: "Our own performance lifestyle brand: future-elite tech apparel, starting with the GENESIS 001 concept collection. Concept pieces, clearly labelled — no sales yet.",
           fashionOpen: "Explore NEXFORM →",
           fashionGenesis: "GENESIS 001 concept collection →",
           fashionNote: "Concept showcase · Join the waitlist",
-          moreBadge: "Coming soon",
-          moreTitle: "More modules on the way",
-          moreCopy: "New tools will plug into this same platform — same account, same place. Tell us what you want next.",
+          growthName: "Growth",
+          growthCopy: "Language, knowledge, reading.",
+          careerName: "Career & Business",
+          careerCopy: "Work, ventures, global moves and opportunities.",
+          financeName: "Finance",
+          financeCopy: "Today's markets, long-term wealth.",
+          lifestyleName: "Lifestyle",
+          lifestyleCopy: "Health, focus — and what you wear.",
+          networkName: "Network & Intelligence",
+          networkCopy: "People, and the world's signal.",
+          aiName: "AI",
+          aiCopy: "One assistant across every module.",
+          intelBadge: "Live",
+          intelTitle: "Intelligence — Global intelligence",
+          intelCopy: "The day's most important global news, macro events and an AI briefing — live in the dashboard above.",
+          intelOpen: "See it in the dashboard →",
+          bizBadge: "Coming soon",
+          bizTitle: "Business — Startups & business",
+          bizCopy: "AI venture advisor, business models, pitch decks and funding opportunities — for founders.",
+          aiBadge: "Coming soon",
+          aiTitle: "Personal AI — Your private AI",
+          aiCopy: "One assistant across every module — long-term memory, daily plans and ten AI experts.",
+          acadBadge: "Coming soon",
+          acadTitle: "Academy — Elite academy",
+          acadCopy: "A systematic AI university — economics, finance, law, philosophy and AI, from zero to professional.",
+          netBadge: "Coming soon",
+          netTitle: "Network — Global elite network",
+          netCopy: "A high-quality global network — profiles, communities, partners, mentors and events.",
+          wealthBadge: "Coming soon",
+          wealthTitle: "Wealth — Personal wealth",
+          wealthCopy: "All your assets in one place — net worth, allocation, budgets and long-term scenarios.",
+          healthBadge: "Coming soon",
+          healthTitle: "Health — Health & fitness",
+          healthCopy: "Weight, body fat, food, training and sleep — scientific, safe and sustainable.",
+          mobBadge: "Coming soon",
+          mobTitle: "Global Mobility — Global identity",
+          mobCopy: "Visas, immigration, tax and living costs across the US, UK, Japan and Singapore — with official sources.",
+          libBadge: "Coming soon",
+          libTitle: "Library — Global elite library",
+          libCopy: "World classics, business, investing, philosophy and research — with AI summaries and notes.",
+          prodBadge: "Coming soon",
+          prodTitle: "Productivity — Personal productivity",
+          prodCopy: "Calendar, tasks, notes and projects in one workspace, with AI summaries and focus modes.",
+          oppBadge: "Coming soon",
+          oppTitle: "Opportunity — Global opportunity radar",
+          oppCopy: "An AI radar for the world's valuable opportunities — jobs, scholarships, competitions and funding.",
           moreFeedback: "Suggest a module →"
         },
         features: {
@@ -2302,33 +2580,76 @@
         modules: {
           kicker: "模块",
           title: "一个平台，按需选用模块。",
-          copy: "求职、学英语和金融看板已经上线。更多模块在路上——一个账号，全平台通用。",
-          jobsBadge: "已上线 · 求职",
+          copy: "十五个模块，一个账号。其中求职、英语、金融、情报四个已上线，时尚为概念展示，其余如实标注为即将推出。",
+          jobsBadge: "已上线",
           jobsTitle: "去海外找工作",
           jobsCopy: "覆盖日本、英国、香港、新加坡等市场的真实岗位搜索，加上 AI 匹配报告，评估适配度、签证风险和语言差距。",
           jobsReport: "生成匹配报告 →",
           jobsSearch: "搜索真实岗位 →",
           jobsWorkspace: "申请工作台 →",
           jobsPricing: "第一份报告免费 · 查看价格 →",
-          englishBadge: "已上线 · 英语",
+          englishBadge: "已上线",
           englishTitle: "每天 20 句，学英语",
           englishCopy: "3000 句英国日常高级英语口语——150 天、每天 20 句，带闪卡、朗读、自测和第 1、3、7、14 天复习。",
           englishOpen: "打开学英语模块 →",
           englishNote: "免费使用 · 进度保存在你的浏览器",
-          marketsBadge: "已上线 · 金融",
+          marketsBadge: "已上线",
           marketsTitle: "金融看板：19 只股票 + 7 个币",
           marketsCopy: "19 只股票和 7 个加密货币放在一块看——现价、上一交易日/24h 涨跌、EMA20/60/120、量比和趋势信号。数据来自 Nasdaq、Yahoo 和 Binance，约 15 分钟延迟。",
           marketsOpen: "打开金融看板 →",
           marketsNote: "免费使用 · 美元计价，原币价小字标注",
-          fashionBadge: "新 · 时尚",
+          fashionBadge: "概念展示",
           fashionTitle: "NEXFORM — 为进化而设计",
           fashionCopy: "自有精英科技机能品牌：从 GENESIS 001 概念系列开始。全部为概念展示、明确标注，暂未开售。",
           fashionOpen: "走进 NEXFORM →",
           fashionGenesis: "GENESIS 001 概念系列 →",
           fashionNote: "概念展示 · 加入等候名单",
-          moreBadge: "即将上线",
-          moreTitle: "更多模块在路上",
-          moreCopy: "新工具会接进同一个平台——同一个账号，同一个地方。想加什么，告诉我们。",
+          growthName: "成长",
+          growthCopy: "语言、知识、阅读。",
+          careerName: "职业与商业",
+          careerCopy: "工作、创业、全球发展与机会。",
+          financeName: "金融",
+          financeCopy: "今日的行情，长期的财富。",
+          lifestyleName: "生活方式",
+          lifestyleCopy: "健康、效率，还有穿着。",
+          networkName: "社交与情报",
+          networkCopy: "人脉，与世界的信号。",
+          aiName: "AI",
+          aiCopy: "一个助手，贯穿全部模块。",
+          intelBadge: "已上线",
+          intelTitle: "Intelligence — 全球情报中心",
+          intelCopy: "当天最重要的全球新闻、宏观事件与 AI 简报，已在上方 Dashboard 上线。",
+          intelOpen: "在 Dashboard 里查看 →",
+          bizBadge: "即将推出",
+          bizTitle: "Business — 创业与商业",
+          bizCopy: "AI 创业顾问、商业模式、商业计划书与融资机会，为创业者服务。",
+          aiBadge: "即将推出",
+          aiTitle: "Personal AI — 私人 AI 助理",
+          aiCopy: "一个助手贯穿全部模块——长期记忆、每日计划与十位 AI 专家。",
+          acadBadge: "即将推出",
+          acadTitle: "Academy — 精英知识学院",
+          acadCopy: "系统化的 AI 大学——经济、金融、法律、哲学、人工智能，从零基础到专业级。",
+          netBadge: "即将推出",
+          netTitle: "Network — 全球精英社交",
+          netCopy: "高质量的全球社交网络——职业主页、社区、合伙人、导师与活动。",
+          wealthBadge: "即将推出",
+          wealthTitle: "Wealth — 个人财富管理",
+          wealthCopy: "全部资产放在一处——净资产、配置、预算与长期情景模拟。",
+          healthBadge: "即将推出",
+          healthTitle: "Health — 健康与身体管理",
+          healthCopy: "体重、体脂、饮食、训练与睡眠——科学、安全、可持续。",
+          mobBadge: "即将推出",
+          mobTitle: "Global Mobility — 全球身份与发展",
+          mobCopy: "覆盖美、英、日、新加坡等国的签证、移民、税收与生活成本，全部注明官方来源。",
+          libBadge: "即将推出",
+          libTitle: "Library — 全球精英图书馆",
+          libCopy: "世界经典、商业、投资、哲学与研究报告，带 AI 摘要与笔记。",
+          prodBadge: "即将推出",
+          prodTitle: "Productivity — 个人效率管理",
+          prodCopy: "日历、待办、笔记与项目放在一个工作空间，带 AI 总结与专注模式。",
+          oppBadge: "即将推出",
+          oppTitle: "Opportunity — 全球机会雷达",
+          oppCopy: "发现全球有价值机会的 AI 雷达——职位、奖学金、创业比赛与融资。",
           moreFeedback: "提议一个模块 →"
         },
         features: {
@@ -2451,33 +2772,76 @@
         modules: {
           kicker: "モジュール",
           title: "一つのプラットフォーム。必要なモジュールから。",
-          copy: "求職、英語学習、マーケットは利用可能です。さらにモジュール追加予定——一つのアカウントですべて使えます。",
-          jobsBadge: "利用可能 · 求職",
+          copy: "15のモジュール、一つのアカウント。キャリア、英語、金融、インテリジェンスの4つが利用可能で、ファッションはコンセプト展示、その他は近日公開として明示しています。",
+          jobsBadge: "利用可能",
           jobsTitle: "海外で仕事を探す",
           jobsCopy: "日本、英国、香港、シンガポールなどの実際の求人検索と、適性・ビザリスク・語学ギャップを評価する AI マッチングレポート。",
           jobsReport: "マッチングレポートを作成 →",
           jobsSearch: "実際の求人を検索 →",
           jobsWorkspace: "応募ワークスペース →",
           jobsPricing: "最初のレポートは無料 · 料金を見る →",
-          englishBadge: "利用可能 · 英語",
+          englishBadge: "利用可能",
           englishTitle: "1 日 20 文で英語を学ぶ",
           englishCopy: "英国日常英語 3000 文——150 日、1 日 20 文。フラッシュカード、音声読み上げ、クイズ、1・3・7・14 日後の復習付き。",
           englishOpen: "英語モジュールを開く →",
           englishNote: "無料で利用可能 · 進捗はブラウザに保存",
-          marketsBadge: "利用可能 · 金融",
+          marketsBadge: "利用可能",
           marketsTitle: "マーケット：19銘柄 + 7通貨",
           marketsCopy: "19銘柄と7つの仮想通貨を一つのボードで——価格、前営業日/24h騰落、EMA20/60/120、出来高比率とトレンドシグナル。Nasdaq、Yahoo、Binanceのデータ、約15分遅れ。",
           marketsOpen: "マーケットを開く →",
           marketsNote: "無料で利用可能 · 米ドル建て表示",
-          fashionBadge: "新 · ファッション",
+          fashionBadge: "コンセプト",
           fashionTitle: "NEXFORM — 進化のために設計",
           fashionCopy: "自社パフォーマンス・ライフスタイルブランド。GENESIS 001 コンセプトコレクションから始まります。すべてコンセプト展示で、販売はまだ開始していません。",
           fashionOpen: "NEXFORM を見る →",
           fashionGenesis: "GENESIS 001 コンセプトコレクション →",
           fashionNote: "コンセプト展示 · ウェイトリストに参加",
-          moreBadge: "近日公開",
-          moreTitle: "さらにモジュール追加予定",
-          moreCopy: "新しいツールも同じプラットフォームに追加されます——同じアカウント、同じ場所。追加してほしいものがあれば教えてください。",
+          growthName: "成長",
+          growthCopy: "言語、知識、読書。",
+          careerName: "キャリアとビジネス",
+          careerCopy: "仕事、起業、グローバルな挑戦と機会。",
+          financeName: "金融",
+          financeCopy: "今日の市場と、長期の資産。",
+          lifestyleName: "ライフスタイル",
+          lifestyleCopy: "健康、集中力、そして装い。",
+          networkName: "ネットワークとインテリジェンス",
+          networkCopy: "人脈と、世界のシグナル。",
+          aiName: "AI",
+          aiCopy: "すべてのモジュールを横断する一つのアシスタント。",
+          intelBadge: "利用可能",
+          intelTitle: "Intelligence — グローバル情報センター",
+          intelCopy: "その日最も重要なグローバルニュース、経済指標、AIブリーフィングが上記のダッシュボードで利用可能です。",
+          intelOpen: "ダッシュボードで見る →",
+          bizBadge: "近日公開",
+          bizTitle: "Business — 起業とビジネス",
+          bizCopy: "AI起業アドバイザー、ビジネスモデル、ピッチ資料と資金調達の機会。",
+          aiBadge: "近日公開",
+          aiTitle: "Personal AI — パーソナルAIアシスタント",
+          aiCopy: "すべてのモジュールを横断する一つのアシスタント——長期記憶、毎日の計画、10人のAIエキスパート。",
+          acadBadge: "近日公開",
+          acadTitle: "Academy — エリート知識アカデミー",
+          acadCopy: "体系的なAI大学——経済、金融、法律、哲学、AIを基礎から専門レベルまで。",
+          netBadge: "近日公開",
+          netTitle: "Network — グローバルエリートネットワーク",
+          netCopy: "質の高いグローバルネットワーク——プロフィール、コミュニティ、パートナー、メンター、イベント。",
+          wealthBadge: "近日公開",
+          wealthTitle: "Wealth — 個人資産管理",
+          wealthCopy: "すべての資産を一か所に——純資産、配分、予算、長期シナリオ。",
+          healthBadge: "近日公開",
+          healthTitle: "Health — 健康と身体管理",
+          healthCopy: "体重、体脂肪率、食事、トレーニング、睡眠——科学的で安全、持続可能に。",
+          mobBadge: "近日公開",
+          mobTitle: "Global Mobility — グローバルアイデンティティ",
+          mobCopy: "米国、英国、日本、シンガポールなどのビザ、移住、税金、生活費——公式ソース付き。",
+          libBadge: "近日公開",
+          libTitle: "Library — グローバルエリート図書館",
+          libCopy: "世界の名著、ビジネス、投資、哲学、研究報告——AI要約とノート付き。",
+          prodBadge: "近日公開",
+          prodTitle: "Productivity — 個人生産性管理",
+          prodCopy: "カレンダー、タスク、ノート、プロジェクトを一つのワークスペースに。AI要約と集中モード付き。",
+          oppBadge: "近日公開",
+          oppTitle: "Opportunity — グローバル機会レーダー",
+          oppCopy: "世界の価値ある機会を探すAIレーダー——求人、奨学金、コンペ、資金調達。",
           moreFeedback: "モジュールを提案する →"
         },
         features: {
