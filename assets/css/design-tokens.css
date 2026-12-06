@@ -145,6 +145,31 @@
   --ds-z-modal: 500;
   --ds-z-toast: 600;
   --ds-z-tooltip: 700;
+
+  /* ---- legacy aliases (Wave 2) ----
+     The pre-system names consumed by styles.css, the page inline
+     <style> blocks and dashboard.css. Each alias points at a --ds-*
+     token, so the legacy name follows the theme flip automatically:
+     var() resolves per element, so the light values from
+     html[data-theme="light"] below apply without re-declaring them.
+     Aliases reference --ds-* only — no raw hex here. No --ds-* token
+     is renamed or removed. */
+  --ink: var(--ds-ink);
+  --ink-2: var(--ds-body);
+  --bg: var(--ds-bg);
+  --surface: var(--ds-surface);
+  --surface-2: var(--ds-surface-2);
+  --surface-strong: var(--ds-surface);
+  --muted: var(--ds-muted);
+  --muted-2: var(--ds-faint);
+  --blue: var(--ds-action-bright);
+  --blue-2: var(--ds-focus);
+  --gold: var(--ds-accent);
+  --line: var(--ds-line);
+  --link: var(--ds-action-ink);
+  --shadow: var(--ds-shadow-md);
+  --shadow-strong: var(--ds-shadow-lg);
+  --radius: var(--ds-radius-2xl);
 }
 
 /* ------------------------------------------------------------------ light
