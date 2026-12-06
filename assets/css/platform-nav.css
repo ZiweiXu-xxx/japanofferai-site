@@ -427,6 +427,26 @@ body .topbar .nav a {
   }
 }
 
+/* Legal pages (terms / privacy / refund) and the other legacy-header
+   pages (account, companies, talent, ...): their search element is
+   .top-search as a direct child of header.topbar — not .search, not
+   .searchbox — so neither rule above reaches it. Same root cause: with
+   the brand display:none at >=1024px, auto-placement strands
+   .top-search in the 200px brand track of the legacy 5-track grid
+   (styles.css:92), squeezing the input to ~140px so its placeholder
+   truncates ("Search roles, talent or" at 1920px). Same fix: drop the
+   phantom brand track so .top-search gets the flex track; .nav and
+   .auth-links keep auto tracks. Scoped by :has(> .top-search); pages
+   whose search lives inside .topbar-inner (index, report, network)
+   are untouched. Floor 1081px like the rules above: below that,
+   design-system.css's <=1080px mobile header block (with !important)
+   already puts .top-search on its own full-width row. */
+@media (min-width: 1081px) {
+  header.topbar:has(> .top-search) {
+    grid-template-columns: minmax(180px, 1fr) auto auto;
+  }
+}
+
 /* ---------- mobile: bottom tab bar -------------------------------------- */
 .jo-tabbar {
   display: none;

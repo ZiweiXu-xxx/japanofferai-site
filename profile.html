@@ -21,29 +21,20 @@
   <title>我的主页 | JapanOffer AI</title>
   <link rel="stylesheet" href="styles.css?v=3" />
   <style>
-    :root {
-      --blue: #3B74E8;
-      --blue-dark: #1F57C8;
-      --ink: #EAF0FB;
-      --muted: #93A5C4;
-      --line: rgba(255,255,255,.12);
-      --card: rgba(12,33,72,.85);
-      --shadow: 0 24px 80px rgba(0,0,0,0.3);
-      --green: #34D399;
-      --red: #F87171;
-    }
+    /* Wave 4 (account group): visual migration to the Global Design
+       System. The old block defined its own raw dark tokens in :root
+       (--card, --ink, ...) with NO light-theme counterpart, while the
+       shared sheets flip --ink/--muted to dark in light mode — so the
+       cards stayed dark navy while their text went dark (dark-on-dark,
+       the reported light-theme defect). Fixed by deleting the local
+       :root tokens and the unconditional dark body gradient and
+       consuming the --ds-* tokens (design-tokens.css, loaded below),
+       which flip per theme. Page background/ink now come from
+       styles.css + design-system.css. The topbar stays navy in both
+       themes by design (see the light-mode pin for .search below,
+       same pattern as jobs.html). */
 
     * { box-sizing: border-box; }
-
-    body {
-      margin: 0;
-      color: var(--ink);
-      background:
-        radial-gradient(circle at 8% 10%, rgba(10,102,194,.14), transparent 34%),
-        radial-gradient(circle at 92% 4%, rgba(80,167,255,.15), transparent 32%),
-        linear-gradient(135deg, #060F22 0%, #0A1F44 48%, #071633 100%);
-      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
-    }
 
     .topbar {
       position: sticky;
@@ -55,9 +46,6 @@
       gap: 18px;
       min-height: 76px;
       padding: 15px 30px;
-      background: rgba(12,33,72,0.86);
-      border-bottom: 1px solid var(--line);
-      backdrop-filter: blur(18px);
     }
 
     .brand {
@@ -76,10 +64,10 @@
       display: grid;
       place-items: center;
       color: #fff;
-      font-weight: 950;
+      font-weight: 800;
       font-size: 23px;
-      background: linear-gradient(135deg, var(--blue), var(--blue-dark));
-      box-shadow: 0 14px 34px rgba(10,102,194,.24);
+      background: linear-gradient(135deg, var(--ds-action-bright), var(--ds-action));
+      box-shadow: var(--ds-shadow-action);
     }
 
     .brand strong {
@@ -90,23 +78,29 @@
 
     .brand small {
       display: block;
-      color: var(--muted);
       font-size: 12px;
-      font-weight: 760;
+      font-weight: 700;
     }
 
     .search {
       height: 44px;
       border-radius: 999px;
-      border: 1px solid var(--line);
-      background: rgba(12,33,72,0.76);
+      border: 1px solid var(--ds-line);
+      background: rgba(12, 33, 72, 0.76);
       display: flex;
       align-items: center;
       padding: 0 16px;
-      color: var(--muted);
+      color: var(--ds-muted);
       font-size: 14px;
-      font-weight: 760;
+      font-weight: 700;
       min-width: 0;
+    }
+
+    /* Light mode: the topbar stays navy, so the search text must stay
+       light even though --ds-muted flips dark (same pattern as
+       jobs.html, which pins it to --ds-glacier). */
+    html[data-theme="light"] .search {
+      color: var(--ds-glacier);
     }
 
     .nav {
@@ -120,51 +114,36 @@
       color: #DCE6F7;
       text-decoration: none;
       font-size: 14px;
-      font-weight: 850;
+      font-weight: 800;
       white-space: nowrap;
     }
 
     .nav a.active {
-      color: var(--blue);
+      color: var(--ds-action-bright);
     }
 
     .nav .lang-select {
       flex: 0 0 auto;
     }
 
-    .primary-link {
-      color: #fff !important;
-      background: linear-gradient(135deg, var(--blue), var(--blue-dark));
-      padding: 11px 16px;
-      border-radius: 999px;
-      box-shadow: 0 12px 26px rgba(10,102,194,.22);
-    }
-
-    main {
-      width: min(1180px, calc(100% - 44px));
-      margin: 0 auto;
-      padding: 54px 0 90px;
-    }
-
     .hero {
       display: grid;
       grid-template-columns: minmax(0, .95fr) minmax(360px, 520px);
-      gap: 28px;
+      gap: var(--space-6);
       align-items: stretch;
     }
 
     .hero-card,
     .panel,
     .upload-card {
-      background: var(--card);
-      border: 1px solid var(--line);
-      box-shadow: var(--shadow);
-      backdrop-filter: blur(16px);
+      background: var(--ds-surface);
+      border: 1px solid var(--ds-line);
+      box-shadow: var(--ds-shadow-md);
     }
 
     .hero-card {
-      border-radius: 34px;
-      padding: 38px;
+      border-radius: var(--ds-radius-lg);
+      padding: var(--space-8);
       min-height: 390px;
       display: flex;
       flex-direction: column;
@@ -172,63 +151,61 @@
     }
 
     .eyebrow {
-      color: var(--blue);
+      color: var(--ds-action-bright);
       text-transform: uppercase;
-      letter-spacing: .18em;
+      letter-spacing: .12em;
       font-size: 12px;
-      font-weight: 950;
+      font-weight: 800;
       margin-bottom: 14px;
     }
 
     h1 {
       margin: 0;
-      font-size: clamp(44px, 5.8vw, 74px);
-      line-height: 1.12;
-      letter-spacing: -.074em;
-      font-weight: 950;
+      font-size: var(--ds-text-display);
+      line-height: var(--ds-leading-tight);
+      letter-spacing: var(--ds-tracking-tight);
+      font-weight: 800;
     }
 
     h1 span {
       display: block;
-      color: var(--blue);
+      color: var(--ds-action-bright);
     }
 
     .hero-card p {
       margin: 22px 0 0;
       max-width: 760px;
-      color: #AEBCD8;
-      font-size: 17px;
-      line-height: 1.75;
-      font-weight: 680;
+      color: var(--ds-body);
+      font-size: var(--ds-text-lg);
+      line-height: 1.7;
     }
 
     .upload-card {
-      border-radius: 34px;
-      padding: 28px;
+      border-radius: var(--ds-radius-lg);
+      padding: var(--space-6);
       min-height: 390px;
     }
 
     .upload-card h2,
     .panel h2 {
       margin: 0;
-      font-size: 28px;
-      letter-spacing: -.05em;
-      line-height: 1.05;
+      font-size: var(--ds-text-h2);
+      letter-spacing: var(--ds-tracking-tight);
+      line-height: var(--ds-leading-heading);
     }
 
     .upload-card p,
     .panel p {
-      color: var(--muted);
+      color: var(--ds-muted);
       font-size: 14px;
       line-height: 1.7;
-      font-weight: 650;
     }
 
     .auth-box {
-      padding: 16px;
-      border-radius: 20px;
-      background: rgba(16,41,90,0.92);
-      border: 1px solid rgba(255,255,255,0.08);
+      padding: var(--space-4);
+      border-radius: var(--ds-radius-xl);
+      background: var(--ds-surface-2);
+      border: 1px solid var(--ds-line);
       margin: 18px 0;
     }
 
@@ -240,46 +217,23 @@
 
     .auth-box span {
       display: block;
-      color: var(--muted);
+      color: var(--ds-muted);
       font-size: 13px;
       line-height: 1.55;
-      font-weight: 650;
     }
 
     .btn-row {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 16px;
+      gap: var(--space-2);
+      margin-top: var(--space-4);
     }
 
-    .btn {
-      min-height: 44px;
-      border-radius: 999px;
-      padding: 0 16px;
-      border: 1px solid rgba(10,102,194,.18);
-      background: rgba(12,33,72,0.8);
-      color: var(--blue);
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font: inherit;
-      font-weight: 920;
-      font-size: 14px;
-      cursor: pointer;
-    }
-
-    .btn.primary {
-      color: #fff;
-      border-color: transparent;
-      background: linear-gradient(135deg, var(--blue), var(--blue-dark));
-      box-shadow: 0 16px 36px rgba(10,102,194,.24);
-    }
-
+    /* .btn geometry comes from design-system.css (.btn, loaded after
+       this block); only the destructive variant is page-specific. */
     .btn.danger {
-      color: var(--red);
-      border-color: rgba(180,35,24,.22);
+      color: var(--ds-danger-ink);
+      border-color: var(--ds-danger);
     }
 
     .upload-drop {
@@ -288,18 +242,18 @@
       place-items: center;
       min-height: 154px;
       padding: 22px;
-      border: 1.5px dashed rgba(10,102,194,.34);
-      border-radius: 24px;
-      background: rgba(16,41,90,0.88);
+      border: 1.5px dashed var(--ds-line-strong);
+      border-radius: var(--ds-radius-lg);
+      background: var(--ds-surface-2);
       text-align: center;
       cursor: pointer;
-      transition: transform .18s ease, border-color .18s ease, background .18s ease;
+      transition: transform var(--ds-duration-fast) var(--ds-ease), border-color var(--ds-duration-fast) var(--ds-ease), background-color var(--ds-duration-fast) var(--ds-ease);
     }
 
     .upload-drop:hover {
       transform: translateY(-1px);
-      border-color: rgba(10,102,194,.58);
-      background: rgba(16,41,90,0.96);
+      border-color: var(--ds-action-bright);
+      background: var(--ds-surface-overlay);
     }
 
     .upload-drop input {
@@ -316,9 +270,9 @@
       display: grid;
       place-items: center;
       color: #fff;
-      font-weight: 950;
-      background: linear-gradient(135deg, var(--blue), var(--blue-dark));
-      box-shadow: 0 14px 30px rgba(10,102,194,.2);
+      font-weight: 800;
+      background: linear-gradient(135deg, var(--ds-action-bright), var(--ds-action));
+      box-shadow: var(--ds-shadow-action);
       margin: 0 auto 12px;
     }
 
@@ -330,19 +284,18 @@
 
     .upload-drop span {
       display: block;
-      color: var(--muted);
+      color: var(--ds-muted);
       font-size: 12px;
       line-height: 1.55;
-      font-weight: 650;
     }
 
     .cv-card {
       display: none;
-      margin-top: 16px;
-      padding: 16px;
-      border-radius: 20px;
-      background: rgba(12,33,72,0.86);
-      border: 1px solid rgba(255,255,255,0.09);
+      margin-top: var(--space-4);
+      padding: var(--space-4);
+      border-radius: var(--ds-radius-xl);
+      background: var(--ds-surface-2);
+      border: 1px solid var(--ds-line);
     }
 
     .cv-card.show {
@@ -357,51 +310,49 @@
 
     .cv-card span {
       display: block;
-      color: var(--muted);
+      color: var(--ds-muted);
       font-size: 12px;
       line-height: 1.55;
-      font-weight: 650;
     }
 
     .panel-grid {
       display: grid;
       grid-template-columns: .9fr 1.1fr;
-      gap: 18px;
-      margin-top: 28px;
+      gap: var(--space-4);
+      margin-top: var(--space-6);
     }
 
     .panel {
-      border-radius: 30px;
-      padding: 26px;
+      border-radius: var(--ds-radius-lg);
+      padding: var(--space-6);
     }
 
     .field-grid {
       display: grid;
-      gap: 12px;
-      margin-top: 18px;
+      gap: var(--space-3);
+      margin-top: var(--space-4);
     }
 
     label.field span {
       display: block;
-      margin-bottom: 8px;
-      color: #C6D2E8;
+      margin-bottom: var(--space-2);
+      color: var(--ds-body);
       font-size: 13px;
-      font-weight: 880;
+      font-weight: 800;
     }
 
     .input,
     .textarea,
     .select {
       width: 100%;
-      border: 1px solid rgba(255,255,255,0.12);
-      border-radius: 18px;
-      background: rgba(12,33,72,0.9);
-      color: var(--ink);
+      border: 1px solid var(--ds-line-strong);
+      border-radius: var(--ds-radius-md);
+      background: var(--ds-surface-2);
+      color: var(--ds-ink);
       font: inherit;
       font-size: 14px;
-      font-weight: 650;
       outline: none;
-      padding: 13px 14px;
+      padding: 12px 14px;
     }
 
     .textarea {
@@ -413,14 +364,14 @@
     .input:focus,
     .textarea:focus,
     .select:focus {
-      border-color: rgba(10,102,194,.48);
-      box-shadow: 0 0 0 4px rgba(10,102,194,.10);
+      border-color: var(--ds-action);
+      box-shadow: 0 0 0 3px var(--ds-action-soft);
     }
 
     .profile-summary {
       display: grid;
-      gap: 12px;
-      margin-top: 18px;
+      gap: var(--space-3);
+      margin-top: var(--space-4);
     }
 
     .summary-row {
@@ -429,27 +380,27 @@
       gap: 12px;
       align-items: center;
       padding: 14px;
-      border-radius: 18px;
-      background: rgba(16,41,90,0.92);
-      border: 1px solid rgba(255,255,255,0.08);
-      color: #C6D2E8;
+      border-radius: var(--ds-radius-md);
+      background: var(--ds-surface-2);
+      border: 1px solid var(--ds-line);
+      color: var(--ds-body);
       font-size: 13px;
-      font-weight: 780;
+      font-weight: 700;
     }
 
     .summary-row span {
-      color: var(--muted);
-      font-weight: 700;
+      color: var(--ds-muted);
+      font-weight: 400;
     }
 
     .status {
       display: none;
       margin-top: 14px;
       padding: 13px 15px;
-      border-radius: 16px;
+      border-radius: var(--ds-radius-md);
       font-size: 13px;
       line-height: 1.55;
-      font-weight: 820;
+      font-weight: 700;
     }
 
     .status.show {
@@ -457,13 +408,13 @@
     }
 
     .status.success {
-      color: var(--green);
-      background: rgba(16,185,129,.10);
+      color: var(--ds-success-ink);
+      background: color-mix(in srgb, var(--ds-success) 12%, transparent);
     }
 
     .status.error {
-      color: var(--red);
-      background: rgba(180,35,24,.10);
+      color: var(--ds-danger-ink);
+      background: color-mix(in srgb, var(--ds-danger) 12%, transparent);
     }
 
     .locked {
@@ -496,27 +447,20 @@
         display: none;
       }
 
-      main {
-        width: min(100% - 28px, 1180px);
-        padding: 40px 0 68px;
-      }
-
       .hero-card,
       .upload-card,
       .panel {
-        border-radius: 26px;
-        padding: 22px;
-      }
-
-      h1 {
-        font-size: 46px;
+        border-radius: var(--ds-radius-xl);
+        padding: var(--space-5);
       }
     }
   </style>
-  <link rel="stylesheet" href="assets/css/design-system.css?v=4" />
+  <link rel="stylesheet" href="assets/css/design-tokens.css?v=2" />
+  <link rel="stylesheet" href="assets/css/components.css?v=2" />
+  <link rel="stylesheet" href="assets/css/design-system.css?v=5" />
   <script src="site-lang.js"></script>
 </head>
-<body>
+<body class="ds-app">
   <header class="topbar">
     <a class="brand" href="index.html">
       <span class="logo">J</span>
@@ -543,7 +487,7 @@
     </nav>
   </header>
 
-  <main>
+  <main class="ds-page">
     <section class="hero">
       <div class="hero-card">
         <div class="eyebrow" data-i18n="hero.eyebrow">Personal profile</div>

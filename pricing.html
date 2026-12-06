@@ -22,15 +22,65 @@
   <meta name="description" content="Free job search and first AI report. Pay per report or go Premium for monthly AI reports." />
   <link rel="stylesheet" href="styles.css?v=3" />
   <style>
-    .price-amount { font-size: 2rem; font-weight: 700; margin: 0.25rem 0; }
-    .price-period { color: inherit; opacity: 0.75; font-size: 0.95rem; }
-    .price-card ul { margin: 0.75rem 0 1.25rem; padding-left: 1.1rem; }
-    .price-card ul li { margin: 0.35rem 0; }
+    /* Wave 4 (account group): page styles for the pricing page.
+       The old block's .price-amount / .price-period / .price-card ul
+       rules were already dead — design-system.css loads after this
+       block and wins every tie (40px amount, muted period, grid list
+       with check marks) — so they are deleted, not re-declared.
+       What this block owns: light-theme readability fixes for the
+       shared sheets' non-flipping colours, and the desktop topbar
+       re-grid (same .top-search gap as account.html). */
+
+    /* Desktop topbar re-grid: see account.html — the Wave 3
+       platform-nav.css fixes cover .search / .searchbox only, so at
+       >=1024px the hidden brand strands .top-search in the 200px
+       brand track and its text truncates. */
+    @media (min-width: 1081px) {
+      header.topbar:has(> .top-search) {
+        grid-template-columns: minmax(180px, 1fr) auto auto;
+      }
+    }
+
+    /* Light-theme readability: design-system.css hardcodes pale text
+       for .kicker (#E9CE7A), .ds-badge-gold (--ds-gold-deep #E9CE7A)
+       and .ds-badge-teal (--ds-teal #5EEAD4) that never flip, plus
+       pale .auth-message text (#BFD2F7 / #A7F3D0 / #FECACA), so on
+       white cards they read pale-on-pale. Pin them to flipping
+       tokens (same fix pattern as report.html, Wave 3). For the teal
+       badge there is no dark-teal text token, so the darkest
+       teal-adjacent token (--ds-success, #047857 in light) is used.
+       (0,2,1) beats the (0,1,0)/(0,2,0) shared rules whatever the
+       load order. */
+    html[data-theme="light"] .kicker {
+      color: var(--ds-accent-ink);
+    }
+
+    html[data-theme="light"] .ds-badge-gold {
+      color: var(--ds-accent-ink);
+    }
+
+    html[data-theme="light"] .ds-badge-teal {
+      color: var(--ds-success);
+    }
+
+    html[data-theme="light"] .auth-message.info {
+      color: var(--ds-action-ink);
+    }
+
+    html[data-theme="light"] .auth-message.success {
+      color: var(--ds-success-ink);
+    }
+
+    html[data-theme="light"] .auth-message.error {
+      color: var(--ds-danger-ink);
+    }
   </style>
-  <link rel="stylesheet" href="assets/css/design-system.css?v=4" />
+  <link rel="stylesheet" href="assets/css/design-tokens.css?v=2" />
+  <link rel="stylesheet" href="assets/css/components.css?v=2" />
+  <link rel="stylesheet" href="assets/css/design-system.css?v=5" />
   <script src="site-lang.js"></script>
 </head>
-<body class="auth-body">
+<body class="auth-body ds-app">
   <header class="topbar">
     <a class="brand" href="index.html" aria-label="JapanOffer AI home">
       <span class="brand-mark">J</span>
@@ -71,7 +121,7 @@
       <article class="page-card price-card">
         <span class="kicker" data-i18n="plan.freeKicker">Free</span>
         <h2 data-i18n="plan.freeTitle">Free</h2>
-        <p class="price-amount">£0</p>
+        <p class="price-amount ds-num">£0</p>
         <ul>
           <li data-i18n="plan.free1">Unlimited job search</li>
           <li data-i18n="plan.free2">First match report free</li>
@@ -83,7 +133,7 @@
       <article class="page-card price-card">
         <span class="kicker" data-i18n="plan.singleKicker">Single report</span>
         <h2 data-i18n="plan.singleTitle">Single Match Report</h2>
-        <p class="price-amount" data-price="single">…</p>
+        <p class="price-amount ds-num" data-price="single">…</p>
         <ul>
           <li><span data-product-credits="single">1 report</span></li>
           <li data-i18n="plan.single2">No subscription</li>
@@ -96,7 +146,7 @@
         <span class="ds-badge ds-badge-teal ds-price-badge" data-i18n="plan.packBadge">Best value</span>
         <span class="kicker" data-i18n="plan.packKicker">Report pack</span>
         <h2 data-i18n="plan.packTitle">5-Report Pack</h2>
-        <p class="price-amount" data-price="pack">…</p>
+        <p class="price-amount ds-num" data-price="pack">…</p>
         <ul>
           <li><span data-product-credits="pack">5 reports</span></li>
           <li data-i18n="plan.pack2">Use any time, no expiry while your account is active</li>
@@ -109,7 +159,7 @@
         <span class="ds-badge ds-badge-gold ds-price-badge" data-i18n="plan.premiumBadge">Most popular</span>
         <span class="kicker" data-i18n="plan.premiumKicker">Premium</span>
         <h2 data-i18n="plan.premiumTitle">Premium Monthly</h2>
-        <p class="price-amount"><span data-price="premium">…</span> <span class="price-period" data-i18n="plan.perMonth">/ month</span></p>
+        <p class="price-amount"><span class="ds-num" data-price="premium">…</span> <span class="price-period" data-i18n="plan.perMonth">/ month</span></p>
         <ul>
           <li><span data-product-credits="premium">20 reports / month</span></li>
           <li data-i18n="plan.premium2">Premium job matching</li>

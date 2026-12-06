@@ -20,407 +20,405 @@
   <link rel="alternate" hreflang="ja" href="https://www.japanofferai.com/signup?lang=ja" />
   <title>Sign up | JapanOffer AI</title>
 
-  <style>
-    :root {
-      --bg: #060F22;
-      --ink: #EAF0FB;
-      --muted: #93A5C4;
-      --line: rgba(255,255,255,.12);
-      --blue: #3B74E8;
-      --blue-2: #2f6df6;
-      --card: rgba(12,33,72,.85);
-      --shadow: 0 26px 80px rgba(31,87,200,.14);
-    }
-
-    * { box-sizing: border-box; }
-
-    body {
-      margin: 0;
-      min-height: 100vh;
-      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
-      color: var(--ink);
-      background:
-        radial-gradient(circle at top left, rgba(47,109,246,.15), transparent 34%),
-        radial-gradient(circle at 78% 10%, rgba(214,179,106,.13), transparent 30%),
-        linear-gradient(180deg, #10295A 0%, #060F22 55%, #071633 100%);
-      overflow-x: hidden;
-    }
-
-    a { color: inherit; text-decoration: none; }
-
-    .topbar {
-      width: min(1180px, calc(100% - 32px));
-      margin: 0 auto;
-      padding: 18px 0;
-      display: grid;
-      grid-template-columns: 215px 1fr auto auto auto;
-      gap: 16px;
-      align-items: center;
-      position: sticky;
-      top: 0;
-      z-index: 10;
-      backdrop-filter: blur(18px);
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .brand-mark {
-      width: 44px;
-      height: 44px;
-      border-radius: 14px;
-      background: linear-gradient(135deg, var(--blue), #6aa2ff);
-      display: grid;
-      place-items: center;
-      color: #fff;
-      font-weight: 950;
-      box-shadow: 0 18px 38px rgba(31,87,200,.22);
-    }
-
-    .brand strong {
-      display: block;
-      font-size: 16px;
-      font-weight: 900;
-      letter-spacing: -0.04em;
-    }
-
-    .brand small {
-      display: block;
-      color: var(--muted);
-      font-size: 12px;
-      font-weight: 750;
-      margin-top: 2px;
-      line-height: 1.15;
-    }
-
-    .top-search {
-      height: 46px;
-      border: 1px solid var(--line);
-      background: rgba(12,33,72,0.72);
-      border-radius: 999px;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: 0 14px;
-      min-width: 0;
-      box-shadow: 0 12px 40px rgba(0,0,0,0.26);
-    }
-
-    .top-search span {
-      color: var(--blue);
-      font-weight: 900;
-    }
-
-    .top-search input {
-      width: 100%;
-      border: 0;
-      outline: 0;
-      background: transparent;
-      font-size: 14px;
-      color: var(--ink);
-    }
-
-    .nav {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-      color: #C6D2E8;
-      font-size: 14px;
-      font-weight: 800;
-      white-space: nowrap;
-    }
-
-    .nav a:hover { color: var(--blue); }
-
-    .lang select {
-      height: 34px;
-      width: 84px;
-      border-radius: 999px;
-      border: 1px solid var(--line);
-      background: rgba(12,33,72,0.86);
-      color: #C6D2E8;
-      padding: 0 8px;
-      font-size: 12px;
-      font-weight: 850;
-      outline: none;
-    }
-
-    .auth-links {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      white-space: nowrap;
-      font-size: 14px;
-      font-weight: 850;
-    }
-
-    .auth-links a:last-child,
-    .logout-button {
-      padding: 10px 15px;
-      border-radius: 999px;
-      background: var(--blue);
-      color: white;
-      box-shadow: 0 15px 35px rgba(31,87,200,.24);
-    }
-
-    .signup-shell {
-      width: min(1180px, calc(100% - 32px));
-      margin: 0 auto;
-      padding: 72px 0 74px;
-      display: grid;
-      grid-template-columns: minmax(0, .95fr) minmax(420px, 1.05fr);
-      gap: 48px;
-      align-items: center;
-    }
-
-    .eyebrow {
-      color: var(--blue);
-      font-size: 12px;
-      font-weight: 950;
-      letter-spacing: .16em;
-      text-transform: uppercase;
-      margin: 0 0 18px;
-    }
-
-    h1 {
-      margin: 0;
-      font-size: clamp(50px, 6.5vw, 82px);
-      line-height: .92;
-      letter-spacing: -0.085em;
-    }
-
-    h1 span {
-      display: block;
-      color: var(--blue);
-    }
-
-    .lede {
-      margin: 24px 0 0;
-      color: #AEBCD8;
-      font-size: 18px;
-      line-height: 1.7;
-      max-width: 620px;
-    }
-
-    .benefits {
-      margin-top: 28px;
-      display: grid;
-      gap: 12px;
-    }
-
-    .benefit {
-      padding: 16px 18px;
-      border: 1px solid var(--line);
-      border-radius: 20px;
-      background: rgba(12,33,72,0.68);
-      display: grid;
-      grid-template-columns: 36px 1fr;
-      gap: 13px;
-      align-items: start;
-      box-shadow: 0 14px 38px rgba(0,0,0,0.25);
-    }
-
-    .benefit span {
-      width: 36px;
-      height: 36px;
-      border-radius: 12px;
-      background: #10295A;
-      color: var(--blue);
-      display: grid;
-      place-items: center;
-      font-weight: 950;
-    }
-
-    .benefit strong {
-      display: block;
-      margin-bottom: 4px;
-      letter-spacing: -0.03em;
-    }
-
-    .benefit p {
-      margin: 0;
-      color: var(--muted);
-      line-height: 1.55;
-      font-size: 14px;
-    }
-
-    .signup-card {
-      border: 1px solid var(--line);
-      background: var(--card);
-      border-radius: 34px;
-      box-shadow: var(--shadow);
-      backdrop-filter: blur(18px);
-      padding: 28px;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .signup-card::before {
-      content: "";
-      position: absolute;
-      inset: 0 0 auto;
-      height: 6px;
-      background: linear-gradient(90deg, var(--blue), #6aa2ff, #d6b36a);
-    }
-
-    .card-head {
-      display: flex;
-      justify-content: space-between;
-      gap: 16px;
-      align-items: flex-start;
-      margin-bottom: 22px;
-    }
-
-    .card-head h2 {
-      margin: 0;
-      font-size: 28px;
-      letter-spacing: -0.055em;
-    }
-
-    .card-head p {
-      margin: 8px 0 0;
-      color: var(--muted);
-      line-height: 1.6;
-    }
-
-    .badge {
-      padding: 8px 10px;
-      border-radius: 999px;
-      background: rgba(31,87,200,.09);
-      color: var(--blue);
-      font-size: 12px;
-      font-weight: 900;
-      white-space: nowrap;
-    }
-
-    .form-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 14px;
-    }
-
-    .field {
-      display: grid;
-      gap: 7px;
-    }
-
-    .field.full {
-      grid-column: 1 / -1;
-    }
-
-    label {
-      color: #C6D2E8;
-      font-size: 13px;
-      font-weight: 850;
-    }
-
-    input,
-    select {
-      width: 100%;
-      height: 48px;
-      border: 1px solid var(--line);
-      border-radius: 15px;
-      background: #0C2148;
-      color: var(--ink);
-      outline: 0;
-      padding: 0 14px;
-      font-size: 15px;
-      font-weight: 650;
-    }
-
-    input:focus,
-    select:focus {
-      border-color: rgba(31,87,200,.45);
-      box-shadow: 0 0 0 4px rgba(31,87,200,.1);
-    }
-
-    .submit-row {
-      display: flex;
-      gap: 12px;
-      flex-wrap: wrap;
-      align-items: center;
-      margin-top: 18px;
-    }
-
-    button[type="submit"] {
-      border: 0;
-      min-height: 50px;
-      padding: 0 20px;
-      border-radius: 999px;
-      background: linear-gradient(135deg, var(--blue), var(--blue-2));
-      color: white;
-      font-weight: 950;
-      cursor: pointer;
-      box-shadow: 0 18px 40px rgba(31,87,200,.24);
-    }
-
-    .secondary-link {
-      color: var(--blue);
-      font-weight: 900;
-    }
-
-    .auth-message {
-      margin-top: 16px;
-      padding: 13px 14px;
-      border-radius: 16px;
-      background: rgba(31,87,200,.08);
-      color: #BFD2F7;
-      line-height: 1.55;
-      font-size: 14px;
-      display: none;
-    }
-
-    .auth-message.info,
-    .auth-message.success,
-    .auth-message.error {
-      display: block;
-    }
-
-    .auth-message.success {
-      background: rgba(16,185,129,.1);
-      color: #C6D2E8;
-    }
-
-    .auth-message.error {
-      background: rgba(239,68,68,.1);
-      color: #F87171;
-    }
-
-    .fine-print {
-      margin: 16px 0 0;
-      color: var(--muted);
-      font-size: 13px;
-      line-height: 1.6;
-    }
-
-    @media (max-width: 980px) {
-      .topbar,
-      .signup-shell {
-        grid-template-columns: 1fr;
-      }
-
-      .nav,
-      .auth-links {
-        flex-wrap: wrap;
-      }
-
-      .signup-shell {
-        padding-top: 38px;
-      }
-    }
-
-    @media (max-width: 620px) {
-      h1 { font-size: 46px; }
-      .form-grid { grid-template-columns: 1fr; }
-      .signup-card { padding: 22px; }
-      .card-head { flex-direction: column; }
-    }
-  </style>
-  <link rel="stylesheet" href="assets/css/design-system.css?v=4" />
+  <link rel="stylesheet" href="assets/css/design-tokens.css?v=2" />
+  <link rel="stylesheet" href="assets/css/components.css?v=2" />
+  <link rel="stylesheet" href="assets/css/design-system.css?v=5" />
   <script src="site-lang.js"></script>
+  <style>
+/* Wave 4 auth — signup visual migration to the Global Design System.
+   Tokens / components / design-system load before this block (see
+   <head>), so equal-specificity page rules win by order. platform-nav.css
+   is injected last by site-lang.js and owns the sidebar, tab bar and
+   theme toggle — nothing here fights it. No raw values except the
+   permanently-navy topbar pin (same values Wave 3 used on
+   applications.html: the bar never flips, so its text must not either).
+   No decorative gradients: the old blue/gold page glow, the gradient
+   brand mark and the gradient card strip are gone; the single gold
+   accent is the headline word and the kicker. Buttons / inputs /
+   messages use the shared components (.btn.primary, .ds-input,
+   .ds-select, .ds-tag--action, .auth-message). */
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: var(--ds-font-sans);
+  color: var(--ds-ink);
+  background: var(--ds-bg);
+  overflow-x: hidden;
+}
+
+/* Topbar: permanently navy brand bar (background from design-system.css).
+   Pin the flipping tokens to their dark values inside it — see the file
+   header note. --blue stays the bright action blue on navy. */
+header.topbar {
+  --ink: #EAF0FB;
+  --blue: var(--ds-blue);
+  --line: rgba(255, 255, 255, 0.12);
+}
+
+.topbar {
+  width: min(1180px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: 18px 0;
+  display: grid;
+  grid-template-columns: 215px 1fr auto auto auto;
+  gap: var(--space-4);
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  color: inherit;
+  text-decoration: none;
+  min-width: 0;
+}
+
+.brand-mark {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--ds-radius-sm);
+  background: var(--ds-action);
+  display: grid;
+  place-items: center;
+  color: var(--ds-pure-white);
+  font-weight: 900;
+  flex: 0 0 auto;
+}
+
+.brand strong {
+  display: block;
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: var(--ds-tracking-tight);
+  color: var(--ds-ink);
+}
+
+.brand small {
+  display: block;
+  color: var(--ds-muted);
+  font-size: var(--ds-text-caption);
+  font-weight: 700;
+  margin-top: 2px;
+  line-height: 1.15;
+}
+
+.top-search {
+  height: 46px;
+  border: 1px solid var(--line);
+  background: var(--ds-navy-2);
+  border-radius: var(--ds-radius-full);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 14px;
+  min-width: 0;
+  box-shadow: var(--ds-shadow-sm);
+}
+
+.top-search span {
+  color: var(--blue);
+  font-weight: 900;
+  flex: 0 0 auto;
+}
+
+.top-search input {
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  outline: 0;
+  background: transparent;
+  font-size: 14px;
+  color: var(--ink);
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  color: var(--ds-body);
+  font-size: 14px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.nav a:hover { color: var(--blue); }
+
+.lang select {
+  height: 34px;
+  width: 84px;
+  border-radius: var(--ds-radius-full);
+  font-size: var(--ds-text-caption);
+  font-weight: 800;
+  padding: 0 8px;
+  cursor: pointer;
+}
+
+.auth-links {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  white-space: nowrap;
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.auth-links a:first-child {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+/* auth.js rewrites .auth-links when signed in: the Log out control is
+   a <button class="nav-cta">, not a link — style it as the same CTA. */
+.auth-links a:last-child,
+.auth-links .nav-cta {
+  padding: 10px 16px;
+  border: 0;
+  border-radius: var(--ds-radius-full);
+  background: var(--ds-action);
+  color: var(--ds-pure-white);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 800;
+  text-decoration: none;
+  box-shadow: var(--ds-shadow-action);
+  cursor: pointer;
+}
+
+.signup-shell {
+  width: min(1180px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: var(--space-20) 0;
+  display: grid;
+  grid-template-columns: minmax(0, .95fr) minmax(420px, 1.05fr);
+  gap: var(--space-12);
+  align-items: center;
+}
+
+.eyebrow {
+  color: var(--ds-accent-ink);
+  font-size: var(--ds-text-caption);
+  font-weight: 900;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  margin: 0 0 var(--space-5);
+}
+
+h1 {
+  margin: 0;
+  font-size: var(--ds-text-display);
+  line-height: var(--ds-leading-tight);
+  letter-spacing: var(--ds-tracking-tight);
+  font-weight: 800;
+  color: var(--ds-ink);
+}
+
+h1 span {
+  display: block;
+  color: var(--ds-accent-ink);
+}
+
+.lede {
+  margin: var(--space-6) 0 0;
+  color: var(--ds-body);
+  font-size: 17px;
+  line-height: 1.7;
+  max-width: 620px;
+}
+
+.benefits {
+  margin-top: var(--space-8);
+  display: grid;
+  gap: var(--space-3);
+}
+
+.benefit {
+  padding: var(--space-4) var(--space-5);
+  border: 1px solid var(--ds-line);
+  border-radius: var(--ds-radius-lg);
+  background: var(--ds-surface);
+  display: grid;
+  grid-template-columns: 36px 1fr;
+  gap: 13px;
+  align-items: start;
+  box-shadow: var(--ds-shadow-sm);
+}
+
+.benefit span {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--ds-radius-sm);
+  background: var(--ds-surface-2);
+  color: var(--ds-action-ink);
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  font-size: 14px;
+}
+
+.benefit strong {
+  display: block;
+  margin-bottom: 4px;
+  letter-spacing: -0.02em;
+  color: var(--ds-ink);
+}
+
+.benefit p {
+  margin: 0;
+  color: var(--ds-muted);
+  line-height: 1.55;
+  font-size: 14px;
+}
+
+.signup-card {
+  border: 1px solid var(--ds-line);
+  background: var(--ds-surface);
+  border-radius: var(--ds-radius-lg);
+  box-shadow: var(--ds-shadow-md);
+  padding: var(--space-8);
+}
+
+.card-head {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-4);
+  align-items: flex-start;
+  margin-bottom: var(--space-6);
+}
+
+.card-head h2 {
+  margin: 0;
+  font-size: var(--ds-text-h2);
+  letter-spacing: -0.03em;
+  line-height: var(--ds-leading-heading);
+  color: var(--ds-ink);
+}
+
+.card-head p {
+  margin: 8px 0 0;
+  color: var(--ds-muted);
+  line-height: 1.6;
+  font-size: 14px;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.field {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.field.full {
+  grid-column: 1 / -1;
+}
+
+.field label {
+  color: var(--ds-body);
+  font-size: var(--ds-text-small);
+  font-weight: 800;
+}
+
+.submit-row {
+  display: flex;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+  align-items: center;
+  margin-top: var(--space-5);
+}
+
+.secondary-link {
+  color: var(--ds-action-ink);
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.secondary-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* .auth-message states come from design-system.css. In light mode its
+   fixed pale text colours fail on the light tint, so pin them to the
+   flipping meaning tokens. Higher specificity than the shared rule. */
+html[data-theme="light"] .auth-message.info {
+  color: var(--ds-action-ink);
+  background: var(--ds-action-soft);
+}
+
+html[data-theme="light"] .auth-message.error {
+  color: var(--ds-danger-ink);
+}
+
+html[data-theme="light"] .auth-message.success {
+  color: var(--ds-success-ink);
+}
+
+/* Hide the message bar until JS actually writes a message: the empty
+   div otherwise renders as a bare tinted strip under the button. */
+.auth-message:empty {
+  display: none;
+}
+
+.fine-print {
+  margin: var(--space-4) 0 0;
+  color: var(--ds-muted);
+  font-size: var(--ds-text-small);
+  line-height: 1.6;
+}
+
+@media (min-width: 1024px) {
+  /* Desktop: the sidebar carries the brand and the legacy .nav links
+     are hidden (platform-nav.css), so the 5-track grid would strand
+     the search in the 215px brand track and waste the flex track on
+     the empty nav — the Wave 3 topbar-squeeze bug. Give the search
+     the flex track; lang + auth keep auto tracks. */
+  .topbar {
+    grid-template-columns: minmax(200px, 1fr) auto auto;
+  }
+}
+
+@media (max-width: 980px) {
+  .topbar,
+  .signup-shell {
+    grid-template-columns: 1fr;
+  }
+
+  .nav,
+  .auth-links {
+    flex-wrap: wrap;
+  }
+
+  .signup-shell {
+    padding-top: var(--space-10);
+  }
+}
+
+@media (max-width: 620px) {
+  .form-grid { grid-template-columns: 1fr; }
+  .signup-card { padding: var(--space-6); }
+  .card-head { flex-direction: column; }
+}
+
+@media (max-width: 430px) {
+  .signup-shell {
+    padding: var(--space-10) 0 var(--space-16);
+    gap: var(--space-8);
+  }
+
+  .signup-card { padding: var(--space-5); }
+  .topbar { gap: var(--space-3); padding: 14px 0; }
+}
+  </style>
 </head>
 
 <body>
@@ -500,19 +498,19 @@
           <h2 data-i18n="form.title">Sign up</h2>
           <p data-i18n="form.subtitle">Start with email and password. You may need to confirm your email after signing up.</p>
         </div>
-        <span class="badge" data-i18n="form.badge">Beta access</span>
+        <span class="ds-tag ds-tag--action" data-i18n="form.badge">Beta access</span>
       </div>
 
       <form data-signup-form>
         <div class="form-grid">
           <div class="field">
             <label for="fullName" data-i18n="form.fullName">Full name</label>
-            <input id="fullName" name="fullName" autocomplete="name" data-i18n-placeholder="form.fullNamePlaceholder" placeholder="Your name" required />
+            <input class="ds-input" id="fullName" name="fullName" autocomplete="name" data-i18n-placeholder="form.fullNamePlaceholder" placeholder="Your name" required />
           </div>
 
           <div class="field">
             <label for="role" data-i18n="form.accountType">Account type</label>
-            <select id="role" name="role">
+            <select class="ds-select" id="role" name="role">
               <option value="job_seeker" data-i18n-option="form.jobSeeker">Job seeker</option>
               <option value="employer" data-i18n-option="form.employer">Employer</option>
               <option value="university_agency" data-i18n-option="form.university">University / Agency</option>
@@ -521,17 +519,17 @@
 
           <div class="field full">
             <label for="email" data-i18n="form.email">Email</label>
-            <input id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required />
+            <input class="ds-input" id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required />
           </div>
 
           <div class="field full">
             <label for="password" data-i18n="form.password">Password</label>
-            <input id="password" name="password" type="password" autocomplete="new-password" data-i18n-placeholder="form.passwordPlaceholder" placeholder="At least 6 characters" minlength="6" required />
+            <input class="ds-input" id="password" name="password" type="password" autocomplete="new-password" data-i18n-placeholder="form.passwordPlaceholder" placeholder="At least 6 characters" minlength="6" required />
           </div>
         </div>
 
         <div class="submit-row">
-          <button type="submit" data-i18n="form.create">Create account</button>
+          <button class="btn primary" type="submit" data-i18n="form.create">Create account</button>
           <a class="secondary-link" href="login.html" data-i18n="form.haveAccount">Already have an account? Sign in</a>
         </div>
 
