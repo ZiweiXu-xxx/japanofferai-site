@@ -20,10 +20,158 @@
   <link rel="alternate" hreflang="ja" href="https://www.japanofferai.com/account?lang=ja" />
   <title>Account | JapanOffer AI</title>
   <link rel="stylesheet" href="styles.css?v=3" />
-  <link rel="stylesheet" href="assets/css/design-system.css?v=4" />
+  <style>
+    /* Wave 4 (account group): page styles for the account page.
+       Load order (Wave 2/3 convention): this block, then
+       design-tokens.css -> components.css -> design-system.css, so
+       shared-sheet rules win ties and only higher-specificity rules
+       below override them. */
+
+    /* The two panels are siblings with no gap in the markup; give the
+       plan panel breathing room below the account panel. */
+    main > .wide-panel + .wide-panel {
+      margin-top: var(--space-4);
+    }
+
+    /* Desktop topbar re-grid: .top-search pages were never covered by
+       the Wave 3 platform-nav.css fixes (those handle .search and
+       .searchbox only). At >=1024px the brand is hidden, so
+       auto-placement strands .top-search in the 200px brand track of
+       the legacy 5-track grid and the placeholder truncates. Give the
+       search the flex track instead. Scoped to >=1081px like the Wave
+       3 rules; below that, the shared <=1080px stacking applies.
+       Shared-sheet home for this rule would be platform-nav.css
+       (out of this wave's 3-file scope). */
+    @media (min-width: 1081px) {
+      header.topbar:has(> .top-search) {
+        grid-template-columns: minmax(180px, 1fr) auto auto;
+      }
+    }
+
+    /* Light-theme readability: design-system.css hardcodes pale text
+       for .kicker (#E9CE7A) and .auth-message variants (#BFD2F7 /
+       #A7F3D0 / #FECACA) that never flip, so on white surfaces they
+       read pale-on-pale. Same fix pattern as report.html (Wave 3):
+       pin them to flipping tokens. (0,2,1) beats the (0,1,0)/(0,2,0)
+       shared rules whatever the load order. */
+    html[data-theme="light"] .kicker {
+      color: var(--ds-accent-ink);
+    }
+
+    html[data-theme="light"] .auth-message.info {
+      color: var(--ds-action-ink);
+    }
+
+    html[data-theme="light"] .auth-message.success {
+      color: var(--ds-success-ink);
+    }
+
+    html[data-theme="light"] .auth-message.error {
+      color: var(--ds-danger-ink);
+    }
+
+    /* Signed-in account card, rendered by auth.js into
+       [data-account-box] (.account-card / .account-avatar have no
+       shared CSS anywhere). (0,2,1) scoping beats the shared
+       .wide-panel h2/p rules. Long emails must not overflow at 375px. */
+    [data-account-box] .account-card {
+      display: flex;
+      gap: var(--space-4);
+      align-items: center;
+      margin-bottom: var(--space-6);
+    }
+
+    [data-account-box] .account-card > div {
+      min-width: 0;
+    }
+
+    [data-account-box] .account-avatar {
+      width: 56px;
+      height: 56px;
+      flex: 0 0 auto;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: var(--ds-surface-2);
+      color: var(--ds-ink);
+      font-size: 19px;
+      font-weight: 800;
+    }
+
+    [data-account-box] .account-card h2 {
+      margin: 0 0 4px;
+      font-size: var(--ds-text-h3);
+      letter-spacing: -0.02em;
+    }
+
+    [data-account-box] .account-card p {
+      margin: 2px 0;
+      font-size: 14px;
+      overflow-wrap: anywhere;
+    }
+
+    /* Saved-roles panel, rendered by account-extra.js into
+       [data-account-box] (.saved-roles-* have no shared CSS). */
+    [data-account-box] .saved-roles-panel {
+      margin-top: var(--space-6);
+      padding-top: var(--space-6);
+      border-top: 1px solid var(--ds-line);
+    }
+
+    [data-account-box] .saved-roles-panel h2 {
+      margin: 6px 0 4px;
+      font-size: var(--ds-text-h3);
+      letter-spacing: -0.02em;
+    }
+
+    [data-account-box] .saved-roles-list {
+      display: grid;
+      gap: var(--space-2);
+      margin-top: var(--space-4);
+    }
+
+    [data-account-box] .saved-roles-list a {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-3);
+      padding: 12px 14px;
+      border: 1px solid var(--ds-line);
+      border-radius: var(--ds-radius-md);
+      background: var(--ds-surface-2);
+      color: var(--ds-ink);
+      text-decoration: none;
+      font-size: 14px;
+      transition: border-color var(--ds-duration-fast) var(--ds-ease);
+    }
+
+    [data-account-box] .saved-roles-list a:hover {
+      border-color: var(--ds-action);
+    }
+
+    [data-account-box] .saved-roles-list a strong {
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+
+    [data-account-box] .saved-roles-list a span {
+      flex: 0 0 auto;
+      color: var(--ds-muted);
+      font-size: 13px;
+      white-space: nowrap;
+    }
+
+    /* Signed-out view (auth.js): the action row under the notice. */
+    [data-account-box] .hero-actions {
+      margin-top: var(--space-4);
+    }
+  </style>
+  <link rel="stylesheet" href="assets/css/design-tokens.css?v=2" />
+  <link rel="stylesheet" href="assets/css/components.css?v=2" />
+  <link rel="stylesheet" href="assets/css/design-system.css?v=5" />
   <script src="site-lang.js"></script>
 </head>
-<body class="auth-body">
+<body class="auth-body ds-app">
   <header class="topbar">
     <a class="brand" href="index.html">
       <span class="brand-mark">J</span>
