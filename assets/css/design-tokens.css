@@ -1,0 +1,215 @@
+/* ==========================================================================
+   JapanOffer AI — Design Tokens (canonical source of truth)
+   --------------------------------------------------------------------------
+   LUXURY FUTURISM — Precision x Intelligence x Luxury x Minimalism.
+   This file is the ONLY place that defines raw brand values. Every other
+   stylesheet (design-system.css, components.css, dashboard.css,
+   platform-nav.css, page inline <style>) must consume these variables and
+   must not re-declare raw hex values for the same role.
+
+   Load order (index.html, and every page that adopts the system):
+     1. design-tokens.css   <- this file (values)
+     2. components.css      <- component library (consumes values)
+     3. design-system.css   <- existing shared sheet (kept for compat)
+     4. page-specific sheets
+
+   Themes: dark is the default. `html[data-theme="light"]` flips the
+   semantic tokens; the brand constants (--ds-obsidian etc.) never flip.
+   The theme toggle is owned by assets/js/platform-nav.js, which sets
+   data-theme on <html> and persists it in localStorage.
+   No webfonts are imported here: the stacks below use Inter / Manrope /
+   Geist only when already installed or legally loaded by the page, and
+   fall back to system fonts + Noto Sans SC / JP for CJK. Never add a
+   @font-face / @import for an unlicensed font.
+
+   Breakpoints (documented here; CSS variables cannot drive media
+   queries, so components repeat the literals): 375 / 390 / 430 / 768 /
+   1024 / 1440 / 1920 px.
+   ========================================================================== */
+
+/* ------------------------------------------------------------------ brand
+   Constants. Never redefined per theme. NEXFORM brand colours
+   (strategy.md §12.5) double as the platform's luxury neutrals. */
+:root {
+  --ds-obsidian: #101113;      /* Obsidian Black — 曜石黑 */
+  --ds-carbon: #08090a;        /* Carbon Black */
+  --ds-graphite: #232529;      /* Graphite Grey */
+  --ds-titanium: #42464b;      /* Titanium Grey */
+  --ds-lunar: #a5a9af;         /* Lunar Silver — 月球银 */
+  --ds-glacier: #f0f1f3;       /* Glacier White — 冰川白 */
+  --ds-pure-white: #ffffff;
+  --ds-deep-space: #19283b;    /* Deep Space Blue — 深空蓝 */
+  /* Legacy names owned by design-system.css (identical values, kept
+     for compatibility — NOT redefined here): --ds-navy #0a1f44,
+     --ds-blue #3b74e8, --ds-gold #c9a227, --ds-gold-deep #e9ce7a.
+     New code should use the semantic tokens below instead. */
+
+  /* ---- semantic tokens: DARK (default) ---- */
+  color-scheme: dark;
+  --ds-bg: #060f22;
+  --ds-surface: #0c2148;
+  --ds-surface-2: #10295a;
+  --ds-surface-dim: #0a1b3d;   /* muted surface: Coming Soon / static cards */
+  --ds-surface-overlay: #12294f;
+  --ds-ink: #eaf0fb;           /* primary text */
+  --ds-body: #c6d2e8;          /* secondary text */
+  --ds-muted: #93a5c4;         /* tertiary text */
+  --ds-faint: #7e90b0;         /* captions, placeholders */
+  --ds-line: rgba(255, 255, 255, 0.12);
+  --ds-line-strong: rgba(255, 255, 255, 0.18);
+  --ds-action: #1f57c8;        /* primary action */
+  --ds-action-bright: #3b74e8;
+  --ds-action-ink: #93b8fd;    /* action-coloured text on dark */
+  --ds-action-soft: rgba(31, 87, 200, 0.25);
+  --ds-accent: #c9a227;        /* gold accent */
+  --ds-accent-ink: #e9ce7a;    /* gold text on dark */
+  --ds-accent-soft: rgba(201, 162, 39, 0.18);
+  --ds-up: #34d399;            /* market up — meaning only, never decor */
+  --ds-down: #f87171;          /* market down */
+  --ds-warn: #fbbf24;
+  --ds-danger: #dc2626;
+  --ds-danger-ink: #fca5a5;
+  --ds-success: #059669;
+  --ds-success-ink: #6ee7b7;
+  --ds-focus: #2f6df6;         /* keyboard focus ring */
+
+  /* ---- type ---- */
+  --ds-font-sans: Inter, Manrope, Geist, ui-sans-serif, system-ui,
+    -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue",
+    Arial, "PingFang SC", "Hiragino Sans GB", "Hiragino Sans", "Noto Sans SC",
+    "Noto Sans JP", "Yu Gothic", "Microsoft YaHei", sans-serif;
+  --ds-font-display: "Didot", "Playfair Display", Georgia, "Times New Roman",
+    "Noto Serif SC", "Noto Serif JP", serif; /* editorial / NEXFORM only */
+  --ds-font-mono: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas,
+    "Noto Sans Mono", monospace; /* finance figures, codes, IDs */
+  --ds-text-display: clamp(40px, 6vw, 64px);
+  --ds-text-h1: clamp(32px, 4.4vw, 44px);
+  --ds-text-h2: clamp(26px, 3.4vw, 34px);
+  --ds-text-h3: 20px;
+  --ds-text-h4: 17px;
+  --ds-text-body: 15px;
+  --ds-text-small: 13px;
+  --ds-text-caption: 12px;
+  --ds-leading-tight: 1.12;
+  --ds-leading-heading: 1.25;
+  --ds-leading-body: 1.65;
+  --ds-leading-loose: 1.8;
+  --ds-tracking-tight: -0.04em;
+  --ds-tracking-wide: 0.12em;
+
+  /* ---- spacing: 4px base, 8px grid ---- */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-20: 80px;
+  --ds-page-gutter: 32px;      /* desktop page side margin */
+  --ds-page-gutter-sm: 24px;   /* <= 430px */
+  --ds-content-max: 1200px;    /* standard content column */
+  --ds-content-max-wide: 1240px;
+  --ds-topbar-h: 72px;         /* sticky topbar height (desktop) */
+
+  /* ---- shape ---- */
+  --ds-radius-xs: 6px;
+  --ds-radius-sm: 8px;
+  --ds-radius-md: 12px;
+  --ds-radius-lg: 16px;
+  --ds-radius-xl: 20px;
+  --ds-radius-2xl: 26px;
+  --ds-radius-full: 999px;
+
+  /* ---- elevation: restrained, never glow-y ---- */
+  --ds-shadow-xs: 0 2px 8px rgba(0, 0, 0, 0.18);
+  --ds-shadow-sm: 0 6px 20px rgba(0, 0, 0, 0.26);
+  --ds-shadow-md: 0 18px 44px rgba(0, 0, 0, 0.30);
+  --ds-shadow-lg: 0 28px 70px rgba(0, 0, 0, 0.34);
+  --ds-shadow-action: 0 18px 44px rgba(31, 87, 200, 0.22);
+
+  /* ---- motion: 150-250ms, ease-out, no bounce ---- */
+  --ds-duration-fast: 150ms;
+  --ds-duration-base: 200ms;
+  --ds-duration-slow: 250ms;
+  --ds-ease: cubic-bezier(0.2, 0, 0, 1);
+  --ds-ease-standard: ease;
+
+  /* ---- z-index scale ---- */
+  --ds-z-base: 1;
+  --ds-z-sticky: 100;
+  --ds-z-nav: 300;
+  --ds-z-modal: 500;
+  --ds-z-toast: 600;
+  --ds-z-tooltip: 700;
+}
+
+/* ------------------------------------------------------------------ light
+   Same roles, Apple / luxury-clean light values. Values shared with
+   platform-nav.css are kept identical on purpose — if one changes,
+   change both. Designed dark blocks (hero, black-section, topbar,
+   sidebar) keep their navy backgrounds in both themes by design; only
+   flipping surfaces use these tokens. */
+html[data-theme="light"] {
+  color-scheme: light;
+  --ds-bg: #f3f5fa;
+  --ds-surface: #ffffff;
+  --ds-surface-2: #e9eef7;
+  --ds-surface-dim: #edf0f5;   /* muted surface: Coming Soon / static cards */
+  --ds-surface-overlay: #ffffff;
+  --ds-ink: #12233f;
+  --ds-body: #33415c;
+  --ds-muted: #5a6b84;
+  --ds-faint: #7a8aa5;
+  --ds-line: rgba(18, 35, 63, 0.12);
+  --ds-line-strong: rgba(18, 35, 63, 0.2);
+  --ds-action: #1f57c8;
+  --ds-action-bright: #1f57c8;
+  --ds-action-ink: #1f57c8;
+  --ds-action-soft: rgba(31, 87, 200, 0.12);
+  --ds-accent: #c9a227;
+  --ds-accent-ink: #8a6d1b;    /* dark gold: readable on white (~4.9:1) */
+  --ds-accent-soft: rgba(201, 162, 39, 0.16);
+  --ds-up: #047857;
+  --ds-down: #b91c1c;
+  --ds-warn: #92400e;
+  --ds-danger: #b91c1c;
+  --ds-danger-ink: #991b1b;
+  --ds-success: #047857;
+  --ds-success-ink: #065f46;
+  --ds-focus: #1f57c8;
+  --ds-shadow-xs: 0 2px 8px rgba(18, 35, 63, 0.08);
+  --ds-shadow-sm: 0 6px 20px rgba(18, 35, 63, 0.10);
+  --ds-shadow-md: 0 18px 44px rgba(18, 35, 63, 0.12);
+  --ds-shadow-lg: 0 28px 70px rgba(18, 35, 63, 0.14);
+  --ds-shadow-action: 0 18px 44px rgba(31, 87, 200, 0.18);
+}
+
+/* ------------------------------------------------------------------ anchors
+   Sticky-topbar fix (#27 leftover): an in-page anchor must land BELOW
+   the sticky topbar instead of sliding underneath it. One global rule
+   covers every page that loads this sheet — no per-page hacks. */
+html {
+  scroll-padding-top: calc(var(--ds-topbar-h) + var(--space-4));
+}
+
+section[id],
+[id].ds-anchor-target {
+  scroll-margin-top: calc(var(--ds-topbar-h) + var(--space-4));
+}
+
+/* ------------------------------------------------------------------ motion
+   Respect the OS reduced-motion setting everywhere. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

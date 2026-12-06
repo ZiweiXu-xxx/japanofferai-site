@@ -871,6 +871,8 @@
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 16px;
+      align-items: start; /* short cards keep their own height instead of
+        stretching to the tallest card and leaving a blank bottom. */
     }
 
     .module-card {
@@ -1022,7 +1024,31 @@
     }
     .module-card--static:hover {
       transform: none;
-      box-shadow: var(--shadow);
+      box-shadow: none;
+    }
+    /* Coming Soon dimming (design-system foundation, 2026-12-06): a
+       muted surface + dashed border + no shadow drops the visual weight
+       so static cards read as display-only at a glance. Badges keep
+       full strength so the status stays legible. Tokens come from
+       design-tokens.css, loaded before this inline block. */
+    .module-card--static {
+      background: var(--ds-surface-dim, var(--surface-2));
+      border-style: dashed;
+      box-shadow: none;
+      cursor: default;
+    }
+    /* Grid tail (design-system foundation, 2026-12-06): a group whose
+       last row is short no longer leaves empty columns. A lone card
+       that is 2nd in its row spans 2 (Finance, Network groups); one
+       that is 1st spans 3 (Opportunity in Career & Business). The AI
+       card keeps its deliberate 2-column feature width. */
+    @media (min-width: 901px) {
+      .module-grid > .module-card:last-child:nth-child(3n+2):not(.module-card--wide) {
+        grid-column: span 2;
+      }
+      .module-grid > .module-card:last-child:nth-child(3n+1):not(.module-card--wide) {
+        grid-column: span 3;
+      }
     }
     /* NEXFORM accent: obsidian-to-silver top bar on the Fashion card. */
     .module-card--nexform::before {
@@ -1680,12 +1706,14 @@
       }
     }
   </style>
+  <link rel="stylesheet" href="assets/css/design-tokens.css?v=1" />
+  <link rel="stylesheet" href="assets/css/components.css?v=1" />
   <link rel="stylesheet" href="assets/css/design-system.css?v=4" />
   <link rel="stylesheet" href="assets/css/dashboard.css?v=1" />
   <script src="site-lang.js"></script>
 </head>
 
-<body data-theme="dark">
+<body class="ds-app" data-theme="dark">
   <a class="ds-skip-link" href="#main">Skip to main content</a>
   <div class="scroll-progress" id="scrollProgress"></div>
   <div class="noise" aria-hidden="true"></div>
