@@ -22,12 +22,17 @@
   <meta name="description" content="Search real jobs across supported markets with JapanOffer AI match scoring." />
 
   <style>
-    /* ===== Job search page (Wave 3 design-system migration, 2026-12-06) =====
+    /* ===== Job search page (Round 2 career mockup restyle, 2026-12-06) =====
+       Visual language follows the mockup the user sent: flat Obsidian
+       page, oversized display hero, big rounded search fields, white
+       pill CTA, market chips, dark AI card, compact featured rows.
+       Dark surfaces use the Obsidian brand constants, NOT the legacy
+       navy --ds-surface values (--ds-surface is still #0C2148 in dark).
        Colours, type sizes, spacing and radii come from
        assets/css/design-tokens.css via var(--ds-*) / var(--space-*) —
        this block defines NO :root tokens and NO raw hex for a tokenised
-       role. The page-local vars below are aliases to the semantic
-       tokens, so they flip with the theme.
+       role, except the two brand-constant surfaces below (Obsidian /
+       Graphite), which are the documented mockup surfaces.
        Load order: this block -> design-tokens.css -> components.css ->
        design-system.css. The shared sheets load AFTER this block, so any
        rule that must beat them uses a more specific selector.
@@ -37,9 +42,12 @@
        .ds-error with tokens, because they are rendered by the page's own
        JS templates (class hooks in JS are left untouched). */
     :root {
-      /* Page-local aliases — all follow the theme flip. */
+      /* Page-local aliases — all follow the theme flip, except --panel:
+         dark uses Graphite (the mockup card surface on Obsidian), light
+         uses the white --ds-surface. The light override sits in the
+         html[data-theme="light"] block near the end of this <style>. */
       --bg: var(--ds-bg);
-      --panel: var(--ds-surface);
+      --panel: var(--ds-graphite);
       --line: var(--ds-line);
       --text: var(--ds-ink);
       --muted: var(--ds-muted);
@@ -58,18 +66,20 @@
       margin: 0;
       min-height: 100vh;
       font-family: var(--ds-font-sans);
-      background:
-        radial-gradient(circle at top left, rgba(130, 183, 255, 0.18), transparent 34%),
-        radial-gradient(circle at 82% 10%, rgba(214, 179, 106, 0.15), transparent 28%),
-        linear-gradient(180deg, #07111f 0%, #0b1627 58%, #08101d 100%);
+      /* Mockup dark page: flat Obsidian, no navy gradient. */
+      background: var(--ds-obsidian);
       color: var(--text);
     }
 
-    /* Light mode: the dark gradients above would leave dark text on a
-       dark page. This page does not load styles.css, so the flip is
-       declared here. Specificity (0,1,1) beats the body rule above. */
+    /* Light mode: the page flips to the light --ds-bg. Specificity
+       (0,1,1) beats the body rule above. */
     html[data-theme="light"] body {
       background: var(--ds-bg);
+    }
+
+    /* Light mode: card surfaces flip from Graphite to white. */
+    html[data-theme="light"] {
+      --panel: var(--ds-surface);
     }
 
     a { color: inherit; text-decoration: none; }
@@ -172,16 +182,13 @@
       margin: 0 0 var(--space-4);
     }
 
+    /* Mockup hero: oversized display title, one line per language
+       where it fits, tight leading, no gold second line. */
     h1 {
       margin: 0;
-      font-size: var(--ds-text-display);
+      font-size: clamp(40px, 8.5vw, 68px);
       line-height: var(--ds-leading-tight);
       letter-spacing: var(--ds-tracking-tight);
-    }
-
-    h1 span {
-      display: block;
-      color: var(--ds-accent-ink);
     }
 
     .subtitle {
@@ -206,7 +213,6 @@
       background: var(--panel);
       border: 1px solid var(--line);
       box-shadow: var(--shadow);
-      backdrop-filter: blur(18px);
     }
 
     .search-box {
@@ -218,6 +224,23 @@
 
     input, select, button {
       font: inherit;
+    }
+
+    /* Mockup search fields: big rounded fields on a Carbon surface in
+       dark (the shared .ds-input/.ds-select use navy --ds-surface),
+       white surface in light. (0,2,0) beats components.css (0,1,0). */
+    .search-box .ds-input,
+    .search-box .ds-select {
+      min-height: 56px;
+      border-radius: var(--space-4);
+      background: var(--ds-carbon);
+      font-size: var(--ds-text-h4);
+      padding: 12px 18px;
+    }
+
+    html[data-theme="light"] .search-box .ds-input,
+    html[data-theme="light"] .search-box .ds-select {
+      background: var(--ds-surface);
     }
 
     /* Input + country select styling comes from the component library
@@ -233,13 +256,17 @@
       background: var(--ds-surface);
     }
 
+    /* Mockup CTA: white pill, obsidian text. White on the light page
+       needs a hairline border so the pill still reads as a button. */
     .search-button {
       border: 0;
-      border-radius: var(--ds-radius-md);
-      padding: var(--space-4) var(--space-5);
-      min-height: 48px;
-      background: var(--ds-accent);
+      border-radius: var(--ds-radius-full);
+      padding: var(--space-4) var(--space-8);
+      min-height: 56px;
+      min-width: 200px;
+      background: var(--ds-pure-white);
       color: var(--ds-obsidian);
+      font-size: var(--ds-text-h4);
       font-weight: 950;
       cursor: pointer;
       white-space: nowrap;
@@ -253,6 +280,60 @@
       box-shadow: var(--ds-shadow-md);
     }
 
+    html[data-theme="light"] .search-button {
+      border: 1px solid var(--ds-line-strong);
+    }
+
+    /* Market filter chips (mockup): pill row under the search fields.
+       Selected = white pill + obsidian text in dark; in light the
+       selected pill inverts to obsidian + white so it still stands out
+       on the white page. */
+    .market-chips {
+      margin-top: var(--space-4);
+      display: flex;
+      gap: var(--space-2);
+      flex-wrap: wrap;
+    }
+
+    .market-chips button {
+      min-height: 40px;
+      border: 1px solid var(--ds-line-strong);
+      background: transparent;
+      color: var(--ds-body);
+      padding: var(--space-2) var(--space-4);
+      border-radius: var(--ds-radius-full);
+      font-size: var(--ds-text-small);
+      font-weight: 850;
+      cursor: pointer;
+      transition: background-color var(--ds-duration-fast) var(--ds-ease),
+        color var(--ds-duration-fast) var(--ds-ease),
+        border-color var(--ds-duration-fast) var(--ds-ease);
+    }
+
+    .market-chips button:hover {
+      border-color: var(--ds-accent);
+      color: var(--ds-ink);
+    }
+
+    .market-chips button[aria-pressed="true"] {
+      background: var(--ds-pure-white);
+      border-color: var(--ds-pure-white);
+      color: var(--ds-obsidian);
+    }
+
+    html[data-theme="light"] .market-chips button {
+      background: var(--ds-surface);
+      color: var(--ds-body);
+    }
+
+    html[data-theme="light"] .market-chips button[aria-pressed="true"] {
+      background: var(--ds-obsidian);
+      border-color: var(--ds-obsidian);
+      color: var(--ds-pure-white);
+    }
+
+    /* Keyword shortcuts: secondary row, neutral chips (not gold) so the
+       market chips and the white CTA stay the visual focus. */
     .quick {
       margin-top: var(--space-3);
       display: flex;
@@ -262,20 +343,21 @@
 
     .quick button {
       min-height: 40px;
-      border: 1px solid rgba(214, 179, 106, .35);
-      background: var(--ds-accent-soft);
-      color: var(--ds-accent-ink);
+      border: 1px solid var(--ds-line-strong);
+      background: transparent;
+      color: var(--ds-muted);
       padding: var(--space-2) var(--space-3);
       border-radius: var(--ds-radius-full);
       font-size: var(--ds-text-small);
       font-weight: 850;
       cursor: pointer;
       transition: background-color var(--ds-duration-fast) var(--ds-ease),
-        border-color var(--ds-duration-fast) var(--ds-ease);
+        border-color var(--ds-duration-fast) var(--ds-ease),
+        color var(--ds-duration-fast) var(--ds-ease);
     }
 
     .quick button:hover {
-      background: rgba(214, 179, 106, .25);
+      color: var(--ds-ink);
       border-color: var(--ds-accent);
     }
 
@@ -287,6 +369,191 @@
       font-size: var(--ds-text-body);
       /* The result count renders here: tabular numerals. */
       font-variant-numeric: tabular-nums;
+    }
+
+    /* ---- AI card (mockup): the Fit Check entry on this page. ----
+       It takes over the role of the runtime-injected banner
+       (legal-positioning.js): that banner is suppressed on this page
+       only (see the #joAiCard guard in legal-positioning.js) so the
+       entry appears exactly once, as this card. Dark: Graphite card
+       on the Obsidian page, gold kicker. Light: white card, dark text,
+       dark-gold kicker — no dark block in light mode (PR #35 §12). */
+    .ai-card {
+      margin: var(--space-8) 0;
+      padding: var(--space-6);
+      border-radius: var(--ds-radius-2xl);
+      background: var(--panel);
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow);
+    }
+
+    .ai-kicker {
+      margin: 0 0 var(--space-3);
+      color: var(--ds-accent-ink);
+      font-size: var(--ds-text-caption);
+      font-weight: 950;
+      text-transform: uppercase;
+      letter-spacing: .16em;
+    }
+
+    .ai-card h2 {
+      margin: 0;
+      font-size: clamp(26px, 4.5vw, 36px);
+      line-height: var(--ds-leading-heading);
+      letter-spacing: var(--ds-tracking-tight);
+    }
+
+    .ai-card p {
+      margin: var(--space-3) 0 0;
+      color: var(--muted);
+      font-size: var(--ds-text-h4);
+      line-height: var(--ds-leading-body);
+    }
+
+    .ai-link {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-2);
+      margin-top: var(--space-5);
+      color: var(--ds-ink);
+      font-size: var(--ds-text-h4);
+      font-weight: 900;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      text-decoration-color: var(--ds-accent);
+      text-decoration-thickness: 2px;
+    }
+
+    .ai-link:hover {
+      color: var(--ds-accent-ink);
+    }
+
+    html[data-theme="light"] .ai-card {
+      background: var(--ds-surface);
+      border-color: var(--ds-line);
+    }
+
+    /* ---- Featured jobs (mockup): compact live rows. ----
+       Rows render ONLY real jobs from /api/jobs (demo rows are filtered
+       out in JS). Title links to the real source; the bookmark toggles
+       the same Supabase saved_jobs row jobs.html uses. */
+    .featured {
+      margin: var(--space-8) 0;
+    }
+
+    .featured h2 {
+      margin: 0 0 var(--space-4);
+      font-size: clamp(24px, 4vw, 32px);
+      line-height: var(--ds-leading-heading);
+      letter-spacing: var(--ds-tracking-tight);
+    }
+
+    .featured-status {
+      color: var(--muted);
+      line-height: 1.6;
+      font-size: var(--ds-text-body);
+      margin: 0 0 var(--space-4);
+    }
+
+    .featured-status:empty {
+      display: none;
+    }
+
+    .featured-list {
+      display: grid;
+      gap: var(--space-3);
+    }
+
+    .featured-job {
+      display: grid;
+      grid-template-columns: 48px 1fr auto;
+      gap: var(--space-4);
+      align-items: start;
+      padding: var(--space-4) var(--space-5);
+      border-radius: var(--ds-radius-xl);
+      background: var(--panel);
+      border: 1px solid var(--line);
+      box-shadow: var(--ds-shadow-sm);
+    }
+
+    .featured-tile {
+      width: 48px;
+      height: 48px;
+      border-radius: var(--space-3);
+      display: grid;
+      place-items: center;
+      background: var(--ds-titanium);
+      color: var(--ds-pure-white);
+      font-size: 20px;
+      font-weight: 950;
+    }
+
+    html[data-theme="light"] .featured-tile {
+      background: var(--ds-surface-2);
+      color: var(--ds-ink);
+    }
+
+    .featured-main {
+      min-width: 0;
+    }
+
+    .featured-main h3 {
+      margin: 0 0 4px;
+      font-size: var(--ds-text-h4);
+      line-height: var(--ds-leading-heading);
+      letter-spacing: var(--ds-tracking-tight);
+    }
+
+    .featured-main h3 a {
+      color: var(--ds-ink);
+    }
+
+    .featured-main h3 a:hover {
+      color: var(--ds-accent-ink);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .featured-meta {
+      margin: 0;
+      color: var(--muted);
+      font-size: var(--ds-text-small);
+      line-height: 1.55;
+    }
+
+    .featured-source {
+      margin: 4px 0 0;
+      color: var(--muted-2);
+      font-size: var(--ds-text-caption);
+      line-height: 1.55;
+    }
+
+    .featured-save {
+      width: 40px;
+      height: 40px;
+      display: grid;
+      place-items: center;
+      border-radius: var(--space-3);
+      border: 1px solid var(--ds-line-strong);
+      background: transparent;
+      color: var(--ds-muted);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .featured-save:hover {
+      color: var(--ds-ink);
+      border-color: var(--ds-accent);
+    }
+
+    .featured-save[aria-pressed="true"] {
+      color: var(--ds-accent-ink);
+      border-color: var(--ds-accent);
+    }
+
+    .featured-save svg {
+      width: 19px;
+      height: 19px;
     }
 
     .job {
@@ -439,6 +706,15 @@
       .search-card {
         padding: var(--space-4);
       }
+
+      .ai-card {
+        padding: var(--space-5);
+      }
+
+      .featured-job {
+        padding: var(--space-4);
+        gap: var(--space-3);
+      }
     }
 
   </style>
@@ -471,10 +747,10 @@
     </header>
 
     <section class="hero">
-      <p class="eyebrow" data-i18n="hero.eyebrow">Real job search engine</p>
-      <h1 data-i18n-html="hero.title">Global Job Search<span>Powered by real sources.</span></h1>
+      <p class="eyebrow" data-i18n="hero.eyebrow">Career / Global Opportunities</p>
+      <h1 data-i18n="hero.title">Global Career Opportunities</h1>
       <p class="subtitle" data-i18n="hero.subtitle">
-        Search real jobs across supported markets. JapanOffer AI combines country-based job search with remote-job fallback and match scoring.
+        Find your next stop.
       </p>
       <p class="source-note" data-i18n="hero.source">
         Connected sources: Adzuna Job Search API and Remotive Remote Jobs API.
@@ -502,7 +778,16 @@
           <option value="hongkong" data-i18n-option="country.hongkong">Hong Kong fallback</option>
         </select>
 
-        <button class="search-button" onclick="searchRealJobs()" data-i18n="search.button">Search jobs</button>
+        <button class="search-button" onclick="searchRealJobs()" data-i18n="search.button">Explore career opportunities</button>
+      </div>
+
+      <div class="market-chips" role="group" aria-label="Market filter">
+        <button type="button" data-market="auto" aria-pressed="true" onclick="setMarket('auto')" data-i18n="market.all">All</button>
+        <button type="button" data-market="japan" aria-pressed="false" onclick="setMarket('japan')" data-i18n="market.japan">Japan</button>
+        <button type="button" data-market="gb" aria-pressed="false" onclick="setMarket('gb')" data-i18n="market.gb">United Kingdom</button>
+        <button type="button" data-market="hongkong" aria-pressed="false" onclick="setMarket('hongkong')" data-i18n="market.hongkong">Hong Kong</button>
+        <button type="button" data-market="sg" aria-pressed="false" onclick="setMarket('sg')" data-i18n="market.sg">Singapore</button>
+        <button type="button" data-market="remote" aria-pressed="false" onclick="setMarket('remote')" data-i18n="market.remote">Remote</button>
       </div>
 
       <div class="quick">
@@ -519,11 +804,34 @@
     <div id="status" class="status" data-i18n="status.ready">Type any keyword and search real jobs.</div>
     <div id="jobs"></div>
 
+    <!-- AI card: the Fit Check entry on this page. The runtime banner
+         from legal-positioning.js is suppressed here (see the #joAiCard
+         guard there) so the entry appears exactly once. -->
+    <section class="ai-card" id="joAiCard">
+      <p class="ai-kicker">AI Career Intelligence</p>
+      <h2 data-i18n="ai.title">Find the role that's truly right for you.</h2>
+      <p data-i18n="ai.sub">We analyse your education, language, visa and career background together.</p>
+      <a class="ai-link" href="legal-fit.html" data-i18n="ai.link">Start AI career matching ↗</a>
+    </section>
+
+    <!-- Featured jobs: real rows from /api/jobs, rendered by JS. -->
+    <section class="featured" id="featured">
+      <h2 data-i18n="featured.title">Featured opportunities</h2>
+      <p id="featuredStatus" class="featured-status">Loading real jobs…</p>
+      <div id="featuredList" class="featured-list"></div>
+    </section>
+
     <p class="fine-print" data-i18n="fineprint">
       Job data is returned from public sources. Always verify location rules, sponsorship, contract type and application details on the source page before applying.
     </p>
   </div>
 
+  <!-- Supabase client for the featured-jobs save toggle (same pattern
+       as jobs.html: auth-config.js holds the project URL + anon key,
+       the CDN provides window.supabase). Loaded before the page script
+       so the client can initialise lazily on first save. -->
+  <script src="auth-config.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script>
     const LANG_KEY = "japanoffer_lang";
 
@@ -532,17 +840,17 @@
         brand: { subtitle: "Cross-border Talent Network" },
         nav: { home: "Back to Home" },
         hero: {
-          eyebrow: "Real job search engine",
-          title: "Global Job Search<span>Powered by real sources.</span>",
-          subtitle: "Search real jobs across supported markets. JapanOffer AI combines country-based job search with remote-job fallback and match scoring.",
+          eyebrow: "Career / Global Opportunities",
+          title: "Global Career Opportunities",
+          subtitle: "Find your next stop.",
           source: "Connected sources: Adzuna Job Search API and Remotive Remote Jobs API."
         },
         search: {
-          placeholder: "Search anything: UK legal, Singapore finance, Canada compliance, Hong Kong AML...",
-          button: "Search jobs"
+          placeholder: "Job title, company or keyword",
+          button: "Explore career opportunities"
         },
         country: {
-          auto: "Auto-detect country",
+          auto: "Global market",
           gb: "United Kingdom",
           sg: "Singapore",
           ca: "Canada",
@@ -556,6 +864,33 @@
           remote: "Remote",
           japan: "Japan fallback",
           hongkong: "Hong Kong fallback"
+        },
+        market: {
+          all: "All",
+          japan: "Japan",
+          gb: "United Kingdom",
+          hongkong: "Hong Kong",
+          sg: "Singapore",
+          remote: "Remote"
+        },
+        ai: {
+          title: "Find the role that's truly right for you.",
+          sub: "We analyse your education, language, visa and career background together.",
+          link: "Start AI career matching ↗"
+        },
+        featured: {
+          title: "Featured opportunities",
+          loading: "Loading real jobs…",
+          empty: "No featured jobs in this market yet — try another market or search above.",
+          error: "Featured jobs couldn't be loaded right now — please use the search above.",
+          save: "Save job",
+          saved: "Saved",
+          unsaveHint: "Saved — click to remove from your saved jobs",
+          saveNeedLogin: "Sign in first, then save jobs.",
+          saveDone: "Job saved to your account.",
+          saveFail: "Save failed: {error}",
+          saveRemoved: "Removed from your saved jobs.",
+          saveRemoveFail: "Could not remove the saved job: {error}"
         },
         quick: {
           ukLegal: "UK legal graduate",
@@ -600,17 +935,17 @@
         brand: { subtitle: "跨境人才匹配网络" },
         nav: { home: "返回首页" },
         hero: {
-          eyebrow: "真实岗位搜索引擎",
-          title: "全球岗位搜索<span>连接真实岗位来源。</span>",
-          subtitle: "搜索多个市场的真实岗位。JapanOffer AI 将国家岗位搜索、远程岗位补充和匹配评分结合在一起。",
+          eyebrow: "职业 / 全球机会",
+          title: "全球职业机会",
+          subtitle: "发现属于你的下一站。",
           source: "已连接来源：Adzuna 岗位搜索 API 和 Remotive 远程岗位 API。"
         },
         search: {
-          placeholder: "搜索任意关键词：英国法律、新加坡金融、加拿大合规、香港 AML...",
-          button: "搜索岗位"
+          placeholder: "职位、公司或关键词",
+          button: "探索职业机会"
         },
         country: {
-          auto: "自动识别国家",
+          auto: "全球市场",
           gb: "英国",
           sg: "新加坡",
           ca: "加拿大",
@@ -624,6 +959,33 @@
           remote: "远程",
           japan: "日本补充搜索",
           hongkong: "香港补充搜索"
+        },
+        market: {
+          all: "全部",
+          japan: "日本",
+          gb: "英国",
+          hongkong: "香港",
+          sg: "新加坡",
+          remote: "远程"
+        },
+        ai: {
+          title: "找到真正适合你的岗位。",
+          sub: "综合分析学历、语言、签证及职业背景。",
+          link: "开始 AI 职业匹配 ↗"
+        },
+        featured: {
+          title: "精选职业机会",
+          loading: "正在加载真实岗位…",
+          empty: "该市场暂无精选岗位，试试其他市场，或在上方直接搜索。",
+          error: "精选岗位暂时无法加载，请直接使用上方搜索。",
+          save: "保存岗位",
+          saved: "已保存",
+          unsaveHint: "已保存 — 点击取消保存",
+          saveNeedLogin: "请先登录，再保存岗位。",
+          saveDone: "岗位已保存到你的账号。",
+          saveFail: "保存失败：{error}",
+          saveRemoved: "已从保存列表移除。",
+          saveRemoveFail: "取消保存失败：{error}"
         },
         quick: {
           ukLegal: "英国法律毕业生岗位",
@@ -668,17 +1030,17 @@
         brand: { subtitle: "クロスボーダー人材ネットワーク" },
         nav: { home: "ホームへ戻る" },
         hero: {
-          eyebrow: "実際の求人検索エンジン",
-          title: "グローバル求人検索<span>実際の求人ソースに接続。</span>",
-          subtitle: "対応市場の実際の求人を検索できます。JapanOffer AI は国別求人検索、リモート求人の補完、マッチスコアを組み合わせます。",
+          eyebrow: "キャリア / グローバルな機会",
+          title: "グローバルキャリアの機会",
+          subtitle: "あなたの次の目的地を見つけよう。",
           source: "接続済みソース：Adzuna Job Search API と Remotive Remote Jobs API。"
         },
         search: {
-          placeholder: "英国 法務、シンガポール 金融、カナダ コンプライアンス、香港 AML などを検索...",
-          button: "求人を検索"
+          placeholder: "職種、企業名、キーワード",
+          button: "キャリアの機会を探す"
         },
         country: {
-          auto: "国を自動判定",
+          auto: "グローバル市場",
           gb: "英国",
           sg: "シンガポール",
           ca: "カナダ",
@@ -692,6 +1054,33 @@
           remote: "リモート",
           japan: "日本フォールバック",
           hongkong: "香港フォールバック"
+        },
+        market: {
+          all: "すべて",
+          japan: "日本",
+          gb: "英国",
+          hongkong: "香港",
+          sg: "シンガポール",
+          remote: "リモート"
+        },
+        ai: {
+          title: "本当にあなたに合った仕事を見つけよう。",
+          sub: "学歴、言語、ビザ、職務経歴を総合的に分析します。",
+          link: "AIキャリアマッチングを始める ↗"
+        },
+        featured: {
+          title: "厳選されたキャリア機会",
+          loading: "実際の求人を読み込んでいます…",
+          empty: "この市場では厳選求人がまだありません。ほかの市場を試すか、上で検索してください。",
+          error: "厳選求人を読み込めませんでした。上の検索をお使いください。",
+          save: "求人を保存",
+          saved: "保存済み",
+          unsaveHint: "保存済み — クリックで解除",
+          saveNeedLogin: "まずログインしてから求人を保存してください。",
+          saveDone: "求人をアカウントに保存しました。",
+          saveFail: "保存できませんでした：{error}",
+          saveRemoved: "保存リストから削除しました。",
+          saveRemoveFail: "保存の解除に失敗しました：{error}"
         },
         quick: {
           ukLegal: "英国 法務 新卒",
@@ -747,6 +1136,10 @@
       localStorage.setItem(LANG_KEY, lang);
       applyLang(lang);
       if (currentJobs.length) renderJobs(currentJobs);
+      if (featuredLoaded) {
+        renderFeaturedStatus();
+        renderFeatured();
+      }
     }
 
     function t(path) {
@@ -797,6 +1190,7 @@
     function quickSearch(keyword) {
       document.getElementById("searchInput").value = keyword;
       document.getElementById("countrySelect").value = "auto";
+      syncMarketChips();
       searchRealJobs();
     }
 
@@ -815,6 +1209,7 @@
 
       status.textContent = t("status.loading");
       box.innerHTML = "";
+      hasSearched = true;
 
       try {
         const response = await fetch(
@@ -963,8 +1358,267 @@
       return "#";
     }
 
+    /* ---- Featured jobs (mockup) + market chips + save toggle ---- */
+
+    let featuredJobs = [];
+    let featuredLoaded = false;
+    let featuredMarket = "auto";
+    let featuredNote = null;
+    let hasSearched = false;
+    let featuredSavedIds = new Set();
+    let featuredSupaClient = null;
+    let featuredSupaUser = null;
+
+    // Demo rows the jobs API appends when live results are limited
+    // (lib/handlers/jobs.js FALLBACK_JOBS) must never be shown here.
+    function isRealJob(job) {
+      if (!job || typeof job !== "object") return false;
+      if (String(job.id || "").indexOf("demo") === 0) return false;
+      if (job.source === "Demo dataset") return false;
+      return Boolean(job.title && job.url);
+    }
+
+    // Market label derived from the real location string. Used only to
+    // filter the featured list and to label saved rows — never shown as
+    // a property of the job itself. "global" means no chip matches.
+    function deriveMarket(location) {
+      const text = String(location || "").toLowerCase();
+      if (/(japan|tokyo|osaka|kyoto|nagoya)/.test(text)) return "japan";
+      if (/hong\s?kong/.test(text)) return "hongkong";
+      if (/singapore/.test(text)) return "sg";
+      if (/(united kingdom|london|england|britain|\buk\b)/.test(text)) return "gb";
+      if (/remote/.test(text)) return "remote";
+      return "global";
+    }
+
+    // Category label derived from the real title, for the saved_jobs row
+    // only (jobs.html shows it in the saved list). Display label, not
+    // source data — the featured card itself never shows it.
+    function deriveCategory(title) {
+      const text = String(title || "").toLowerCase();
+      if (/(legal|counsel|compliance|kyc|aml)/.test(text)) return "Legal / Compliance";
+      if (/(engineer|developer|software)/.test(text)) return "Technology";
+      if (/marketing/.test(text)) return "Marketing";
+      if (/(sales|business development)/.test(text)) return "Business / Strategy";
+      if (/(financ|accounting)/.test(text)) return "Finance";
+      if (/operation/.test(text)) return "Operations";
+      return "General";
+    }
+
+    function featuredVisibleJobs() {
+      const live = featuredJobs.filter(isRealJob);
+      if (featuredMarket === "auto") return live.slice(0, 5);
+      return live.filter((job) => deriveMarket(job.location) === featuredMarket).slice(0, 5);
+    }
+
+    // featuredNote is stored as a key (+ optional error), never as
+    // rendered text, so a language switch re-translates it.
+    function setFeaturedNote(key, error) {
+      featuredNote = key ? { key, error: error || "" } : null;
+      renderFeaturedStatus();
+    }
+
+    function renderFeaturedStatus() {
+      const el = document.getElementById("featuredStatus");
+      if (!el) return;
+      if (featuredNote) {
+        el.textContent = t(featuredNote.key).replace("{error}", featuredNote.error);
+        return;
+      }
+      if (!featuredLoaded) {
+        el.textContent = t("featured.loading");
+        return;
+      }
+      if (!featuredVisibleJobs().length) {
+        el.textContent = t("featured.empty");
+        return;
+      }
+      el.textContent = "";
+    }
+
+    function bookmarkSvg(saved) {
+      const fill = saved ? "currentColor" : "none";
+      return `<svg viewBox="0 0 24 24" fill="${fill}" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/></svg>`;
+    }
+
+    function renderFeatured() {
+      const box = document.getElementById("featuredList");
+      if (!box) return;
+      const visible = featuredVisibleJobs();
+      renderFeaturedStatus();
+      if (!visible.length) {
+        box.innerHTML = "";
+        return;
+      }
+      box.innerHTML = visible.map((job) => {
+        const saved = featuredSavedIds.has(job.id);
+        const initial = escapeHtml(String(job.company || "?").trim().slice(0, 1).toUpperCase() || "?");
+        return `
+          <article class="featured-job">
+            <span class="featured-tile" aria-hidden="true">${initial}</span>
+            <div class="featured-main">
+              <h3><a href="${escapeUrl(job.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(job.title)}</a></h3>
+              <p class="featured-meta">${escapeHtml(job.company)} · ${escapeHtml(job.location || "")}</p>
+              <p class="featured-source">${escapeHtml(t("result.source"))}: ${escapeHtml(job.source || "")}</p>
+            </div>
+            <button type="button" class="featured-save" data-id="${escapeHtml(job.id)}" aria-pressed="${saved}" title="${escapeHtml(saved ? t("featured.unsaveHint") : t("featured.save"))}" aria-label="${escapeHtml(saved ? t("featured.saved") : t("featured.save"))}">
+              ${bookmarkSvg(saved)}
+            </button>
+          </article>
+        `;
+      }).join("");
+    }
+
+    async function loadFeatured() {
+      renderFeaturedStatus();
+      try {
+        const response = await fetch("/api/jobs");
+        const data = await response.json();
+        if (!response.ok || !data || data.ok === false) throw new Error("jobs API failed");
+        featuredJobs = Array.isArray(data.jobs) ? data.jobs : [];
+        featuredLoaded = true;
+        setFeaturedNote(null);
+        renderFeatured();
+        loadFeaturedSavedState();
+      } catch (error) {
+        featuredLoaded = true;
+        featuredJobs = [];
+        setFeaturedNote("featured.error");
+        renderFeatured();
+      }
+    }
+
+    // Save toggle: the same Supabase saved_jobs table jobs.html uses
+    // (one row per user + job, upsert on user_id+job_id), login-gated
+    // with the same copy. match_score is intentionally omitted: the
+    // /api/jobs rows carry no score and none is invented.
+    function featuredSupaConfig() {
+      const url = String(window.JAPANOFFER_SUPABASE_URL || "").trim();
+      const key = String(
+        window.JAPANOFFER_SUPABASE_ANON_KEY ||
+        window.JAPANOFFER_SUPABASE_PUBLISHABLE_KEY ||
+        window.SUPABASE_ANON_KEY ||
+        window.SUPABASE_PUBLISHABLE_KEY ||
+        ""
+      ).trim();
+      if (!url || !key || !window.supabase || !window.supabase.createClient) return null;
+      return { url, key };
+    }
+
+    async function featuredSupa() {
+      if (featuredSupaClient) return { client: featuredSupaClient, user: featuredSupaUser };
+      const config = featuredSupaConfig();
+      if (!config) return { client: null, user: null };
+      featuredSupaClient = window.supabase.createClient(config.url, config.key);
+      try {
+        const { data } = await featuredSupaClient.auth.getUser();
+        featuredSupaUser = data && data.user ? data.user : null;
+      } catch (error) {
+        featuredSupaUser = null;
+      }
+      return { client: featuredSupaClient, user: featuredSupaUser };
+    }
+
+    async function loadFeaturedSavedState() {
+      try {
+        const { client, user } = await featuredSupa();
+        if (!client || !user) return;
+        const { data, error } = await client
+          .from("saved_jobs")
+          .select("job_id")
+          .eq("user_id", user.id);
+        if (error || !Array.isArray(data)) return;
+        featuredSavedIds = new Set(data.map((row) => row.job_id));
+        renderFeatured();
+      } catch (error) {
+        // Saved state is a bonus: browsing still works without it.
+      }
+    }
+
+    async function toggleFeaturedSave(jobId, button) {
+      const job = featuredJobs.find((item) => item.id === jobId);
+      if (!job) return;
+      const { client, user } = await featuredSupa();
+      if (!client || !user) {
+        setFeaturedNote("featured.saveNeedLogin");
+        return;
+      }
+      if (button) button.disabled = true;
+      try {
+        if (featuredSavedIds.has(jobId)) {
+          const { error } = await client
+            .from("saved_jobs")
+            .delete()
+            .eq("user_id", user.id)
+            .eq("job_id", jobId);
+          if (error) throw error;
+          featuredSavedIds.delete(jobId);
+          setFeaturedNote("featured.saveRemoved");
+        } else {
+          const payload = {
+            user_id: user.id,
+            job_id: job.id,
+            job_title: job.title,
+            company_name: job.company,
+            market: deriveMarket(job.location),
+            category: deriveCategory(job.title),
+            job_snapshot: job,
+            updated_at: new Date().toISOString()
+          };
+          const { error } = await client
+            .from("saved_jobs")
+            .upsert(payload, { onConflict: "user_id,job_id" });
+          if (error) throw error;
+          featuredSavedIds.add(jobId);
+          setFeaturedNote("featured.saveDone");
+        }
+        renderFeatured();
+      } catch (error) {
+        setFeaturedNote(
+          featuredSavedIds.has(jobId) ? "featured.saveRemoveFail" : "featured.saveFail",
+          error && error.message ? error.message : "unknown error"
+        );
+      } finally {
+        if (button) button.disabled = false;
+      }
+    }
+
+    function setMarket(market) {
+      featuredMarket = market;
+      const select = document.getElementById("countrySelect");
+      if (select) select.value = market;
+      document.querySelectorAll(".market-chips [data-market]").forEach((btn) => {
+        btn.setAttribute("aria-pressed", btn.dataset.market === market ? "true" : "false");
+      });
+      setFeaturedNote(null);
+      renderFeatured();
+      if (hasSearched && document.getElementById("searchInput").value.trim()) {
+        searchRealJobs();
+      }
+    }
+
+    function syncMarketChips() {
+      const value = document.getElementById("countrySelect").value;
+      featuredMarket = value;
+      document.querySelectorAll(".market-chips [data-market]").forEach((btn) => {
+        btn.setAttribute("aria-pressed", btn.dataset.market === value ? "true" : "false");
+      });
+      setFeaturedNote(null);
+      renderFeatured();
+    }
+
     function boot() {
       applyLang(getLang());
+
+      document.getElementById("countrySelect").addEventListener("change", syncMarketChips);
+
+      document.getElementById("featuredList").addEventListener("click", (event) => {
+        const button = event.target.closest(".featured-save");
+        if (!button) return;
+        toggleFeaturedSave(button.dataset.id, button);
+      });
+
+      loadFeatured();
 
       const params = new URLSearchParams(window.location.search);
       const q = params.get("q");
@@ -979,7 +1633,7 @@
   </script>
   <script src="mobile-header-fix.js?v=4"></script>
   <script src="mobile-text-fix.js"></script>
-  <script src="legal-positioning.js?v=4"></script>
+  <script src="legal-positioning.js?v=5"></script>
   <footer class="ds-footer">
     <div class="ds-footer-grid">
       <div class="ds-footer-brand">
