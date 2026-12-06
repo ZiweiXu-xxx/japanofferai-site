@@ -1,0 +1,660 @@
+/* ==========================================================================
+   JapanOffer AI — Luxury Homepage v1 (2026-12-06)
+   --------------------------------------------------------------------------
+   Homepage-only visual layer for index.html. Loaded LAST on the homepage
+   (after design-tokens / components / design-system / dashboard), so its
+   rules win ties against the inline <style> block and the shared sheets
+   without touching them. NOTHING in this file is loaded by any other
+   page, and it changes no markup, no data-i18n keys, no ids, no JS
+   hooks and no business logic.
+
+   What it does (brief §5/§6/§13 — LUXURY FUTURISM):
+   1. Real webfonts: Inter (Latin) + Noto Sans SC + Noto Sans JP, loaded
+      by the Google Fonts <link> in index.html <head> (OFL-licensed,
+      display=swap). The stack below only re-orders --ds-font-sans on
+      this page so the webfonts win; system fonts stay as fallback.
+      This is the "legally loaded by the page" case the design-system
+      docs allow (DESIGN_SYSTEM.md §3).
+   2. Hero re-composed, not re-skinned: single centred editorial column,
+      much bigger whitespace, H1 pulled up to display scale with one
+      gold accent word, motto demoted to a quiet 20px line, the product
+      preview window flattened (no 3D tilt, no float animation) and
+      moved below the copy as a full-width band.
+   3. Obsidian #101113 becomes the main dark (hero, final card, page
+      chrome in dark mode); Deep Space Blue #19283B is the auxiliary
+      dark (preview window, black section). Navy #0A1F44 stops being
+      the dominant colour. All cheap decoration is removed: the body
+      grid texture, the aurora glow blobs, the gradient scroll-progress
+      bar, the gradient top bars on cards, the gradient brand marks.
+   4. Dashboard + module cards: flat surfaces, hairline borders,
+      restrained uppercase badges, quieter index numbers. Coming Soon /
+      static dimming is untouched (components.css .ds-card--static
+      still owns it) — this file never sets a background on a static
+      card and never re-enables its hover lift.
+   5. Light mode (fixed 2026-12-06 after user feedback): the topbar,
+      hero, black section, final card and preview window FLIP to
+      light (Glacier White surfaces, dark text, dark-gold accents) —
+      no large dark block survives in light mode. Dark mode keeps the
+      obsidian / deep-space blocks. The --jo-nav-bg override is scoped
+      to html[data-theme="dark"] so the light-mode white sidebar/
+      tabbar are untouched. See §12 for the light overrides.
+   ========================================================================== */
+
+/* ---- 1. Real fonts (webfonts loaded by index.html <head>) ---- */
+body.ds-app {
+  --ds-font-sans: "Inter", "Noto Sans SC", "Noto Sans JP", ui-sans-serif,
+    system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, "PingFang SC", "Hiragino Sans GB",
+    "Microsoft YaHei", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+/* ---- 2. Remove cheap decoration ---- */
+body::before { display: none; }           /* faint grid texture */
+.aurora { display: none; }                /* glow blobs */
+.scroll-progress {
+  height: 2px;
+  background: var(--ds-accent);
+  box-shadow: none;
+}
+
+/* ---- 3. Page chrome: obsidian, not navy (dark theme only for the
+   injected sidebar / tabbar variables; the topbar itself is a designed
+   dark block in both themes, same as before) ---- */
+html[data-theme="dark"] body {
+  --jo-nav-bg: var(--ds-obsidian);
+  --jo-nav-bg-2: var(--ds-carbon);
+}
+
+header.topbar {
+  background: var(--ds-obsidian);
+  border-bottom-color: rgba(255, 255, 255, 0.08);
+}
+
+/* Brand marks: flat deep-space with a hairline, no blue gradient. */
+.brand-mark {
+  background: var(--ds-deep-space);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: none;
+}
+
+.jo-sidebar-brand .jo-brand-mark {
+  background: var(--ds-deep-space);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: none;
+}
+
+/* ---- 4. Hero: re-composed as a centred editorial column ---- */
+.hero {
+  background: var(--ds-obsidian);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 104px 0 88px;
+}
+
+.hero .hero-grid {
+  grid-template-columns: 1fr;
+  gap: 64px;
+  justify-items: center;
+  text-align: center;
+}
+
+.hero-grid > div:first-child {
+  max-width: 880px;
+  width: 100%;
+}
+
+.hero .eyebrow {
+  letter-spacing: 0.18em;
+}
+
+.hero h1 {
+  margin-left: auto;
+  margin-right: auto;
+  font-size: clamp(46px, 6.4vw, 76px);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+}
+
+/* Gold stays a single accent word inside the H1 (see .gold) and the
+   "More to come" span inside the motto — nowhere else in the hero. */
+.hero .motto {
+  font-size: 20px;
+  font-weight: 500;
+  color: var(--ds-lunar);
+  letter-spacing: -0.01em;
+  margin-top: 20px;
+}
+
+.hero .lede {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.hero .hero-actions {
+  justify-content: center;
+}
+
+/* Hero primary button: gold solid, not the component blue gradient.
+   Coordinates with the gold Sign up pill in the topbar. Applies in
+   both themes (gold reads on obsidian and on glacier alike). Scoped
+   to the hero only — the final card / black-section / pricing CTAs
+   keep the system blue, which is out of this fix's scope. */
+.hero .hero-actions .btn.primary {
+  background: var(--ds-accent);
+  border-color: var(--ds-accent);
+  color: var(--ds-obsidian);
+  box-shadow: none;
+}
+
+.hero .hero-actions .btn.primary:hover {
+  color: var(--ds-obsidian);
+  filter: brightness(1.08);
+}
+
+/* Product preview: flat deep-space band below the copy, no tilt,
+   no float. The !important transform/animation beat both the inline
+   float animation and the JS tilt, which writes an inline transform. */
+.cinematic {
+  max-width: 980px;
+  width: 100%;
+  margin: 0 auto;
+  perspective: none;
+}
+
+.os-window {
+  transform: none !important;
+  animation: none !important;
+  background: var(--ds-deep-space);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.45);
+}
+
+.os-sidebar span.active {
+  background: rgba(201, 162, 39, 0.16);
+  border: 1px solid rgba(201, 162, 39, 0.35);
+  color: var(--ds-gold-deep);
+}
+
+.match-card.featured::before {
+  background: var(--ds-accent);
+  height: 2px;
+}
+
+.match-card,
+.network-card-mini {
+  box-shadow: none;
+}
+
+.icon,
+.avatar {
+  background: var(--ds-obsidian);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: none;
+}
+
+.float-badge {
+  background: var(--ds-deep-space);
+  animation: none;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.4);
+}
+
+/* ---- 5. Section rhythm + quieter headings ---- */
+#modules,
+#pricing-preview,
+#faq {
+  padding: 96px 0;
+}
+
+.final {
+  padding: 96px 0 112px;
+}
+
+main .section-head {
+  margin-bottom: 48px;
+}
+
+main .section-head.center {
+  margin: 0 auto 48px;
+}
+
+main .section h2 {
+  font-weight: 700;
+}
+
+/* ---- 6. Dashboard cards: flat, hairline, restrained badges ---- */
+main .dash-card {
+  padding: 28px;
+  border-radius: 20px;
+  box-shadow: none;
+}
+
+/* Dark mode: dashboard cards go obsidian, not the saturated navy
+   --ds-surface (#0c2148). The --ds-surface-2 re-scope turns the
+   inner tiles/rows/bars into a quiet 5% white wash on obsidian
+   instead of lighter navy. Light mode already flips to white
+   surfaces and is untouched. */
+html[data-theme="dark"] main .dash-card {
+  background: var(--ds-obsidian);
+  border-color: rgba(255, 255, 255, 0.09);
+  --ds-surface-2: rgba(255, 255, 255, 0.05);
+}
+
+main .dash-card-head h3 {
+  font-weight: 700;
+}
+
+/* Badges: small caps, hairline outline, no filled pill. */
+main .dash-badge {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  background: transparent;
+}
+
+main .dash-badge-live {
+  color: var(--ds-success-ink);
+  border-color: rgba(5, 150, 105, 0.35);
+}
+
+main .dash-badge-soon {
+  color: var(--ds-muted);
+  border-color: var(--ds-line);
+}
+
+main .dash-ticker {
+  background: transparent;
+}
+
+/* ---- 7. Module cards: flat, no gradient top bar, quiet numbers ---- */
+.module-group + .module-group {
+  margin-top: 64px;
+}
+
+.module-group-kicker {
+  font-size: 12px;
+  letter-spacing: 0.16em;
+}
+
+main .module-card {
+  padding: 28px;
+  border-radius: 20px;
+  box-shadow: none;
+}
+
+/* Gradient top bars go. Order matters: the NEXFORM rule below must
+   come after this one (equal specificity) to re-enable its bar. */
+main .module-card::before {
+  display: none;
+}
+
+/* NEXFORM keeps its obsidian-to-silver brand bar, thinned to 2px. */
+main .module-card--nexform::before {
+  display: block;
+  height: 2px;
+  background: linear-gradient(90deg, var(--ds-obsidian), var(--ds-lunar));
+}
+
+main .module-card h3 {
+  font-weight: 700;
+}
+
+main .module-num {
+  color: var(--ds-faint);
+  font-weight: 600;
+  letter-spacing: 0.14em;
+}
+
+/* Badges: small caps, hairline outline, no filled pill. Static-card
+   heading/number dimming still comes from the inline block +
+   components.css and is not touched here. */
+main .module-badge {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  background: transparent;
+}
+
+/* ---- 8. Trust bar: labels become quiet small caps ---- */
+main .trust-row strong {
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+/* ---- 9. Black section + final card: flat deep-space / obsidian ---- */
+.black-section {
+  background: var(--ds-deep-space);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: none;
+}
+
+.black-section::before {
+  display: none; /* grid texture */
+}
+
+.black-section h2 {
+  font-weight: 700;
+}
+
+.final-card {
+  background: var(--ds-obsidian);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: none;
+}
+
+.final-card h2 {
+  font-weight: 700;
+}
+
+/* ---- 10. Pricing figures: tabular numerals ---- */
+main .price-amount {
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+}
+
+/* ---- 11. Tablet / mobile ---- */
+@media (max-width: 1120px) {
+  /* The inline block moves .cinematic above the copy at <=1120px;
+     in the centred composition the preview stays below the copy. */
+  .cinematic {
+    order: 0;
+  }
+}
+
+@media (max-width: 760px) {
+  /* The inline block + design-system.css both force a navy topbar
+     with !important at this width; same selectors, later source wins. */
+  body header.topbar {
+    background: var(--ds-obsidian) !important;
+  }
+
+  header .topbar-inner {
+    background: var(--ds-obsidian) !important;
+  }
+
+  /* Sign up pill: gold on mobile too. mobile-header-fix.js appends
+     its <style> to <head> at runtime (later than this file) and
+     forces .auth-links a:last-child to #1f57c8 blue with !important
+     at (0,2,1); an equal-specificity rule would lose on order, so
+     this uses a higher-specificity selector (0,3,3) + !important.
+     Gold + obsidian text reads in both themes, like the desktop
+     pill and the hero CTA. Sign in is untouched. (The inline block
+     in index.html has a gold rule here too, but it was missed twice
+     in code review — this makes the override explicit in the
+     homepage's own stylesheet.) */
+  body header.topbar .auth-links a:last-child {
+    background: var(--ds-accent) !important;
+    border-color: var(--ds-accent) !important;
+    color: var(--ds-obsidian) !important;
+  }
+
+  .hero {
+    padding: 72px 0 64px;
+  }
+
+  .hero .hero-grid {
+    gap: 40px;
+  }
+
+  main .dash-card,
+  main .module-card {
+    padding: 24px;
+  }
+
+  #modules,
+  #pricing-preview,
+  #faq {
+    padding: 64px 0;
+  }
+
+  .final {
+    padding: 64px 0 80px;
+  }
+}
+
+/* ---- 12. Light theme: no large dark blocks -------------------------
+   The designed dark blocks flip to Glacier White surfaces with dark
+   text and dark-gold accents (user feedback 2026-12-06: a black
+   topbar + hero over white content looked broken). Every rule here
+   is html[data-theme="light"]-scoped and beats the rules that keep
+   these blocks dark: the inline <style> block, design-system.css
+   (incl. its <=1080px !important navy header), platform-nav.css
+   (injected last by site-lang.js; its light rules force white brand
+   text for a dark bar), and mobile-header-fix.js (runtime-injected
+   <style>, <=760px, all !important, navy header/pills). Dark mode
+   is untouched — the rules above still own it. */
+
+html[data-theme="light"] header.topbar {
+  background: var(--ds-glacier) !important;
+  border-bottom-color: var(--ds-line) !important;
+}
+
+html[data-theme="light"] header .topbar-inner {
+  background: var(--ds-glacier) !important;
+  border-bottom-color: var(--ds-line) !important;
+}
+
+/* Topbar children: dark text on the light bar. The brand-mark tile
+   stays deep-space (a dark logo tile reads fine on glacier). The
+   gold Sign up pill is unchanged — gold + obsidian text works on
+   both themes. */
+html[data-theme="light"] body header.topbar .brand strong {
+  color: var(--ds-ink);
+}
+
+html[data-theme="light"] body header.topbar .brand small {
+  color: var(--ds-muted);
+}
+
+html[data-theme="light"] .brand-ai {
+  color: var(--ds-accent-ink);
+}
+
+html[data-theme="light"] .topbar .nav a {
+  color: var(--ds-body) !important;
+  background: rgba(18, 35, 63, 0.06) !important;
+  border-color: var(--ds-line) !important;
+}
+
+html[data-theme="light"] .topbar .nav a:hover {
+  color: var(--ds-ink) !important;
+  background: rgba(18, 35, 63, 0.1) !important;
+}
+
+html[data-theme="light"] header.topbar .lang-select {
+  background: var(--ds-surface) !important;
+  color: var(--ds-ink) !important;
+  border-color: var(--ds-line-strong) !important;
+}
+
+html[data-theme="light"] .topbar .auth-links a:not(:last-child) {
+  color: var(--ds-ink) !important;
+  border-color: var(--ds-line-strong) !important;
+  background: transparent !important;
+}
+
+/* Hero: glacier surface, dark text, dark-gold accents. */
+html[data-theme="light"] .hero {
+  background: var(--ds-glacier);
+  border-bottom-color: var(--ds-line);
+}
+
+html[data-theme="light"] .hero h1 {
+  color: var(--ds-ink);
+}
+
+html[data-theme="light"] .hero h1 .gold {
+  color: var(--ds-accent-ink);
+}
+
+html[data-theme="light"] .hero .eyebrow {
+  color: var(--ds-accent-ink);
+}
+
+html[data-theme="light"] .hero .motto {
+  color: var(--ds-ink);
+}
+
+html[data-theme="light"] .hero .motto span {
+  color: var(--ds-accent-ink);
+}
+
+html[data-theme="light"] .hero .lede {
+  color: var(--ds-body);
+}
+
+html[data-theme="light"] .hero .lede.sublead {
+  color: var(--ds-ink);
+}
+
+html[data-theme="light"] .hero .btn.ghost {
+  color: var(--ds-ink);
+  border-color: var(--ds-line-strong);
+}
+
+html[data-theme="light"] .hero .btn.ghost:hover {
+  border-color: var(--ds-ink);
+  background: rgba(18, 35, 63, 0.06);
+}
+
+/* Product preview window: light surface, dark text. The icon/avatar
+   tiles stay obsidian (dark logo tiles on a light window). */
+html[data-theme="light"] .os-window {
+  background: var(--ds-surface);
+  border-color: var(--ds-line);
+  box-shadow: 0 24px 64px rgba(18, 35, 63, 0.14);
+}
+
+html[data-theme="light"] .os-toolbar {
+  border-bottom-color: var(--ds-line);
+  color: var(--ds-muted);
+}
+
+html[data-theme="light"] .os-toolbar strong {
+  color: var(--ds-ink);
+}
+
+html[data-theme="light"] .os-toolbar em {
+  color: var(--ds-accent-ink);
+}
+
+html[data-theme="light"] .os-sidebar {
+  border-right-color: var(--ds-line);
+  color: var(--ds-muted);
+}
+
+html[data-theme="light"] .os-sidebar span.active {
+  color: var(--ds-accent-ink);
+}
+
+html[data-theme="light"] .match-card,
+html[data-theme="light"] .network-card-mini {
+  background: var(--ds-surface-2);
+  border-color: var(--ds-line);
+}
+
+html[data-theme="light"] .match-card h3,
+html[data-theme="light"] .network-card-mini h3 {
+  color: var(--ds-ink);
+}
+
+html[data-theme="light"] .match-card p,
+html[data-theme="light"] .network-card-mini p {
+  color: var(--ds-muted);
+}
+
+html[data-theme="light"] .match-tags span {
+  color: var(--ds-action);
+}
+
+html[data-theme="light"] .network-card-mini a {
+  color: var(--ds-action);
+}
+
+html[data-theme="light"] .score {
+  color: var(--ds-accent-ink);
+}
+
+html[data-theme="light"] .float-badge {
+  background: var(--ds-surface);
+  border-color: var(--ds-line);
+  box-shadow: 0 16px 40px rgba(18, 35, 63, 0.14);
+}
+
+html[data-theme="light"] .float-badge span {
+  color: var(--ds-muted);
+}
+
+html[data-theme="light"] .float-badge strong {
+  color: var(--ds-accent-ink);
+}
+
+/* Black section + final card: light surfaces, dark text. */
+html[data-theme="light"] .black-section {
+  background: var(--ds-surface);
+  border-color: var(--ds-line);
+  color: var(--ds-body);
+}
+
+html[data-theme="light"] .black-section .eyebrow {
+  color: var(--ds-accent-ink);
+}
+
+html[data-theme="light"] .black-section h2 {
+  color: var(--ds-ink);
+}
+
+html[data-theme="light"] .black-section p {
+  color: var(--ds-body);
+}
+
+html[data-theme="light"] .network-live article {
+  background: var(--ds-surface-2);
+  border-color: var(--ds-line);
+}
+
+html[data-theme="light"] .live-head h3 {
+  color: var(--ds-ink);
+}
+
+html[data-theme="light"] .live-head p {
+  color: var(--ds-muted);
+}
+
+html[data-theme="light"] .live-head em {
+  color: var(--ds-action);
+}
+
+html[data-theme="light"] .network-live article > p {
+  color: var(--ds-body);
+}
+
+html[data-theme="light"] .final-card {
+  background: var(--ds-surface);
+  border-color: var(--ds-line);
+  color: var(--ds-body);
+}
+
+html[data-theme="light"] .final-card .eyebrow {
+  color: var(--ds-accent-ink);
+}
+
+html[data-theme="light"] .final-card h2 {
+  color: var(--ds-ink);
+}
+
+html[data-theme="light"] .final-card p {
+  color: var(--ds-body);
+}
+
+html[data-theme="light"] .final-card .btn.secondary {
+  background: var(--ds-surface-2);
+  color: var(--ds-ink);
+  border-color: var(--ds-line-strong);
+}
