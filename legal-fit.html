@@ -22,32 +22,61 @@
   <meta name="description" content="Check whether a cross-border job direction is realistic based on background, visa risk, qualification barriers and language fit." />
 
   <style>
-    :root {
-      --ink:#EAF0FB;
-      --muted:#93A5C4;
-      --blue:#3B74E8;
-      --blue2:#7AA5F8;
-      --gold:#C9A227;
-      --green:#34D399;
-      --red:#F87171;
-      --line:rgba(255,255,255,.12);
-      --card:rgba(12,33,72,.85);
-      --shadow:0 26px 80px rgba(31,87,200,.14);
-      --shadow-dark:0 42px 120px rgba(7,17,31,.24);
-    }
-
+    /* ===== Fit Check (Wave 7 design-system migration, 2026-12-06) =====
+       Colours, type sizes, spacing and radii come from
+       assets/css/design-tokens.css via var(--ds-*) / var(--space-*) —
+       this block defines NO :root tokens (the old :root block is
+       deleted: --ink/--muted/--blue/--blue2/--line/--shadow/
+       --shadow-dark map to --ds-* below or to documented dark-block
+       literals; --gold/--green/--red/--card were defined but never
+       used). Load order: this block -> design-tokens.css ->
+       components.css -> design-system.css. The shared sheets load AFTER
+       this block, so any rule that must beat them uses a more specific
+       selector. This page loads NO styles.css (it never did — its
+       inline block is self-contained); the task's "styles.css (if any)"
+       does not add it, because styles.css's .topbar grid + width rules
+       would restyle this page's header wrapper.
+       This page is a designed dark block (DESIGN_SYSTEM.md §2): body,
+       hero, panels and the .output result panel all stay navy in both
+       themes, so they use only non-flipping brand tokens (--ds-navy,
+       --ds-navy-2, --ds-glacier, --ds-lunar, --ds-blue, --ds-action,
+       --ds-blue-ink, --ds-pure-white) plus documented dark-block
+       literals (glass rgba surfaces, bright panel borders, the gold
+       washes, the .output literals — same treatment as report.html's
+       deliberately dark .output). The .ds-footer at the bottom is a
+       shared component and flips normally.
+       Topbar: .topbar-inner structure (network.html's pattern). The
+       search lives INSIDE .topbar-inner, so none of platform-nav.css's
+       :has(> .search)/:has(> .searchbox)/:has(> .top-search) rules
+       reaches it — the >=1081px four-track rule below is copied from
+       network.html for the same reason (platform-nav.css's >=1121px
+       rule only gives 3 tracks; with the brand hidden at >=1024px the
+       legacy 5-track grid would strand the search in the 216px brand
+       track). The brand/nav text pins below (0,2,2) beat
+       design-system.css's flipping --ds-ink/--ds-muted colours on this
+       navy bar instead of relying on platform-nav.css's injected pins.
+       Do NOT touch index.html: the PR #35 homepage navy areas are a
+       separate, undecided item and out of scope for this wave. */
     * { box-sizing:border-box; }
 
     body {
       margin:0;
       min-height:100vh;
-      font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
-      color:var(--ink);
+      font-family:var(--ds-font-sans);
+      color:var(--ds-glacier);
       background:
         radial-gradient(circle at 8% 4%,rgba(93,141,255,.18),transparent 30%),
         radial-gradient(circle at 82% 10%,rgba(216,181,109,.16),transparent 30%),
-        linear-gradient(180deg,#10295A 0%,#10295A 54%,#10295A 100%);
+        linear-gradient(180deg,var(--ds-navy-2) 0%,var(--ds-navy-2) 54%,var(--ds-navy-2) 100%);
       overflow-x:hidden;
+    }
+
+    /* Body text stays light: design-system.css loads after this block
+       and its body rule (0,0,1) ties this one, so in dark mode its
+       --ds-ink (#EAF0FB) applies — the same value — and in light mode
+       this pin wins and keeps the glacier text on the navy gradient. */
+    html[data-theme="light"] body {
+      color:var(--ds-glacier);
     }
 
     body::before {
@@ -104,24 +133,29 @@
       border-radius:16px;
       display:grid;
       place-items:center;
-      color:#fff;
+      color:var(--ds-pure-white);
       font-weight:950;
       letter-spacing:-.06em;
-      background:linear-gradient(135deg,var(--blue),var(--blue2));
-      box-shadow:0 18px 40px rgba(31,87,200,.28);
+      background:linear-gradient(135deg,var(--ds-action-bright),var(--ds-action));
+      box-shadow:var(--ds-shadow-action);
     }
 
-    .brand strong {
+    /* header.topbar .brand (0,2,2): design-system.css colours
+       .topbar .brand with the flipping --ds-ink/--ds-muted (0,2,1),
+       which would go dark-on-navy in light mode — this bar stays navy
+       in both themes. */
+    header.topbar .brand strong {
       display:block;
       font-size:16px;
       font-weight:950;
       letter-spacing:-.045em;
       white-space:nowrap;
+      color:var(--ds-glacier);
     }
 
-    .brand small {
+    header.topbar .brand small {
       display:block;
-      color:var(--muted);
+      color:var(--ds-lunar);
       font-size:12px;
       font-weight:760;
       line-height:1.15;
@@ -130,7 +164,7 @@
 
     .top-search {
       height:47px;
-      border:1px solid var(--line);
+      border:1px solid rgba(255,255,255,.12);
       background:rgba(12,33,72,0.82);
       border-radius:999px;
       display:flex;
@@ -141,7 +175,7 @@
       box-shadow:0 12px 36px rgba(0,0,0,0.26);
     }
 
-    .top-search span { color:var(--blue); font-weight:950; }
+    .top-search span { color:var(--ds-blue); font-weight:950; }
 
     .top-search input {
       width:100%;
@@ -149,30 +183,43 @@
       border:0;
       outline:0;
       background:transparent;
-      color:var(--ink);
+      color:var(--ds-glacier);
       font-weight:650;
       font-size:14px;
+    }
+
+    /* Placeholder stays light: the search sits on the navy bar in both
+       themes (platform-nav.css pins it too, but this rule does not
+       depend on the injected sheet). */
+    .top-search input::placeholder {
+      color:var(--ds-lunar);
     }
 
     .nav {
       display:flex;
       align-items:center;
       gap:17px;
-      color:#DCE6F7;
+      color:var(--ds-glacier);
       font-size:14px;
       font-weight:880;
       white-space:nowrap;
     }
 
-    .nav a:hover { color:var(--blue); }
+    /* header.topbar .nav a (0,2,2): design-system.css .nav a (0,1,1)
+       would flip --ds-body dark in light mode on this navy bar.
+       (platform-nav.css hides these links once the sidebar loads;
+       the pin covers the no-JS / pre-injection state.) */
+    header.topbar .nav a { color:var(--ds-glacier); }
+
+    header.topbar .nav a:hover { color:var(--ds-blue); }
 
     .lang-select {
       height:36px;
       width:88px;
       border-radius:999px;
-      border:1px solid var(--line);
+      border:1px solid rgba(255,255,255,.12);
       background:rgba(12,33,72,0.92);
-      color:#DCE6F7;
+      color:var(--ds-glacier);
       padding:0 9px;
       outline:none;
       font-size:12px;
@@ -190,14 +237,14 @@
     .auth-links a {
       font-size:14px;
       font-weight:900;
-      color:#DCE6F7;
+      color:var(--ds-glacier);
     }
 
     .auth-links a:last-child {
       padding:10px 15px;
       border-radius:999px;
-      background:var(--blue);
-      color:#fff;
+      background:var(--ds-blue);
+      color:var(--ds-pure-white);
       box-shadow:0 16px 38px rgba(31,87,200,.25);
     }
 
@@ -211,7 +258,7 @@
 
     .eyebrow {
       margin:0 0 18px;
-      color:var(--blue);
+      color:var(--ds-blue);
       font-size:12px;
       font-weight:950;
       text-transform:uppercase;
@@ -227,7 +274,7 @@
 
     h1 span {
       display:block;
-      color:var(--blue);
+      color:var(--ds-blue);
       position:relative;
     }
 
@@ -245,7 +292,7 @@
 
     .lede {
       margin:26px 0 0;
-      color:#C6D2E8;
+      color:var(--ds-glacier);
       font-size:18px;
       line-height:1.74;
       max-width:780px;
@@ -256,7 +303,7 @@
       border-radius:38px;
       background:rgba(12,33,72,0.78);
       border:1px solid rgba(255,255,255,.80);
-      box-shadow:var(--shadow-dark);
+      box-shadow:0 42px 120px rgba(7,17,31,.24);
       backdrop-filter:blur(22px);
       padding:26px;
     }
@@ -268,7 +315,7 @@
       border-radius:50%;
       display:grid;
       place-items:center;
-      background:conic-gradient(var(--blue) 0deg 292deg,rgba(31,87,200,.12) 292deg 360deg);
+      background:conic-gradient(var(--ds-blue) 0deg 292deg,rgba(31,87,200,.12) 292deg 360deg);
       position:relative;
       box-shadow:0 22px 60px rgba(31,87,200,.16);
     }
@@ -278,14 +325,15 @@
       position:absolute;
       inset:13px;
       border-radius:50%;
-      background:#0C2148;
+      background:var(--ds-navy);
     }
 
     .hero-score strong {
       position:relative;
-      color:var(--blue);
+      color:var(--ds-blue);
       font-size:44px;
       letter-spacing:-.06em;
+      font-variant-numeric:tabular-nums;
     }
 
     .mini-grid {
@@ -297,13 +345,13 @@
     .mini-grid div {
       padding:14px;
       border-radius:18px;
-      background:#0C2148;
-      border:1px solid var(--line);
+      background:var(--ds-navy);
+      border:1px solid rgba(255,255,255,.12);
     }
 
     .mini-grid span {
       display:block;
-      color:var(--muted);
+      color:var(--ds-lunar);
       font-size:12px;
       font-weight:900;
       margin-bottom:5px;
@@ -323,14 +371,14 @@
       border-radius:32px;
       background:rgba(12,33,72,0.82);
       border:1px solid rgba(255,255,255,.78);
-      box-shadow:var(--shadow);
+      box-shadow:0 26px 80px rgba(31,87,200,.14);
       backdrop-filter:blur(22px);
       overflow:hidden;
     }
 
     .panel-head {
       padding:22px 24px;
-      border-bottom:1px solid var(--line);
+      border-bottom:1px solid rgba(255,255,255,.12);
       display:flex;
       justify-content:space-between;
       gap:16px;
@@ -345,7 +393,7 @@
 
     .panel-head p {
       margin:7px 0 0;
-      color:var(--muted);
+      color:var(--ds-lunar);
       line-height:1.55;
       font-size:14px;
     }
@@ -354,7 +402,7 @@
       padding:8px 10px;
       border-radius:999px;
       background:rgba(31,87,200,.09);
-      color:var(--blue);
+      color:var(--ds-blue);
       font-size:12px;
       font-weight:950;
       white-space:nowrap;
@@ -379,46 +427,59 @@
 
     .field.full { grid-column:1 / -1; }
 
-    label {
+    /* .field label (0,1,1): design-system.css sets label font-weight
+       (0,0,1) and would win the weight on a bare label selector. */
+    .field label {
       font-size:13px;
       font-weight:900;
-      color:#C6D2E8;
+      color:var(--ds-glacier);
     }
 
-    input, select, textarea {
+    /* .form-body .field input/select/textarea (0,2,1): design-system.css
+       input[type="text"]/select/textarea (0,1,1) loads after this block
+       and would otherwise paint these fields on the flipping
+       --ds-surface with flipping --ds-ink text. */
+    .form-body .field input, .form-body .field select, .form-body .field textarea {
       width:100%;
-      border:1px solid var(--line);
+      border:1px solid rgba(255,255,255,.12);
       border-radius:16px;
-      background:#0C2148;
-      color:var(--ink);
+      background:var(--ds-navy);
+      color:var(--ds-glacier);
       outline:0;
       padding:13px 14px;
       font-size:15px;
       font-weight:650;
     }
 
-    select { height:50px; cursor:pointer; }
+    .form-body .field select { height:50px; cursor:pointer; }
 
-    textarea {
+    .form-body .field textarea {
       min-height:105px;
       resize:vertical;
       line-height:1.55;
     }
 
-    input:focus, select:focus, textarea:focus {
+    .form-body .field input:focus, .form-body .field select:focus, .form-body .field textarea:focus {
       border-color:rgba(31,87,200,.48);
       box-shadow:0 0 0 4px rgba(31,87,200,.10);
+    }
+
+    /* Placeholder stays light: the fields sit on a navy fill in both
+       themes, and design-system.css would paint it with the flipping
+       --ds-faint. */
+    .form-body .field input::placeholder, .form-body .field textarea::placeholder {
+      color:var(--ds-lunar);
     }
 
     .generate {
       border:0;
       border-radius:18px;
       min-height:54px;
-      background:linear-gradient(135deg,var(--blue),var(--blue2));
-      color:#fff;
+      background:linear-gradient(135deg,var(--ds-action-bright),var(--ds-action));
+      color:var(--ds-pure-white);
       font-weight:950;
       cursor:pointer;
-      box-shadow:0 20px 46px rgba(31,87,200,.26);
+      box-shadow:var(--ds-shadow-action);
     }
 
     .output {
@@ -500,6 +561,7 @@
       font-size:34px;
       color:#93c5fd;
       letter-spacing:-.055em;
+      font-variant-numeric:tabular-nums;
     }
 
     .score-card p {
@@ -576,6 +638,24 @@
       cursor:pointer;
     }
 
+    /* ---------------- topbar search: desktop re-grid --------------
+       Copied from network.html (same .topbar-inner structure). This
+       page's search lives INSIDE .topbar-inner, so none of
+       platform-nav.css's :has(> .search) / :has(> .searchbox) /
+       :has(> .top-search) rules reaches it, and its >=1121px
+       .topbar-inner rule only gives 3 tracks. With the brand hidden at
+       >=1024px, the legacy 5-track grid strands the search in the
+       fixed 216px brand track (and the 3-track rule risks wrapping
+       .auth-links to a second row if .nav is not hidden). Four explicit
+       tracks give the search the flex track in both cases. Floor
+       1081px matches the shared rules; below it the <=1080px
+       single-column stacking applies. */
+    @media (min-width: 1081px) {
+      header.topbar .topbar-inner {
+        grid-template-columns:minmax(240px,1fr) auto auto auto;
+      }
+    }
+
     @media (max-width:1080px) {
       .topbar-inner,
       .hero,
@@ -604,8 +684,25 @@
       .hero-card { border-radius:28px; padding:20px; }
       .panel { border-radius:26px; }
     }
+
+    /* 430px and below: tighten panel padding and the score rings; the
+       760px block already collapses every grid to one column. */
+    @media (max-width:430px) {
+      .shell { width:calc(100% - 24px); }
+      .hero { padding-top:28px; }
+      .hero-card { padding:16px; }
+      .hero-score { width:150px; height:150px; }
+      .hero-score strong { font-size:36px; }
+      .form-body, .result-body { padding:16px; }
+      .panel-head { padding:18px; }
+      .score-ring { width:120px; height:120px; }
+      .score-ring strong { font-size:30px; }
+      .empty { min-height:380px; padding:20px; }
+    }
   </style>
-  <link rel="stylesheet" href="assets/css/design-system.css?v=4" />
+  <link rel="stylesheet" href="assets/css/design-tokens.css?v=3" />
+  <link rel="stylesheet" href="assets/css/components.css?v=2" />
+  <link rel="stylesheet" href="assets/css/design-system.css?v=6" />
   <script src="site-lang.js"></script>
 </head>
 

@@ -21,15 +21,47 @@
   <title>Admin Dashboard | JapanOffer AI</title>
   <link rel="stylesheet" href="styles.css?v=3" />
   <style>
+    /* ===== Admin dashboard (Wave 7 design-system migration, 2026-12-06) =====
+       Colours, type sizes, spacing and radii come from
+       assets/css/design-tokens.css via var(--ds-*) / var(--space-*) —
+       this block defines NO :root tokens and NO raw hex for a tokenised
+       role. Load order: styles.css -> this block -> design-tokens.css ->
+       components.css -> design-system.css. The shared sheets load AFTER
+       this block, so any rule that must beat them uses a more specific
+       selector.
+       This page is a designed dark block (DESIGN_SYSTEM.md §2): the
+       whole dashboard stays navy in both themes, so it uses only
+       non-flipping brand tokens (--ds-navy, --ds-navy-2, --ds-glacier,
+       --ds-lunar, --ds-blue, --ds-action) plus documented dark-block
+       literals (glass rgba surfaces, the #071633 gradient stop, the
+       error red, the chart-bar blues). The page has no theme toggle
+       (no site-lang.js, deliberate — see the report): it is a
+       password-gated admin tool with no i18n strings, and site-lang.js
+       would inject the shared sidebar + bottom tab bar, reframing the
+       admin layout. Light mode is unreachable in practice; the
+       html[data-theme="light"] pin below keeps the page readable if
+       data-theme is ever set.
+       The body background is owned by styles.css (dark gradient / flat
+       light colour) — the old inline gradient here was dead code (the
+       styles.css html[data-theme] rules win it at (0,1,1)) and is
+       removed, not restyled, same as jobs.html. The light pin below
+       restores the navy gradient because styles.css would otherwise
+       flatten the page to #f3f5fa while the text stays light. */
     body {
       margin: 0;
-      background: linear-gradient(135deg, #10295A 0%, #0A1F44 48%, #071633 100%);
-      color: #EAF0FB;
-      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-family: var(--ds-font-sans);
     }
 
+    html[data-theme="light"] body {
+      background: linear-gradient(135deg, var(--ds-navy-2) 0%, var(--ds-navy) 48%, #071633 100%);
+    }
+
+    /* Text colour is pinned on .admin-shell (0,1,0), not on body:
+       design-system.css loads after this block and its body rule
+       (0,0,1) would flip var(--ds-ink) dark in light mode. */
     .admin-shell {
       min-height: 100vh;
+      color: var(--ds-glacier);
     }
 
     .admin-topbar {
@@ -61,11 +93,11 @@
       border-radius: 13px;
       display: grid;
       place-items: center;
-      color: #fff;
+      color: var(--ds-pure-white);
       font-weight: 900;
       font-size: 22px;
-      background: linear-gradient(135deg, #0a66c2, #004182);
-      box-shadow: 0 14px 30px rgba(10,102,194,.2);
+      background: linear-gradient(135deg, var(--ds-action-bright), var(--ds-action));
+      box-shadow: var(--ds-shadow-action);
     }
 
     .admin-brand strong {
@@ -76,20 +108,20 @@
 
     .admin-brand small {
       display: block;
-      color: #93A5C4;
+      color: var(--ds-lunar);
       font-weight: 700;
-      font-size: 12px;
+      font-size: var(--ds-text-caption);
     }
 
     .admin-search {
       height: 44px;
-      border-radius: 999px;
+      border-radius: var(--ds-radius-full);
       border: 1px solid rgba(9, 33, 61, .1);
       background: rgba(12,33,72,0.72);
       display: flex;
       align-items: center;
       padding: 0 16px;
-      color: #93A5C4;
+      color: var(--ds-lunar);
       font-weight: 700;
       font-size: 14px;
     }
@@ -102,7 +134,7 @@
     }
 
     .admin-nav a {
-      color: #C6D2E8;
+      color: var(--ds-glacier);
       text-decoration: none;
       font-weight: 800;
       font-size: 14px;
@@ -123,10 +155,10 @@
     }
 
     .admin-eyebrow {
-      color: #3B74E8;
+      color: var(--ds-blue);
       text-transform: uppercase;
       letter-spacing: .18em;
-      font-size: 12px;
+      font-size: var(--ds-text-caption);
       font-weight: 950;
       margin-bottom: 12px;
     }
@@ -141,7 +173,7 @@
 
     .admin-hero p {
       max-width: 680px;
-      color: #93A5C4;
+      color: var(--ds-lunar);
       font-size: 17px;
       line-height: 1.72;
       font-weight: 650;
@@ -149,7 +181,7 @@
 
     .admin-login-card {
       padding: 18px;
-      border-radius: 26px;
+      border-radius: var(--ds-radius-lg);
       background: rgba(12,33,72,0.74);
       border: 1px solid rgba(9,33,61,.1);
       box-shadow: 0 22px 70px rgba(9,33,61,.1);
@@ -158,7 +190,11 @@
       gap: 10px;
     }
 
-    .admin-login-card input {
+    /* form.admin-login-card (0,1,2): design-system.css loads after
+       this block and its input[type="password"] rule (0,1,1) would
+       otherwise paint this input on the flipping --ds-surface with
+       flipping --ds-ink text and 14px radius. */
+    form.admin-login-card input {
       min-height: 52px;
       border-radius: 16px;
       border: 1px solid rgba(9,33,61,.12);
@@ -167,18 +203,26 @@
       font-weight: 750;
       outline: none;
       background: rgba(12,33,72,0.88);
+      color: var(--ds-glacier);
+    }
+
+    /* Placeholder stays light: the input sits on a navy fill in both
+       themes, and design-system.css would paint it with the flipping
+       --ds-faint. */
+    form.admin-login-card input::placeholder {
+      color: var(--ds-lunar);
     }
 
     .admin-login-card button {
       border: 0;
       border-radius: 16px;
       padding: 0 20px;
-      background: linear-gradient(135deg, #0a66c2, #004182);
-      color: #fff;
+      background: linear-gradient(135deg, var(--ds-action-bright), var(--ds-action));
+      color: var(--ds-pure-white);
       font-weight: 900;
       font-size: 14px;
       cursor: pointer;
-      box-shadow: 0 14px 28px rgba(10,102,194,.22);
+      box-shadow: var(--ds-shadow-action);
     }
 
     .admin-error {
@@ -214,9 +258,9 @@
 
     .metric-card span {
       display: block;
-      color: #93A5C4;
+      color: var(--ds-lunar);
       font-weight: 850;
-      font-size: 13px;
+      font-size: var(--ds-text-small);
       margin-bottom: 10px;
     }
 
@@ -225,7 +269,8 @@
       font-size: 40px;
       line-height: 1;
       letter-spacing: -.05em;
-      color: #EAF0FB;
+      color: var(--ds-glacier);
+      font-variant-numeric: tabular-nums;
     }
 
     .admin-two-col {
@@ -252,22 +297,23 @@
       gap: 12px;
       align-items: center;
       margin: 12px 0;
-      color: #C6D2E8;
+      color: var(--ds-glacier);
       font-weight: 800;
-      font-size: 13px;
+      font-size: var(--ds-text-small);
+      font-variant-numeric: tabular-nums;
     }
 
     .bar {
       height: 9px;
       background: rgba(10,102,194,.1);
-      border-radius: 999px;
+      border-radius: var(--ds-radius-full);
       overflow: hidden;
     }
 
     .bar i {
       display: block;
       height: 100%;
-      border-radius: 999px;
+      border-radius: var(--ds-radius-full);
       background: linear-gradient(90deg, #0a66c2, #50a7ff);
     }
 
@@ -278,7 +324,8 @@
     table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 13px;
+      font-size: var(--ds-text-small);
+      font-variant-numeric: tabular-nums;
     }
 
     th, td {
@@ -289,19 +336,19 @@
     }
 
     th {
-      color: #93A5C4;
-      font-size: 12px;
+      color: var(--ds-lunar);
+      font-size: var(--ds-text-caption);
       text-transform: uppercase;
       letter-spacing: .08em;
     }
 
     td {
-      color: #C6D2E8;
+      color: var(--ds-glacier);
       font-weight: 700;
     }
 
     .admin-muted {
-      color: #93A5C4;
+      color: var(--ds-lunar);
     }
 
     .loading {
@@ -332,8 +379,52 @@
         display: none;
       }
     }
+
+    /* 430px and below: tighten gutters and type; the 880px block
+       already collapses every grid to one column. */
+    @media (max-width: 430px) {
+      .admin-topbar {
+        padding: 14px 16px;
+        gap: 12px;
+      }
+
+      .admin-main {
+        width: calc(100% - 24px);
+        padding: 40px 0 64px;
+      }
+
+      .admin-hero p {
+        font-size: 16px;
+      }
+
+      .admin-login-card {
+        padding: 14px;
+      }
+
+      .metric-card {
+        padding: 18px;
+      }
+
+      .metric-card strong {
+        font-size: 32px;
+      }
+
+      .admin-panel {
+        padding: 20px;
+      }
+
+      .bar-row {
+        grid-template-columns: minmax(84px, 1fr) 2fr auto;
+      }
+
+      th, td {
+        padding: 10px 8px;
+      }
+    }
   </style>
-  <link rel="stylesheet" href="assets/css/design-system.css?v=4" />
+  <link rel="stylesheet" href="assets/css/design-tokens.css?v=3" />
+  <link rel="stylesheet" href="assets/css/components.css?v=2" />
+  <link rel="stylesheet" href="assets/css/design-system.css?v=6" />
 </head>
 <body>
   <div class="admin-shell">
