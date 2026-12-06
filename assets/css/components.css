@@ -1,0 +1,830 @@
+/* ==========================================================================
+   JapanOffer AI — Component Library
+   --------------------------------------------------------------------------
+   Consumes design-tokens.css only (load tokens first, then this file).
+   ADDITIVE by design: the base button (.btn / .ds-btn), base card
+   (.ds-card), base badge (.ds-badge) and base form controls already live
+   in design-system.css — this file adds the variants and components the
+   brief (§8/§9) requires and does NOT re-declare those bases. If a
+   variant below ever conflicts with design-system.css, the fix belongs
+   in design-system.css, not here.
+
+   Naming: every class starts with .ds- . Variants use --suffix.
+   States: :hover / :active / :focus-visible / :disabled / .is-loading.
+   Icons: inline SVG only, currentColor, .ds-icon sizing. Never emoji
+   as a functional icon.
+   ========================================================================== */
+
+/* ------------------------------------------------------------------ buttons
+   Base geometry comes from design-system.css (.btn / .ds-btn: 50px,
+   pill radius, 15px/800). Variants below share those metrics. */
+.ds-btn-outline {
+  background: transparent;
+  border-color: var(--ds-line-strong);
+  color: var(--ds-ink);
+  box-shadow: none;
+}
+
+.ds-btn-outline:hover {
+  border-color: var(--ds-action);
+  color: var(--ds-action-ink);
+  background: var(--ds-action-soft);
+}
+
+.ds-btn-icon {
+  min-width: 44px;
+  width: 44px;
+  min-height: 44px;
+  padding: 0;
+  border-radius: var(--ds-radius-md);
+  background: transparent;
+  border-color: transparent;
+  color: var(--ds-muted);
+  box-shadow: none;
+}
+
+.ds-btn-icon:hover {
+  background: var(--ds-action-soft);
+  color: var(--ds-ink);
+}
+
+.ds-btn-icon .ds-icon {
+  width: 20px;
+  height: 20px;
+}
+
+.ds-btn-text {
+  min-height: 44px;
+  padding: 8px 12px;
+  background: transparent;
+  border-color: transparent;
+  color: var(--ds-action-ink);
+  box-shadow: none;
+}
+
+.ds-btn-text:hover {
+  background: var(--ds-action-soft);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.ds-btn-destructive {
+  border-color: var(--ds-danger);
+  background: var(--ds-danger);
+  color: #fff;
+  box-shadow: none;
+}
+
+.ds-btn-destructive:hover {
+  background: var(--ds-danger);
+  filter: brightness(1.12);
+  color: #fff;
+}
+
+.ds-btn-block {
+  width: 100%;
+}
+
+/* Loading: spinner replaces the label's leading icon; the button stays
+   the same size so layout never jumps. JS toggles .is-loading + disabled. */
+.ds-btn.is-loading,
+.btn.is-loading {
+  pointer-events: none;
+  opacity: 0.75;
+}
+
+.ds-btn.is-loading::before,
+.btn.is-loading::before {
+  content: "";
+  flex: 0 0 auto;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 2px solid currentColor;
+  border-top-color: transparent;
+  animation: ds-spin var(--ds-duration-slow) linear infinite;
+}
+
+@keyframes ds-spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ------------------------------------------------------------------ icons */
+.ds-icon {
+  width: 19px;
+  height: 19px;
+  flex: 0 0 auto;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vertical-align: -3px;
+}
+
+.ds-icon--sm { width: 16px; height: 16px; }
+.ds-icon--lg { width: 24px; height: 24px; }
+
+/* ------------------------------------------------------------------ numbers
+   Financial figures: tabular numerals so columns align. */
+.ds-num {
+  font-family: var(--ds-font-mono);
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum";
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+
+.ds-num--up { color: var(--ds-up); }
+.ds-num--down { color: var(--ds-down); }
+
+/* ------------------------------------------------------------------ cards
+   Variants share the .ds-card base (padding, radius, border, shadow).
+   Each variant only adds its own slots; never restyle the base here. */
+.ds-card--finance .ds-card-value {
+  font-family: var(--ds-font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  margin: 6px 0 2px;
+}
+
+.ds-card--finance .ds-card-change {
+  font-size: var(--ds-text-small);
+  font-weight: 800;
+}
+
+.ds-card-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-bottom: var(--space-3);
+}
+
+.ds-card-kicker {
+  margin: 0 0 var(--space-2);
+  color: var(--ds-accent-ink);
+  font-size: var(--ds-text-caption);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: var(--ds-tracking-wide);
+}
+
+.ds-card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-4);
+  margin: var(--space-3) 0 0;
+  color: var(--ds-muted);
+  font-size: var(--ds-text-small);
+  line-height: 1.5;
+}
+
+.ds-card-foot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  align-items: center;
+  margin-top: var(--space-4);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--ds-line);
+}
+
+/* Static / display-only cards (Coming Soon, Concept): muted surface,
+   dashed border, no shadow, no lift — they must never look clickable.
+   Badge stays full-strength so the status remains legible. */
+.ds-card--static {
+  background: var(--ds-surface-dim);
+  border-style: dashed;
+  box-shadow: none;
+  cursor: default;
+}
+
+.ds-card--static:hover {
+  transform: none;
+  box-shadow: none;
+}
+
+/* News / job / product / course / AI / profile cards: shared inner
+   rhythm only; page content decides the rest. */
+.ds-card--news h3,
+.ds-card--job h3,
+.ds-card--product h3,
+.ds-card--course h3,
+.ds-card--ai h3,
+.ds-card--profile h3 {
+  font-size: var(--ds-text-h3);
+  line-height: var(--ds-leading-heading);
+  letter-spacing: -0.02em;
+}
+
+.ds-card--news .ds-card-source,
+.ds-card--job .ds-card-source {
+  color: var(--ds-faint);
+  font-size: var(--ds-text-caption);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.ds-card--product .ds-card-price {
+  font-family: var(--ds-font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.ds-card--ai {
+  border-color: var(--ds-line-strong);
+}
+
+.ds-card--profile .ds-avatar {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--ds-surface-2);
+  color: var(--ds-ink);
+  font-weight: 800;
+  font-size: 19px;
+}
+
+/* ------------------------------------------------------------------ tables */
+.ds-table-wrap {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border: 1px solid var(--ds-line);
+  border-radius: var(--ds-radius-lg);
+  background: var(--ds-surface);
+}
+
+.ds-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.ds-table th,
+.ds-table td {
+  padding: 12px 16px;
+  text-align: left;
+  border-bottom: 1px solid var(--ds-line);
+  vertical-align: middle;
+}
+
+.ds-table thead th {
+  color: var(--ds-muted);
+  font-size: var(--ds-text-caption);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+}
+
+.ds-table tbody tr:last-child th,
+.ds-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.ds-table tbody tr:hover {
+  background: var(--ds-action-soft);
+}
+
+.ds-table td.ds-num,
+.ds-table th.ds-num {
+  text-align: right;
+}
+
+/* ------------------------------------------------------------------ forms
+   Extends the base input/select/textarea rules in design-system.css.
+   .ds-input / .ds-select are opt-in class aliases for the same look,
+   so new pages need no element selectors. */
+.ds-input,
+.ds-select,
+.ds-search input {
+  font-family: var(--ds-font-sans);
+  font-size: var(--ds-text-body);
+  color: var(--ds-ink);
+  background: var(--ds-surface);
+  border: 1px solid var(--ds-line-strong);
+  border-radius: var(--ds-radius-md);
+  padding: 12px 14px;
+  width: 100%;
+  transition: border-color var(--ds-duration-fast) var(--ds-ease),
+    box-shadow var(--ds-duration-fast) var(--ds-ease);
+}
+
+.ds-input::placeholder,
+.ds-select::placeholder,
+.ds-search input::placeholder {
+  color: var(--ds-faint);
+}
+
+.ds-input:focus,
+.ds-select:focus,
+.ds-search input:focus {
+  border-color: var(--ds-action);
+  box-shadow: 0 0 0 3px var(--ds-action-soft);
+  outline: none;
+}
+
+.ds-input[aria-invalid="true"],
+.ds-input--error {
+  border-color: var(--ds-danger);
+}
+
+.ds-input--error:focus {
+  box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.18);
+}
+
+.ds-field-hint {
+  margin: 6px 0 0;
+  color: var(--ds-muted);
+  font-size: var(--ds-text-small);
+  line-height: 1.55;
+}
+
+.ds-field-error {
+  margin: 6px 0 0;
+  color: var(--ds-danger-ink);
+  font-size: var(--ds-text-small);
+  font-weight: 700;
+  line-height: 1.55;
+}
+
+/* Search: icon slot on the left, clear affordance on the right. */
+.ds-search {
+  position: relative;
+}
+
+.ds-search input {
+  padding-left: 40px;
+}
+
+.ds-search .ds-icon {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 18px;
+  height: 18px;
+  color: var(--ds-faint);
+  pointer-events: none;
+}
+
+/* Date inputs keep the same box; native picker indicator only. */
+input[type="date"].ds-input {
+  min-height: 48px;
+}
+
+/* ------------------------------------------------------------------ tags */
+.ds-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: var(--ds-radius-full);
+  border: 1px solid var(--ds-line-strong);
+  background: transparent;
+  color: var(--ds-body);
+  font-size: var(--ds-text-caption);
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+.ds-tag--accent {
+  background: var(--ds-accent-soft);
+  border-color: rgba(201, 162, 39, 0.45);
+  color: var(--ds-accent-ink);
+}
+
+.ds-tag--action {
+  background: var(--ds-action-soft);
+  border-color: rgba(31, 87, 200, 0.25);
+  color: var(--ds-action-ink);
+}
+
+.ds-tag--success {
+  background: rgba(5, 150, 105, 0.16);
+  color: var(--ds-success-ink);
+  border-color: rgba(5, 150, 105, 0.3);
+}
+
+.ds-tag--danger {
+  background: rgba(220, 38, 38, 0.16);
+  color: var(--ds-danger-ink);
+  border-color: rgba(220, 38, 38, 0.3);
+}
+
+/* ------------------------------------------------------------------ modal
+   Works with <dialog class="ds-modal"> (native [open]) or any element
+   with .is-open. JS owns open/close + focus return; CSS owns the look. */
+.ds-modal {
+  width: min(560px, calc(100vw - 32px));
+  padding: 0;
+  border: 1px solid var(--ds-line-strong);
+  border-radius: var(--ds-radius-xl);
+  background: var(--ds-surface);
+  color: var(--ds-ink);
+  box-shadow: var(--ds-shadow-lg);
+}
+
+.ds-modal::backdrop {
+  background: rgba(4, 6, 12, 0.6);
+}
+
+.ds-modal-body {
+  padding: var(--space-6);
+}
+
+.ds-modal-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-4);
+  margin-bottom: var(--space-3);
+}
+
+.ds-modal-head h2 {
+  margin: 0;
+  font-size: var(--ds-text-h3);
+  letter-spacing: -0.02em;
+}
+
+.ds-modal-foot {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-2);
+  margin-top: var(--space-6);
+}
+
+.ds-modal:not([open]):not(.is-open) {
+  display: none;
+}
+
+.ds-modal.is-open {
+  display: block;
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  z-index: var(--ds-z-modal);
+}
+
+/* ------------------------------------------------------------------ toast */
+.ds-toast-region {
+  position: fixed;
+  left: 50%;
+  bottom: calc(var(--space-6) + env(safe-area-inset-bottom, 0px));
+  transform: translateX(-50%);
+  z-index: var(--ds-z-toast);
+  display: grid;
+  gap: var(--space-2);
+  width: min(420px, calc(100vw - 32px));
+}
+
+.ds-toast {
+  display: flex;
+  gap: var(--space-3);
+  align-items: flex-start;
+  padding: 14px 16px;
+  border-radius: var(--ds-radius-md);
+  border: 1px solid var(--ds-line-strong);
+  background: var(--ds-surface-overlay);
+  color: var(--ds-ink);
+  font-size: 14px;
+  line-height: 1.55;
+  box-shadow: var(--ds-shadow-md);
+  animation: ds-toast-in var(--ds-duration-slow) var(--ds-ease);
+}
+
+.ds-toast--success { border-color: rgba(5, 150, 105, 0.45); }
+.ds-toast--error { border-color: rgba(220, 38, 38, 0.45); }
+
+@keyframes ds-toast-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ------------------------------------------------------------------ tooltip
+   Pure-CSS, text-only. Trigger carries data-tooltip="…". */
+[data-tooltip] {
+  position: relative;
+}
+
+[data-tooltip]::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 8px);
+  transform: translateX(-50%) translateY(4px);
+  padding: 6px 10px;
+  border-radius: var(--ds-radius-sm);
+  background: var(--ds-obsidian);
+  color: var(--ds-pure-white);
+  font-size: var(--ds-text-caption);
+  font-weight: 700;
+  line-height: 1.4;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--ds-duration-fast) var(--ds-ease),
+    transform var(--ds-duration-fast) var(--ds-ease);
+  z-index: var(--ds-z-tooltip);
+}
+
+[data-tooltip]:hover::after,
+[data-tooltip]:focus-visible::after {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* ------------------------------------------------------------------ pagination */
+.ds-pagination {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  align-items: center;
+  justify-content: center;
+  margin-top: var(--space-8);
+}
+
+.ds-pagination a,
+.ds-pagination button {
+  min-width: 40px;
+  min-height: 40px;
+  padding: 8px 12px;
+  border-radius: var(--ds-radius-sm);
+  border: 1px solid var(--ds-line-strong);
+  background: transparent;
+  color: var(--ds-body);
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color var(--ds-duration-fast) var(--ds-ease);
+}
+
+.ds-pagination a:hover,
+.ds-pagination button:hover {
+  background: var(--ds-action-soft);
+  color: var(--ds-ink);
+}
+
+.ds-pagination [aria-current="page"] {
+  background: var(--ds-action);
+  border-color: var(--ds-action);
+  color: #fff;
+}
+
+.ds-pagination [disabled] {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* ------------------------------------------------------------------ filters */
+.ds-filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.ds-filter button {
+  min-height: 40px;
+  padding: 8px 16px;
+  border-radius: var(--ds-radius-full);
+  border: 1px solid var(--ds-line-strong);
+  background: transparent;
+  color: var(--ds-body);
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: background-color var(--ds-duration-fast) var(--ds-ease),
+    border-color var(--ds-duration-fast) var(--ds-ease);
+}
+
+.ds-filter button:hover {
+  border-color: var(--ds-action);
+  color: var(--ds-action-ink);
+}
+
+.ds-filter button[aria-pressed="true"] {
+  background: var(--ds-ink);
+  border-color: var(--ds-ink);
+  color: var(--ds-bg);
+}
+
+/* ------------------------------------------------------------------ progress */
+.ds-progress {
+  height: 8px;
+  border-radius: var(--ds-radius-full);
+  background: var(--ds-line);
+  overflow: hidden;
+}
+
+.ds-progress > span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--ds-action);
+  transition: width var(--ds-duration-slow) var(--ds-ease);
+}
+
+.ds-progress--gold > span {
+  background: var(--ds-gold);
+}
+
+/* ------------------------------------------------------------------ skeleton */
+.ds-skeleton {
+  border-radius: var(--ds-radius-sm);
+  background: var(--ds-surface-2);
+  position: relative;
+  overflow: hidden;
+  color: transparent !important;
+  user-select: none;
+}
+
+.ds-skeleton::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, var(--ds-line) 50%, transparent);
+  animation: ds-shimmer 1.4s infinite;
+}
+
+@keyframes ds-shimmer {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(100%); }
+}
+
+/* ------------------------------------------------------------------ states */
+.ds-empty {
+  padding: var(--space-8) var(--space-6);
+  border-radius: var(--ds-radius-lg);
+  border: 1px dashed var(--ds-line-strong);
+  background: var(--ds-surface-dim);
+  color: var(--ds-muted);
+  text-align: center;
+  font-size: var(--ds-text-body);
+  line-height: var(--ds-leading-body);
+}
+
+.ds-empty h3 {
+  margin: 0 0 var(--space-2);
+  color: var(--ds-ink);
+  font-size: var(--ds-text-h4);
+}
+
+.ds-error {
+  padding: 14px 16px;
+  border-radius: var(--ds-radius-md);
+  border: 1px solid rgba(220, 38, 38, 0.3);
+  background: rgba(220, 38, 38, 0.12);
+  color: var(--ds-danger-ink);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.ds-error[hidden] {
+  display: none;
+}
+
+/* ------------------------------------------------------------------ App Shell
+   One shell for every page (brief §4). The sidebar + bottom tab bar
+   already live in platform-nav.css / platform-nav.js; the classes here
+   are the shared page frame that stage 3 applies page by page:
+     <body class="ds-app">            shell root (index.html demo)
+       <header class="topbar">…       existing topbar (unchanged)
+       <main class="ds-page">         content column
+         <nav class="ds-breadcrumb">… breadcrumb
+         <div class="ds-page-head">   title area
+           <h1 class="ds-page-title">
+           <p class="ds-page-lede">
+         …
+       <footer class="ds-footer">…    existing footer (unchanged)
+   .ds-page reuses the same 1200px column + gutters as .shell /
+   .ds-container so pages converge instead of each inventing a width. */
+.ds-app {
+  min-height: 100vh;
+  background: var(--ds-bg);
+  color: var(--ds-ink);
+}
+
+.ds-page {
+  width: min(var(--ds-content-max), calc(100% - var(--ds-page-gutter)));
+  margin-inline: auto;
+  padding: var(--space-12) 0 var(--space-20);
+}
+
+.ds-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  align-items: center;
+  margin: 0 0 var(--space-6);
+  color: var(--ds-muted);
+  font-size: var(--ds-text-small);
+  font-weight: 700;
+}
+
+.ds-breadcrumb a {
+  color: var(--ds-muted);
+  text-decoration: none;
+}
+
+.ds-breadcrumb a:hover {
+  color: var(--ds-action-ink);
+}
+
+.ds-breadcrumb li + li::before {
+  content: "/";
+  margin-right: 10px;
+  color: var(--ds-faint);
+}
+
+.ds-breadcrumb [aria-current="page"] {
+  color: var(--ds-ink);
+}
+
+.ds-page-head {
+  max-width: 860px;
+  margin-bottom: var(--space-8);
+}
+
+.ds-page-title {
+  margin: 0;
+  font-size: var(--ds-text-h1);
+  line-height: var(--ds-leading-tight);
+  letter-spacing: var(--ds-tracking-tight);
+  font-weight: 800;
+}
+
+.ds-page-lede {
+  margin: var(--space-3) 0 0;
+  color: var(--ds-muted);
+  font-size: 17px;
+  line-height: 1.7;
+}
+
+.ds-back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: var(--space-4);
+  color: var(--ds-muted);
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.ds-back-link:hover {
+  color: var(--ds-action-ink);
+}
+
+/* Page transition: a single restrained fade for view changes. Pages
+   opt in with class="ds-page-enter" on <main>; JS removes it after
+   paint. Never applied to the whole document. */
+.ds-page-enter {
+  animation: ds-page-in var(--ds-duration-slow) var(--ds-ease);
+}
+
+@keyframes ds-page-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ------------------------------------------------------------------ responsive
+   Breakpoints: 375 / 390 / 430 / 768 / 1024 / 1440 / 1920.
+   Component rules below only adjust the shell + tables; page grids
+   keep their own breakpoints until stage 3 migrates them. */
+@media (max-width: 1024px) {
+  .ds-page {
+    padding-top: var(--space-10);
+  }
+}
+
+@media (max-width: 430px) {
+  .ds-page {
+    width: calc(100% - var(--ds-page-gutter-sm));
+    padding-bottom: var(--space-16);
+  }
+
+  .ds-modal-body {
+    padding: var(--space-5);
+  }
+
+  .ds-modal-foot {
+    flex-direction: column-reverse;
+  }
+
+  .ds-modal-foot .ds-btn,
+  .ds-modal-foot .btn {
+    width: 100%;
+  }
+}
