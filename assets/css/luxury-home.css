@@ -378,6 +378,22 @@ main .price-amount {
     background: var(--ds-obsidian) !important;
   }
 
+  /* Sign up pill: gold on mobile too. mobile-header-fix.js appends
+     its <style> to <head> at runtime (later than this file) and
+     forces .auth-links a:last-child to #1f57c8 blue with !important
+     at (0,2,1); an equal-specificity rule would lose on order, so
+     this uses a higher-specificity selector (0,3,3) + !important.
+     Gold + obsidian text reads in both themes, like the desktop
+     pill and the hero CTA. Sign in is untouched. (The inline block
+     in index.html has a gold rule here too, but it was missed twice
+     in code review — this makes the override explicit in the
+     homepage's own stylesheet.) */
+  body header.topbar .auth-links a:last-child {
+    background: var(--ds-accent) !important;
+    border-color: var(--ds-accent) !important;
+    color: var(--ds-obsidian) !important;
+  }
+
   .hero {
     padding: 72px 0 64px;
   }
