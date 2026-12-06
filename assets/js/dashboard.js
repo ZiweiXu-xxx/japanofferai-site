@@ -4,8 +4,9 @@
 //  - Markets: GET /api/dashboard (server-side proxy to the finance-board
 //    API). Items that failed upstream render as "—" with an honest note;
 //    nothing is invented.
-//  - Jobs: GET /api/jobs (existing live endpoint). Demo rows from the
-//    API's fallback are labelled "Demo".
+//  - Jobs: removed from the homepage in the 2026-12-06 homepage simplify
+//    (the Jobs module card is the single homepage entry; /api/jobs still
+//    serves the jobs pages).
 //  - English / news / briefing / calendar / progress / goals / advice:
 //    the English card is a plain link (progress lives in the english-3000
 //    site's browser storage); the rest are "Not connected" until their
@@ -27,8 +28,6 @@
       partial: "Some quotes failed to load (Yahoo rate limit). Crypto is live.",
       delayed: "Stocks ~15 min delayed · crypto 24h · updated ",
       demo: "Demo",
-      noJobs: "No new jobs right now.",
-      jobsFailed: "Jobs failed to load — open the job search instead.",
     },
     zh: {
       loading: "加载中…",
@@ -36,8 +35,6 @@
       partial: "部分行情拉取失败（Yahoo 限流），加密货币正常。",
       delayed: "股票约 15 分钟延迟 · 币价实时 24h · 更新于 ",
       demo: "演示",
-      noJobs: "暂无新职位。",
-      jobsFailed: "职位加载失败，请直接打开岗位搜索。",
     },
     ja: {
       loading: "読み込み中…",
@@ -45,13 +42,10 @@
       partial: "一部の相場取得に失敗しました（Yahoo の制限）。暗号資産は正常です。",
       delayed: "株式は約15分遅れ · 暗号資産は24時間リアルタイム · 更新：",
       demo: "デモ",
-      noJobs: "新しい求人はありません。",
-      jobsFailed: "求人の読み込みに失敗しました。求人検索を開いてください。",
     },
   };
 
   var marketCache = null;
-  var jobsCache = null;
 
   function getLang() {
     try {
@@ -161,46 +155,9 @@
     }
   }
 
-  function renderJobs() {
-    var box = document.getElementById("dashJobsList");
-    if (!box) return;
-    if (!jobsCache) {
-      box.innerHTML = '<p class="dash-loading">' + esc(t("loading")) + "</p>";
-      return;
-    }
-    if (jobsCache.error) {
-      box.innerHTML = '<p class="dash-empty">' + esc(t("jobsFailed")) + "</p>";
-      return;
-    }
-    var jobs = (jobsCache.jobs || []).slice(0, 4);
-    if (!jobs.length) {
-      box.innerHTML = '<p class="dash-empty">' + esc(t("noJobs")) + "</p>";
-      return;
-    }
-    box.innerHTML = jobs
-      .map(function (job) {
-        var isDemo = String(job.source || "").toLowerCase().indexOf("demo") !== -1;
-        var href = job.url || "jobs-search.html";
-        var external = /^https?:\/\//i.test(href);
-        var score = typeof job.matchScore === "number" ? job.matchScore + "%" : "";
-        return (
-          '<a class="dash-job" href="' + esc(href) + '"' + (external ? ' target="_blank" rel="noopener"' : "") + ">" +
-          '<div class="dash-job-top"><p class="dash-job-title">' + esc(job.title || "Untitled role") + "</p>" +
-          (score ? '<span class="dash-job-score">' + esc(score) + "</span>" : "") +
-          "</div>" +
-          '<p class="dash-job-meta">' +
-          esc(job.company || "") + " · " + esc(job.location || "") +
-          (isDemo ? '<span class="dash-job-demo">' + esc(t("demo")) + "</span>" : "") +
-          "</p></a>"
-        );
-      })
-      .join("");
-  }
-
   function renderAll() {
     renderDate();
     renderMarkets();
-    renderJobs();
   }
 
   function loadMarkets() {
@@ -216,27 +173,10 @@
       });
   }
 
-  function loadJobs() {
-    var url =
-      "/api/jobs?query=" + encodeURIComponent("legal compliance business") +
-      "&market=" + encodeURIComponent("Japan Singapore Hong Kong Remote");
-    fetch(url, { headers: { Accept: "application/json" } })
-      .then(function (r) { return r.json(); })
-      .then(function (data) {
-        jobsCache = data && Array.isArray(data.jobs) ? data : { error: true };
-        renderJobs();
-      })
-      .catch(function () {
-        jobsCache = { error: true };
-        renderJobs();
-      });
-  }
-
   function init() {
     if (!document.getElementById("dashTickers")) return;
     renderAll();
     loadMarkets();
-    loadJobs();
 
     window.addEventListener("japanoffer:languagechange", function () {
       setTimeout(renderAll, 60);
