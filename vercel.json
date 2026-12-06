@@ -42,5 +42,119 @@
       "source": "/assets/(.*)"
     }
   ],
-  "trailingSlash": false
+  "trailingSlash": false,
+  "rewrites": [
+    {
+      "source": "/api/dashboard",
+      "destination": "/api/data?route=dashboard"
+    },
+    {
+      "source": "/api/dashboard.js",
+      "destination": "/api/data?route=dashboard"
+    },
+    {
+      "source": "/api/news",
+      "destination": "/api/data?route=news"
+    },
+    {
+      "source": "/api/news.js",
+      "destination": "/api/data?route=news"
+    },
+    {
+      "source": "/api/econ",
+      "destination": "/api/data?route=econ"
+    },
+    {
+      "source": "/api/econ.js",
+      "destination": "/api/data?route=econ"
+    },
+    {
+      "source": "/api/goals",
+      "destination": "/api/data?route=goals"
+    },
+    {
+      "source": "/api/goals.js",
+      "destination": "/api/data?route=goals"
+    },
+    {
+      "source": "/api/briefing",
+      "destination": "/api/data?route=briefing"
+    },
+    {
+      "source": "/api/briefing.js",
+      "destination": "/api/data?route=briefing"
+    },
+    {
+      "source": "/api/ai-suggestions",
+      "destination": "/api/data?route=ai-suggestions"
+    },
+    {
+      "source": "/api/ai-suggestions.js",
+      "destination": "/api/data?route=ai-suggestions"
+    },
+    {
+      "source": "/api/learning-progress",
+      "destination": "/api/data?route=learning-progress"
+    },
+    {
+      "source": "/api/learning-progress.js",
+      "destination": "/api/data?route=learning-progress"
+    },
+    {
+      "source": "/api/create-checkout",
+      "destination": "/api/billing?route=create-checkout"
+    },
+    {
+      "source": "/api/create-checkout.js",
+      "destination": "/api/billing?route=create-checkout"
+    },
+    {
+      "source": "/api/cancel-subscription",
+      "destination": "/api/billing?route=cancel-subscription"
+    },
+    {
+      "source": "/api/cancel-subscription.js",
+      "destination": "/api/billing?route=cancel-subscription"
+    },
+    {
+      "source": "/api/credits",
+      "destination": "/api/billing?route=credits"
+    },
+    {
+      "source": "/api/credits.js",
+      "destination": "/api/billing?route=credits"
+    },
+    {
+      "source": "/api/pricing",
+      "destination": "/api/billing?route=pricing"
+    },
+    {
+      "source": "/api/pricing.js",
+      "destination": "/api/billing?route=pricing"
+    },
+    {
+      "source": "/api/jobs",
+      "destination": "/api/jobs-router?route=jobs"
+    },
+    {
+      "source": "/api/jobs.js",
+      "destination": "/api/jobs-router?route=jobs"
+    },
+    {
+      "source": "/api/search-real-jobs",
+      "destination": "/api/jobs-router?route=search-real-jobs"
+    },
+    {
+      "source": "/api/search-real-jobs.js",
+      "destination": "/api/jobs-router?route=search-real-jobs"
+    },
+    {
+      "source": "/api/import-public-jobs",
+      "destination": "/api/jobs-router?route=import-public-jobs"
+    },
+    {
+      "source": "/api/import-public-jobs.js",
+      "destination": "/api/jobs-router?route=import-public-jobs"
+    }
+  ]
 }

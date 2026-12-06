@@ -143,4 +143,26 @@ Use the values Vercel shows in your own dashboard if they differ.
 
 DNS can take several minutes to several hours to fully update.
 
+## Serverless Functions (merged routers, 2026-12-06)
+
+Vercel Hobby allows at most 12 Serverless Functions per deployment; the
+project had 17 separate `api/*.js` files, so deployments failed. The
+handlers now live in `lib/handlers/` and three router functions dispatch
+to them — 6 functions total:
+
+- `api/data.js` — dashboard data: dashboard, news, econ, goals, briefing,
+  ai-suggestions, learning-progress
+- `api/billing.js` — Stripe billing: create-checkout, cancel-subscription,
+  credits, pricing
+- `api/jobs-router.js` — jobs: jobs, search-real-jobs, import-public-jobs
+- `api/analyze.js`, `api/cron-import-jobs.js`, `api/stripe-webhook.js` —
+  standalone (cron is the single daily cron entry; the webhook URL is
+  registered in Stripe, so it must stay put)
+
+All old public URLs are unchanged: `vercel.json` → `rewrites` maps each
+one to its router with `?route=<name>` (e.g. `/api/news` →
+`/api/data?route=news`). Do not add a new `api/*.js` file without
+checking the 12-function limit first — add the handler to `lib/handlers/`
+and a rewrite instead.
+
 <!-- Deploy note 2026-11-27: PRs #1 (audit fixes), #2/#4 (Stripe billing) and #3 (premium frontend + mobile header/language fixes) merged to main. This line re-triggers the Vercel production build. -->
