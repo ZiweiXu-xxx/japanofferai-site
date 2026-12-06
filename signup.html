@@ -363,6 +363,12 @@ html[data-theme="light"] .auth-message.success {
   color: var(--ds-success-ink);
 }
 
+/* Hide the message bar until JS actually writes a message: the empty
+   div otherwise renders as a bare tinted strip under the button. */
+.auth-message:empty {
+  display: none;
+}
+
 .fine-print {
   margin: var(--space-4) 0 0;
   color: var(--ds-muted);
