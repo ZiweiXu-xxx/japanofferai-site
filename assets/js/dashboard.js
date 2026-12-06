@@ -22,9 +22,10 @@
 // (the Jobs module card is the single homepage entry; /api/jobs still
 // serves the jobs pages).
 //
-// Honest states only: a card that cannot show real data keeps its
-// "Not connected" badge and says why (source down, sign-in needed, no
-// data yet). Nothing is invented — no fake headlines, numbers or advice.
+// Honest states only: a card that cannot show real data keeps a muted
+// badge and says why — "Not connected" when its source is down,
+// "Sign in required" when the card needs a login (the three login-gated
+// cards below). Nothing is invented — no fake headlines, numbers or advice.
 //
 // Re-renders dynamic text when the language changes (any page's applyLang
 // sets <html lang>; we observe it).
@@ -44,6 +45,7 @@
       demo: "Demo",
       live: "Live",
       soon: "Not connected",
+      signinRequired: "Sign in required",
       signin: "Sign in →",
       newsFailed: "The news feed could not be reached. Please try again later.",
       econFailed: "Economic data could not be reached. Please try again later.",
@@ -83,6 +85,7 @@
       demo: "演示",
       live: "实时",
       soon: "暂未接入",
+      signinRequired: "登录后查看",
       signin: "去登录 →",
       newsFailed: "新闻源暂时无法访问，请稍后再试。",
       econFailed: "经济数据暂时无法访问，请稍后再试。",
@@ -122,6 +125,7 @@
       demo: "デモ",
       live: "ライブ",
       soon: "未接続",
+      signinRequired: "ログインが必要です",
       signin: "ログイン →",
       newsFailed: "ニュースフィードにアクセスできませんでした。後でもう一度お試しください。",
       econFailed: "経済指標にアクセスできませんでした。後でもう一度お試しください。",
@@ -236,11 +240,19 @@
   }
 
   function setBadge(id, live) {
+    setBadgeState(id, live ? "live" : "soon");
+  }
+
+  // Three states: live data, source down ("Not connected"), or the card
+  // needs a login ("Sign in required"). The login-gated cards
+  // (suggestions, progress, goals) use "signin" so a built feature is
+  // never mistaken for an unconnected one.
+  function setBadgeState(id, state) {
     var el = document.getElementById(id);
     if (!el) return;
-    el.textContent = live ? t("live") : t("soon");
-    el.classList.toggle("dash-badge-live", !!live);
-    el.classList.toggle("dash-badge-soon", !live);
+    el.textContent = state === "live" ? t("live") : state === "signin" ? t("signinRequired") : t("soon");
+    el.classList.toggle("dash-badge-live", state === "live");
+    el.classList.toggle("dash-badge-soon", state !== "live");
   }
 
   function signinHtml(promptKey) {
@@ -429,7 +441,7 @@
   function renderSuggestions() {
     var box = document.getElementById("dashSuggBody");
     if (!box) return;
-    setBadge("dashSuggBadge", suggCache && suggCache.state === "ok");
+    setBadgeState("dashSuggBadge", suggCache && suggCache.state === "ok" ? "live" : suggCache && suggCache.state === "signin" ? "signin" : "soon");
     if (!suggCache || suggCache.state === "loading") {
       box.innerHTML = '<p class="dash-loading">' + esc(t("loading")) + "</p>";
       return;
@@ -464,7 +476,7 @@
   function renderProgress() {
     var box = document.getElementById("dashProgressBody");
     if (!box) return;
-    setBadge("dashProgressBadge", progressCache && progressCache.state === "ok");
+    setBadgeState("dashProgressBadge", progressCache && progressCache.state === "ok" ? "live" : progressCache && progressCache.state === "signin" ? "signin" : "soon");
     if (!progressCache || progressCache.state === "loading") {
       box.innerHTML = '<p class="dash-loading">' + esc(t("loading")) + "</p>";
       return;
@@ -504,7 +516,7 @@
     var box = document.getElementById("dashGoalsBody");
     var form = document.getElementById("dashGoalsForm");
     if (!box) return;
-    setBadge("dashGoalsBadge", goalsCache && goalsCache.state === "ok");
+    setBadgeState("dashGoalsBadge", goalsCache && goalsCache.state === "ok" ? "live" : goalsCache && goalsCache.state === "signin" ? "signin" : "soon");
     if (form) form.style.display = goalsCache && goalsCache.state === "ok" ? "" : "none";
     if (!goalsCache || goalsCache.state === "loading") {
       box.innerHTML = '<p class="dash-loading">' + esc(t("loading")) + "</p>";
