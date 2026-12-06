@@ -20,7 +20,7 @@
   <link rel="alternate" hreflang="ja" href="https://www.japanofferai.com/assessment?lang=ja" />
   <title>English Auto Report | JapanOffer AI</title>
   <meta name="description" content="Start a beta assessment for JapanOffer AI." />
-  <link rel="stylesheet" href="styles.css?v=3" />
+  <link rel="stylesheet" href="styles.css?v=4" />
   <style>
     /* ===== Assessment (Wave 7 design-system migration, 2026-12-06) =====
        Load order: styles.css -> this block -> design-tokens.css ->
@@ -35,7 +35,7 @@
        pinned light in light mode by platform-nav.css (injected last by
        site-lang.js), while the .top-search track itself is covered by
        platform-nav.css's header.topbar:has(> .top-search) rule at
-       >=1081px — verified present in platform-nav.css?v=6, no page
+       >=1081px — verified present in platform-nav.css?v=7, no page
        rule needed. The inline trilingual dictionary in the page script
        is untouched, as is the wjx.cn questionnaire link. */
 
@@ -51,6 +51,15 @@
        select styling); keep it from being squeezed by the nav flex row. */
     .nav .lang-select {
       flex: 0 0 auto;
+    }
+
+    /* Light theme: the search pill sits on the navy topbar in both
+       themes, so its border must stay light — styles.css var(--line)
+       flips to a 12% dark line in light mode and vanishes on the navy
+       pill. Same defect exists on the other .top-search pages; the
+       shared-layer fix belongs in styles.css (noted, not done here). */
+    html[data-theme="light"] .top-search {
+      border-color: rgba(255, 255, 255, 0.35);
     }
 
     /* 430px and below: tighten card padding; the shared sheets already
