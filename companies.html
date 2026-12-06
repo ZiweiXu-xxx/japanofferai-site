@@ -20,11 +20,39 @@
   <link rel="alternate" hreflang="ja" href="https://www.japanofferai.com/companies?lang=ja" />
   <title>Companies | JapanOffer AI</title>
   <meta name="description" content="Explore company-side matching for cross-border hiring." />
+  <link rel="stylesheet" href="assets/css/design-tokens.css?v=2" />
+  <link rel="stylesheet" href="assets/css/components.css?v=2" />
   <link rel="stylesheet" href="styles.css?v=3" />
-  <link rel="stylesheet" href="assets/css/design-system.css?v=4" />
+  <link rel="stylesheet" href="assets/css/design-system.css?v=5" />
+  <style>
+  /* Wave 5 (Group B) — page-level rules only; shared sheets untouched.
+     1. .ds-eyebrow hard-codes pale gold in design-system.css
+        with no light-theme override: unreadable on a white surface.
+        Use the theme-flipping accent-ink token in light mode (dark
+        gold, ~4.9:1 on white). Dark mode keeps the shared gold.
+     2. Card titles stay h2 (heading outline unchanged); give them the
+        same size/rhythm as the shared .ds-card h3 rule.
+     3. Mobile: shared .ds-grid-3 has no collapse rule, so collapse the
+        card grid to one column at <=760px (the design-system.css
+        breakpoint); at <=430px tighten card padding so nothing
+        truncates or overflows. */
+  html[data-theme="light"] .ds-eyebrow { color: var(--ds-accent-ink); }
+  .ds-card h2 {
+    margin: 0 0 8px;
+    font-size: var(--ds-text-h3);
+    line-height: var(--ds-leading-heading);
+    letter-spacing: -0.02em;
+  }
+  @media (max-width: 760px) {
+    .ds-grid-3 { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 430px) {
+    .ds-card { padding: 20px; }
+  }
+  </style>
   <script src="site-lang.js"></script>
 </head>
-<body>
+<body class="ds-app">
   <header class="topbar">
     <a class="brand" href="index.html" aria-label="JapanOffer AI home">
       <span class="brand-mark">J</span>
@@ -49,30 +77,30 @@
 
     <div class="auth-links"><a class="signin-link" href="login.html" data-i18n="auth.signIn">Sign in</a><a class="nav-cta" href="signup.html" data-i18n="auth.signUp">Sign up</a></div>
   </header>
-  <main>
-    <section class="page-hero">
-      <p class="eyebrow" data-i18n="hero.eyebrow">Companies</p>
-      <h1 data-i18n="hero.title">A future company layer for cross-border hiring.</h1>
-      <p data-i18n="hero.copy">
+  <main class="ds-page">
+    <section class="ds-page-head">
+      <p class="ds-eyebrow" data-i18n="hero.eyebrow">Companies</p>
+      <h1 class="ds-page-title" data-i18n="hero.title">A future company layer for cross-border hiring.</h1>
+      <p class="ds-page-lede" data-i18n="hero.copy">
         Companies do not only need more applications. They need fewer weak applications and faster access to candidates who already fit the role, language and visa requirements.
       </p>
     </section>
 
-    <section class="page-grid">
-      <article class="page-card featured">
-        <span class="kicker" data-i18n="card1.kicker">Hiring pain</span>
+    <section class="ds-grid-3">
+      <article class="ds-card">
+        <p class="ds-card-kicker" data-i18n="card1.kicker">Hiring pain</p>
         <h2 data-i18n="card1.title">Too many weak applications</h2>
         <p data-i18n="card1.copy">Cross-border roles often receive candidates who are not realistic because language, visa or background conditions were unclear.</p>
       </article>
 
-      <article class="page-card">
-        <span class="kicker" data-i18n="card2.kicker">Matching</span>
+      <article class="ds-card">
+        <p class="ds-card-kicker" data-i18n="card2.kicker">Matching</p>
         <h2 data-i18n="card2.title">Better candidate shortlist</h2>
         <p data-i18n="card2.copy">JapanOffer AI can pre-rank candidates by background fit, language fit, visa risk and career direction.</p>
       </article>
 
-      <article class="page-card">
-        <span class="kicker" data-i18n="card3.kicker">Network</span>
+      <article class="ds-card">
+        <p class="ds-card-kicker" data-i18n="card3.kicker">Network</p>
         <h2 data-i18n="card3.title">Employer-side talent pool</h2>
         <p data-i18n="card3.copy">As the user base grows, companies can discover cross-border candidates before relying on manual screening.</p>
       </article>
