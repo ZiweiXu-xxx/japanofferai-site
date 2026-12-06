@@ -491,6 +491,24 @@ html[data-theme="light"] .topbar .auth-links a:not(:last-child) {
   background: transparent !important;
 }
 
+/* Log out is a <button class="nav-cta"> (auth.js), not a link — the
+   rule above does not cover it, and platform-nav.css +
+   mobile-header-fix.js both force it white. On this light topbar
+   white text is invisible (user screenshot 2026-12-06: "Log out"
+   unreadable in light theme). Dark text + dark border here; dark
+   theme keeps the white outline. The Sign up gold pill is untouched.
+   Specificity (0,4,2) beats both white rules ((0,2,1)) with
+   !important on both sides. This lives here, not in platform-nav.css:
+   every other page's topbar stays Obsidian in light theme, where white
+   is the correct colour — a blanket light rule there would break them. */
+html[data-theme="light"] .topbar .auth-links button.nav-cta,
+html[data-theme="light"] .topbar .auth-links button[data-logout],
+html[data-theme="light"] .topbar .auth-links #signOutButton {
+  color: var(--ds-ink) !important;
+  border-color: var(--ds-line-strong) !important;
+  background: transparent !important;
+}
+
 /* Hero: glacier surface, dark text, dark-gold accents. */
 html[data-theme="light"] .hero {
   background: var(--ds-glacier);

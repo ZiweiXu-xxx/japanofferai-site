@@ -335,6 +335,11 @@
     const isSearchOrReport = path.includes("jobs-search") || path.includes("report");
     if (!isSearchOrReport) return;
 
+    // jobs-search.html now carries its own static AI card (#joAiCard) as
+    // the Fit Check entry — do not inject a second banner there.
+    // (Round 2 career mockup restyle, 2026-12-06.)
+    if (document.getElementById("joAiCard")) return;
+
     let banner = document.getElementById("joLegalBanner");
 
     if (!banner) {
