@@ -124,6 +124,14 @@ html[data-theme="light"] footer .ds-footer-brand strong,
 html[data-theme="light"] footer .ds-footer h3 {
   color: #12233f;
 }
+/* Exception to the rule above: static (Coming Soon) module cards stay
+   muted in light mode too — headings and numbers use the muted tone,
+   not the dark ink. The extra class makes this (0,3,2), beating the
+   (0,2,2) rule above; components.css alone cannot win that tie. */
+html[data-theme="light"] main .module-card--static h3,
+html[data-theme="light"] main .module-card--static .module-num {
+  color: var(--ds-muted);
+}
 html[data-theme="light"] .module-links a:hover,
 html[data-theme="light"] footer .ds-footer a:hover {
   color: #12233f;

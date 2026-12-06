@@ -317,6 +317,16 @@ button:disabled {
   box-shadow: var(--ds-shadow-sm);
 }
 
+/* Static cards keep their muted surface. This file loads AFTER
+   components.css, so the plain .ds-card base above ties with
+   .ds-card--static there (both 0,1,0) and wins by order — without this
+   doubled-class rule (0,2,0) every static card would render on the
+   plain surface, i.e. pure white in light mode, indistinguishable
+   from a Live card. */
+.ds-card.ds-card--static {
+  background: var(--ds-surface-dim);
+}
+
 .ds-card h3 {
   margin: 0 0 8px;
   font-size: var(--ds-text-xl);
