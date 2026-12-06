@@ -14,14 +14,14 @@
      topbar. (The topbar itself stays. The "Fit Check" link is preserved
      in the sidebar's More section instead of the topbar.)
    - Theme: dark is the default. html[data-theme="light"] flips the page
-     tokens below. The topbar and hero stay navy in both themes by design
+     tokens below. The topbar and hero stay obsidian in both themes by design
      (brand bar); only their token leaks are overridden (search input).
    ========================================================================== */
 
 :root {
   --jo-nav-w: 248px;
-  --jo-nav-bg: #0a1f44;
-  --jo-nav-bg-2: #071633;
+  --jo-nav-bg: #101113;
+  --jo-nav-bg-2: #08090a;
   --jo-nav-ink: #dce6f7;
   --jo-nav-muted: #a9bbd9;
   --jo-nav-line: rgba(255, 255, 255, 0.12);
@@ -41,7 +41,7 @@ html[data-theme="light"] {
   --jo-nav-muted: #5a6b84;
   --jo-nav-line: #e3e8f0;
   --jo-nav-active-bg: #eaf0fb;
-  --jo-nav-active-ink: #1f57c8;
+  --jo-nav-active-ink: #83651a;
   --jo-nav-accent: #c9a227;
   --jo-nav-accent-soft: #8a6d1b;
   --jo-nav-badge-bg: #dde4ef;
@@ -49,7 +49,7 @@ html[data-theme="light"] {
 }
 
 /* ---------- light theme: page tokens (homepage + design system) ------- */
-/* The hero, topbar and the designed dark sections keep their navy
+/* The hero, topbar and the designed dark sections keep their obsidian
    backgrounds in both themes; only page/surface/text tokens flip.
    The legacy names below now reference the --ds-* aliases (defined in
    this same block) instead of duplicating their values. --ink-2,
@@ -89,7 +89,7 @@ html[data-theme="light"] {
   --ds-teal-soft: rgba(14, 116, 144, 0.12);
 }
 
-/* Topbar search sits on the navy brand bar in both themes: its text must
+/* Topbar search sits on the obsidian brand bar in both themes: its text must
    stay light even when the page tokens flip to dark-on-light. */
 html[data-theme="light"] header.topbar .top-search input {
   color: #eaf0fb;
@@ -99,7 +99,7 @@ html[data-theme="light"] header.topbar .top-search input::placeholder {
 }
 /* Same leak for the brand: design-system.css colours .topbar .brand
    with var(--ds-ink)/var(--ds-muted), which flip dark in light mode
-   while the bar stays navy — force them light again. */
+   while the bar stays obsidian — force them light again. */
 html[data-theme="light"] header.topbar .brand strong,
 html[data-theme="light"] .topbar .brand strong {
   color: #ffffff;
@@ -212,12 +212,13 @@ body .topbar .nav a {
     border-radius: 13px;
     display: grid;
     place-items: center;
-    color: #fff;
+    color: #c9a227;
     font-weight: 950;
     font-size: 19px;
     letter-spacing: -0.06em;
-    background: linear-gradient(135deg, #1f57c8, #3b74e8);
-    box-shadow: 0 10px 24px rgba(31, 87, 200, 0.28);
+    background: #101113;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
   }
 
   .jo-sidebar-brand strong {
@@ -498,4 +499,62 @@ body .topbar .nav a {
   .jo-tabbar a.active .jo-nav-icon {
     color: var(--jo-nav-accent-soft);
   }
+}
+/* ---- Deblue: topbar override (2026-12-06) ---------------------------
+   The topbar's navy comes from design-system.css (.topbar, #0A1F44,
+   incl. its <=1080px !important block) and from the --jo-nav-bg
+   tokens above. This section sits at the end of platform-nav.css,
+   which site-lang.js injects last, so these rules + !important beat
+   the shared sheets without touching design-system.css (27 files
+   would need ?v= bumps) or styles.css (20 files). The topbar stays
+   a dark block in both themes — only the surface goes obsidian and
+   the accents go gold. mobile-header-fix.js (<=760px) was changed
+   at source to the same obsidian, so the two agree at every width. */
+header.topbar,
+.topbar,
+.topbar-inner {
+  background: #101113 !important;
+}
+
+/* "J" tile: obsidian + gold J (beats the per-page inline blue
+   gradients and styles.css .brand-mark, all (0,1,0)). */
+.topbar .brand-mark {
+  background: #101113 !important;
+  color: #c9a227 !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35) !important;
+}
+
+/* Sign up: gold solid + obsidian text (matches the homepage's own
+   inline gold rule). Log out is a <button class="nav-cta"> (see
+   auth.js), not a link: white outline, neutral — never the gold
+   Sign up pill. */
+.auth-links a.nav-cta {
+  background: #c9a227 !important;
+  color: #101113 !important;
+  border: 1px solid #c9a227 !important;
+}
+
+.auth-links button.nav-cta,
+.auth-links button[data-logout],
+.auth-links #signOutButton {
+  background: transparent !important;
+  color: #fff !important;
+  border: 1px solid rgba(255, 255, 255, 0.45) !important;
+  box-shadow: none !important;
+}
+
+/* Search pill: neutral wash, gold magnifier. */
+.topbar .top-search,
+.top-search {
+  background: rgba(255, 255, 255, 0.06) !important;
+}
+
+.topbar .top-search span,
+.top-search span {
+  color: #c9a227 !important;
+}
+
+.locale-picker select {
+  background: rgba(16, 17, 19, 0.86) !important;
 }

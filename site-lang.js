@@ -101,14 +101,14 @@
   // Platform navigation (shared component): one sidebar + bottom tab bar
   // for the whole site. Loaded from here because every user-facing page
   // already includes site-lang.js — no per-page edits needed. The nav
-  // files live in assets/; ?v=7 is the cache-busting version, bump it
+  // files live in assets/; ?v=8 is the cache-busting version, bump it
   // when the nav changes.
   function loadPlatformNav() {
     if (document.getElementById("jo-platform-nav-css")) return;
     var link = document.createElement("link");
     link.id = "jo-platform-nav-css";
     link.rel = "stylesheet";
-    link.href = "assets/css/platform-nav.css?v=7";
+    link.href = "assets/css/platform-nav.css?v=8";
     document.head.appendChild(link);
 
     var script = document.createElement("script");

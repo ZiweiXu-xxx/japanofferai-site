@@ -101,22 +101,21 @@
         align-items: center;
         padding: 20px 22px;
         border-radius: 26px;
-        background: linear-gradient(135deg, rgba(31,87,200,.10), rgba(12,33,72,0.88));
+        background: linear-gradient(135deg, #101113, #08090a);
         border: 1px solid rgba(255,255,255,0.1);
         box-shadow: 0 18px 54px rgba(0,0,0,0.28);
         backdrop-filter: blur(18px);
       }
 
-      /* Light theme: the base gradient starts at 10% opacity, so on a
-         light page the banner is mostly pale page background and the
-         near-white h2 (#EAF0FB) / p (#AEBCD8) text is unreadable
-         (Wave 3 retest 2026-12-06). Use a fully opaque dark gradient so
-         the light text keeps the same contrast as in dark mode. The
-         h2/p colours are unchanged. This rule is (0,2,1) vs the base
-         (0,1,0), sits later in this same injected <style>, and no other
-         sheet targets .jo-legal-banner-inner, so it wins. */
+      /* Light theme: keep the banner a fully opaque dark block (deblue
+         2026-12-06: obsidian in both themes, not the old blue gradient)
+         so the near-white h2 (#EAF0FB) / p (#AEBCD8) text stays readable
+         (Wave 3 retest 2026-12-06). The h2/p colours are unchanged.
+         This rule is (0,2,1) vs the base (0,1,0), sits later in this
+         same injected <style>, and no other sheet targets
+         .jo-legal-banner-inner, so it wins. */
       html[data-theme="light"] .jo-legal-banner-inner {
-        background: linear-gradient(135deg, #2456c9, #0c2148);
+        background: linear-gradient(135deg, #101113, #08090a);
       }
 
       .jo-legal-banner h2,
@@ -141,13 +140,13 @@
         min-height: 46px;
         padding: 0 17px;
         border-radius: 999px;
-        background: #1f57c8;
-        color: white !important;
+        background: #c9a227;
+        color: #101113 !important;
         font-size: 14px;
         font-weight: 950;
         text-decoration: none;
         white-space: nowrap;
-        box-shadow: 0 16px 38px rgba(31,87,200,.22);
+        box-shadow: 0 16px 38px rgba(0,0,0,0.35);
       }
 
       .jo-legal-section {
@@ -162,11 +161,15 @@
 
       .jo-legal-kicker {
         margin: 0 0 12px;
-        color: #7AA5F8;
+        color: #c9a227;
         text-transform: uppercase;
         letter-spacing: .16em;
         font-size: 12px;
         font-weight: 950;
+      }
+
+      html[data-theme="light"] .jo-legal-kicker {
+        color: #83651a;
       }
 
       .jo-legal-section h2 {

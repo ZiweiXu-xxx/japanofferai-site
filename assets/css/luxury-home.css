@@ -390,10 +390,11 @@ main .price-amount {
   }
 
   /* Sign up pill: gold on mobile too. mobile-header-fix.js appends
-     its <style> to <head> at runtime (later than this file) and
-     forces .auth-links a:last-child to #1f57c8 blue with !important
-     at (0,2,1); an equal-specificity rule would lose on order, so
-     this uses a higher-specificity selector (0,3,3) + !important.
+     its <style> to <head> at runtime (later than this file); it used
+     to force .auth-links a:last-child to #1f57c8 blue with !important
+     at (0,2,1), and since the deblue (2026-12-06) it paints the same
+     gold pill — so this higher-specificity selector (0,3,3) +
+     !important now only restates it as belt-and-braces.
      Gold + obsidian text reads in both themes, like the desktop
      pill and the hero CTA. Sign in is untouched. (The inline block
      in index.html has a gold rule here too, but it was missed twice
@@ -581,11 +582,15 @@ html[data-theme="light"] .network-card-mini p {
 }
 
 html[data-theme="light"] .match-tags span {
-  color: var(--ds-action);
+  color: #83651a;
+}
+
+html[data-theme="dark"] .network-card-mini a {
+  color: #e9ce7a;
 }
 
 html[data-theme="light"] .network-card-mini a {
-  color: var(--ds-action);
+  color: #83651a;
 }
 
 html[data-theme="light"] .score {
@@ -638,8 +643,12 @@ html[data-theme="light"] .live-head p {
   color: var(--ds-muted);
 }
 
+html[data-theme="dark"] .live-head em {
+  color: #e9ce7a;
+}
+
 html[data-theme="light"] .live-head em {
-  color: var(--ds-action);
+  color: #83651a;
 }
 
 html[data-theme="light"] .network-live article > p {
@@ -836,4 +845,54 @@ html[data-theme="dark"] .match-tags span {
   background: rgba(255, 255, 255, 0.06);
   border: 1px solid rgba(255, 255, 255, 0.14);
   color: var(--ds-lunar);
+}
+/* ---- 14. Deblue: homepage small blue accents (2026-12-06) -------------
+   User decision 2026-12-06: the last small blue accents on the homepage
+   go gold/neutral too — FAQ +/- circles, pricing check ticks, the
+   "See full pricing" link, and the gold price badges (Best value class
+   changed to ds-badge-gold in index.html; the featured price-card
+   border went gold in the same file). Gold text uses the light gold on
+   dark surfaces and the deep gold (#83651a) on light surfaces. */
+html[data-theme="dark"] .faq-list summary::after {
+  background: rgba(201, 162, 39, 0.16);
+  color: #e9ce7a;
+}
+
+html[data-theme="light"] .faq-list summary::after {
+  background: rgba(201, 162, 39, 0.16);
+  color: #83651a;
+}
+
+html[data-theme="dark"] .price-card ul li::before {
+  color: #e9ce7a;
+}
+
+html[data-theme="light"] .price-card ul li::before {
+  color: #83651a;
+}
+
+html[data-theme="dark"] a.text-link {
+  color: #e9ce7a;
+}
+
+html[data-theme="light"] a.text-link {
+  color: #83651a;
+}
+
+/* Gold price badges keep a readable deep-gold text in light mode
+   (ds-badge-gold alone is ~1.5:1 there — pre-existing, same as the
+   Most popular badge). */
+html[data-theme="light"] .ds-badge-gold {
+  color: #83651a;
+}
+/* Module card text links go gold too (dark: light gold, light: deep
+   gold). The hover state (var(--ds-ink)) is neutral and stays. */
+html[data-theme="dark"] .module-links a,
+html[data-theme="dark"] .module-foot a {
+  color: #e9ce7a;
+}
+
+html[data-theme="light"] .module-links a,
+html[data-theme="light"] .module-foot a {
+  color: #83651a;
 }
