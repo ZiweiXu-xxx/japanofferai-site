@@ -21,11 +21,15 @@
       preview window flattened (no 3D tilt, no float animation) and
       moved below the copy as a full-width band.
    3. Obsidian #101113 becomes the main dark (hero, final card, page
-      chrome in dark mode); Deep Space Blue #19283B is the auxiliary
-      dark (preview window, black section). Navy #0A1F44 stops being
-      the dominant colour. All cheap decoration is removed: the body
-      grid texture, the aurora glow blobs, the gradient scroll-progress
-      bar, the gradient top bars on cards, the gradient brand marks.
+      chrome in dark mode); Deep Space Blue #19283B is no longer used
+      for any large surface on this page (2026-12-06 user decision,
+      §13: the last navy / deep-space blocks — preview window,
+      black section, module / price / FAQ cards, Fit Check cards and
+      banner, footer, page background — all go Obsidian in dark mode).
+      Navy #0A1F44 stops being the dominant colour. All cheap
+      decoration is removed: the body grid texture, the aurora glow
+      blobs, the gradient scroll-progress bar, the gradient top bars
+      on cards, the gradient brand marks.
    4. Dashboard + module cards: flat surfaces, hairline borders,
       restrained uppercase badges, quieter index numbers. Coming Soon /
       static dimming is untouched (components.css .ds-card--static
@@ -35,9 +39,16 @@
       hero, black section, final card and preview window FLIP to
       light (Glacier White surfaces, dark text, dark-gold accents) —
       no large dark block survives in light mode. Dark mode keeps the
-      obsidian / deep-space blocks. The --jo-nav-bg override is scoped
+      obsidian blocks (§13). The --jo-nav-bg override is scoped
       to html[data-theme="dark"] so the light-mode white sidebar/
       tabbar are untouched. See §12 for the light overrides.
+   6. §13 (2026-12-06, user decision "往高级里定"): in dark mode the
+      homepage keeps NO saturated navy / Deep Space Blue surface at
+      all — page background, preview window, black section, LIVE
+      module cards, price + FAQ cards, Fit Check cards + banner,
+      footer all go Obsidian, and the remaining bright-blue solid
+      CTAs go gold. Every §13 rule is html[data-theme="dark"]-scoped;
+      light mode is untouched.
    ========================================================================== */
 
 /* ---- 1. Real fonts (webfonts loaded by index.html <head>) ---- */
@@ -140,8 +151,8 @@ header.topbar {
 /* Hero primary button: gold solid, not the component blue gradient.
    Coordinates with the gold Sign up pill in the topbar. Applies in
    both themes (gold reads on obsidian and on glacier alike). Scoped
-   to the hero only — the final card / black-section / pricing CTAs
-   keep the system blue, which is out of this fix's scope. */
+   to the hero only — the black-section / final-card / pricing CTAs
+   are golded separately in §13 (dark mode), same pattern. */
 .hero .hero-actions .btn.primary {
   background: var(--ds-accent);
   border-color: var(--ds-accent);
@@ -154,7 +165,7 @@ header.topbar {
   filter: brightness(1.08);
 }
 
-/* Product preview: flat deep-space band below the copy, no tilt,
+/* Product preview: flat obsidian band below the copy, no tilt,
    no float. The !important transform/animation beat both the inline
    float animation and the JS tilt, which writes an inline transform. */
 .cinematic {
@@ -167,7 +178,7 @@ header.topbar {
 .os-window {
   transform: none !important;
   animation: none !important;
-  background: var(--ds-deep-space);
+  background: var(--ds-obsidian);
   box-shadow: 0 24px 64px rgba(0, 0, 0, 0.45);
 }
 
@@ -195,7 +206,7 @@ header.topbar {
 }
 
 .float-badge {
-  background: var(--ds-deep-space);
+  background: var(--ds-obsidian);
   animation: none;
   box-shadow: 0 16px 40px rgba(0, 0, 0, 0.4);
 }
@@ -327,9 +338,9 @@ main .trust-row strong {
   text-transform: uppercase;
 }
 
-/* ---- 9. Black section + final card: flat deep-space / obsidian ---- */
+/* ---- 9. Black section + final card: flat obsidian ---- */
 .black-section {
-  background: var(--ds-deep-space);
+  background: var(--ds-obsidian);
   border: 1px solid rgba(255, 255, 255, 0.08);
   box-shadow: none;
 }
@@ -657,4 +668,140 @@ html[data-theme="light"] .final-card .btn.secondary {
   background: var(--ds-surface-2);
   color: var(--ds-ink);
   border-color: var(--ds-line-strong);
+}
+
+/* ---- 13. Dark theme: remaining navy -> Obsidian (2026-12-06) --------
+   User decision ("往高级里定"): in dark mode the homepage keeps NO
+   saturated navy / Deep Space Blue surface. Obsidian #101113 is the
+   dark; gold #C9A227 is the only accent. Every rule here is
+   html[data-theme="dark"]-scoped, so light mode is untouched — the
+   §12 flips still own those surfaces there.
+   Layering notes (why each selector is written this way):
+   - Body / footer / module / price / FAQ cards beat the inline
+     <style> block and design-system.css on specificity alone
+     (this sheet loads after both; no !important needed).
+   - The Fit Check cards + banner are injected by legal-positioning.js,
+     whose <style> is appended to <head> at runtime (AFTER this sheet)
+     and whose card rule in index.html's inline block already carries
+     !important — so those three rules use a higher-specificity
+     selector AND !important. The banner button also needs !important
+     because the injected rule sets `color: white !important`.
+   - Coming Soon / static dimming is untouched: the LIVE-module rule
+     uses :not(.ds-card--static), so .ds-card--static keeps its muted
+     --ds-surface-dim surface, dashed border and muted heading.
+   - Small deliberate survivals (NOT navy surfaces, left as-is): the
+     40–47px brand-mark logo tiles (deep-space, §3), the gold/blue
+     text accents (kickers, numbers, text links), the featured price
+     card's 2px action-coloured border, and the pale-blue match-tag
+     chips inside the preview window. */
+html[data-theme="dark"] body {
+  background: var(--ds-obsidian);
+  background-color: var(--ds-obsidian);
+}
+
+html[data-theme="dark"] footer.ds-footer {
+  background: var(--ds-obsidian);
+}
+
+/* LIVE module cards -> Obsidian (static / Coming Soon excluded). */
+html[data-theme="dark"] main .module-card:not(.ds-card--static) {
+  background: var(--ds-obsidian);
+  border-color: rgba(255, 255, 255, 0.09);
+}
+
+/* Pricing cards + FAQ answers -> Obsidian. The section itself has no
+   background of its own, so it follows the page background above. */
+html[data-theme="dark"] main .page-card,
+html[data-theme="dark"] main .faq-list details {
+  background: var(--ds-obsidian);
+  border-color: rgba(255, 255, 255, 0.09);
+}
+
+/* Fit Check 01–04 cards (injected by legal-positioning.js) -> Obsidian. */
+html[data-theme="dark"] main section.jo-legal-section .jo-legal-card {
+  background: var(--ds-obsidian) !important;
+  border-color: rgba(255, 255, 255, 0.09) !important;
+  box-shadow: none !important;
+}
+
+/* Fit Check banner (same injected layer) -> flat obsidian gradient.
+   Light mode keeps its opaque blue gradient (Wave 3 fix) — untouched. */
+html[data-theme="dark"] .jo-legal-banner-inner {
+  background: linear-gradient(135deg, var(--ds-obsidian), var(--ds-carbon)) !important;
+  border-color: rgba(255, 255, 255, 0.1) !important;
+  box-shadow: 0 18px 54px rgba(0, 0, 0, 0.28) !important;
+}
+
+/* ---- Bright-blue solid CTAs -> gold (dark mode) ---- */
+/* Black section: Open Network is the primary; Create profile is the
+   secondary (white outline, matching the hero ghost buttons). */
+html[data-theme="dark"] .black-section .btn.primary {
+  background: var(--ds-accent);
+  border-color: var(--ds-accent);
+  color: var(--ds-obsidian);
+  box-shadow: none;
+}
+
+html[data-theme="dark"] .black-section .btn.primary:hover {
+  color: var(--ds-obsidian);
+  filter: brightness(1.08);
+}
+
+html[data-theme="dark"] .black-section .btn.secondary {
+  background: transparent;
+  border-color: rgba(255, 255, 255, 0.45);
+  color: var(--ds-pure-white);
+  box-shadow: none;
+}
+
+/* Pricing: Buy one / Buy 5 / Go Premium go gold; the Free secondary
+   ("Create a free account") goes white outline. */
+html[data-theme="dark"] #pricing-preview .price-card .btn.primary {
+  background: var(--ds-accent);
+  border-color: var(--ds-accent);
+  color: var(--ds-obsidian);
+  box-shadow: none;
+}
+
+html[data-theme="dark"] #pricing-preview .price-card .btn.primary:hover {
+  color: var(--ds-obsidian);
+  filter: brightness(1.08);
+}
+
+html[data-theme="dark"] #pricing-preview .price-card .btn.secondary {
+  background: transparent;
+  border-color: rgba(255, 255, 255, 0.45);
+  color: var(--ds-pure-white);
+  box-shadow: none;
+}
+
+/* Final card: the first CTA goes gold, the other two go white outline
+   (they are white pills in the inline block today, not blue — this
+   keeps the closing card on the same gold-primary / outline-secondary
+   pattern as the hero and the black section). */
+html[data-theme="dark"] .final-card .btn.secondary:first-child {
+  background: var(--ds-accent);
+  border-color: var(--ds-accent);
+  color: var(--ds-obsidian);
+  box-shadow: none;
+}
+
+html[data-theme="dark"] .final-card .btn.secondary:first-child:hover {
+  color: var(--ds-obsidian);
+  filter: brightness(1.08);
+}
+
+html[data-theme="dark"] .final-card .btn.secondary:not(:first-child) {
+  background: transparent;
+  border-color: rgba(255, 255, 255, 0.45);
+  color: var(--ds-pure-white);
+  box-shadow: none;
+}
+
+/* Fit Check banner button ("Run Fit Check", injected) -> gold. */
+html[data-theme="dark"] .jo-legal-banner .jo-legal-button {
+  background: var(--ds-accent) !important;
+  border-color: var(--ds-accent) !important;
+  color: var(--ds-obsidian) !important;
+  box-shadow: none !important;
 }
