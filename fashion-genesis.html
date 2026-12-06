@@ -93,12 +93,26 @@
       background: rgba(16,17,19,.82); color: #f0f1f3; font-size: 11px; font-weight: 800;
       letter-spacing: .12em; text-transform: uppercase; padding: 6px 10px; border-radius: 999px;
     }
-    .nx-pv-word { position: absolute; top: 14px; right: 16px; z-index: 1; font-size: 11px; font-weight: 800; letter-spacing: .3em; color: rgba(240,241,243,.75); }
+    /* The Concept badge sits on the top row (top: 14px, left: 14px) and
+       is ~184px wide in EN, so the NEXFORM wordmark cannot share that
+       row — it overlapped the badge on every card, all themes and
+       languages. The wordmark now sits one row below the badge,
+       right-aligned as before: badge bottom edge is ~39px, wordmark
+       top is 46px, clear at every card width. */
+    .nx-pv-word { position: absolute; top: 46px; right: 16px; z-index: 1; font-size: 11px; font-weight: 800; letter-spacing: .3em; color: rgba(240,241,243,.75); }
     .nx-pv-dark .nx-pv-word { color: rgba(16,17,19,.6); }
     .nx-pv-accent { position: absolute; bottom: 0; left: 0; right: 0; height: 4px; background: #bfe9ff; z-index: 1; }
     .nx-pbody { padding: 20px; }
     .nx-pbody h3 { margin: 0; font-size: 19px; }
-    .nx-pbody .nx-sub { color: var(--ds-muted); font-size: 13.5px; margin: 2px 0 10px; word-break: keep-all; }
+    /* keep-all stays: it is the round-1 fix that keeps ZH "Polo衫" from
+       orphaning "衫" on its own line. overflow-wrap: anywhere only
+       breaks an otherwise-unbreakable run when it would overflow the
+       card — the 16-char JA katakana in NF-003 (~216px vs ~187px body
+       width at 5-across) now wraps between kana instead of being
+       clipped by the card's overflow:hidden. The other four subtitles
+       fit, so their layout is unchanged; p2/p5's borderline 13-char
+       runs get the same safety net at narrower widths. */
+    .nx-pbody .nx-sub { color: var(--ds-muted); font-size: 13.5px; margin: 2px 0 10px; word-break: keep-all; overflow-wrap: anywhere; }
     .nx-pbody ul { margin: 0 0 12px; padding-left: 1.1rem; color: var(--ds-body); font-size: 14.5px; }
     .nx-pbody ul li { margin: 3px 0; }
     .nx-meta-row { display: flex; flex-wrap: wrap; gap: 8px 16px; font-size: 13.5px; color: var(--ds-muted); margin-bottom: 14px; }
