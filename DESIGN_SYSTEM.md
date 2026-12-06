@@ -8,6 +8,18 @@
 > exist; page-by-page migration is stage 3. The homepage (`index.html`) is
 > the wired demo.
 
+## 0. Design Philosophy
+
+DESIGN PHILOSOPHY
+Less, but better.
+更少，但更好。
+Luxury through restraint.
+高级感源于克制。
+Complexity within. Simplicity outside.
+内部功能复杂，外部体验极简。
+Every detail matters.
+每一个细节都重要。
+
 ## 1. Philosophy — LUXURY FUTURISM
 
 **Precision × Intelligence × Luxury × Minimalism.**
