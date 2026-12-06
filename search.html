@@ -87,7 +87,12 @@
       border: 0;
       outline: 0;
       background: transparent;
-      width: 100%;
+      /* Belt-and-braces with the platform-nav.css re-grid below: the
+         old width:100% made the input overflow its flex label by the
+         icon + gap (the same trap the applications .search fix hit);
+         flex:1 lets it take exactly the space left after the icon. */
+      flex: 1 1 auto;
+      min-width: 0;
       color: inherit;
       font: inherit;
       font-weight: 700;
