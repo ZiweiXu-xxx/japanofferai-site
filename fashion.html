@@ -1,0 +1,558 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="canonical" href="https://www.japanofferai.com/fashion" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="JapanOffer AI" />
+  <meta property="og:title" content="NEXFORM | Fashion &amp; Lifestyle | JapanOffer AI" />
+  <meta property="og:description" content="NEXFORM — Future Elite Performance. JapanOffer AI's own performance lifestyle brand. GENESIS 001 is a concept showcase: clearly labelled, not for sale yet." />
+  <meta property="og:url" content="https://www.japanofferai.com/fashion" />
+  <meta property="og:image" content="https://www.japanofferai.com/assets/images/dashboard-preview.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="NEXFORM | Fashion &amp; Lifestyle | JapanOffer AI" />
+  <meta name="twitter:description" content="NEXFORM — Future Elite Performance. JapanOffer AI's own performance lifestyle brand. GENESIS 001 is a concept showcase: clearly labelled, not for sale yet." />
+  <meta name="twitter:image" content="https://www.japanofferai.com/assets/images/dashboard-preview.png" />
+  <link rel="alternate" hreflang="x-default" href="https://www.japanofferai.com/fashion" />
+  <link rel="alternate" hreflang="zh-CN" href="https://www.japanofferai.com/fashion?lang=zh" />
+  <link rel="alternate" hreflang="en" href="https://www.japanofferai.com/fashion?lang=en" />
+  <link rel="alternate" hreflang="ja" href="https://www.japanofferai.com/fashion?lang=ja" />
+  <title>NEXFORM | Fashion &amp; Lifestyle | JapanOffer AI</title>
+  <meta name="description" content="NEXFORM — Future Elite Performance. JapanOffer AI's own performance lifestyle brand. GENESIS 001 is a concept showcase: clearly labelled, not for sale yet." />
+  <link rel="stylesheet" href="styles.css?v=3" />
+  <style>
+    /* NEXFORM brand zone. Brand colours are constants (same in both
+       themes); page surfaces and text use the --ds-* tokens so the
+       light theme flips them. The hero stays Obsidian in both themes,
+       like the site's other designed dark blocks. */
+    .nx-hero {
+      background: #101113;
+      background-image: repeating-linear-gradient(45deg, rgba(165,169,175,.07) 0 1px, transparent 1px 26px);
+      color: #f0f1f3;
+      border: 1px solid rgba(255,255,255,.08);
+      border-radius: 26px;
+      padding: clamp(28px, 5vw, 56px);
+      margin-bottom: 28px;
+    }
+    .nx-hero .eyebrow { color: #a5a9af; }
+    .nx-hero h1 { color: #f0f1f3; font-size: clamp(30px, 5vw, 52px); letter-spacing: .04em; line-height: 1.15; margin: .35em 0 .5em; }
+    .nx-hero p { color: #c6c9cf; max-width: 62ch; }
+    .nx-hero .nx-mark { width: 84px; height: auto; fill: #f0f1f3; }
+    .nx-wordmark { font-weight: 800; letter-spacing: .35em; font-size: 15px; color: #f0f1f3; }
+    .nx-hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
+    .nx-btn {
+      display: inline-block; padding: 12px 22px; border-radius: 999px;
+      background: #f0f1f3; color: #101113; font-weight: 800; text-decoration: none;
+    }
+    .nx-btn:hover { background: #fff; color: #101113; }
+    .nx-btn-ghost {
+      display: inline-block; padding: 12px 22px; border-radius: 999px;
+      border: 1px solid rgba(240,241,243,.45); color: #f0f1f3; font-weight: 700; text-decoration: none;
+    }
+    .nx-btn-ghost:hover { border-color: #f0f1f3; color: #fff; }
+    .nx-section { margin-bottom: 28px; }
+    .nx-section h2 { font-size: clamp(22px, 3vw, 30px); margin: .3em 0 .5em; }
+    .nx-section > p { color: var(--ds-body); max-width: 72ch; }
+    .nx-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-top: 16px; }
+    .nx-card {
+      background: var(--ds-surface); border: 1px solid var(--ds-line);
+      border-radius: 18px; padding: 20px;
+    }
+    .nx-card h3 { margin: 0 0 8px; font-size: 17px; }
+    .nx-card p { color: var(--ds-body); font-size: 14.5px; margin: 0; }
+    .nx-card .nx-code { font-size: 12px; font-weight: 800; letter-spacing: .14em; color: var(--ds-muted); text-transform: uppercase; }
+    .nx-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; list-style: none; padding: 0; }
+    .nx-chips li {
+      border: 1px solid var(--ds-line); border-radius: 999px; padding: 7px 14px;
+      font-size: 13.5px; font-weight: 700; color: var(--ds-body); background: var(--ds-surface);
+    }
+    .nx-swatch { border-radius: 18px; overflow: hidden; border: 1px solid var(--ds-line); background: var(--ds-surface); }
+    .nx-swatch .nx-block { height: 96px; }
+    .nx-swatch .nx-meta { padding: 14px 16px; }
+    .nx-swatch .nx-meta strong { display: block; font-size: 15px; }
+    .nx-swatch .nx-meta span { color: var(--ds-muted); font-size: 13px; font-family: ui-monospace, monospace; }
+    .nx-logo-row { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 16px; }
+    .nx-logo-chip {
+      flex: 1 1 220px; border-radius: 18px; padding: 22px; text-align: center;
+      border: 1px solid var(--ds-line);
+    }
+    .nx-logo-chip .nx-mark { width: 72px; height: auto; }
+    .nx-logo-chip p { margin: 12px 0 0; font-size: 13px; color: var(--ds-body); }
+    .nx-logo-chip .nx-wordmark { display: block; margin-top: 10px; font-size: 13px; }
+    .nx-chip-obsidian { background: #101113; color: #f0f1f3; }
+    .nx-chip-obsidian p { color: #c6c9cf; }
+    .nx-chip-glacier { background: #f0f1f3; color: #101113; }
+    .nx-chip-glacier .nx-wordmark { color: #101113; }
+    .nx-chip-glacier p { color: #42464b; }
+    .nx-chip-space { background: #19283b; color: #f0f1f3; }
+    .nx-chip-space p { color: #c6c9cf; }
+    .nx-mark-ink { fill: #101113; }
+    .nx-mark-silver { fill: url(#nxSilver); }
+    .nx-mark-white { fill: #f0f1f3; }
+    .nx-slogan { font-size: 19px; font-weight: 800; letter-spacing: .03em; margin: 0 0 6px; }
+    .nx-slogan-sub { color: var(--ds-muted); font-size: 14px; margin: 0; }
+    .nx-note {
+      border: 1px dashed var(--ds-line-strong); border-radius: 18px; padding: 18px 20px;
+      color: var(--ds-body); font-size: 14.5px; background: var(--ds-surface);
+    }
+    .nx-note strong { color: var(--ds-ink); }
+  </style>
+  <link rel="stylesheet" href="assets/css/design-system.css?v=4" />
+  <script src="site-lang.js"></script>
+</head>
+<body class="auth-body">
+  <header class="topbar">
+    <a class="brand" href="index.html" aria-label="JapanOffer AI home">
+      <span class="brand-mark">J</span>
+      <span class="brand-copy">
+        <strong>JapanOffer AI</strong>
+        <small data-i18n="brand.subtitle">Cross-border Talent Network</small>
+      </span>
+    </a>
+    <div class="top-search" aria-label="Global platform search">
+      <span>⌕</span>
+      <input data-i18n-value="search.value" value="Search roles, talent or companies" />
+    </div>
+    <nav class="nav">
+      <a href="report.html" data-i18n="nav.report">Match Report</a>
+      <a href="jobs.html" data-i18n="nav.jobs">Jobs</a>
+      <a href="talent.html" data-i18n="nav.talent">Talent</a>
+      <a href="companies.html" data-i18n="nav.companies">Companies</a>
+      <a href="pricing.html" data-i18n="nav.pricing">Pricing</a>
+    </nav>
+    <div class="auth-links">
+      <a class="signin-link" href="login.html" data-i18n="auth.signIn">Sign in</a>
+      <a class="nav-cta" href="signup.html" data-i18n="auth.signUp">Sign up</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Shared SVG defs for the NEXFORM mark (metallic silver gradient). -->
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+      <defs>
+        <linearGradient id="nxSilver" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#E3E6EA" />
+          <stop offset=".5" stop-color="#A5A9AF" />
+          <stop offset="1" stop-color="#7E838A" />
+        </linearGradient>
+      </defs>
+    </svg>
+
+    <section class="nx-hero">
+      <svg class="nx-mark" viewBox="0 0 72 64" role="img" aria-label="NEXFORM mark"><rect x="4" y="8" width="10" height="48" /><rect x="58" y="8" width="10" height="48" /><polygon points="14,8 24,8 62,56 52,56" /></svg>
+      <p class="eyebrow" data-i18n="hero.eyebrow">Fashion &amp; Lifestyle · NEXFORM</p>
+      <h1 data-i18n="hero.title">ENGINEERED FOR EVOLUTION.</h1>
+      <p data-i18n="hero.copy">NEXFORM is JapanOffer AI's own performance lifestyle brand — future-elite tech apparel for people who keep evolving. The GENESIS 001 collection is a concept showcase: clearly labelled, not for sale yet.</p>
+      <div class="nx-hero-actions">
+        <a class="nx-btn" href="fashion-genesis.html" data-i18n="hero.genesis">Explore GENESIS 001 →</a>
+        <a class="nx-btn-ghost" href="#story" data-i18n="hero.story">Our story →</a>
+      </div>
+    </section>
+
+    <section class="nx-section" id="story">
+      <p class="eyebrow" data-i18n="story.kicker">The brand</p>
+      <h2 data-i18n="story.title">Future Elite Performance.</h2>
+      <p data-i18n="story.copy">NEXFORM — Next Form — is the next form of who you are becoming. We make minimal, technical, future-facing apparel for young founders, engineers, finance professionals and global professionals: clothes engineered for discipline, precision and continuous evolution. No loud logos. No status flexing. Performance, precision, progress.</p>
+      <h3 data-i18n="story.valuesTitle" style="margin-top:20px">What the brand stands for</h3>
+      <ul class="nx-chips">
+        <li data-i18n="values.v1">Discipline</li>
+        <li data-i18n="values.v2">Rational</li>
+        <li data-i18n="values.v3">Precise</li>
+        <li data-i18n="values.v4">Technical</li>
+        <li data-i18n="values.v5">Growth</li>
+        <li data-i18n="values.v6">Efficient</li>
+        <li data-i18n="values.v7">Breakthrough</li>
+        <li data-i18n="values.v8">Ever-evolving</li>
+      </ul>
+      <h3 data-i18n="audience.title" style="margin-top:20px">Made for</h3>
+      <p data-i18n="audience.copy">Young founders, tech and finance professionals, international professionals, overseas students, people who care about how they present themselves, fitness lovers, minimalists and future-tech style — anyone building a better version of themselves.</p>
+    </section>
+
+    <section class="nx-section">
+      <p class="eyebrow" data-i18n="slogans.kicker">Taglines</p>
+      <h2 data-i18n="slogans.title">Say it in one line.</h2>
+      <div class="nx-grid">
+        <article class="nx-card">
+          <p class="nx-slogan">ENGINEERED FOR EVOLUTION.</p>
+          <p class="nx-slogan-sub" data-i18n="slogans.s1">为进化而设计。</p>
+        </article>
+        <article class="nx-card">
+          <p class="nx-slogan">BUILT FOR WHAT'S NEXT.</p>
+          <p class="nx-slogan-sub" data-i18n="slogans.s2">为下一阶段的你而打造。</p>
+        </article>
+        <article class="nx-card">
+          <p class="nx-slogan">PERFORMANCE. PRECISION. PROGRESS.</p>
+          <p class="nx-slogan-sub" data-i18n="slogans.s3">性能、精准、进步。</p>
+        </article>
+        <article class="nx-card">
+          <p class="nx-slogan">DESIGNED FOR THE NEXT GENERATION.</p>
+          <p class="nx-slogan-sub" data-i18n="slogans.s4">为新一代人群而设计。</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="nx-section">
+      <p class="eyebrow" data-i18n="logo.kicker">The mark</p>
+      <h2 data-i18n="logo.title">One letter. One angle.</h2>
+      <p data-i18n="logo.copy">A geometric N — two stems and a 45° diagonal. The same 45° runs through every seam, pocket and zip in the collection. The mark stays small and precise: chest, cuff, leg, collar, zip pull or inside the garment — never a large print.</p>
+      <div class="nx-logo-row">
+        <div class="nx-logo-chip nx-chip-glacier">
+          <svg class="nx-mark nx-mark-ink" viewBox="0 0 72 64" role="img" aria-label="NEXFORM mark, obsidian"><rect x="4" y="8" width="10" height="48" /><rect x="58" y="8" width="10" height="48" /><polygon points="14,8 24,8 62,56 52,56" /></svg>
+          <span class="nx-wordmark">NEXFORM</span>
+          <p data-i18n="logo.variant1">Obsidian — on Glacier White</p>
+        </div>
+        <div class="nx-logo-chip nx-chip-obsidian">
+          <svg class="nx-mark nx-mark-silver" viewBox="0 0 72 64" role="img" aria-label="NEXFORM mark, titanium silver"><rect x="4" y="8" width="10" height="48" /><rect x="58" y="8" width="10" height="48" /><polygon points="14,8 24,8 62,56 52,56" /></svg>
+          <span class="nx-wordmark">NEXFORM</span>
+          <p data-i18n="logo.variant2">Titanium Silver — on Obsidian</p>
+        </div>
+        <div class="nx-logo-chip nx-chip-space">
+          <svg class="nx-mark nx-mark-white" viewBox="0 0 72 64" role="img" aria-label="NEXFORM mark, glacier white"><rect x="4" y="8" width="10" height="48" /><rect x="58" y="8" width="10" height="48" /><polygon points="14,8 24,8 62,56 52,56" /></svg>
+          <span class="nx-wordmark">NEXFORM</span>
+          <p data-i18n="logo.variant3">Glacier White — on Deep Space Blue</p>
+        </div>
+      </div>
+      <p class="nx-note" style="margin-top:16px" data-i18n="logo.note"><strong>Concept mark.</strong> NEXFORM is a concept brand name; trademark, domain and IP checks run before registration and production.</p>
+    </section>
+
+    <section class="nx-section">
+      <p class="eyebrow" data-i18n="colors.kicker">Colour system</p>
+      <h2 data-i18n="colors.title">Quiet. Technical. Unified.</h2>
+      <p data-i18n="colors.copy">No large areas of high saturation. Low-key, premium, technical — with deep olive green, cool blue, metallic silver and a touch of icy fluorescent colour as accents.</p>
+      <div class="nx-grid" style="grid-template-columns: repeat(auto-fit, minmax(160px, 1fr))">
+        <div class="nx-swatch"><div class="nx-block" style="background:#101113"></div><div class="nx-meta"><strong data-i18n="colors.c1">Obsidian Black · 曜石黑</strong><span>#101113</span></div></div>
+        <div class="nx-swatch"><div class="nx-block" style="background:#42464B"></div><div class="nx-meta"><strong data-i18n="colors.c2">Titanium Grey · 钛金灰</strong><span>#42464B</span></div></div>
+        <div class="nx-swatch"><div class="nx-block" style="background:#A5A9AF"></div><div class="nx-meta"><strong data-i18n="colors.c3">Lunar Silver · 月球银</strong><span>#A5A9AF</span></div></div>
+        <div class="nx-swatch"><div class="nx-block" style="background:#F0F1F3"></div><div class="nx-meta"><strong data-i18n="colors.c4">Glacier White · 冰川白</strong><span>#F0F1F3</span></div></div>
+        <div class="nx-swatch"><div class="nx-block" style="background:#19283B"></div><div class="nx-meta"><strong data-i18n="colors.c5">Deep Space Blue · 深空蓝</strong><span>#19283B</span></div></div>
+      </div>
+    </section>
+
+    <section class="nx-section">
+      <p class="eyebrow" data-i18n="dna.kicker">Design DNA</p>
+      <h2 data-i18n="dna.title">Five signatures, one language.</h2>
+      <div class="nx-grid">
+        <article class="nx-card">
+          <p class="nx-code">Signature 01</p>
+          <h3 data-i18n="dna.d1Title">Titanium Mark</h3>
+          <p data-i18n="dna.d1Copy">A tiny titanium-silver mark. No large logo prints — restraint, precision, understatement.</p>
+        </article>
+        <article class="nx-card">
+          <p class="nx-code">Signature 02</p>
+          <h3 data-i18n="dna.d2Title">45° Geometry</h3>
+          <p data-i18n="dna.d2Copy">A 45° slash cut into seams, pockets, zips and shoulders — the same angle as the N mark.</p>
+        </article>
+        <article class="nx-card">
+          <p class="nx-code">Signature 03</p>
+          <h3 data-i18n="dna.d3Title">Product Identity</h3>
+          <p data-i18n="dna.d3Copy">Every product has its own model number — NF-001, NF-002, NF-003… Limited pieces will carry their own serial numbers.</p>
+        </article>
+        <article class="nx-card">
+          <p class="nx-code">Signature 04</p>
+          <h3 data-i18n="dna.d4Title">Digital Product Passport</h3>
+          <p data-i18n="dna.d4Copy">Scan the QR code on the garment tag to open its product page: name, number, collection, batch, fabric, design story, care, authenticity check, purchase record and aftercare. No blockchain or NFT for now.</p>
+        </article>
+        <article class="nx-card">
+          <p class="nx-code">Signature 05</p>
+          <h3 data-i18n="dna.d5Title">Industrial Packaging</h3>
+          <p data-i18n="dna.d5Copy">Matte black, silver-grey type, minimal logo, product number, quality hang tag and product card — recyclable materials where possible.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="nx-section">
+      <p class="eyebrow" data-i18n="collection.kicker">GENESIS 001</p>
+      <h2 data-i18n="collection.title">The first collection. A concept showcase.</h2>
+      <p data-i18n="collection.copy">Five pieces — CORE TEE, URBAN TECH PANTS, AERO JACKET, EXECUTIVE POLO, PERFORMANCE SET. All marked Concept / Coming Soon. No checkout, no stock, no sales yet — join the waitlist and we will tell you when the first pieces are real.</p>
+      <div class="nx-hero-actions">
+        <a class="nx-btn" href="fashion-genesis.html" data-i18n="collection.open" style="background:#101113;color:#f0f1f3">See the five pieces →</a>
+      </div>
+      <p class="nx-note" style="margin-top:16px" data-i18n="status.copy"><strong>Concept status.</strong> NEXFORM is a concept brand. Trademark, domain and IP checks are pending before registration and production. Prices shown are provisional; fabric performance claims wait for real sampling and testing.</p>
+    </section>
+  </main>
+
+  <script src="auth-config.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="auth.js"></script>
+  <script src="billing.js"></script>
+  <script src="analytics.js"></script>
+  <footer class="ds-footer">
+    <div class="ds-footer-grid">
+      <div class="ds-footer-brand">
+        <strong>JapanOffer AI</strong>
+        <p>Cross-border talent intelligence network.</p>
+      </div>
+      <div>
+        <h3>Product</h3>
+        <ul>
+          <li><a href="jobs-search.html">Search jobs</a></li>
+          <li><a href="report.html">Match report</a></li>
+          <li><a href="pricing.html">Pricing</a></li>
+          <li><a href="network.html">Member network</a></li>
+          <li><a href="fashion.html">NEXFORM</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Account</h3>
+        <ul>
+          <li><a href="signup.html">Create free account</a></li>
+          <li><a href="login.html">Sign in</a></li>
+          <li><a href="account.html">Your account</a></li>
+          <li><a href="feedback.html">Feedback</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Legal</h3>
+        <ul>
+          <li><a href="terms.html">Terms of Service</a></li>
+          <li><a href="privacy.html">Privacy Policy</a></li>
+          <li><a href="refund.html">Refund Policy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="ds-footer-bottom">
+      <span>© 2026 JapanOffer AI</span>
+      <span>Secure checkout by Stripe. JapanOffer AI never sees or stores your card details.</span>
+    </div>
+  </footer>
+
+  <script>
+  // NEXFORM brand page language. Follows the shared language (window.JOLang).
+  (function () {
+    var dict = {
+      en: {
+        "brand.subtitle": "Cross-border Talent Network",
+        "search.value": "Search roles, talent or companies",
+        "nav.report": "Match Report",
+        "nav.jobs": "Jobs",
+        "nav.talent": "Talent",
+        "nav.companies": "Companies",
+        "nav.pricing": "Pricing",
+        "auth.signIn": "Sign in",
+        "auth.signUp": "Sign up",
+        "hero.eyebrow": "Fashion & Lifestyle · NEXFORM",
+        "hero.title": "ENGINEERED FOR EVOLUTION.",
+        "hero.copy": "NEXFORM is JapanOffer AI's own performance lifestyle brand — future-elite tech apparel for people who keep evolving. The GENESIS 001 collection is a concept showcase: clearly labelled, not for sale yet.",
+        "hero.genesis": "Explore GENESIS 001 →",
+        "hero.story": "Our story →",
+        "story.kicker": "The brand",
+        "story.title": "Future Elite Performance.",
+        "story.copy": "NEXFORM — Next Form — is the next form of who you are becoming. We make minimal, technical, future-facing apparel for young founders, engineers, finance professionals and global professionals: clothes engineered for discipline, precision and continuous evolution. No loud logos. No status flexing. Performance, precision, progress.",
+        "story.valuesTitle": "What the brand stands for",
+        "values.v1": "Discipline",
+        "values.v2": "Rational",
+        "values.v3": "Precise",
+        "values.v4": "Technical",
+        "values.v5": "Growth",
+        "values.v6": "Efficient",
+        "values.v7": "Breakthrough",
+        "values.v8": "Ever-evolving",
+        "audience.title": "Made for",
+        "audience.copy": "Young founders, tech and finance professionals, international professionals, overseas students, people who care about how they present themselves, fitness lovers, minimalists and future-tech style — anyone building a better version of themselves.",
+        "slogans.kicker": "Taglines",
+        "slogans.title": "Say it in one line.",
+        "slogans.s1": "为进化而设计。",
+        "slogans.s2": "为下一阶段的你而打造。",
+        "slogans.s3": "性能、精准、进步。",
+        "slogans.s4": "为新一代人群而设计。",
+        "logo.kicker": "The mark",
+        "logo.title": "One letter. One angle.",
+        "logo.copy": "A geometric N — two stems and a 45° diagonal. The same 45° runs through every seam, pocket and zip in the collection. The mark stays small and precise: chest, cuff, leg, collar, zip pull or inside the garment — never a large print.",
+        "logo.variant1": "Obsidian — on Glacier White",
+        "logo.variant2": "Titanium Silver — on Obsidian",
+        "logo.variant3": "Glacier White — on Deep Space Blue",
+        "logo.note": "Concept mark. NEXFORM is a concept brand name; trademark, domain and IP checks run before registration and production.",
+        "colors.kicker": "Colour system",
+        "colors.title": "Quiet. Technical. Unified.",
+        "colors.copy": "No large areas of high saturation. Low-key, premium, technical — with deep olive green, cool blue, metallic silver and a touch of icy fluorescent colour as accents.",
+        "colors.c1": "Obsidian Black · 曜石黑",
+        "colors.c2": "Titanium Grey · 钛金灰",
+        "colors.c3": "Lunar Silver · 月球银",
+        "colors.c4": "Glacier White · 冰川白",
+        "colors.c5": "Deep Space Blue · 深空蓝",
+        "dna.kicker": "Design DNA",
+        "dna.title": "Five signatures, one language.",
+        "dna.d1Title": "Titanium Mark",
+        "dna.d1Copy": "A tiny titanium-silver mark. No large logo prints — restraint, precision, understatement.",
+        "dna.d2Title": "45° Geometry",
+        "dna.d2Copy": "A 45° slash cut into seams, pockets, zips and shoulders — the same angle as the N mark.",
+        "dna.d3Title": "Product Identity",
+        "dna.d3Copy": "Every product has its own model number — NF-001, NF-002, NF-003… Limited pieces will carry their own serial numbers.",
+        "dna.d4Title": "Digital Product Passport",
+        "dna.d4Copy": "Scan the QR code on the garment tag to open its product page: name, number, collection, batch, fabric, design story, care, authenticity check, purchase record and aftercare. No blockchain or NFT for now.",
+        "dna.d5Title": "Industrial Packaging",
+        "dna.d5Copy": "Matte black, silver-grey type, minimal logo, product number, quality hang tag and product card — recyclable materials where possible.",
+        "collection.kicker": "GENESIS 001",
+        "collection.title": "The first collection. A concept showcase.",
+        "collection.copy": "Five pieces — CORE TEE, URBAN TECH PANTS, AERO JACKET, EXECUTIVE POLO, PERFORMANCE SET. All marked Concept / Coming Soon. No checkout, no stock, no sales yet — join the waitlist and we will tell you when the first pieces are real.",
+        "collection.open": "See the five pieces →",
+        "status.copy": "Concept status. NEXFORM is a concept brand. Trademark, domain and IP checks are pending before registration and production. Prices shown are provisional; fabric performance claims wait for real sampling and testing."
+      },
+      zh: {
+        "brand.subtitle": "跨境人才匹配网络",
+        "search.value": "搜索岗位、人才或公司",
+        "nav.report": "匹配报告",
+        "nav.jobs": "岗位",
+        "nav.talent": "人才",
+        "nav.companies": "公司",
+        "nav.pricing": "价格",
+        "auth.signIn": "登录",
+        "auth.signUp": "注册",
+        "hero.eyebrow": "时尚与生活方式 · NEXFORM",
+        "hero.title": "ENGINEERED FOR EVOLUTION.",
+        "hero.copy": "NEXFORM 是 JapanOffer AI 的自有精英科技机能品牌——为持续进化的人做的未来主义服装。GENESIS 001 系列是概念展示：明确标注，暂未开售。",
+        "hero.genesis": "看看 GENESIS 001 →",
+        "hero.story": "品牌故事 →",
+        "story.kicker": "品牌",
+        "story.title": "未来精英科技机能生活方式。",
+        "story.copy": "NEXFORM——Next Form，下一代形态——是你正在成为的下一个自己。我们为年轻创业者、工程师、金融从业者和国际化职场人士做极简、科技、面向未来的服装：为自律、精准与持续进化而设计。没有大面积 Logo，没有身份炫耀，只有性能、精准与进步。",
+        "story.valuesTitle": "品牌坚持的价值",
+        "values.v1": "自律",
+        "values.v2": "理性",
+        "values.v3": "精准",
+        "values.v4": "科技",
+        "values.v5": "成长",
+        "values.v6": "效率",
+        "values.v7": "突破",
+        "values.v8": "持续进化",
+        "audience.title": "为谁而做",
+        "audience.copy": "年轻创业者、科技与金融从业者、国际化职场人士、海外留学生、注重个人形象的人、健身爱好者、极简主义与未来科技风格的爱好者——每一个正在打造更好自己的人。",
+        "slogans.kicker": "宣传语",
+        "slogans.title": "一句话说清。",
+        "slogans.s1": "为进化而设计。",
+        "slogans.s2": "为下一阶段的你而打造。",
+        "slogans.s3": "性能、精准、进步。",
+        "slogans.s4": "为新一代人群而设计。",
+        "logo.kicker": "标志",
+        "logo.title": "一个字母，一个角度。",
+        "logo.copy": "一个几何字母 N——两条竖线加一条 45° 斜线。同一条 45° 斜线贯穿系列中每件衣服的接缝、口袋与拉链。标志保持小而精致：胸口、袖口、裤腿、领口、拉链头或衣服内侧——从不大面积印花。",
+        "logo.variant1": "曜石黑 —— 冰川白底",
+        "logo.variant2": "钛银 —— 曜石黑底",
+        "logo.variant3": "冰川白 —— 深空蓝底",
+        "logo.note": "概念标志。NEXFORM 是概念品牌名；商标、域名及知识产权调查在正式注册与生产前完成。",
+        "colors.kicker": "标准色",
+        "colors.title": "安静、科技、统一。",
+        "colors.copy": "没有大面积高饱和颜色，低调、高级、科技——深橄榄绿、冷调蓝、金属银与少量冰感荧光色作点缀。",
+        "colors.c1": "曜石黑 · Obsidian Black",
+        "colors.c2": "钛金灰 · Titanium Grey",
+        "colors.c3": "月球银 · Lunar Silver",
+        "colors.c4": "冰川白 · Glacier White",
+        "colors.c5": "深空蓝 · Deep Space Blue",
+        "dna.kicker": "设计 DNA",
+        "dna.title": "五个签名，一种语言。",
+        "dna.d1Title": "钛银微标",
+        "dna.d1Copy": "一枚小小的钛银色标志。不做大面积 Logo 印花——克制、精致、低调。",
+        "dna.d2Title": "45° 几何",
+        "dna.d2Copy": "一条 45° 斜线切进接缝、口袋、拉链与肩部——与 N 标志同一个角度。",
+        "dna.d3Title": "产品编号",
+        "dna.d3Copy": "每款产品都有自己的型号——NF-001、NF-002、NF-003……限量款将有独立序列号。",
+        "dna.d4Title": "数字产品护照",
+        "dna.d4Copy": "扫描衣服标签上的二维码，打开产品专属页面：名称、编号、系列、批次、面料、设计理念、保养、真伪验证、购买记录与售后。暂不引入区块链或 NFT。",
+        "dna.d5Title": "工业风包装",
+        "dna.d5Copy": "哑光黑、银灰色文字、极简标志、产品编号、高品质吊牌与产品信息卡——尽可能使用环保可回收材料。",
+        "collection.kicker": "GENESIS 001",
+        "collection.title": "第一代系列。概念展示。",
+        "collection.copy": "五款产品——CORE TEE、URBAN TECH PANTS、AERO JACKET、EXECUTIVE POLO、PERFORMANCE SET，全部标注 Concept / Coming Soon。没有结账、没有库存、暂未开售——加入等候名单，第一批成衣出来时会通知你。",
+        "collection.open": "看看五款产品 →",
+        "status.copy": "概念状态。NEXFORM 是概念品牌。商标、域名及知识产权调查在正式注册与生产前完成。页面价格为暂定价；面料功能宣传以实际打样检测结果为准。"
+      },
+      ja: {
+        "brand.subtitle": "クロスボーダー人材ネットワーク",
+        "search.value": "求人、人材、企業を検索",
+        "nav.report": "マッチングレポート",
+        "nav.jobs": "求人",
+        "nav.talent": "人材",
+        "nav.companies": "企業",
+        "nav.pricing": "料金",
+        "auth.signIn": "ログイン",
+        "auth.signUp": "登録",
+        "hero.eyebrow": "ファッション＆ライフスタイル · NEXFORM",
+        "hero.title": "ENGINEERED FOR EVOLUTION.",
+        "hero.copy": "NEXFORM は JapanOffer AI の自社パフォーマンス・ライフスタイルブランド。進化し続ける人のための未来志向テクニカルウェアです。GENESIS 001 はコンセプト展示であり、販売はまだ開始していません。",
+        "hero.genesis": "GENESIS 001 を見る →",
+        "hero.story": "ブランドストーリー →",
+        "story.kicker": "ブランド",
+        "story.title": "フューチャー・エリート・パフォーマンス。",
+        "story.copy": "NEXFORM——Next Form、次のカタチ——は、あなたがこれからなる姿です。若い起業家、エンジニア、金融プロフェッショナル、国際派ビジネスパーソンのために、ミニマルでテクニカル、未来志向の服を作ります。大きなロゴも、ステータスの誇示もありません。あるのは性能、精密さ、進歩だけです。",
+        "story.valuesTitle": "ブランドが大切にする価値",
+        "values.v1": "自律",
+        "values.v2": "理性",
+        "values.v3": "精密",
+        "values.v4": "テクノロジー",
+        "values.v5": "成長",
+        "values.v6": "効率",
+        "values.v7": "突破",
+        "values.v8": "進化し続ける",
+        "audience.title": "対象",
+        "audience.copy": "若い起業家、テクノロジー・金融業界のプロフェッショナル、国際派ビジネスパーソン、留学生、自分の見た目を大切にする人、フィットネス愛好家、ミニマリズムと未来志向のスタイルを好む人——より良い自分を作っているすべての人のために。",
+        "slogans.kicker": "タグライン",
+        "slogans.title": "ひと言で。",
+        "slogans.s1": "為進化而設計。",
+        "slogans.s2": "為下一階段的你而打造。",
+        "slogans.s3": "性能、精準、進歩。",
+        "slogans.s4": "為新一代人群而設計。",
+        "logo.kicker": "マーク",
+        "logo.title": "一文字。一つの角度。",
+        "logo.copy": "幾何学的な文字 N——2本の縦線と1本の45°の斜線。同じ45°が、コレクションのすべての縫い目、ポケット、ジッパーに通っています。マークは小さく精密に。胸、袖口、裾、襟、ジッパー、または衣服の内側に——大きなプリントは決して使いません。",
+        "logo.variant1": "オブシディアン — グレイシャーホワイト地",
+        "logo.variant2": "チタンシルバー — オブシディアン地",
+        "logo.variant3": "グレイシャーホワイト — ディープスペースブルー地",
+        "logo.note": "コンセプトマーク。NEXFORM はコンセプトブランド名です。商標、ドメイン、知的財産の調査は正式な登録と生産の前に行います。",
+        "colors.kicker": "カラーシステム",
+        "colors.title": "静かに。テクニカルに。統一して。",
+        "colors.copy": "高彩度の色を広い面積で使わず、低調でプレミアム、テクニカルに。ディープオリーブグリーン、クールブルー、メタリックシルバー、わずかなアイス蛍光色をアクセントに。",
+        "colors.c1": "オブシディアンブラック · 曜石黑",
+        "colors.c2": "チタニウムグレー · 钛金灰",
+        "colors.c3": "ルナーシルバー · 月球銀",
+        "colors.c4": "グレイシャーホワイト · 冰川白",
+        "colors.c5": "ディープスペースブルー · 深空藍",
+        "dna.kicker": "デザイン DNA",
+        "dna.title": "5つのシグネチャー、1つの言語。",
+        "dna.d1Title": "チタニウムマーク",
+        "dna.d1Copy": "小さなチタンシルバーのマーク。大きなロゴプリントは使いません——抑制、精密、控えめ。",
+        "dna.d2Title": "45° ジオメトリー",
+        "dna.d2Copy": "45°の斜めの切り替えを縫い目、ポケット、ジッパー、肩に入れる——Nマークと同じ角度です。",
+        "dna.d3Title": "プロダクトアイデンティティ",
+        "dna.d3Copy": "すべての製品に独自のモデル番号——NF-001、NF-002、NF-003……限定品にはシリアルナンバーが付きます。",
+        "dna.d4Title": "デジタルプロダクトパスポート",
+        "dna.d4Copy": "衣服のタグのQRコードをスキャンすると製品ページが開きます。名称、番号、コレクション、バッチ、生地、デザインの意図、お手入れ方法、真贋確認、購入記録、アフターケア。ブロックチェーンやNFTは今のところ使いません。",
+        "dna.d5Title": "インダストリアルパッケージング",
+        "dna.d5Copy": "マットブラック、シルバーグレーの文字、ミニマルなロゴ、製品番号、高品質な下げ札と製品カード——可能な限りリサイクル可能な素材を使います。",
+        "collection.kicker": "GENESIS 001",
+        "collection.title": "ファーストコレクション。コンセプト展示。",
+        "collection.copy": "5つのアイテム——CORE TEE、URBAN TECH PANTS、AERO JACKET、EXECUTIVE POLO、PERFORMANCE SET。すべて Concept / Coming Soon と表示しています。決済も在庫も販売もまだありません——ウェイトリストに参加すると、最初の製品ができたときにお知らせします。",
+        "collection.open": "5つのアイテムを見る →",
+        "status.copy": "コンセプトステータス。NEXFORM はコンセプトブランドです。商標、ドメイン、知的財産の調査は正式な登録と生産の前に行います。表示価格は暫定価格です。生地の機能に関する表示は、実際のサンプルと検査の結果を待ちます。"
+      }
+    };
+    function lang() {
+      if (window.JOLang) return window.JOLang.get();
+      return localStorage.getItem("japanoffer_lang") || "en";
+    }
+    function apply() {
+      var t = dict[lang()] || dict.en;
+      document.documentElement.lang = lang() === "zh" ? "zh-CN" : lang();
+      document.querySelectorAll("[data-i18n]").forEach(function (el) {
+        var v = t[el.dataset.i18n];
+        if (v !== undefined) el.textContent = v;
+      });
+      document.querySelectorAll("[data-i18n-html]").forEach(function (el) {
+        var v = t[el.dataset.i18nHtml];
+        if (v !== undefined) el.innerHTML = v;
+      });
+      document.querySelectorAll("[data-i18n-value]").forEach(function (el) {
+        var v = t[el.dataset.i18nValue];
+        if (v !== undefined) el.value = v;
+      });
+    }
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", apply);
+    else apply();
+    window.addEventListener("japanoffer:languagechange", apply);
+    window.addEventListener("storage", apply);
+    setTimeout(apply, 300);
+    setTimeout(apply, 1000);
+  })();
+  </script>
+</body>
+</html>
