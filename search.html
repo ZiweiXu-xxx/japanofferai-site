@@ -21,26 +21,16 @@
   <title>搜索 | JapanOffer AI</title>
   <link rel="stylesheet" href="styles.css?v=3" />
   <style>
-    :root {
-      --blue:#3B74E8;
-      --blue-dark:#1F57C8;
-      --ink:#EAF0FB;
-      --muted:#93A5C4;
-      --line:rgba(255,255,255,.12);
-      --card:rgba(12,33,72,.85);
-      --shadow:0 24px 80px rgba(0,0,0,0.3);
-    }
-
-    * { box-sizing: border-box; }
-
+    /* Wave 3 visual upgrade (LUXURY FUTURISM): page tokens now come from
+       design-tokens.css (loaded above design-system.css); the duplicate
+       :root block is deleted. Page background + base type come from
+       styles.css / design-system.css (Wave 2 light fix: the body gradient
+       only applies in dark mode). The topbar + hero are designed dark
+       blocks (DESIGN_SYSTEM.md §2): navy in both themes, so their text
+       uses fixed light values, while result cards / tabs / empty states
+       flip with the theme tokens. */
     body {
-      margin:0;
-      color:var(--ink);
-      background:
-        radial-gradient(circle at 8% 8%, rgba(10,102,194,.13), transparent 32%),
-        radial-gradient(circle at 90% 0%, rgba(80,167,255,.13), transparent 30%),
-        linear-gradient(135deg, #060F22 0%, #0A1F44 46%, #071633 100%);
-      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      margin: 0;
     }
 
     .topbar {
@@ -50,64 +40,64 @@
       min-height: 76px;
       display: grid;
       grid-template-columns: auto minmax(260px, 520px) 1fr;
-      gap: 18px;
+      gap: var(--space-4);
       align-items: center;
       padding: 15px 30px;
-      background: rgba(12,33,72,0.86);
-      border-bottom: 1px solid var(--line);
-      backdrop-filter: blur(18px);
+      /* Surface + border come from design-system.css .topbar (solid navy,
+         loads after this block and wins the tie). */
     }
 
     .brand {
-      display:inline-flex;
-      align-items:center;
-      gap:12px;
-      color:inherit;
-      text-decoration:none;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-3);
+      color: inherit;
+      text-decoration: none;
     }
 
     .logo {
-      width:44px;
-      height:44px;
-      border-radius:14px;
-      display:grid;
-      place-items:center;
-      color:#fff;
-      font-weight:950;
-      font-size:23px;
-      background:linear-gradient(135deg,var(--blue),var(--blue-dark));
-      box-shadow:0 14px 34px rgba(10,102,194,.24);
+      width: 44px;
+      height: 44px;
+      border-radius: var(--ds-radius-md);
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-weight: 800;
+      font-size: var(--ds-text-h3);
+      background: linear-gradient(135deg, var(--ds-blue), var(--ds-blue-2));
+      box-shadow: var(--ds-shadow-action);
     }
 
-    .brand strong { display:block;font-size:18px;letter-spacing:-.035em; }
-    .brand small { display:block;color:var(--muted);font-size:12px;font-weight:760; }
+    .brand strong { display: block; font-size: var(--ds-text-h4); letter-spacing: var(--ds-tracking-tight); }
+    .brand small { display: block; font-size: var(--ds-text-caption); font-weight: 700; }
 
     .searchbox {
       height: 48px;
-      border-radius: 999px;
-      border: 1px solid var(--line);
-      background: rgba(12,33,72,0.82);
-      display:flex;
-      align-items:center;
-      padding:0 18px;
-      gap:10px;
+      border-radius: var(--ds-radius-full);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(12, 33, 72, 0.82);
+      display: flex;
+      align-items: center;
+      padding: 0 var(--space-4);
+      gap: var(--space-2);
+      color: #EAF0FB;
     }
 
     .searchbox input {
-      border:0;
-      outline:0;
-      background:transparent;
-      width:100%;
-      color:var(--ink);
-      font:inherit;
-      font-weight:760;
+      border: 0;
+      outline: 0;
+      background: transparent;
+      width: 100%;
+      color: inherit;
+      font: inherit;
+      font-weight: 700;
     }
 
     .nav {
-      display:flex;
-      justify-content:flex-end;
-      gap:18px;
-      align-items:center;
+      display: flex;
+      justify-content: flex-end;
+      gap: var(--space-4);
+      align-items: center;
     }
 
     .nav .lang-select {
@@ -115,174 +105,191 @@
     }
 
     .nav a {
-      color:#DCE6F7;
-      text-decoration:none;
-      font-size:14px;
-      font-weight:850;
-      white-space:nowrap;
+      color: var(--ds-body);
+      text-decoration: none;
+      font-size: var(--ds-text-body);
+      font-weight: 700;
+      white-space: nowrap;
     }
 
     main {
-      width:min(1180px, calc(100% - 44px));
-      margin:0 auto;
-      padding:54px 0 90px;
+      width: min(var(--ds-content-max), calc(100% - var(--ds-page-gutter)));
+      margin: 0 auto;
+      padding: var(--space-12) 0 var(--space-20);
     }
 
+    /* Designed dark block: navy hero in both themes (matches the homepage
+       hero). Text colours are fixed light values, not flipping tokens. */
     .hero {
-      border-radius:36px;
-      background:var(--card);
-      border:1px solid var(--line);
-      box-shadow:var(--shadow);
-      padding:38px;
-      backdrop-filter:blur(16px);
-      margin-bottom:24px;
+      border-radius: var(--ds-radius-2xl);
+      background: var(--ds-navy);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: var(--ds-shadow-md);
+      padding: var(--space-10);
+      margin-bottom: var(--space-6);
     }
 
     .eyebrow {
-      color:var(--blue);
-      text-transform:uppercase;
-      letter-spacing:.18em;
-      font-size:12px;
-      font-weight:950;
-      margin-bottom:14px;
+      color: #93B8FD;
+      text-transform: uppercase;
+      letter-spacing: var(--ds-tracking-wide);
+      font-size: var(--ds-text-caption);
+      font-weight: 800;
+      margin-bottom: var(--space-3);
     }
 
     h1 {
-      margin:0;
-      font-size:clamp(42px,5vw,72px);
-      line-height:1.12;
-      letter-spacing:-.075em;
-      font-weight:950;
+      margin: 0;
+      color: #EAF0FB;
+      font-size: var(--ds-text-display);
+      line-height: var(--ds-leading-tight);
+      letter-spacing: var(--ds-tracking-tight);
+      font-weight: 800;
     }
 
-    h1 span { color:var(--blue); }
+    h1 span { color: #93B8FD; }
 
     .hero p {
-      margin:20px 0 0;
-      color:var(--muted);
-      font-size:16px;
-      line-height:1.7;
-      font-weight:680;
+      margin: var(--space-5) 0 0;
+      color: #93A5C4;
+      font-size: var(--ds-text-body);
+      line-height: var(--ds-leading-body);
     }
 
     .tabs {
-      display:flex;
-      flex-wrap:wrap;
-      gap:9px;
-      margin:20px 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-2);
+      margin: var(--space-5) 0;
     }
 
     .tab {
-      min-height:38px;
-      border-radius:999px;
-      border:1px solid rgba(10,102,194,.18);
-      background:rgba(12,33,72,0.78);
-      color:var(--blue);
-      padding:0 14px;
-      font:inherit;
-      font-size:13px;
-      font-weight:900;
-      cursor:pointer;
+      min-height: 40px;
+      border-radius: var(--ds-radius-full);
+      border: 1px solid var(--ds-line-strong);
+      background: var(--ds-surface);
+      color: var(--ds-action-ink);
+      padding: 0 var(--space-4);
+      font: inherit;
+      font-size: var(--ds-text-small);
+      font-weight: 800;
+      cursor: pointer;
+      transition: border-color var(--ds-duration-fast) var(--ds-ease),
+        background-color var(--ds-duration-fast) var(--ds-ease),
+        color var(--ds-duration-fast) var(--ds-ease);
+    }
+
+    .tab:hover {
+      border-color: var(--ds-action);
     }
 
     .tab.active {
-      color:#fff;
-      border-color:transparent;
-      background:linear-gradient(135deg,var(--blue),var(--blue-dark));
+      color: #fff;
+      border-color: transparent;
+      background: linear-gradient(135deg, var(--ds-blue), var(--ds-blue-2));
     }
 
     .results {
-      display:grid;
-      grid-template-columns:repeat(2,minmax(0,1fr));
-      gap:16px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-4);
     }
 
     .result {
-      display:flex;
-      flex-direction:column;
-      min-height:230px;
-      padding:24px;
-      border-radius:30px;
-      background:var(--card);
-      border:1px solid var(--line);
-      box-shadow:var(--shadow);
-      color:var(--ink);
-      text-decoration:none;
-      backdrop-filter:blur(16px);
-      transition:transform .18s ease, box-shadow .18s ease;
+      display: flex;
+      flex-direction: column;
+      min-height: 230px;
+      padding: var(--space-6);
+      border-radius: var(--ds-radius-2xl);
+      background: var(--ds-surface);
+      border: 1px solid var(--ds-line);
+      box-shadow: var(--ds-shadow-md);
+      color: var(--ds-ink);
+      text-decoration: none;
+      transition: transform var(--ds-duration-fast) var(--ds-ease),
+        box-shadow var(--ds-duration-fast) var(--ds-ease);
     }
 
     .result:hover {
-      transform:translateY(-3px);
-      box-shadow:0 30px 90px rgba(0,0,0,0.35);
+      transform: translateY(-2px);
+      box-shadow: var(--ds-shadow-lg);
     }
 
     .result-top {
-      display:flex;
-      justify-content:space-between;
-      gap:12px;
-      align-items:flex-start;
+      display: flex;
+      justify-content: space-between;
+      gap: var(--space-3);
+      align-items: flex-start;
     }
 
     .badge {
-      display:inline-flex;
-      min-height:30px;
-      align-items:center;
-      border-radius:999px;
-      padding:0 10px;
-      background:rgba(10,102,194,.09);
-      color:#93B8FD;
-      font-size:12px;
-      font-weight:900;
-      white-space:nowrap;
+      display: inline-flex;
+      min-height: 30px;
+      align-items: center;
+      border-radius: var(--ds-radius-full);
+      padding: 0 var(--space-2);
+      background: var(--ds-action-soft);
+      color: var(--ds-action-ink);
+      font-size: var(--ds-text-caption);
+      font-weight: 800;
+      white-space: nowrap;
     }
 
     .result h2 {
-      margin:22px 0 8px;
-      font-size:25px;
-      line-height:1.08;
-      letter-spacing:-.05em;
+      margin: var(--space-6) 0 var(--space-2);
+      font-size: var(--ds-text-h3);
+      line-height: var(--ds-leading-heading);
+      letter-spacing: var(--ds-tracking-tight);
     }
 
     .result p {
-      margin:0;
-      color:var(--muted);
-      font-size:13px;
-      line-height:1.65;
-      font-weight:650;
+      margin: 0;
+      color: var(--ds-muted);
+      font-size: var(--ds-text-small);
+      line-height: var(--ds-leading-body);
     }
 
     .result strong {
-      margin-top:auto;
-      padding-top:18px;
-      color:var(--blue);
-      font-size:14px;
-      font-weight:950;
+      margin-top: auto;
+      padding-top: var(--space-4);
+      color: var(--ds-action-ink);
+      font-size: var(--ds-text-body);
+      font-weight: 800;
     }
 
+    /* Mirrors .ds-empty (components.css); the class stays local so the
+       inline render() template is untouched. */
     .empty {
-      grid-column:1/-1;
-      padding:28px;
-      border-radius:28px;
-      background:rgba(12,33,72,0.78);
-      border:1px dashed rgba(255,255,255,0.16);
-      color:var(--muted);
-      line-height:1.7;
-      font-weight:700;
+      grid-column: 1 / -1;
+      padding: var(--space-8) var(--space-6);
+      border-radius: var(--ds-radius-lg);
+      background: var(--ds-surface-dim);
+      border: 1px dashed var(--ds-line-strong);
+      color: var(--ds-muted);
+      font-size: var(--ds-text-body);
+      line-height: var(--ds-leading-body);
     }
 
     @media (max-width: 820px) {
-      .topbar { grid-template-columns:1fr; }
-      .nav { justify-content:flex-start; overflow:auto; }
-      .results { grid-template-columns:1fr; }
-      main { width:min(100% - 28px, 1180px); padding-top:34px; }
-      .hero { border-radius:28px; padding:24px; }
+      .topbar { grid-template-columns: 1fr; }
+      .nav { justify-content: flex-start; overflow: auto; }
+      .results { grid-template-columns: 1fr; }
+      main { width: min(var(--ds-content-max), calc(100% - var(--ds-page-gutter-sm))); padding-top: var(--space-8); }
+      .hero { border-radius: var(--ds-radius-2xl); padding: var(--space-6); }
+    }
+
+    @media (max-width: 430px) {
+      .topbar { padding: 13px 16px; }
+      main { padding-top: var(--space-10); }
+      .hero { padding: var(--space-5); }
     }
   </style>
-  <link rel="stylesheet" href="assets/css/design-system.css?v=4" />
+  <link rel="stylesheet" href="assets/css/design-tokens.css?v=2" />
+  <link rel="stylesheet" href="assets/css/components.css?v=2" />
+  <link rel="stylesheet" href="assets/css/design-system.css?v=5" />
   <script src="site-lang.js"></script>
 </head>
-<body>
+<body class="ds-app">
   <header class="topbar">
     <a class="brand" href="index.html">
       <span class="logo">J</span>
