@@ -31,7 +31,10 @@ import learningProgressHandler from "../lib/handlers/learning-progress.js";
 import academyContentHandler from "../lib/handlers/academy-content.js";
 import vaultCollectionHandler from "../lib/handlers/vault-collection.js";
 
+import { overviewHandler, intelligenceHandler } from "../lib/handlers/vion-os.js";
 const ROUTES = {
+  "vion-overview": overviewHandler,
+  "vion-intelligence": intelligenceHandler,
   dashboard: dashboardHandler,
   news: newsHandler,
   econ: econHandler,

@@ -1675,7 +1675,7 @@ body .vc-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10p
 body .vc-hero{padding:22px 0!important;background:transparent!important;border:0!important;text-align:left!important}body .vc-hero h1{font-size:clamp(30px,5vw,48px)!important;line-height:1.15!important;margin:8px 0!important;letter-spacing:-.03em}body .vc-hero .subtitle{font-size:15px!important}
 body .vc-filter{margin:16px 0;padding:16px;border:1px solid var(--ds-line);border-radius:14px;background:var(--ds-surface)}body .vc-filter p{font-size:13px;color:var(--ds-muted);margin:8px 0}body .vc-filter-row{display:flex;flex-wrap:wrap;gap:8px}body .vc-filter-row input,body .vc-filter-row select{flex:1;min-width:140px;padding:10px;border:1px solid var(--ds-line);border-radius:9px;background:var(--ds-surface-2);color:var(--ds-ink)}body .vc-filter button{padding:8px 12px;border:1px solid var(--ds-line);border-radius:9px;background:var(--ds-surface-2);color:var(--ds-ink);font-size:13px;cursor:pointer;margin:3px}body .vc-description{margin:12px 0;font-size:14px;color:var(--ds-body);line-height:1.6}body .vc-description summary{cursor:pointer}
 @media(max-width:767px){body .signup-shell{display:flex;flex-direction:column;padding:18px 16px!important;gap:22px!important;width:100%;max-width:100%;box-sizing:border-box}body .signup-shell>section{width:100%;min-width:0;box-sizing:border-box}body .signup-shell .signup-card{order:-1}body .topbar .top-search{display:none!important}body .topbar .brand small{display:none!important}body .topbar .brand strong{font-size:17px!important}body .vc-grid{grid-template-columns:repeat(2,minmax(0,1fr))}body .vc-grid a{padding:12px;font-size:14px}body .wrap{max-width:100%;box-sizing:border-box}}
-</style></head>
+</style><link rel="stylesheet" href="/assets/css/vion-os.css?v=1"></head>
 
 <body class="ds-app" data-theme="dark" data-auth="signed-out">
   <a class="ds-skip-link" href="#main">Skip to main content</a>
@@ -1726,7 +1726,7 @@ body .vc-filter{margin:16px 0;padding:16px;border:1px solid var(--ds-line);borde
     </div>
   </header>
 
-  <main id="main">
+  <main id="main"><section class="vos" id="vion-os"><p class="vos-kicker">VION / PERSONAL OPERATING SYSTEM</p><h1 data-vos="title">你的个人控制台</h1><p id="vos-date"></p><div class="vos-card"><p id="vos-auth" role="status">连接账户…</p><a id="vos-login" href="/login.html?redirect=me.html" data-vos="login">登录账户</a></div><div class="vos-grid"><a class="vos-card" href="/learn"><small data-vos="learning">课程掌握</small><strong id="vos-learning">—</strong><small id="vos-source"></small></a><a class="vos-card" href="/applications.html"><small data-vos="career">进行中的申请</small><strong id="vos-career">—</strong></a><a class="vos-card" href="#vos-tasks"><small data-vos="tasks">今日任务</small><strong id="vos-taskcount">—</strong></a><a class="vos-card" href="#vos-goals"><small data-vos="goals">个人目标</small><strong id="vos-goalcount">—</strong></a></div><nav class="vos-actions"><a href="/learn" data-vos="academy">数字课堂</a><a href="/jobs-search.html" data-vos="jobs">全球岗位</a><a href="/vault" data-vos="vault">数字典藏</a><a href="#dashboard" data-vos="market">市场与简报</a><a href="/account.html" data-vos="account">我的账户</a></nav><div class="vos-cols"><section id="vos-ai" class="vos-card"><p class="vos-kicker">VION INTELLIGENCE / DAILY</p><h2 data-vos="ai">AI 行动计划</h2><p data-vos="description">根据学习、申请、任务及目标的数字摘要生成建议，不发送姓名、简历、私聊或健康信息。</p><label class="vos-row"><input type="checkbox" id="vos-consent"><span data-vos="consent">同意使用这些摘要生成 AI 建议</span></label><div class="vos-actions"><button type="button" id="vos-generate" disabled data-vos="generate">生成今日 AI 建议</button><a href="/workspace?module=personal-ai" data-vos="notes">AI 笔记</a></div><p id="vos-ai-status" role="status"></p><div id="vos-suggestions"></div></section><div class="vos-stack"><section class="vos-card" id="vos-tasks"><h2 data-vos="tasks">今日任务</h2><form id="vos-taskform"><input id="vos-taskinput" maxlength="200" required aria-label="Task"><button data-vos="add">添加</button></form><div id="vos-tasklist"></div></section><section class="vos-card" id="vos-goals"><h2 data-vos="goals">个人目标</h2><form id="vos-goalform"><input id="vos-goalinput" maxlength="200" required aria-label="Goal"><button data-vos="add">添加</button></form><div id="vos-goallist"></div><p id="vos-status" role="status"></p></section></div></div></section>
     <section class="brand-hero shell brand-only" aria-label="VION">
       <div class="brand-hero-inner reveal">
         <span class="brand-rule" aria-hidden="true"></span>
@@ -1754,7 +1754,7 @@ body .vc-filter{margin:16px 0;padding:16px;border:1px solid var(--ds-line);borde
             <span class="brand-grid-name" data-i18n="heroGrid.markets">Markets</span>
             <span class="brand-grid-status is-live" data-i18n="heroGrid.live">Live</span>
           </a>
-          <a class="brand-grid-item" href="explore.html#academy">
+          <a class="brand-grid-item" href="/learn">
             <svg class="ds-icon ds-icon--lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 9.5L12 5l9.5 4.5L12 14 2.5 9.5z"/><path d="M6.5 11.5V16c0 1.5 2.5 3 5.5 3s5.5-1.5 5.5-3v-4.5"/><path d="M21.5 9.5V15"/></svg>
             <span class="brand-grid-name" data-i18n="heroGrid.academy">Academy</span>
             <span class="brand-grid-status is-soon" data-i18n="heroGrid.soon">Soon</span>
@@ -1769,7 +1769,7 @@ body .vc-filter{margin:16px 0;padding:16px;border:1px solid var(--ds-line);borde
             <span class="brand-grid-name" data-i18n="heroGrid.lifestyle">Lifestyle</span>
             <span class="brand-grid-status is-soon" data-i18n="heroGrid.soon">Soon</span>
           </a>
-          <a class="brand-grid-item" href="explore.html#personal-ai">
+          <a class="brand-grid-item" href="/me#vos-ai">
             <svg class="ds-icon ds-icon--lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l1.8 5.2 5.2 1.8-5.2 1.8L12 17.5l-1.8-5.2L5 10.5l5.2-1.8L12 3.5z"/><path d="M18.5 16.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8.8-2.2z"/></svg>
             <span class="brand-grid-name" data-i18n="heroGrid.personalAi">Personal AI</span>
             <span class="brand-grid-status is-soon" data-i18n="heroGrid.soon">Soon</span>
@@ -2877,5 +2877,5 @@ body .vc-filter{margin:16px 0;padding:16px;border:1px solid var(--ds-line);borde
   <script src="mobile-header-fix.js?v=4"></script>
   <script src="legal-positioning.js?v=5"></script>
   <script src="mobile-text-fix.js"></script>
-<script>(function(){function update(){var l=localStorage.getItem("japanoffer_lang")||"zh";document.querySelectorAll("[data-vc-copy]").forEach(function(e){e.textContent=e.dataset.vcCopy.split("|")[l==="en"?0:l==="ja"?2:1]})}update();window.addEventListener("japanoffer:languagechange",update);document.addEventListener("change",update)})();</script></body>
+<script>(function(){function update(){var l=localStorage.getItem("japanoffer_lang")||"zh";document.querySelectorAll("[data-vc-copy]").forEach(function(e){e.textContent=e.dataset.vcCopy.split("|")[l==="en"?0:l==="ja"?2:1]})}update();window.addEventListener("japanoffer:languagechange",update);document.addEventListener("change",update)})();</script><script src="/assets/js/vion-os.js?v=1"></script></body>
 </html>
