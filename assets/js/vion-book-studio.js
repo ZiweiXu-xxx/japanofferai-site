@@ -34,8 +34,8 @@ if(hero&&window.CSS&&CSS.supports("transform-style","preserve-3d")){
  setOpen(false);modelPose(a==="front"?0:a==="spine"?-90:180,5);
  });
  var stage=book.querySelector(".vbs-stage"),start=null,yaw=-22,pitch=7;
- stage.addEventListener("pointerdown",function(e){if(active||e.button!==0||e.pointerType==="touch")return;manual=true;var s=getComputedStyle(book);yaw=parseFloat(s.getPropertyValue("--yaw"))||0;pitch=parseFloat(s.getPropertyValue("--pitch"))||0;start={x:e.clientX,y:e.clientY,yaw:yaw,pitch:pitch,id:e.pointerId};stage.setPointerCapture(e.pointerId);book.classList.add("dragging")});
- stage.addEventListener("pointermove",function(e){if(!start||start.id!==e.pointerId)return;modelPose(start.yaw+(e.clientX-start.x)*.8,Math.max(-24,Math.min(24,start.pitch-(e.clientY-start.y)*.35)))});
+ stage.addEventListener("pointerdown",function(e){if(active||e.button!==0||!e.isPrimary)return;manual=true;var s=getComputedStyle(book);yaw=parseFloat(s.getPropertyValue("--yaw"))||0;pitch=parseFloat(s.getPropertyValue("--pitch"))||0;start={x:e.clientX,y:e.clientY,yaw:yaw,pitch:pitch,id:e.pointerId,touch:e.pointerType==="touch",locked:e.pointerType!=="touch"};if(start.locked){stage.setPointerCapture(e.pointerId);book.classList.add("dragging")}});
+ stage.addEventListener("pointermove",function(e){if(!start||start.id!==e.pointerId)return;var dx=e.clientX-start.x,dy=e.clientY-start.y;if(!start.locked){if(Math.abs(dy)>Math.abs(dx)&&Math.abs(dy)>8){start=null;return}if(Math.abs(dx)<9)return;start.locked=true;stage.setPointerCapture(e.pointerId);book.classList.add("dragging")}modelPose(start.yaw+dx*.8,Math.max(-24,Math.min(24,start.pitch-(start.touch?0:dy*.35))))});
  function finish(e){if(start&&start.id===e.pointerId){start=null;book.classList.remove("dragging")}}
  stage.addEventListener("pointerup",finish);stage.addEventListener("pointercancel",finish);stage.addEventListener("lostpointercapture",finish);
  var scheduled=false;
