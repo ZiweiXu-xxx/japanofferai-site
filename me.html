@@ -1764,6 +1764,20 @@
       </div>
     </section>
 
+    <!-- VION VAULT: independent entry; original hero and dashboard stay intact. -->
+    <section class="shell" id="vault-entry" aria-label="VION VAULT" style="margin-top:24px;margin-bottom:24px">
+      <a href="/vault" style="display:flex;align-items:center;justify-content:space-between;gap:20px;padding:22px 0;border-block:1px solid var(--ds-line);color:var(--ds-ink);text-decoration:none">
+        <span style="display:flex;align-items:center;gap:18px;min-width:0">
+          <svg width="44" height="44" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true"><path d="M24 3 40 15 36 35 24 45 12 35 8 15Z"/><path d="M24 3v42M8 15l28 20M40 15 12 35M8 15h32"/></svg>
+          <span><span style="display:block;font-size:11px;letter-spacing:.2em;font-weight:650;color:var(--ds-muted)">VION / DIGITAL COLLECTION</span><strong style="display:block;font-size:19px;line-height:1.4;margin:4px 0" data-vault-title>VION VAULT · 数字珍藏馆</strong><span style="display:block;font-size:13px;color:var(--ds-body)" data-vault-copy>探索收藏系列，查看我的珍藏。</span></span>
+        </span>
+        <span aria-hidden="true" style="font-size:23px;flex:none">↗</span>
+      </a>
+    </section>
+    <script>
+      (function(){var copy={zh:["VION VAULT · 数字珍藏馆","探索收藏系列，查看我的珍藏。"],en:["VION VAULT · Digital Collection","Explore the collection and view your own pieces."],ja:["VION VAULT · デジタルコレクション","シリーズと自分のコレクションを見る。"]};function render(){var l=window.JOLang?window.JOLang.get():document.documentElement.lang;var t=copy[l]||copy.zh;document.querySelector("[data-vault-title]").textContent=t[0];document.querySelector("[data-vault-copy]").textContent=t[1]}render();document.addEventListener("change",function(e){if(e.target.matches(".lang-select,#languageSelect"))setTimeout(render,0)});window.addEventListener("storage",render)})();
+    </script>
+
     <section class="section shell dash" id="dashboard" aria-label="Global Dashboard">
       <div class="dash-head-row reveal">
         <div class="dash-head-text">
