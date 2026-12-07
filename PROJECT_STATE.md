@@ -1,6 +1,6 @@
 # JapanOffer AI — PROJECT_STATE
 
-> Last updated: 2026-12-07 (membership PR, branch `feature/membership-page`).
+> Last updated: 2026-12-07 (VION Phase 1, branch `feature/vion-phase1` — PREVIEW ONLY, not merged, not deployed to production).
 > Purpose: one short file so future work doesn't re-learn the whole project.
 > Long-term product roadmap lives in `strategy.md` (workspace goal files) —
 > saved for reference, NOT executed in one go.
@@ -8,7 +8,16 @@
 ## Current state
 
 - Production: https://www.japanofferai.com (Vercel Hobby).
-- Main: `67738fb` (PR #40, jobs-search redesign, 2026-12-06).
+- Brand: VION (provisional — trademark NOT yet checked). VION Phase 1 is a
+  preview-only rebrand on branch `feature/vion-phase1`: new VION homepage
+  around the first book (VION ENGLISH 3000 — GENESIS EDITION), six-item
+  global nav (Home / English Book / Free Sample / Classroom / Explore VION /
+  Account), book + free-sample pages, Global Dashboard moved from the
+  homepage to Explore VION. No prices, no sales, no payments in Phase 1;
+  the book is a concept (specs to be confirmed), only the digital learning
+  system (3,000 sentences) is real. Do NOT merge or deploy until the user
+  says so.
+- Main: `e0e8ead` (PR #42, career-flow fix, 2026-12-07).
 - Positioning: an intelligent growth & lifestyle platform for globally-minded
   young Chinese and overseas Chinese.
 - Membership: Free + Pro only. Pro: ¥69/mo or ¥599/yr; $9.99/mo or $89.99/yr.

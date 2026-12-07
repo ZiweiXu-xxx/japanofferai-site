@@ -4,12 +4,12 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <link rel="canonical" href="https://www.japanofferai.com/explore.html" />
-  <title>Explore | JapanOffer AI</title>
-  <meta name="description" content="All fifteen JapanOffer AI modules in one place — 4 live, 1 concept showcase, 10 coming soon. No launch dates promised." />
+  <title>Explore VION | VION</title>
+  <meta name="description" content="All fifteen VION modules in one place — 4 live, 1 concept showcase, 10 coming soon. No launch dates promised." />
   <meta property="og:type" content="website" />
-  <meta property="og:site_name" content="JapanOffer AI" />
-  <meta property="og:title" content="Explore | JapanOffer AI" />
-  <meta property="og:description" content="All fifteen JapanOffer AI modules in one place — 4 live, 1 concept showcase, 10 coming soon." />
+  <meta property="og:site_name" content="VION" />
+  <meta property="og:title" content="Explore VION | VION" />
+  <meta property="og:description" content="All fifteen VION modules in one place — 4 live, 1 concept showcase, 10 coming soon." />
   <meta property="og:url" content="https://www.japanofferai.com/explore.html" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -175,15 +175,16 @@
   <link rel="stylesheet" href="assets/css/design-tokens.css?v=2" />
   <link rel="stylesheet" href="assets/css/components.css?v=2" />
   <link rel="stylesheet" href="assets/css/design-system.css?v=5" />
+  <link rel="stylesheet" href="assets/css/dashboard.css?v=2" />
   <script src="site-lang.js"></script>
 </head>
 <body>
   <a class="ds-skip-link" href="#main">Skip to main content</a>
   <header class="topbar">
-    <a class="brand" href="index.html" aria-label="JapanOffer AI home">
-      <span class="brand-mark">J</span>
+    <a class="brand" href="index.html" aria-label="VION home">
+      <span class="brand-mark">V</span>
       <span class="brand-copy">
-        <strong>JapanOffer <span class="brand-ai">AI</span></strong>
+        <strong>VION</strong>
         <small data-i18n="brand.subtitle">Cross-border Talent Network</small>
       </span>
     </a>
@@ -212,6 +213,93 @@
       <h1 data-i18n="explore.title">Everything we're building.</h1>
       <p class="explore-copy" data-i18n="explore.copy">Fifteen modules, one account. Four are live now, one is a concept showcase, and ten are coming soon — listed honestly, with no launch dates promised.</p>
       <p class="explore-counts"><span class="explore-count" data-i18n="explore.counts">4 live · 1 concept · 10 coming soon</span></p>
+
+    <section class="section shell dash" id="dashboard" aria-label="Global Dashboard">
+      <div class="dash-head-row reveal">
+        <div class="dash-head-text">
+          <p class="eyebrow" data-i18n="dash.kicker">Global Dashboard</p>
+          <h2 data-i18n="dash.title">Today, at a glance.</h2>
+          <p class="dash-copy" data-i18n="dash.copy">Your markets and English for today — live where connected, clearly labelled where not yet.</p>
+        </div>
+        <div class="dash-head-side">
+          <p class="dash-date" id="dashDate"></p>
+          <button class="dash-theme-toggle jo-theme-toggle ds-btn ds-btn-outline btn-sm" type="button">Theme</button>
+        </div>
+      </div>
+
+      <div class="dash-grid stagger reveal">
+        <article class="dash-card dash-card-wide ds-card" aria-label="Markets">
+          <div class="dash-card-head">
+            <h3 data-i18n="dash.marketsTitle">Today's markets</h3>
+            <span class="dash-badge dash-badge-live ds-badge" data-i18n="dash.live">Live</span>
+          </div>
+          <div class="dash-tickers" id="dashTickers"></div>
+          <p class="dash-note" id="dashMarketsNote"></p>
+          <a class="dash-link" href="https://finance-board-ziwei-xu-s-projects.vercel.app" target="_blank" rel="noopener" data-i18n="dash.marketsOpen">Open the finance board →</a>
+        </article>
+
+        <article class="dash-card ds-card" aria-label="English">
+          <div class="dash-card-head">
+            <h3 data-i18n="dash.englishTitle">Today's English</h3>
+            <span class="dash-badge dash-badge-live ds-badge" data-i18n="dash.live">Live</span>
+          </div>
+          <p data-i18n="dash.englishCopy">20 sentences a day — flashcards, read-aloud and quiz, with review on day 1, 3, 7 and 14.</p>
+          <a class="dash-link" href="https://english-3000-ziwei-xu-s-projects.vercel.app" target="_blank" rel="noopener" data-i18n="dash.englishOpen">Start today's 20 →</a>
+        </article>
+
+        <article class="dash-card ds-card" aria-label="News">
+          <div class="dash-card-head">
+            <h3 data-i18n="dash.newsTitle">Today's top news</h3>
+            <span class="dash-badge dash-badge-soon ds-badge" id="dashNewsBadge">Not connected</span>
+          </div>
+          <div class="dash-body" id="dashNewsBody"><p class="dash-loading">Loading…</p></div>
+        </article>
+
+        <article class="dash-card ds-card" aria-label="AI briefing">
+          <div class="dash-card-head">
+            <h3 data-i18n="dash.briefingTitle">AI daily briefing</h3>
+            <span class="dash-badge dash-badge-soon ds-badge" id="dashBriefingBadge">Not connected</span>
+          </div>
+          <div class="dash-body" id="dashBriefingBody"><p class="dash-loading">Loading…</p></div>
+        </article>
+
+        <article class="dash-card ds-card" aria-label="Economic calendar">
+          <div class="dash-card-head">
+            <h3 data-i18n="dash.calendarTitle">Today's economic data</h3>
+            <span class="dash-badge dash-badge-soon ds-badge" id="dashEconBadge">Not connected</span>
+          </div>
+          <div class="dash-body" id="dashEconBody"><p class="dash-loading">Loading…</p></div>
+        </article>
+
+        <article class="dash-card ds-card" aria-label="Learning progress">
+          <div class="dash-card-head">
+            <h3 data-i18n="dash.progressTitle">Learning progress</h3>
+            <span class="dash-badge dash-badge-soon ds-badge" id="dashProgressBadge" data-i18n="dash.signinRequired">Sign in required</span>
+          </div>
+          <div class="dash-body" id="dashProgressBody"><p class="dash-loading">Loading…</p></div>
+        </article>
+
+        <article class="dash-card ds-card" aria-label="Goals">
+          <div class="dash-card-head">
+            <h3 data-i18n="dash.goalsTitle">Your goals today</h3>
+            <span class="dash-badge dash-badge-soon ds-badge" id="dashGoalsBadge" data-i18n="dash.signinRequired">Sign in required</span>
+          </div>
+          <div class="dash-body" id="dashGoalsBody"><p class="dash-loading">Loading…</p></div>
+          <form class="dash-goals-form" id="dashGoalsForm" style="display:none">
+            <input type="text" id="dashGoalsInput" maxlength="200" data-i18n-placeholder="dash.goalsAddPlaceholder" placeholder="Add a task for today…" aria-label="New task">
+            <button type="submit" class="dash-goals-add ds-btn ds-btn-primary btn-sm" data-i18n="dash.goalsAdd">Add</button>
+          </form>
+        </article>
+
+        <article class="dash-card ds-card" aria-label="AI suggestions">
+          <div class="dash-card-head">
+            <h3 data-i18n="dash.adviceTitle">AI suggestions for you</h3>
+            <span class="dash-badge dash-badge-soon ds-badge" id="dashSuggBadge" data-i18n="dash.signinRequired">Sign in required</span>
+          </div>
+          <div class="dash-body" id="dashSuggBody"><p class="dash-loading">Loading…</p></div>
+        </article>
+      </div>
+    </section>
 
       <section class="explore-section" aria-label="Live now">
         <h2 data-i18n="explore.liveTitle">Live now</h2>
@@ -247,7 +335,7 @@
             <div class="explore-main">
               <h3 data-i18n="modules.intelTitle"></h3>
               <p data-i18n="modules.intelCopy"></p>
-              <p class="explore-links"><a href="login.html" class="js-auth-link" data-authed-href="index.html#dashboard" data-i18n="modules.intelOpen">See it in the dashboard →</a></p>
+              <p class="explore-links"><a href="login.html" class="js-auth-link" data-authed-href="#dashboard" data-i18n="modules.intelOpen">See it in the dashboard →</a></p>
             </div>
             <span class="explore-badge is-live" data-i18n="modules.intelBadge"></span>
           </article>
@@ -358,7 +446,7 @@
   <footer class="ds-footer">
     <div class="ds-footer-grid">
       <div class="ds-footer-brand">
-        <strong>JapanOffer AI</strong>
+        <strong>VION</strong>
         <p data-i18n="footer.copy">Cross-border talent intelligence network.</p>
         <p data-i18n="footer.status">Jobs · English · Network · Employers</p>
       </div>
@@ -392,7 +480,7 @@
       </div>
     </div>
     <div class="ds-footer-bottom">
-      <span>© 2026 JapanOffer AI</span>
+      <span>© 2026 VION</span>
       <span data-i18n="footer.stripe">Secure checkout by Stripe. JapanOffer AI never sees or stores your card details.</span>
     </div>
   </footer>
@@ -404,6 +492,24 @@
     (function () {
       var dict = {
         en: {
+      "dash.adviceTitle": "AI suggestions for you",
+      "dash.briefingTitle": "AI daily briefing",
+      "dash.calendarTitle": "Today's economic data",
+      "dash.copy": "Your markets and English for today — live where connected, clearly labelled where not yet.",
+      "dash.englishCopy": "20 sentences a day — flashcards, read-aloud and quiz, with review on day 1, 3, 7 and 14.",
+      "dash.englishOpen": "Start today's 20 →",
+      "dash.englishTitle": "Today's English",
+      "dash.goalsAdd": "Add",
+      "dash.goalsAddPlaceholder": "Add a task for today…",
+      "dash.goalsTitle": "Your goals today",
+      "dash.kicker": "Global Dashboard",
+      "dash.live": "Live",
+      "dash.marketsOpen": "Open the finance board →",
+      "dash.marketsTitle": "Today's markets",
+      "dash.newsTitle": "Today's top news",
+      "dash.progressTitle": "Learning progress",
+      "dash.signinRequired": "Sign in required",
+      "dash.title": "Today, at a glance.",
       "auth.signIn": "Sign in",
       "auth.signUp": "Sign up",
       "brand.subtitle": "Cross-border Talent Network",
@@ -453,7 +559,7 @@
       "modules.healthCopy": "Weight, body fat, food, training and sleep — scientific, safe and sustainable.",
       "modules.healthTitle": "Health — Health & fitness",
       "modules.intelBadge": "Live",
-      "modules.intelCopy": "The day's most important global news, macro events and an AI briefing — live in the dashboard above.",
+      "modules.intelCopy": "The day's most important global news, macro events and an AI briefing — live in the dashboard on this page.",
       "modules.intelOpen": "See it in the dashboard →",
       "modules.intelTitle": "Intelligence — Global intelligence",
       "modules.jobsBadge": "Live",
@@ -492,6 +598,24 @@
       "nav.report": "Report",
         },
         zh: {
+      "dash.adviceTitle": "AI 个性化建议",
+      "dash.briefingTitle": "AI 每日简报",
+      "dash.calendarTitle": "今日经济数据",
+      "dash.copy": "今天的市场和英语——已接通的显示实时数据，未接通的明确标注。",
+      "dash.englishCopy": "每天 20 句——闪卡、朗读、自测，第 1、3、7、14 天复习。",
+      "dash.englishOpen": "开始今日 20 句 →",
+      "dash.englishTitle": "今日英语",
+      "dash.goalsAdd": "添加",
+      "dash.goalsAddPlaceholder": "添加今日任务…",
+      "dash.goalsTitle": "今日目标",
+      "dash.kicker": "今日总览",
+      "dash.live": "实时",
+      "dash.marketsOpen": "打开金融看板 →",
+      "dash.marketsTitle": "今日市场",
+      "dash.newsTitle": "今日重要新闻",
+      "dash.progressTitle": "学习进度",
+      "dash.signinRequired": "登录后查看",
+      "dash.title": "今天，一眼看清。",
       "auth.signIn": "登录",
       "auth.signUp": "注册",
       "brand.subtitle": "跨境人才匹配网络",
@@ -541,7 +665,7 @@
       "modules.healthCopy": "体重、体脂、饮食、训练与睡眠——科学、安全、可持续。",
       "modules.healthTitle": "Health — 健康与身体管理",
       "modules.intelBadge": "已上线",
-      "modules.intelCopy": "当天最重要的全球新闻、宏观事件与 AI 简报，已在上方 Dashboard 上线。",
+      "modules.intelCopy": "当天最重要的全球新闻、宏观事件与 AI 简报，见本页的 Dashboard。",
       "modules.intelOpen": "在 Dashboard 里查看 →",
       "modules.intelTitle": "Intelligence — 全球情报中心",
       "modules.jobsBadge": "已上线",
@@ -580,6 +704,24 @@
       "nav.report": "报告",
         },
         ja: {
+      "dash.adviceTitle": "あなたへの AI 提案",
+      "dash.briefingTitle": "AI デイリーブリーフィング",
+      "dash.calendarTitle": "今日の経済指標",
+      "dash.copy": "今日のマーケットと英語——接続済みはライブ表示、未接続は明記します。",
+      "dash.englishCopy": "1 日 20 文——フラッシュカード、音声読み上げ、クイズ、1・3・7・14 日後の復習。",
+      "dash.englishOpen": "今日の 20 文を始める →",
+      "dash.englishTitle": "今日の英語",
+      "dash.goalsAdd": "追加",
+      "dash.goalsAddPlaceholder": "今日のタスクを追加…",
+      "dash.goalsTitle": "今日の目標",
+      "dash.kicker": "グローバルダッシュボード",
+      "dash.live": "ライブ",
+      "dash.marketsOpen": "ファイナンスボードを開く →",
+      "dash.marketsTitle": "今日のマーケット",
+      "dash.newsTitle": "今日の重要ニュース",
+      "dash.progressTitle": "学習の進捗",
+      "dash.signinRequired": "ログインが必要です",
+      "dash.title": "今日をひと目で。",
       "auth.signIn": "ログイン",
       "auth.signUp": "登録",
       "brand.subtitle": "クロスボーダー人材ネットワーク",
@@ -629,7 +771,7 @@
       "modules.healthCopy": "体重、体脂肪率、食事、トレーニング、睡眠——科学的で安全、持続可能に。",
       "modules.healthTitle": "Health — 健康と身体管理",
       "modules.intelBadge": "利用可能",
-      "modules.intelCopy": "その日最も重要なグローバルニュース、経済指標、AIブリーフィングが上記のダッシュボードで利用可能です。",
+      "modules.intelCopy": "その日最も重要なグローバルニュース、経済指標、AIブリーフィングがこのページのダッシュボードで利用可能です。",
       "modules.intelOpen": "ダッシュボードで見る →",
       "modules.intelTitle": "Intelligence — グローバル情報センター",
       "modules.jobsBadge": "利用可能",
@@ -681,9 +823,9 @@
           var v = t[el.dataset.i18n];
           if (v !== undefined) el.textContent = v;
         });
-        document.title = lang() === "zh" ? "探索 | JapanOffer AI" :
-          lang() === "ja" ? "Explore | JapanOffer AI" :
-          "Explore | JapanOffer AI";
+        document.title = lang() === "zh" ? "探索 VION | VION" :
+          lang() === "ja" ? "Explore VION | VION" :
+          "Explore VION | VION";
       }
       var sel = document.getElementById("languageSelect");
       if (sel) sel.addEventListener("change", function (e) {
@@ -699,15 +841,17 @@
     })();
   </script>
 
+  <script src="assets/js/dashboard.js?v=3"></script>
   <script src="auth-config.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="auth.js"></script>
   <script src="billing.js"></script>
   <script src="analytics.js"></script>
   <script>
-    /* Intelligence row: the dashboard lives on the homepage and is
-       sign-in gated there — signed out, this link goes to login;
-       signed in, it goes to the dashboard. Same pattern as index.html. */
+    /* Intelligence row: the dashboard lives on this page (moved here
+       from the homepage in the VION Phase 1 rebrand) and is sign-in
+       gated there — signed out, this link goes to login; signed in,
+       it goes to the dashboard. */
     (function () {
       function check() {
         var client = window.japanOfferAuth;

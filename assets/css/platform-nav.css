@@ -221,6 +221,13 @@ body .topbar .nav a {
     box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
   }
 
+  /* VION Phase 1: the brand mark holds the inline gradient V logo. */
+  .jo-sidebar-brand .jo-brand-mark svg {
+    width: 26px;
+    height: 20px;
+    display: block;
+  }
+
   .jo-sidebar-brand strong {
     display: block;
     font-size: 15px;
