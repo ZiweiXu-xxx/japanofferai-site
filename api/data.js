@@ -32,7 +32,9 @@ import academyContentHandler from "../lib/handlers/academy-content.js";
 import vaultCollectionHandler from "../lib/handlers/vault-collection.js";
 
 import { overviewHandler, intelligenceHandler } from "../lib/handlers/vion-os.js";
+import membershipHandler from "../lib/handlers/membership.js";
 const ROUTES = {
+  "membership": membershipHandler,
   "vion-overview": overviewHandler,
   "vion-intelligence": intelligenceHandler,
   dashboard: dashboardHandler,
