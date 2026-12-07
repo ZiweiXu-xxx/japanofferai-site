@@ -60,6 +60,17 @@ html:not([data-theme]) body {
 /* Hero: full-screen book visual (min-height, not just padding). */
 .vion-hero { min-height: 100vh; }
 
+/* Hero title: styles.css paints every `h1 span` bright blue (#3B74E8,
+   legacy homepage accent) and vion.css never overrode it — that is why
+   the title rendered blue in both themes. Neutral in both themes:
+   theme-aware primary ink (near-white dark / dark ink light). The
+   (0,1,1) selector beats `h1 span` (0,0,2); the EN subtitle keeps its
+   inline muted colour. */
+.vion-hero-title,
+.vion-hero-title span {
+  color: var(--ds-ink);
+}
+
 .vion-wrap {
   width: min(1080px, calc(100% - 48px));
   margin: 0 auto;

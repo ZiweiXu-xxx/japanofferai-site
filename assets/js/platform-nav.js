@@ -25,19 +25,19 @@
   var NAV_I18N = {
     en: {
       home: "Home", store: "Store", learn: "Learn",
-      explore: "Explore VION", me: "Me",
+      explore: "Explore", me: "Me",
       menu: "VION", light: "Light mode", dark: "Dark mode",
       tagline: "Designed for what's next.",
     },
     zh: {
       home: "首页", store: "商城", learn: "学习",
-      explore: "探索VION", me: "我",
+      explore: "探索", me: "我",
       menu: "VION", light: "浅色模式", dark: "深色模式",
       tagline: "为下一个时代而设计。",
     },
     ja: {
       home: "ホーム", store: "ストア", learn: "学ぶ",
-      explore: "VIONを見る", me: "私",
+      explore: "探索", me: "私",
       menu: "VION", light: "ライトモード", dark: "ダークモード",
       tagline: "次の時代のためにデザイン。",
     },
