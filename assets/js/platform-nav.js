@@ -5,7 +5,7 @@
 // mobile bottom tab bar, theme toggle, and trilingual labels.
 //
 // VION dual-home (2026-12-07): the nav is exactly five items — Home,
-// Store, Learn, Explore, Me. The Store is the book page (book.html,
+// Store, Learn, Explore, Me. Store is the multi-category VION catalog (store.html,
 // future实体产品 also live here); Learn opens the same-origin VION Academy; Me is me.html, the
 // personal home that keeps the original homepage incl. its Global
 // Dashboard. Free Sample is not a nav item: it is reached from the
@@ -103,7 +103,7 @@
     var path = (window.location.pathname || "/").toLowerCase();
     var page = path.split("/").pop() || "index.html";
     if (page === "" || page === "index.html") return "home";
-    if (page === "book.html" || page === "sample.html") return "store";
+    if (["store","store.html","book","book.html","sample","sample.html"].indexOf(page)!==-1) return "store";
     if (page === "learn" || page === "learn.html" || page === "academy" || page === "academy.html") return "learn";
     if (page === "explore.html") return "explore";
     if (page === "me.html" || page === "account.html") return "me";
@@ -148,7 +148,7 @@
       '<nav class="jo-nav-section" aria-label="VION">' +
       '<span class="jo-nav-section-label">' + t("menu") + "</span>" +
       item("home", "index.html") +
-      item("store", "book.html") +
+      item("store", "/store") +
       item("learn", ENGLISH_URL) +
       item("explore", "explore.html") +
       item("me", "me.html") +
@@ -163,7 +163,7 @@
     tabbar.setAttribute("aria-label", "VION navigation");
     tabbar.innerHTML =
       tab("home", "index.html") +
-      tab("store", "book.html") +
+      tab("store", "/store") +
       tab("learn", ENGLISH_URL) +
       tab("explore", "explore.html") +
       tab("me", "me.html");

@@ -114,7 +114,7 @@
 
     var script = document.createElement("script");
     script.id = "jo-platform-nav-js";
-    script.src = "/assets/js/platform-nav.js?v=8";
+    script.src = "/assets/js/platform-nav.js?v=9";
     script.defer = true;
     document.head.appendChild(script);
   }
