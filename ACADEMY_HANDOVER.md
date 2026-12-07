@@ -1,20 +1,21 @@
 # VION Academy rollout — 2026-12-07
 
-The owner approved the Academy visual design. The current public /learn page is a 20-sentence sample served via three Vercel project-level rewrites, routing version 78cb0e46-9b73-4daf-8a4a-eed275d52af3. The existing full English classroom remains unchanged and linked from the sample.
+## Production
+The owner's approved 20-sentence sample is live on /learn via three project-level rewrites, routing version 78cb0e46-9b73-4daf-8a4a-eed275d52af3. The original English classroom remains unchanged and linked. Git preview routes can be shadowed; /academy is a separate alias for testing the actual new Git page.
 
-## This branch
-- learn.html: same-origin sample and course interface, local progress and import/export.
-- Shared navigation points to /learn; site-lang.js increments navigation cache version.
-- api/data.js dispatches academy-content without increasing the serverless function count.
-- academy-content verifies Supabase access tokens and reads only the caller's old progress via RLS. Full content is disabled by default. No new database schema or progress writes.
-- The full 3000-sentence private course JSON is deliberately NOT committed to this public repository.
+## Supabase
+The active JapanOffer project now has the applied migration 20261207034441_vion_academy_isolated_private_content_progress_identity (recorded in this branch). Four new server-only RLS tables: vion_academy_content, vion_academy_progress, vion_product_identity, vion_academy_entitlements. No changes to existing tables. Content seeded from the owner-provided handover, 154 chunks: manifest, 150 days / 3000 unique sequential sentences, 789 vocabulary entries, 188 patterns, 44 grammar entries. No full course content or credentials are committed. Anonymous and authenticated direct SELECT grants are revoked; service_role reads the content. Do not alter the old learning_progress table.
 
-## Remaining rollout gates
-1. Confirm the owner's private Supabase Storage bucket vion-academy-private and object academy-course.json are not accessible to anonymous/public clients. Never put complete course data or credentials in this repo.
-2. Explicitly enable VION_ACADEMY_ENABLE_SIGNED_IN_FULL only in preview after private content setup; this grants access to signed-in users, not paid entitlement. Before paid launch implement entitlement checks and scoped content delivery. No release of full course until authorized and verified.
-3. Verify actual auth/session storage, course loading, all 3000 IDs, old progress import and failure states. Cloud progress is read-only; full bidirectional sync not implemented. Do not overwrite existing learning_progress.
-4. Vercel project routes currently shadow /learn, /site-lang.js and /assets/js/platform-nav.js, including Git preview. HTTP 200 on these paths alone does not prove the Git version is served. Test the Git page on an isolated non-shadowed test path or isolated preview project before merge. Do not remove active routes before a verified Git production build contains the working replacement.
-5. After approved merge and production verification, stage removal of only the three Academy temporary routes (keep any other routes); test staged route preview and then publish. Roll back if necessary. Record the production commit and routing version.
-6. Test from mainland China on real networks, including login and complete course loading. Do not claim accessibility from overseas HTTP tests.
+## New implementation
+- API academy-content validates the actual Supabase access token, refuses anonymous auth, loads the private course from database, and checks entitlement in production unless an explicit signed-in-free rollout flag is set.
+- Preview uses VERCEL_ENV=preview with configured server credentials. Keep Vercel Authentication enabled; do not share the protected preview publicly. Production is off until VION_ACADEMY_ENABLE_ENTITLED_FULL or VION_ACADEMY_ENABLE_SIGNED_IN_FULL is explicitly enabled.
+- Separate account-scoped local progress. New cloud progress uses revision-checked PATCH or insert; conflicting revisions return 409. Old progress can be manually imported read-only. Manual cloud read/save; no background overwrite.
+- Identity and entitlement tables exist; no issued serials, activation codes, redemption endpoint, or paid launch yet.
 
-No changes to brand home, collector edition, Me, finance, payment or original English production deployment. Coordinate branch work with Muse. Do not merge this branch until rollout checks are complete.
+## Release gates
+1. Verify /academy Git preview, API status, authentication rejection, full course retrieval with an actual authorized test account, account isolation, cloud save/load and conflict behavior. Verify preview auth and environment. Never request passwords or tokens in chat.
+2. Do not remove temporary live routes until a verified Git production build replaces them. After approved merge and successful deployment, stage removal of only the three Academy routes, test staged alias and promote; rollback if necessary.
+3. Verify user-visible login, content and network from mainland China. Overseas HTTP 200 is not evidence of mainland access.
+4. Before paid launch, implement entitlement issuance and atomic one-time redemption, rate limiting, operational and support policies. No fake serials or launch claims.
+
+No changes to brand home, collector edition, Me, finance, payment, or original classroom. Coordinate overlapping changes with Muse; PR #45 remains draft until release gates are met.
