@@ -640,6 +640,28 @@
         box-shadow var(--ds-duration-base) var(--ds-ease);
     }
 
+    .report-btn {
+      margin-left: 8px;
+      background: transparent;
+      color: var(--ds-obsidian);
+      border: 1px solid var(--ds-line-strong);
+      box-shadow: none;
+    }
+    .featured-report {
+      margin-top: 6px;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      color: var(--ds-accent, #0a66c2);
+      font: inherit;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      text-align: left;
+    }
+    .featured-report:hover {
+      text-decoration: underline;
+    }
     .apply:hover {
       transform: translateY(-2px);
       box-shadow: var(--ds-shadow-md);
@@ -916,7 +938,8 @@
           interpreted: "Search interpreted as",
           market: "Market",
           source: "Source",
-          match: "Match score",
+          match: "Screening reference",
+          report: "Generate match report",
           visa: "Visa risk",
           priority: "Apply priority",
           level: "Level",
@@ -1011,7 +1034,8 @@
           interpreted: "搜索被理解为",
           market: "市场",
           source: "来源",
-          match: "匹配分数",
+          match: "初筛参考",
+          report: "生成匹配报告",
           visa: "签证风险",
           priority: "申请优先级",
           level: "级别",
@@ -1106,7 +1130,8 @@
           interpreted: "検索解釈",
           market: "市場",
           source: "ソース",
-          match: "マッチスコア",
+          match: "一次スクリーニング参考",
+          report: "マッチレポートを作成",
           visa: "ビザリスク",
           priority: "応募優先度",
           level: "レベル",
@@ -1288,6 +1313,7 @@
             </div>
 
             ${job.apply_url ? `<a class="apply" href="${escapeUrl(job.apply_url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(t("result.apply"))}</a>` : ""}
+            <button type="button" class="apply report-btn" data-report-job="${escapeHtml(job.id || "")}">${escapeHtml(t("result.report"))}</button>
           </div>
         `;
       }).join("");
@@ -1460,6 +1486,7 @@
               <h3><a href="${escapeUrl(job.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(job.title)}</a></h3>
               <p class="featured-meta">${escapeHtml(job.company)} · ${escapeHtml(job.location || "")}</p>
               <p class="featured-source">${escapeHtml(t("result.source"))}: ${escapeHtml(job.source || "")}</p>
+              <button type="button" class="featured-report" data-report-id="${escapeHtml(job.id)}">${escapeHtml(t("result.report"))}</button>
             </div>
             <button type="button" class="featured-save" data-id="${escapeHtml(job.id)}" aria-pressed="${saved}" title="${escapeHtml(saved ? t("featured.unsaveHint") : t("featured.save"))}" aria-label="${escapeHtml(saved ? t("featured.saved") : t("featured.save"))}">
               ${bookmarkSvg(saved)}
@@ -1533,6 +1560,34 @@
       } catch (error) {
         // Saved state is a bonus: browsing still works without it.
       }
+    }
+
+    // "Generate match report": save a snapshot of this job first so
+    // match.html?job=<id> can read it back from saved_jobs (same table
+    // and payload shape as the save toggle). Not logged in, or the save
+    // fails? Still jump — match.html then falls back to platform_items,
+    // or asks the user to paste the description. Nothing is invented.
+    async function openMatchReportFor(job) {
+      if (!job || !job.id) return;
+      try {
+        const { client, user } = await featuredSupa();
+        if (client && user) {
+          await client.from("saved_jobs").upsert({
+            user_id: user.id,
+            job_id: job.id,
+            job_title: job.title,
+            company_name: job.company,
+            market: deriveMarket([job.city, job.country, job.location].filter(Boolean).join(" ")),
+            category: deriveCategory(job.title),
+            job_snapshot: job,
+            updated_at: new Date().toISOString()
+          }, { onConflict: "user_id,job_id" });
+          featuredSavedIds.add(job.id);
+        }
+      } catch (error) {
+        // Snapshot save is best-effort; the report page still opens.
+      }
+      window.location.href = "match.html?job=" + encodeURIComponent(job.id);
     }
 
     async function toggleFeaturedSave(jobId, button) {
@@ -1613,9 +1668,20 @@
       document.getElementById("countrySelect").addEventListener("change", syncMarketChips);
 
       document.getElementById("featuredList").addEventListener("click", (event) => {
+        const reportButton = event.target.closest("[data-report-id]");
+        if (reportButton) {
+          openMatchReportFor(featuredJobs.find((item) => item.id === reportButton.dataset.reportId));
+          return;
+        }
         const button = event.target.closest(".featured-save");
         if (!button) return;
         toggleFeaturedSave(button.dataset.id, button);
+      });
+
+      document.getElementById("jobs").addEventListener("click", (event) => {
+        const reportButton = event.target.closest("[data-report-job]");
+        if (!reportButton) return;
+        openMatchReportFor(currentJobs.find((item) => item.id === reportButton.dataset.reportJob));
       });
 
       loadFeatured();

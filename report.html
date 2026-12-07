@@ -1754,6 +1754,9 @@
     // --- "Use my profile" ----------------------------------------------------
     // Fills the form from the signed-in user's saved profile (user_profiles).
     // Only empty fields are filled; nothing the user already typed is lost.
+    // Runs automatically once on page load (silent when signed out) and
+    // again on button click. readProfile() stays a sync form reader: its
+    // callers build the /api/analyze payload from the filled form.
     const MARKET_MAP = {
       "日本": "Japan", "英国": "United Kingdom", "香港": "Hong Kong",
       "新加坡": "Singapore", "加拿大": "Canada", "澳大利亚": "Australia", "远程": "Remote"
@@ -1777,7 +1780,7 @@
       if (el && value && !el.value.trim()) el.value = value;
     }
 
-    async function loadProfile() {
+    async function loadProfile(silent) {
       const statusEl = document.getElementById("profileStatus");
       const button = document.getElementById("loadProfileButton");
       statusEl.hidden = false;
@@ -1786,14 +1789,14 @@
       try {
         const token = await window.JOAnalyze.getAccessToken();
         if (!token || !window.japanOfferAuth) {
-          statusEl.textContent = t("form.profileLogin");
+          if (!silent) statusEl.textContent = t("form.profileLogin");
           return;
         }
         const client = window.japanOfferAuth;
         const { data: userData, error: userError } = await client.auth.getUser();
         const user = userData && userData.user;
         if (userError || !user) {
-          statusEl.textContent = t("form.profileLogin");
+          if (!silent) statusEl.textContent = t("form.profileLogin");
           return;
         }
         const { data: profile, error: profileError } = await client
@@ -1802,7 +1805,7 @@
           .eq("user_id", user.id)
           .maybeSingle();
         if (profileError || !profile) {
-          statusEl.textContent = t("form.profileEmpty");
+          if (!silent) statusEl.textContent = t("form.profileEmpty");
           return;
         }
         setFieldValue("education", profile.headline || "");
@@ -1812,7 +1815,7 @@
         setFieldValue("background", profile.bio || "");
         statusEl.textContent = t("form.profileLoaded");
       } catch (e) {
-        statusEl.textContent = t("form.profileError");
+        if (!silent) statusEl.textContent = t("form.profileError");
       } finally {
         button.disabled = false;
       }
@@ -1834,6 +1837,7 @@
     });
 
     document.getElementById("loadProfileButton").addEventListener("click", () => loadProfile());
+    window.addEventListener("load", () => loadProfile(true));
 
     document.getElementById("generateButton").addEventListener("click", () => generateReport());
 

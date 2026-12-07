@@ -35,6 +35,71 @@
 
   const urlParams = new URLSearchParams(window.location.search);
   const shouldLoadProfile = urlParams.get("source") === "profile" || urlParams.get("from") === "profile" || urlParams.get("auto") === "1";
+  // ?job=<id> from a job card (jobs.html / jobs-search.html): prefill the
+  // target title + description so the user no longer has to copy-paste it.
+  const jobIdParam = (urlParams.get("job") || "").trim();
+
+  // 1) the signed-in user's saved_jobs.job_snapshot (the card upserts the
+  //    snapshot before jumping here), 2) platform_items by slug (full
+  //    description, up to 1800 chars). Realtime search snapshots are
+  //    truncated at 360 chars upstream — still usable, and the user can
+  //    paste the full text over it. Nothing is invented: no row, no fill.
+  async function loadJobFromParam() {
+    if (!jobIdParam || !jobTitleInput || !jobDescInput) return;
+
+    showProfileNotice(t("job.loading"));
+
+    const config = getClientSupabaseConfig();
+    let job = null;
+    if (config && window.supabase?.createClient) {
+      const client = window.supabase.createClient(config.url, config.key);
+      try {
+        const { data: userData } = await client.auth.getUser();
+        const user = userData && userData.user;
+        if (user) {
+          const { data } = await client
+            .from("saved_jobs")
+            .select("job_snapshot,job_title")
+            .eq("user_id", user.id)
+            .eq("job_id", jobIdParam)
+            .maybeSingle();
+          if (data && data.job_snapshot) job = data.job_snapshot;
+        }
+      } catch (error) {
+        // Saved lookup failed (e.g. signed out) — try platform_items next.
+      }
+      if (!job) {
+        try {
+          const { data } = await client
+            .from("platform_items")
+            .select("title,description,description_en")
+            .eq("slug", jobIdParam)
+            .eq("item_type", "job")
+            .maybeSingle();
+          if (data) job = data;
+        } catch (error) {
+          // Public lookup failed — fall through to the not-found notice.
+        }
+      }
+    }
+
+    if (!job) {
+      showProfileNotice(t("job.notFound"), "error");
+      return;
+    }
+
+    const title = String(job.title || "");
+    const desc = String(job.description || job.description_en || job.description_ja || "");
+    if (title && !jobTitleInput.value.trim()) jobTitleInput.value = title;
+    if (desc && !jobDescInput.value.trim()) jobDescInput.value = desc.slice(0, 1800);
+
+    const len = jobDescInput.value.trim().length;
+    if (len < 50) {
+      showProfileNotice(t("job.descShort", { n: len }), "error");
+    } else {
+      showProfileNotice(t("job.loaded", { title: title || jobIdParam }), "success");
+    }
+  }
 
   function ensureProfileNotice() {
     let notice = document.getElementById("profileMatchNotice");
@@ -689,5 +754,8 @@
     setTimeout(() => statusMessage.classList.remove("jo22-show"), 2200);
   });
 
-  loadProfileAndAutoMatch();
+  (async function initJobAndProfile() {
+    await loadJobFromParam();
+    loadProfileAndAutoMatch();
+  })();
 })();
