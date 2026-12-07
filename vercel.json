@@ -45,10 +45,6 @@
   "trailingSlash": false,
   "rewrites": [
     {
-      "source": "/learn",
-      "destination": "/academy.html"
-    },
-    {
       "source": "/api/dashboard",
       "destination": "/api/data?route=dashboard"
     },
