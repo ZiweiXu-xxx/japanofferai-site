@@ -106,7 +106,11 @@
       "status.noCredits": "No report credits left. <a href=\"pricing.html\">Get more reports →</a>",
       "status.rateLimited": "Too many requests. Please try again shortly.",
       "status.generateFailed": "Generation failed. Please try again.",
-      "status.noNetwork": "Cannot reach the server. Please check your connection and retry."
+      "status.noNetwork": "Cannot reach the server. Please check your connection and retry.",
+      "job.loading": "Loading the job…",
+      "job.loaded": "Loaded “{title}”. Check your background, then generate the report.",
+      "job.notFound": "Could not find the full description for this job (it may not be saved, or you are not signed in). Please paste the job description below.",
+      "job.descShort": "This job description is short ({n} characters). Paste the full description for a better report."
     },
     zh: {
       "brand.small": "中文 AI 岗位匹配",
@@ -206,7 +210,11 @@
       "status.noCredits": "报告次数已用完。<a href=\"pricing.html\">获取更多报告 →</a>",
       "status.rateLimited": "生成太频繁，请稍后再试。",
       "status.generateFailed": "生成失败，请稍后再试。",
-      "status.noNetwork": "无法连接服务器，请检查网络后重试。"
+      "status.noNetwork": "无法连接服务器，请检查网络后重试。",
+      "job.loading": "正在载入岗位…",
+      "job.loaded": "已载入「{title}」，确认背景后即可生成报告。",
+      "job.notFound": "未找到该岗位的完整描述（可能未保存，或你尚未登录），请在下方直接粘贴职位描述。",
+      "job.descShort": "该岗位描述较短（{n} 字），建议粘贴完整描述再生成，报告会更准确。"
     },
     ja: {
       "brand.small": "中国語 AI 求人マッチング",
@@ -306,7 +314,11 @@
       "status.noCredits": "レポートの回数を使い切りました。<a href=\"pricing.html\">レポートを追加 →</a>",
       "status.rateLimited": "リクエストが多すぎます。少し待ってからもう一度お試しください。",
       "status.generateFailed": "生成に失敗しました。もう一度お試しください。",
-      "status.noNetwork": "サーバーに接続できません。ネットワークを確認してからもう一度お試しください。"
+      "status.noNetwork": "サーバーに接続できません。ネットワークを確認してからもう一度お試しください。",
+      "job.loading": "求人を読み込んでいます…",
+      "job.loaded": "「{title}」を読み込みました。背景を確認してからレポートを作成してください。",
+      "job.notFound": "この求人の全文が見つかりませんでした（未保存か、未ログインの可能性があります）。下に求人説明を直接貼り付けてください。",
+      "job.descShort": "この求人説明は短めです（{n}文字）。全文を貼り付けると、より正確なレポートになります。"
     }
   };
 

@@ -21,6 +21,9 @@
       "filter.allVisa": "Any visa risk",
       "filter.visaFriendly": "Lower visa risk (score 70+)",
       "filter.visaHigher": "Higher visa risk (score under 60)",
+      "job.report": "Generate match report",
+      "job.template": "Sample direction",
+      "job.screeningRef": "Screening reference",
       "job.sourceLink": "View public source / Apply link",
       "job.source": "Source: ",
       "job.verified": "Public job",
@@ -72,6 +75,9 @@
       "filter.allVisa": "不限签证风险",
       "filter.visaFriendly": "签证风险较低（70 分以上）",
       "filter.visaHigher": "签证风险较高（60 分以下）",
+      "job.report": "生成匹配报告",
+      "job.template": "示例方向",
+      "job.screeningRef": "初筛参考",
       "job.sourceLink": "查看公开来源 / 申请链接",
       "job.source": "来源：",
       "job.verified": "公开岗位",
@@ -123,6 +129,9 @@
       "filter.allVisa": "すべて",
       "filter.visaFriendly": "ビザリスク低め（70点以上）",
       "filter.visaHigher": "ビザリスク高め（60点未満）",
+      "job.report": "マッチレポートを作成",
+      "job.template": "サンプル方向",
+      "job.screeningRef": "一次スクリーニング参考",
       "job.sourceLink": "公開情報 / 応募リンクを見る",
       "job.source": "出典：",
       "job.verified": "公開求人",
@@ -203,6 +212,7 @@
   let jobs = [
     {
       id: "jp-legal-compliance-analyst",
+      isTemplate: true,
       title: "Legal Compliance Analyst",
       company: "Japan FinTech / Payments Company",
       companyInitials: "JP",
@@ -222,6 +232,7 @@
     },
     {
       id: "jp-web3-compliance-operations",
+      isTemplate: true,
       title: "Web3 Compliance Operations Associate",
       company: "Japan Crypto Exchange / Web3 Platform",
       companyInitials: "WX",
@@ -241,6 +252,7 @@
     },
     {
       id: "hk-aml-kyc-analyst",
+      isTemplate: true,
       title: "AML / KYC Analyst",
       company: "Hong Kong Financial Services Group",
       companyInitials: "HK",
@@ -260,6 +272,7 @@
     },
     {
       id: "hk-virtual-assets-risk",
+      isTemplate: true,
       title: "Virtual Assets Risk Associate",
       company: "Hong Kong Virtual Assets Firm",
       companyInitials: "VA",
@@ -279,6 +292,7 @@
     },
     {
       id: "sg-cross-border-business-associate",
+      isTemplate: true,
       title: "Cross-border Business Associate",
       company: "Singapore International Business Team",
       companyInitials: "SG",
@@ -298,6 +312,7 @@
     },
     {
       id: "sg-fintech-risk-operations",
+      isTemplate: true,
       title: "FinTech Risk Operations Analyst",
       company: "Singapore Payments / FinTech Company",
       companyInitials: "FT",
@@ -317,6 +332,7 @@
     },
     {
       id: "uk-legal-operations-assistant",
+      isTemplate: true,
       title: "Legal Operations Assistant",
       company: "UK Legal / Professional Services Team",
       companyInitials: "UK",
@@ -336,6 +352,7 @@
     },
     {
       id: "jp-international-talent-matching",
+      isTemplate: true,
       title: "International Talent Matching Associate",
       company: "Japan HR Tech / Talent Platform",
       companyInitials: "HR",
@@ -525,6 +542,7 @@
 
   function mapPlatformJob(row) {
     return {
+      isTemplate: false,
       id: row.slug,
       title: row.title,
       company: row.company_name || row.subtitle || "Unknown company",
@@ -663,10 +681,10 @@
               <h3>${escapeHtml(job.title)}</h3>
               <div class="meta">${escapeHtml(job.company)} · ${escapeHtml(job.city)} · ${escapeHtml(job.seniority)}</div>
             </div>
-            <div class="score">
+            ${job.isTemplate ? "" : `<div class="score">
               <strong>${job.matchScore}</strong>
-              <span>match</span>
-            </div>
+              <span>${escapeHtml(t("job.screeningRef"))}</span>
+            </div>`}
           </div>
 
           <p class="job-desc">${escapeHtml(jobDescription(job))}</p>
@@ -679,6 +697,7 @@
             ${job.languages.map((lang) => `<span class="pill">${escapeHtml(lang)}</span>`).join("")}
             ${job.sourceName ? `<span class="pill">${t("job.source")}${escapeHtml(job.sourceName)}</span>` : ""}
             ${job.isVerified ? `<span class="pill">${t("job.verified")}</span>` : ""}
+            ${job.isTemplate ? `<span class="pill">${escapeHtml(t("job.template"))}</span>` : ""}
           </div>
 
           <div class="job-reasons">
@@ -689,7 +708,8 @@
             <button class="btn ${saved ? "green" : ""}" data-action="save" data-id="${escapeHtml(job.id)}" aria-pressed="${saved}" ${saved ? `title="${escapeHtml(t("job.unsaveHint"))}"` : ""}>
               ${saved ? "✓ " + t("job.saved") : t("job.save")}
             </button>
-            <button class="btn primary" data-action="apply" data-id="${escapeHtml(job.id)}">${t("job.apply")}</button>
+            <button class="btn" data-action="report" data-id="${escapeHtml(job.id)}">${t("job.report")}</button>
+            ${job.isTemplate ? "" : `<button class="btn primary" data-action="apply" data-id="${escapeHtml(job.id)}">${t("job.apply")}</button>`}
           </div>
         </article>
       `;
@@ -706,6 +726,39 @@
     Array.from(document.querySelectorAll("[data-action='apply']")).forEach((button) => {
       button.addEventListener("click", () => generateApplicationAdvice(button.dataset.id));
     });
+
+    Array.from(document.querySelectorAll("[data-action='report']")).forEach((button) => {
+      button.addEventListener("click", () => openMatchReport(button.dataset.id));
+    });
+  }
+
+  // "Generate match report": save a snapshot of this job first so
+  // match.html?job=<id> can read it back from saved_jobs (the same
+  // snapshot saveJob uses). Not logged in (or save fails)? Still jump —
+  // match.html then falls back to platform_items, or asks the user to
+  // paste the description. Nothing is invented here.
+  async function openMatchReport(jobId) {
+    const job = jobs.find((item) => item.id === jobId);
+    if (!job) return;
+    if (supabaseClient && currentUser) {
+      try {
+        await supabaseClient.from("saved_jobs").upsert({
+          user_id: currentUser.id,
+          job_id: job.id,
+          job_title: job.title,
+          company_name: job.company,
+          market: job.market,
+          category: job.category,
+          match_score: calculateScore(job),
+          job_snapshot: job,
+          updated_at: new Date().toISOString()
+        }, { onConflict: "user_id,job_id" });
+        savedJobIds.add(job.id);
+      } catch (error) {
+        // Snapshot save is best-effort; the report page still opens.
+      }
+    }
+    window.location.href = `match.html?job=${encodeURIComponent(job.id)}`;
   }
 
   function renderSavedJobs() {
@@ -719,7 +772,7 @@
     savedList.innerHTML = saved.map((job) => `
       <div class="saved-item">
         <strong>${escapeHtml(job.title)}</strong>
-        <span>${escapeHtml(job.company)} · ${escapeHtml(job.market)} · ${calculateScore(job)} match</span>
+        <span>${escapeHtml(job.company)} · ${escapeHtml(job.market)} · ${calculateScore(job)} ${escapeHtml(t("job.screeningRef"))}</span>
         <div class="saved-item-actions">
           <a class="saved-link" href="applications.html?job=${encodeURIComponent(job.id)}">${escapeHtml(t("saved.openHub"))}</a>
           <button class="saved-remove-btn" type="button" data-action="unsave" data-id="${escapeHtml(job.id)}">${escapeHtml(t("saved.remove"))}</button>
