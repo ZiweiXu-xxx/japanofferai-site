@@ -79,13 +79,27 @@
   <link rel="stylesheet" href="assets/css/components.css?v=2" />
   <link rel="stylesheet" href="assets/css/design-system.css?v=5" />
   <script src="site-lang.js"></script>
-</head>
+<style>
+html[data-theme="dark"],html:not([data-theme]){--ds-bg:#08090b;--ds-surface:#101113;--ds-surface-2:#1b1d20;--ds-surface-dim:#0d0e10;--ds-ink:#f0f1f3;--ds-body:#c4c8cf;--ds-muted:#a5a9af;--ds-accent:#c9a227;--ds-accent-ink:#e9ce7a;--ds-action:#c9a227;--ds-action-ink:#e9ce7a;--ds-action-soft:rgba(201,162,39,.12)}
+html[data-theme="dark"] body,html:not([data-theme]) body{background:var(--ds-bg)!important;color:var(--ds-ink)}
+body .topbar{background:var(--ds-bg)!important;border-color:var(--ds-line)!important;box-shadow:none!important}
+body .brand-mark,body .mark{background:transparent!important;border:0!important;box-shadow:none!important}
+html[data-theme="dark"] body :is(.signup-card,.benefit,.panel,.search-card,.ai-card,.job,.featured,.page-card,.wide-panel){background:var(--ds-surface)!important;border-color:var(--ds-line)!important;box-shadow:none!important}
+html[data-theme="dark"] body :is(input,select,textarea){background:var(--ds-surface-2)!important;color:var(--ds-ink)!important;border-color:var(--ds-line-strong)!important}
+html[data-theme="dark"] body :is(.btn.primary,.search-button,.nav-cta){background:#d2ad3c!important;color:#101113!important;border-color:#d2ad3c!important}
+body .signup-shell h1,body .wrap .panel h1{font-size:clamp(30px,4.5vw,48px);line-height:1.12;letter-spacing:-.035em}
+body .signup-shell .benefit{padding:14px;border-radius:14px}body .signup-shell .benefits{gap:10px}
+body .vc-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:16px 0 24px}body .vc-grid a{display:block;padding:15px;border:1px solid var(--ds-line);border-radius:13px;background:var(--ds-surface);color:var(--ds-ink);text-decoration:none;font-weight:650;font-size:15px}body .vc-grid a small{display:block;color:var(--ds-muted);font-size:11px;letter-spacing:.12em;margin-bottom:9px}
+body .vc-hero{padding:22px 0!important;background:transparent!important;border:0!important;text-align:left!important}body .vc-hero h1{font-size:clamp(30px,5vw,48px)!important;line-height:1.15!important;margin:8px 0!important;letter-spacing:-.03em}body .vc-hero .subtitle{font-size:15px!important}
+body .vc-filter{margin:16px 0;padding:16px;border:1px solid var(--ds-line);border-radius:14px;background:var(--ds-surface)}body .vc-filter p{font-size:13px;color:var(--ds-muted);margin:8px 0}body .vc-filter-row{display:flex;flex-wrap:wrap;gap:8px}body .vc-filter-row input,body .vc-filter-row select{flex:1;min-width:140px;padding:10px;border:1px solid var(--ds-line);border-radius:9px;background:var(--ds-surface-2);color:var(--ds-ink)}body .vc-filter button{padding:8px 12px;border:1px solid var(--ds-line);border-radius:9px;background:var(--ds-surface-2);color:var(--ds-ink);font-size:13px;cursor:pointer;margin:3px}body .vc-description{margin:12px 0;font-size:14px;color:var(--ds-body);line-height:1.6}body .vc-description summary{cursor:pointer}
+@media(max-width:767px){body .signup-shell{display:flex;flex-direction:column;padding:18px 16px!important;gap:22px!important;width:100%;max-width:100%;box-sizing:border-box}body .signup-shell>section{width:100%;min-width:0;box-sizing:border-box}body .signup-shell .signup-card{order:-1}body .topbar .top-search{display:none!important}body .topbar .brand small{display:none!important}body .topbar .brand strong{font-size:17px!important}body .vc-grid{grid-template-columns:repeat(2,minmax(0,1fr))}body .vc-grid a{padding:12px;font-size:14px}body .wrap{max-width:100%;box-sizing:border-box}}
+</style></head>
 <body class="auth-body ds-app">
   <header class="topbar">
     <a class="brand" href="index.html" aria-label="JapanOffer AI home">
-      <span class="brand-mark">J</span>
+      <span class="brand-mark"><img src="/assets/images/vion-logo.svg" alt="" width="30" height="30"></span>
       <span class="brand-copy">
-        <strong>JapanOffer AI</strong>
+        <strong>VION</strong>
         <small data-i18n="brand.subtitle">Cross-border Talent Network</small>
       </span>
     </a>
@@ -109,7 +123,7 @@
   <main>
     <section class="page-hero">
       <p class="eyebrow" data-i18n="hero.eyebrow">Membership</p>
-      <h1 data-i18n="hero.title">One membership, every live feature.</h1>
+      <h1 data-i18n="hero.title">One membership. All VION digital resources.</h1>
       <p>
         <span data-i18n="hero.copy">JapanOffer AI is an intelligent growth and lifestyle platform for globally-minded young Chinese and overseas Chinese. One membership covers every live, compliant digital feature — no separate charges per module. Online payment isn't connected yet: Pro can't be purchased right now. Create a free account today and upgrade once payment opens.</span>
       </p>
@@ -135,10 +149,10 @@
         <p class="price-amount"><span class="ds-num">¥69 / $9.99</span> <span class="price-period" data-i18n="plan.perMonth">/ month</span></p>
         <p><span class="ds-num">¥599 / $89.99</span> <span class="price-period" data-i18n="plan.perYear">/ year</span></p>
         <ul>
-          <li data-i18n="plan.pro1">Everything in Free</li>
-          <li data-i18n="plan.pro2">20 AI match reports every month</li>
-          <li data-i18n="plan.pro3">Every live digital feature — no per-module charges</li>
-          <li data-i18n="plan.pro4">Cancel any time</li>
+          <li data-i18n="plan.pro1">All free resources and member tools</li>
+          <li data-i18n="plan.pro2">Career tools · 20 match reports monthly</li>
+          <li data-i18n="plan.pro3">All released digital resources, including future standard modules</li>
+          <li data-i18n="plan.pro4">No separate module fees</li>
         </ul>
         <a class="btn primary" href="signup.html" data-i18n="plan.proCta">Create an account</a>
         <p class="trust-note" style="margin:12px 0 0" data-i18n="plan.proNote">Online payment isn't connected yet — Pro can't be purchased right now.</p>
@@ -147,7 +161,7 @@
 
     <p class="trust-note" style="text-align:center;margin:4px 0 28px" data-i18n="trust.note">One membership covers every live digital feature · Online payment isn't connected yet</p>
 
-    <section aria-label="Five systems" style="margin:8px 0 28px">
+    <section aria-label="VION digital resources"><div class="vc-grid"><a href="jobs-search.html"><small>01</small><span data-vc-copy="Career studio|全球职业工作台|キャリア">全球职业工作台</span> ↗</a><a href="https://english-3000-ziwei-xu-s-projects.vercel.app"><small>02</small><span data-vc-copy="Digital classroom|数字学习课堂|デジタル学習">数字学习课堂</span> ↗</a><a href="https://finance-board-ziwei-xu-s-projects.vercel.app"><small>03</small><span data-vc-copy="Markets|金融与市场|金融・市場">金融与市场</span> ↗</a><a href="explore.html"><small>04</small><span data-vc-copy="All workspaces|全部数字工作空间|全ワークスペース">全部数字工作空间</span> ↗</a><a href="network.html"><small>05</small><span data-vc-copy="Member network|会员交流网络|会員ネットワーク">会员交流网络</span> ↗</a><a href="/vault"><small>06</small><span data-vc-copy="Digital collection gallery|数字典藏展示|デジタルコレクション">数字典藏展示</span> ↗</a></div><p data-vc-copy="Pro is designed to include released VION digital resources and future standard modules. Physical goods, limited collectibles and independently licensed services are excluded. AI usage limits apply. Payment and unified access control are not yet live.|Pro 计划涵盖全站已开放数字资源及未来新增的标准数字模块，不另收模块费。实体商品、限量数字典藏及独立授权的第三方服务除外，AI 使用仍有额度。在线支付和统一授权尚未开放。|Pro は公開済みと今後の標準デジタル機能が対象です。実物商品、限定コレクション、別契約サービスは対象外です。AI利用上限があります。決済と統合アクセス制御は未提供です。">Pro 计划涵盖全站已开放数字资源及未来新增的标准数字模块，不另收模块费。实体商品、限量数字典藏及独立授权的第三方服务除外，AI 使用仍有额度。在线支付和统一授权尚未开放。</p></section><section aria-label="Five systems" style="margin:8px 0 28px">
       <p class="eyebrow" style="text-align:center" data-i18n="systems.eyebrow">Five systems</p>
       <h2 style="text-align:center" data-i18n="systems.title">Everything live, in five systems.</h2>
       <p style="text-align:center" data-i18n="systems.copy">Only live features are included in membership. Items marked Coming soon or Concept are listed honestly and are not included yet.</p>
@@ -197,7 +211,7 @@
           <h3 data-i18n="sys5.name">AI & Global Intelligence</h3>
           <p data-i18n="sys5.desc">Intelligence, assistants and network.</p>
           <ul>
-            <li><a href="index.html#dashboard" data-i18n="mod.intel">Intelligence</a> (<span data-i18n="status.live">Live</span>)</li>
+            <li><a href="me.html#dashboard" data-i18n="mod.intel">Intelligence</a> (<span data-i18n="status.live">Live</span>)</li>
             <li><span data-i18n="mod.ai">Personal AI</span> (<span data-i18n="status.soon">Coming soon</span>)</li>
             <li><span data-i18n="mod.net">Network</span> (<span data-i18n="status.soon">Coming soon</span>)</li>
           </ul>
@@ -211,7 +225,7 @@
       <p data-i18n-html="billing.copy">
         Free covers the public live features: job search, live markets, news
         and the AI briefing, English learning, and your first match report.
-        Pro adds 20 AI match reports every month and covers every live
+        Pro adds Career tools · 20 match reports monthly and covers every live
         digital feature across the five systems above. Coming soon and
         concept items are not included, and no launch dates are promised.
         Online payment isn't connected yet, so Pro can't be purchased right
@@ -228,7 +242,7 @@
   <footer class="ds-footer">
     <div class="ds-footer-grid">
       <div class="ds-footer-brand">
-        <strong>JapanOffer AI</strong>
+        <strong>VION</strong>
         <p>Cross-border talent intelligence network.</p>
       </div>
       <div>
@@ -279,7 +293,7 @@
         "auth.signIn": "Sign in",
         "auth.signUp": "Sign up",
         "hero.eyebrow": "Membership",
-        "hero.title": "One membership, every live feature.",
+        "hero.title": "One membership. All VION digital resources.",
         "hero.copy": "JapanOffer AI is an intelligent growth and lifestyle platform for globally-minded young Chinese and overseas Chinese. One membership covers every live, compliant digital feature — no separate charges per module. Online payment isn't connected yet: Pro can't be purchased right now. Create a free account today and upgrade once payment opens.",
         "plan.freeKicker": "Free",
         "plan.freeTitle": "Free",
@@ -292,10 +306,10 @@
         "plan.proTitle": "Pro",
         "plan.perMonth": "/ month",
         "plan.perYear": "/ year",
-        "plan.pro1": "Everything in Free",
-        "plan.pro2": "20 AI match reports every month",
-        "plan.pro3": "Every live digital feature — no per-module charges",
-        "plan.pro4": "Cancel any time",
+        "plan.pro1": "All free resources and member tools",
+        "plan.pro2": "Career tools · 20 match reports monthly",
+        "plan.pro3": "All released digital resources, including future standard modules",
+        "plan.pro4": "No separate module fees",
         "plan.proCta": "Create an account",
         "plan.proNote": "Online payment isn't connected yet — Pro can't be purchased right now.",
         "trust.note": "One membership covers every live digital feature · Online payment isn't connected yet",
@@ -337,7 +351,7 @@
         "status.concept": "Concept",
         "billing.eyebrow": "Membership",
         "billing.title": "One membership, no per-module charges.",
-      "billing.copy": "Free covers the public live features: job search, live markets, news and the AI briefing, English learning, and your first match report. Pro adds 20 AI match reports every month and covers every live digital feature across the five systems above. Coming soon and concept items are not included, and no launch dates are promised. Online payment isn't connected yet, so Pro can't be purchased right now — <a href=\"signup.html\">create a free account</a> and upgrade once payment opens.",
+      "billing.copy": "Free covers the public live features: job search, live markets, news and the AI briefing, English learning, and your first match report. Pro adds Career tools · 20 match reports monthly and covers every live digital feature across the five systems above. Coming soon and concept items are not included, and no launch dates are promised. Online payment isn't connected yet, so Pro can't be purchased right now — <a href=\"signup.html\">create a free account</a> and upgrade once payment opens.",
         "footer.note": "One membership covers every live digital feature · Online payment not connected yet"
       },
       zh: {
@@ -351,7 +365,7 @@
         "auth.signIn": "登录",
         "auth.signUp": "注册",
         "hero.eyebrow": "会员",
-        "hero.title": "一个会员，全部已上线功能。",
+        "hero.title": "一个会员，畅享 VION 全站数字资源。",
         "hero.copy": "JapanOffer AI 是面向具有全球视野的中国年轻人及海外华人的智能成长与生活平台。一个会员覆盖全部已上线且合规可用的数字功能，不分板块收费。在线支付尚未接通，Pro 暂不能购买；先创建免费账户，支付接通后可升级。",
         "plan.freeKicker": "免费",
         "plan.freeTitle": "免费",
@@ -364,10 +378,10 @@
         "plan.proTitle": "Pro",
         "plan.perMonth": "/ 月",
         "plan.perYear": "/ 年",
-        "plan.pro1": "包含免费版全部内容",
-        "plan.pro2": "每月 20 份 AI 匹配报告",
-        "plan.pro3": "全部已上线数字功能，不分板块收费",
-        "plan.pro4": "随时取消",
+        "plan.pro1": "免费权益及全站会员工具",
+        "plan.pro2": "完整求职工具 · 每月 20 份匹配报告",
+        "plan.pro3": "全站数字资源，新增标准数字模块无需另购",
+        "plan.pro4": "新增数字模块不重复收费",
         "plan.proCta": "创建账户",
         "plan.proNote": "在线支付尚未接通，Pro 暂不能购买。",
         "trust.note": "一个会员覆盖全部已上线数字功能 · 在线支付尚未接通",
@@ -423,7 +437,7 @@
         "auth.signIn": "ログイン",
         "auth.signUp": "登録",
         "hero.eyebrow": "メンバーシップ",
-        "hero.title": "一つのメンバーシップで、公開中の全機能を。",
+        "hero.title": "一つの会員資格で、VION の全デジタルリソースを。",
         "hero.copy": "JapanOffer AI は、グローバルな視野を持つ中国の若者と海外華人のための、インテリジェントな成長とライフスタイルのプラットフォームです。一つのメンバーシップで、公開中でコンプライアンスに適合するすべてのデジタル機能を利用でき、モジュールごとの追加料金はありません。オンライン決済はまだ接続されていないため、Pro は現在購入できません。無料アカウントを作成し、決済開始後にアップグレードしてください。",
         "plan.freeKicker": "無料",
         "plan.freeTitle": "無料",
@@ -436,10 +450,10 @@
         "plan.proTitle": "Pro",
         "plan.perMonth": "/ 月",
         "plan.perYear": "/ 年",
-        "plan.pro1": "無料版の全内容を含む",
-        "plan.pro2": "毎月20件のAIマッチングレポート",
-        "plan.pro3": "公開中の全デジタル機能、モジュール別課金なし",
-        "plan.pro4": "いつでも解約可能",
+        "plan.pro1": "無料版の全内容と会員ツール",
+        "plan.pro2": "キャリアツール・毎月20件のレポート",
+        "plan.pro3": "全デジタルリソース・追加標準機能の個別課金なし",
+        "plan.pro4": "モジュール別料金なし",
         "plan.proCta": "アカウントを作成",
         "plan.proNote": "オンライン決済はまだ接続されていないため、Pro は現在購入できません。",
         "trust.note": "一つのメンバーシップで公開中の全デジタル機能を利用可能 · オンライン決済は未接続",
@@ -517,5 +531,5 @@
     setTimeout(apply, 1000);
   })();
   </script>
-</body>
+<script>(function(){function update(){var l=localStorage.getItem("japanoffer_lang")||"zh";document.querySelectorAll("[data-vc-copy]").forEach(function(e){e.textContent=e.dataset.vcCopy.split("|")[l==="en"?0:l==="ja"?2:1]})}update();window.addEventListener("japanoffer:languagechange",update);document.addEventListener("change",update)})();</script></body>
 </html>

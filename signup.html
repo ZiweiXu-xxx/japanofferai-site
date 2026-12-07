@@ -419,15 +419,29 @@ html[data-theme="light"] .auth-message.success {
   .topbar { gap: var(--space-3); padding: 14px 0; }
 }
   </style>
-</head>
+<style>
+html[data-theme="dark"],html:not([data-theme]){--ds-bg:#08090b;--ds-surface:#101113;--ds-surface-2:#1b1d20;--ds-surface-dim:#0d0e10;--ds-ink:#f0f1f3;--ds-body:#c4c8cf;--ds-muted:#a5a9af;--ds-accent:#c9a227;--ds-accent-ink:#e9ce7a;--ds-action:#c9a227;--ds-action-ink:#e9ce7a;--ds-action-soft:rgba(201,162,39,.12)}
+html[data-theme="dark"] body,html:not([data-theme]) body{background:var(--ds-bg)!important;color:var(--ds-ink)}
+body .topbar{background:var(--ds-bg)!important;border-color:var(--ds-line)!important;box-shadow:none!important}
+body .brand-mark,body .mark{background:transparent!important;border:0!important;box-shadow:none!important}
+html[data-theme="dark"] body :is(.signup-card,.benefit,.panel,.search-card,.ai-card,.job,.featured,.page-card,.wide-panel){background:var(--ds-surface)!important;border-color:var(--ds-line)!important;box-shadow:none!important}
+html[data-theme="dark"] body :is(input,select,textarea){background:var(--ds-surface-2)!important;color:var(--ds-ink)!important;border-color:var(--ds-line-strong)!important}
+html[data-theme="dark"] body :is(.btn.primary,.search-button,.nav-cta){background:#d2ad3c!important;color:#101113!important;border-color:#d2ad3c!important}
+body .signup-shell h1,body .wrap .panel h1{font-size:clamp(30px,4.5vw,48px);line-height:1.12;letter-spacing:-.035em}
+body .signup-shell .benefit{padding:14px;border-radius:14px}body .signup-shell .benefits{gap:10px}
+body .vc-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:16px 0 24px}body .vc-grid a{display:block;padding:15px;border:1px solid var(--ds-line);border-radius:13px;background:var(--ds-surface);color:var(--ds-ink);text-decoration:none;font-weight:650;font-size:15px}body .vc-grid a small{display:block;color:var(--ds-muted);font-size:11px;letter-spacing:.12em;margin-bottom:9px}
+body .vc-hero{padding:22px 0!important;background:transparent!important;border:0!important;text-align:left!important}body .vc-hero h1{font-size:clamp(30px,5vw,48px)!important;line-height:1.15!important;margin:8px 0!important;letter-spacing:-.03em}body .vc-hero .subtitle{font-size:15px!important}
+body .vc-filter{margin:16px 0;padding:16px;border:1px solid var(--ds-line);border-radius:14px;background:var(--ds-surface)}body .vc-filter p{font-size:13px;color:var(--ds-muted);margin:8px 0}body .vc-filter-row{display:flex;flex-wrap:wrap;gap:8px}body .vc-filter-row input,body .vc-filter-row select{flex:1;min-width:140px;padding:10px;border:1px solid var(--ds-line);border-radius:9px;background:var(--ds-surface-2);color:var(--ds-ink)}body .vc-filter button{padding:8px 12px;border:1px solid var(--ds-line);border-radius:9px;background:var(--ds-surface-2);color:var(--ds-ink);font-size:13px;cursor:pointer;margin:3px}body .vc-description{margin:12px 0;font-size:14px;color:var(--ds-body);line-height:1.6}body .vc-description summary{cursor:pointer}
+@media(max-width:767px){body .signup-shell{display:flex;flex-direction:column;padding:18px 16px!important;gap:22px!important;width:100%;max-width:100%;box-sizing:border-box}body .signup-shell>section{width:100%;min-width:0;box-sizing:border-box}body .signup-shell .signup-card{order:-1}body .topbar .top-search{display:none!important}body .topbar .brand small{display:none!important}body .topbar .brand strong{font-size:17px!important}body .vc-grid{grid-template-columns:repeat(2,minmax(0,1fr))}body .vc-grid a{padding:12px;font-size:14px}body .wrap{max-width:100%;box-sizing:border-box}}
+</style></head>
 
 <body>
   <header class="topbar">
     <a class="brand" href="index.html">
-      <span class="brand-mark">J</span>
+      <span class="brand-mark"><img src="/assets/images/vion-logo.svg" alt="" width="30" height="30"></span>
       <span>
-        <strong>JapanOffer AI</strong>
-        <small data-i18n="brand.subtitle">Cross-border Talent Network</small>
+        <strong>VION</strong>
+        <small data-i18n="brand.subtitle">Designed for what's next.</small>
       </span>
     </a>
 
@@ -460,16 +474,16 @@ html[data-theme="light"] .auth-message.success {
   <main class="signup-shell">
     <section>
       <p class="eyebrow" data-i18n="hero.kicker">Create account</p>
-      <h1 data-i18n-html="hero.title">Build your <span>cross-border profile.</span></h1>
+      <h1 data-i18n-html="hero.title">One account. <span>All of VION.</span></h1>
       <p class="lede" data-i18n="hero.copy">
-        Create one profile for saved roles, match reports and future employer matching. Start as a job seeker, employer or university-side beta user.
+        Create a free account for learning, career tools, markets and digital workspaces.
       </p>
 
       <div class="benefits">
         <div class="benefit">
           <span>01</span>
           <div>
-            <strong data-i18n="benefits.oneTitle">Save roles and reports</strong>
+            <strong data-i18n="benefits.oneTitle">Career workspace</strong>
             <p data-i18n="benefits.oneCopy">Keep your best job opportunities and match reports in one place.</p>
           </div>
         </div>
@@ -477,16 +491,16 @@ html[data-theme="light"] .auth-message.success {
         <div class="benefit">
           <span>02</span>
           <div>
-            <strong data-i18n="benefits.twoTitle">Build a stronger profile</strong>
-            <p data-i18n="benefits.twoCopy">Use education, languages, target countries and career direction as matching signals.</p>
+            <strong data-i18n="benefits.twoTitle">Digital learning</strong>
+            <p data-i18n="benefits.twoCopy">Practice advanced English and review your learning.</p>
           </div>
         </div>
 
         <div class="benefit">
           <span>03</span>
           <div>
-            <strong data-i18n="benefits.threeTitle">Prepare for employer matching</strong>
-            <p data-i18n="benefits.threeCopy">Turn the landing page into a real cross-border talent network.</p>
+            <strong data-i18n="benefits.threeTitle">Explore all resources</strong>
+            <p data-i18n="benefits.threeCopy">Discover markets, knowledge tools and the member network.</p>
           </div>
         </div>
       </div>
@@ -511,7 +525,7 @@ html[data-theme="light"] .auth-message.success {
           <div class="field">
             <label for="role" data-i18n="form.accountType">Account type</label>
             <select class="ds-select" id="role" name="role">
-              <option value="job_seeker" data-i18n-option="form.jobSeeker">Job seeker</option>
+              <option value="job_seeker" data-i18n-option="form.jobSeeker">Personal account</option>
               <option value="employer" data-i18n-option="form.employer">Employer</option>
               <option value="university_agency" data-i18n-option="form.university">University / Agency</option>
             </select>
@@ -546,22 +560,22 @@ html[data-theme="light"] .auth-message.success {
 
     const SIGNUP_I18N = {
       en: {
-        brand: { subtitle: "Cross-border Talent Network" },
+        brand: { subtitle: "Designed for what's next." },
         top: { placeholder: "Search roles, talent or companies" },
         nav: { jobs: "Jobs", talent: "Talent", companies: "Companies", employers: "Employers" },
         auth: { signIn: "Sign in", signUp: "Sign up" },
         hero: {
           kicker: "Create account",
-          title: "Build your <span>cross-border profile.</span>",
-          copy: "Create one profile for saved roles, match reports and future employer matching. Start as a job seeker, employer or university-side beta user."
+          title: "One account. <span>All of VION.</span>",
+          copy: "Create a free account for learning, career tools, markets and digital workspaces."
         },
         benefits: {
-          oneTitle: "Save roles and reports",
+          oneTitle: "Career workspace",
           oneCopy: "Keep your best job opportunities and match reports in one place.",
-          twoTitle: "Build a stronger profile",
-          twoCopy: "Use education, languages, target countries and career direction as matching signals.",
-          threeTitle: "Prepare for employer matching",
-          threeCopy: "Turn the landing page into a real cross-border talent network."
+          twoTitle: "Digital learning",
+          twoCopy: "Practice advanced English and review your learning.",
+          threeTitle: "Explore all resources",
+          threeCopy: "Discover markets, knowledge tools and the member network."
         },
         form: {
           title: "Sign up",
@@ -570,7 +584,7 @@ html[data-theme="light"] .auth-message.success {
           fullName: "Full name",
           fullNamePlaceholder: "Your name",
           accountType: "Account type",
-          jobSeeker: "Job seeker",
+          jobSeeker: "Personal account",
           employer: "Employer",
           university: "University / Agency",
           email: "Email",
@@ -584,22 +598,22 @@ html[data-theme="light"] .auth-message.success {
       },
 
       zh: {
-        brand: { subtitle: "跨境人才匹配网络" },
+        brand: { subtitle: "为下一个时代而设计" },
         top: { placeholder: "搜索岗位、人才或企业" },
         nav: { jobs: "岗位", talent: "人才", companies: "企业", employers: "雇主" },
         auth: { signIn: "登录", signUp: "注册" },
         hero: {
           kicker: "创建账户",
-          title: "建立你的<span>跨境求职档案。</span>",
-          copy: "用一个档案保存岗位、匹配报告和未来的雇主匹配信息。你可以作为求职者、雇主或学校/机构用户加入测试版。"
+          title: "一个账户，<span>开启整个 VION。</span>",
+          copy: "免费创建 VION 账户，开启学习、职业发展、金融资讯和数字工作空间。"
         },
         benefits: {
-          oneTitle: "保存岗位和报告",
+          oneTitle: "全球职业工作台",
           oneCopy: "把最值得投递的岗位和匹配报告集中保存在一个地方。",
-          twoTitle: "建立更强的个人档案",
-          twoCopy: "把教育背景、语言能力、目标国家和职业方向作为匹配信号。",
-          threeTitle: "为雇主匹配做准备",
-          threeCopy: "把网站从展示页升级成真正的跨境人才网络。"
+          twoTitle: "数字学习与知识",
+          twoCopy: "学习高级英语表达、练习与复习。",
+          threeTitle: "探索全站资源",
+          threeCopy: "探索金融市场、知识工具与会员网络。"
         },
         form: {
           title: "注册",
@@ -608,7 +622,7 @@ html[data-theme="light"] .auth-message.success {
           fullName: "姓名",
           fullNamePlaceholder: "你的姓名",
           accountType: "账户类型",
-          jobSeeker: "求职者",
+          jobSeeker: "个人用户",
           employer: "雇主",
           university: "学校 / 机构",
           email: "邮箱",
@@ -622,22 +636,22 @@ html[data-theme="light"] .auth-message.success {
       },
 
       ja: {
-        brand: { subtitle: "クロスボーダー人材ネットワーク" },
+        brand: { subtitle: "Designed for what's next." },
         top: { placeholder: "求人、人材、企業を検索" },
         nav: { jobs: "求人", talent: "人材", companies: "企業", employers: "雇主" },
         auth: { signIn: "ログイン", signUp: "登録" },
         hero: {
           kicker: "アカウント作成",
-          title: "クロスボーダー向け<span>プロフィールを作成。</span>",
-          copy: "保存した求人、マッチングレポート、将来の企業マッチングを一つのプロフィールで管理できます。求職者、企業、大学・機関ユーザーとしてベータ版に参加できます。"
+          title: "一つのアカウントで<span>VION のすべてへ。</span>",
+          copy: "無料アカウントで学習、キャリア、金融情報、デジタルワークスペースへ。"
         },
         benefits: {
-          oneTitle: "求人とレポートを保存",
+          oneTitle: "キャリアワークスペース",
           oneCopy: "重要な求人機会とマッチングレポートを一か所にまとめられます。",
-          twoTitle: "より強いプロフィールを構築",
-          twoCopy: "学歴、語学力、対象国、キャリア方向性をマッチングシグナルとして活用します。",
-          threeTitle: "企業マッチングに備える",
-          threeCopy: "ランディングページから本格的なクロスボーダー人材ネットワークへ発展させます。"
+          twoTitle: "デジタル学習",
+          twoCopy: "高度な英語表現、練習と復習。",
+          threeTitle: "全リソースを探索",
+          threeCopy: "金融市場、知識ツール、会員ネットワークを探索。"
         },
         form: {
           title: "登録",
@@ -646,7 +660,7 @@ html[data-theme="light"] .auth-message.success {
           fullName: "氏名",
           fullNamePlaceholder: "あなたの名前",
           accountType: "アカウント種別",
-          jobSeeker: "求職者",
+          jobSeeker: "個人ユーザー",
           employer: "雇主",
           university: "大学 / 機関",
           email: "メール",
@@ -724,7 +738,7 @@ html[data-theme="light"] .auth-message.success {
   <footer class="ds-footer">
     <div class="ds-footer-grid">
       <div class="ds-footer-brand">
-        <strong>JapanOffer AI</strong>
+        <strong>VION</strong>
         <p data-i18n="footer.copy">Cross-border talent intelligence network.</p>
       </div>
       <div>

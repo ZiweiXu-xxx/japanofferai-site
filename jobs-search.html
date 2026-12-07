@@ -744,15 +744,29 @@
   <link rel="stylesheet" href="assets/css/components.css?v=2" />
   <link rel="stylesheet" href="assets/css/design-system.css?v=5" />
   <script src="site-lang.js"></script>
-</head>
+<style>
+html[data-theme="dark"],html:not([data-theme]){--ds-bg:#08090b;--ds-surface:#101113;--ds-surface-2:#1b1d20;--ds-surface-dim:#0d0e10;--ds-ink:#f0f1f3;--ds-body:#c4c8cf;--ds-muted:#a5a9af;--ds-accent:#c9a227;--ds-accent-ink:#e9ce7a;--ds-action:#c9a227;--ds-action-ink:#e9ce7a;--ds-action-soft:rgba(201,162,39,.12)}
+html[data-theme="dark"] body,html:not([data-theme]) body{background:var(--ds-bg)!important;color:var(--ds-ink)}
+body .topbar{background:var(--ds-bg)!important;border-color:var(--ds-line)!important;box-shadow:none!important}
+body .brand-mark,body .mark{background:transparent!important;border:0!important;box-shadow:none!important}
+html[data-theme="dark"] body :is(.signup-card,.benefit,.panel,.search-card,.ai-card,.job,.featured,.page-card,.wide-panel){background:var(--ds-surface)!important;border-color:var(--ds-line)!important;box-shadow:none!important}
+html[data-theme="dark"] body :is(input,select,textarea){background:var(--ds-surface-2)!important;color:var(--ds-ink)!important;border-color:var(--ds-line-strong)!important}
+html[data-theme="dark"] body :is(.btn.primary,.search-button,.nav-cta){background:#d2ad3c!important;color:#101113!important;border-color:#d2ad3c!important}
+body .signup-shell h1,body .wrap .panel h1{font-size:clamp(30px,4.5vw,48px);line-height:1.12;letter-spacing:-.035em}
+body .signup-shell .benefit{padding:14px;border-radius:14px}body .signup-shell .benefits{gap:10px}
+body .vc-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:16px 0 24px}body .vc-grid a{display:block;padding:15px;border:1px solid var(--ds-line);border-radius:13px;background:var(--ds-surface);color:var(--ds-ink);text-decoration:none;font-weight:650;font-size:15px}body .vc-grid a small{display:block;color:var(--ds-muted);font-size:11px;letter-spacing:.12em;margin-bottom:9px}
+body .vc-hero{padding:22px 0!important;background:transparent!important;border:0!important;text-align:left!important}body .vc-hero h1{font-size:clamp(30px,5vw,48px)!important;line-height:1.15!important;margin:8px 0!important;letter-spacing:-.03em}body .vc-hero .subtitle{font-size:15px!important}
+body .vc-filter{margin:16px 0;padding:16px;border:1px solid var(--ds-line);border-radius:14px;background:var(--ds-surface)}body .vc-filter p{font-size:13px;color:var(--ds-muted);margin:8px 0}body .vc-filter-row{display:flex;flex-wrap:wrap;gap:8px}body .vc-filter-row input,body .vc-filter-row select{flex:1;min-width:140px;padding:10px;border:1px solid var(--ds-line);border-radius:9px;background:var(--ds-surface-2);color:var(--ds-ink)}body .vc-filter button{padding:8px 12px;border:1px solid var(--ds-line);border-radius:9px;background:var(--ds-surface-2);color:var(--ds-ink);font-size:13px;cursor:pointer;margin:3px}body .vc-description{margin:12px 0;font-size:14px;color:var(--ds-body);line-height:1.6}body .vc-description summary{cursor:pointer}
+@media(max-width:767px){body .signup-shell{display:flex;flex-direction:column;padding:18px 16px!important;gap:22px!important;width:100%;max-width:100%;box-sizing:border-box}body .signup-shell>section{width:100%;min-width:0;box-sizing:border-box}body .signup-shell .signup-card{order:-1}body .topbar .top-search{display:none!important}body .topbar .brand small{display:none!important}body .topbar .brand strong{font-size:17px!important}body .vc-grid{grid-template-columns:repeat(2,minmax(0,1fr))}body .vc-grid a{padding:12px;font-size:14px}body .wrap{max-width:100%;box-sizing:border-box}}
+</style></head>
 
 <body data-theme="dark">
   <div class="wrap">
     <header class="topbar">
       <a class="brand" href="index.html">
-        <span class="brand-mark">J</span>
+        <span class="brand-mark"><img src="/assets/images/vion-logo.svg" alt="" width="30" height="30"></span>
         <span>
-          <strong>JapanOffer AI</strong>
+          <strong>VION</strong>
           <small data-i18n="brand.subtitle">Cross-border Talent Network</small>
         </span>
       </a>
@@ -768,16 +782,7 @@
       <a class="home-link" href="index.html" data-i18n="nav.home">Back to Home</a>
     </header>
 
-    <section class="hero">
-      <p class="eyebrow" data-i18n="hero.eyebrow">Career / Global Opportunities</p>
-      <h1 data-i18n="hero.title">Global Career Opportunities</h1>
-      <p class="subtitle" data-i18n="hero.subtitle">
-        Find your next stop.
-      </p>
-      <p class="source-note" data-i18n="hero.source">
-        Connected sources: Adzuna Job Search API and Remotive Remote Jobs API.
-      </p>
-    </section>
+    <section class="hero vc-hero"><p class="eyebrow">VION / CAREER STUDIO</p><h1 data-vc-copy="Your global career workspace|全球职业工作台|グローバルキャリアワークスペース">全球职业工作台</h1><p class="subtitle" data-vc-copy="Search real vacancies, evaluate fit and track applications in one place.|搜索真实岗位、评估职业匹配、收藏机会和管理投递进度，一站完成。|求人検索、適性評価、保存、応募管理を一つに。">搜索真实岗位、评估职业匹配、收藏机会和管理投递进度，一站完成。</p><p class="source-note" data-i18n="hero.source">Connected sources: Adzuna Job Search API and Remotive Remote Jobs API.</p></section><div class="vc-grid"><a href="profile.html"><small>01</small><span data-vc-copy="Career profile|职业档案|プロフィール">职业档案</span> ↗</a><a href="report.html"><small>02</small><span data-vc-copy="Match report|匹配报告|レポート">匹配报告</span> ↗</a><a href="applications.html"><small>03</small><span data-vc-copy="Application tracker|投递管理|応募管理">投递管理</span> ↗</a><a href="jobs.html"><small>04</small><span data-vc-copy="Saved roles|岗位与收藏|保存求人">岗位与收藏</span> ↗</a><a href="companies.html"><small>05</small><span data-vc-copy="Company research|企业探索|企業">企业探索</span> ↗</a><a href="legal-fit.html"><small>06</small><span data-vc-copy="Career fit|职业适配|適性診断">职业适配</span> ↗</a></div>
 
     <section class="search-card">
       <div class="search-box">
@@ -823,7 +828,7 @@
       </div>
     </section>
 
-    <div id="status" class="status" data-i18n="status.ready">Type any keyword and search real jobs.</div>
+    <section class="vc-filter"><button type="button" id="vcRemember" data-vc-copy="Save this search|保存当前搜索|検索を保存">保存当前搜索</button><button type="button" id="vcClear" data-vc-copy="Clear saved searches|清空已保存搜索|保存検索を削除">清空已保存搜索</button><p data-vc-copy="Saved searches on this browser|已保存搜索（仅当前浏览器）|このブラウザの保存検索">已保存搜索（仅当前浏览器）</p><div id="vcPresets"></div><div class="vc-filter-row"><input id="vcQuery" type="search" placeholder="Filter by title, company, keyword" aria-label="Filter current results"><select id="vcSort" aria-label="Sort results"><option value="source" data-vc-copy="Original order|默认排序|元の順序">默认排序</option><option value="match" data-vc-copy="Match signal: high to low|匹配信号从高到低|マッチ順">匹配信号从高到低</option><option value="title" data-vc-copy="Job title A–Z|职位名称 A–Z|職種名 A–Z">职位名称 A–Z</option></select></div><p id="vcCount" aria-live="polite"></p></section><div id="status" class="status" data-i18n="status.ready">Type any keyword and search real jobs.</div>
     <div id="jobs"></div>
 
     <!-- AI card: the Fit Check entry on this page. The runtime banner
@@ -1279,7 +1284,11 @@
 
     function renderJobs(jobs) {
       const box = document.getElementById("jobs");
-
+      const total=jobs.length,query=(document.getElementById("vcQuery").value||"").trim().toLowerCase(),sort=document.getElementById("vcSort").value;
+      jobs=jobs.filter(j=>!query||[j.title,j.company,j.city,j.country,j.seniority,j.description].join(" ").toLowerCase().includes(query));
+      if(sort==="match")jobs.sort((a,b)=>(parseFloat(b.match_score)||0)-(parseFloat(a.match_score)||0));
+      if(sort==="title")jobs.sort((a,b)=>String(a.title||"").localeCompare(String(b.title||"")));
+      document.getElementById("vcCount").textContent=total?jobs.length+" / "+total:"";
       if (!jobs.length) {
         box.innerHTML = `<div class="empty">${escapeHtml(t("status.noJobs"))}</div>`;
         return;
@@ -1299,7 +1308,7 @@
               ${escapeHtml(t("result.source"))}: ${escapeHtml(job.source_name || "Public source")}
             </div>
 
-            <p class="desc">${escapeHtml(cleanJobText(job.description || t("result.noDescription")))}</p>
+            <details class="vc-description"><summary>${escapeHtml(cleanJobText(job.description || t("result.noDescription")).slice(0,180))}${cleanJobText(job.description || "").length>180?"…":""}</summary><p class="desc">${escapeHtml(cleanJobText(job.description || t("result.noDescription")))}</p></details>
 
             <div class="score">
               <span class="tag">${escapeHtml(t("result.match"))}: ${escapeHtml(job.match_score || "N/A")}</span>
@@ -1313,7 +1322,7 @@
             </div>
 
             ${job.apply_url ? `<a class="apply" href="${escapeUrl(job.apply_url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(t("result.apply"))}</a>` : ""}
-            <button type="button" class="apply report-btn" data-report-job="${escapeHtml(job.id || "")}">${escapeHtml(t("result.report"))}</button>
+            <button type="button" class="apply report-btn" data-report-job="${escapeHtml(job.id || "")}">${escapeHtml(t("result.report"))}</button>${job.id ? `<button type="button" class="apply report-btn" data-vc-save="${escapeHtml(job.id)}">${escapeHtml(vcLabel("Save role","收藏岗位","求人を保存"))}</button>` : ""}
           </div>
         `;
       }).join("");
@@ -1695,7 +1704,13 @@
       }
     }
 
+function vcLabel(en,zh,ja){return getLang()==="zh"?zh:getLang()==="ja"?ja:en}
+function vcRead(){try{return JSON.parse(localStorage.getItem("vion_career_searches_v1")||"[]").filter(x=>typeof x.q==="string"&&typeof x.market==="string").slice(0,8)}catch(e){return []}}
+function vcPresets(){const box=document.getElementById("vcPresets");box.replaceChildren();vcRead().forEach(item=>{const b=document.createElement("button");b.type="button";b.textContent=item.q+" · "+item.market;b.onclick=()=>{document.getElementById("searchInput").value=item.q;document.getElementById("countrySelect").value=item.market;syncMarketChips();searchRealJobs()};box.append(b)})}
+function vcBoot(){vcPresets();document.getElementById("vcQuery").placeholder=vcLabel("Filter current results","按职位、公司、关键词筛选","求人・企業・キーワード");document.getElementById("vcQuery").oninput=()=>renderJobs(currentJobs);document.getElementById("vcSort").onchange=()=>renderJobs(currentJobs);document.getElementById("vcRemember").onclick=()=>{const q=document.getElementById("searchInput").value.trim(),market=document.getElementById("countrySelect").value;if(!q)return;try{localStorage.setItem("vion_career_searches_v1",JSON.stringify([{q,market},...vcRead().filter(x=>x.q!==q||x.market!==market)].slice(0,8)));vcPresets()}catch(e){}};document.getElementById("vcClear").onclick=()=>{try{localStorage.removeItem("vion_career_searches_v1")}catch(e){}vcPresets()};document.getElementById("jobs").addEventListener("click",async e=>{const b=e.target.closest("[data-vc-save]");if(!b)return;const job=currentJobs.find(x=>String(x.id)===b.dataset.vcSave);if(!job)return;b.disabled=true;try{const {client,user}=await featuredSupa();if(!client||!user){location.href="login.html?redirect="+encodeURIComponent("jobs-search.html?q="+encodeURIComponent(document.getElementById("searchInput").value));return}const {error}=await client.from("saved_jobs").upsert({user_id:user.id,job_id:job.id,job_title:job.title,company_name:job.company,market:deriveMarket([job.city,job.country,job.location].filter(Boolean).join(" ")),category:deriveCategory(job.title),job_snapshot:job,updated_at:new Date().toISOString()},{onConflict:"user_id,job_id"});if(error)throw error;b.textContent=vcLabel("Saved","已收藏","保存済み")}catch(e){b.textContent=vcLabel("Save failed","收藏失败，请重试","保存失敗")}finally{b.disabled=false}})}
+
     boot();
+    vcBoot();
   </script>
   <script src="mobile-header-fix.js?v=4"></script>
   <script src="mobile-text-fix.js"></script>
@@ -1703,7 +1718,7 @@
   <footer class="ds-footer">
     <div class="ds-footer-grid">
       <div class="ds-footer-brand">
-        <strong>JapanOffer AI</strong>
+        <strong>VION</strong>
         <p data-i18n="footer.copy">Cross-border talent intelligence network.</p>
       </div>
       <div>
@@ -1738,5 +1753,5 @@
       <span data-i18n="footer.stripe">Secure checkout by Stripe. JapanOffer AI never sees or stores your card details.</span>
     </div>
   </footer>
-</body>
+<script>(function(){function update(){var l=localStorage.getItem("japanoffer_lang")||"zh";document.querySelectorAll("[data-vc-copy]").forEach(function(e){e.textContent=e.dataset.vcCopy.split("|")[l==="en"?0:l==="ja"?2:1]})}update();window.addEventListener("japanoffer:languagechange",update);document.addEventListener("change",update)})();</script></body>
 </html>

@@ -282,22 +282,36 @@ form label {
   h1 { margin-top: var(--space-8); }
 }
   </style>
-</head>
+<style>
+html[data-theme="dark"],html:not([data-theme]){--ds-bg:#08090b;--ds-surface:#101113;--ds-surface-2:#1b1d20;--ds-surface-dim:#0d0e10;--ds-ink:#f0f1f3;--ds-body:#c4c8cf;--ds-muted:#a5a9af;--ds-accent:#c9a227;--ds-accent-ink:#e9ce7a;--ds-action:#c9a227;--ds-action-ink:#e9ce7a;--ds-action-soft:rgba(201,162,39,.12)}
+html[data-theme="dark"] body,html:not([data-theme]) body{background:var(--ds-bg)!important;color:var(--ds-ink)}
+body .topbar{background:var(--ds-bg)!important;border-color:var(--ds-line)!important;box-shadow:none!important}
+body .brand-mark,body .mark{background:transparent!important;border:0!important;box-shadow:none!important}
+html[data-theme="dark"] body :is(.signup-card,.benefit,.panel,.search-card,.ai-card,.job,.featured,.page-card,.wide-panel){background:var(--ds-surface)!important;border-color:var(--ds-line)!important;box-shadow:none!important}
+html[data-theme="dark"] body :is(input,select,textarea){background:var(--ds-surface-2)!important;color:var(--ds-ink)!important;border-color:var(--ds-line-strong)!important}
+html[data-theme="dark"] body :is(.btn.primary,.search-button,.nav-cta){background:#d2ad3c!important;color:#101113!important;border-color:#d2ad3c!important}
+body .signup-shell h1,body .wrap .panel h1{font-size:clamp(30px,4.5vw,48px);line-height:1.12;letter-spacing:-.035em}
+body .signup-shell .benefit{padding:14px;border-radius:14px}body .signup-shell .benefits{gap:10px}
+body .vc-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:16px 0 24px}body .vc-grid a{display:block;padding:15px;border:1px solid var(--ds-line);border-radius:13px;background:var(--ds-surface);color:var(--ds-ink);text-decoration:none;font-weight:650;font-size:15px}body .vc-grid a small{display:block;color:var(--ds-muted);font-size:11px;letter-spacing:.12em;margin-bottom:9px}
+body .vc-hero{padding:22px 0!important;background:transparent!important;border:0!important;text-align:left!important}body .vc-hero h1{font-size:clamp(30px,5vw,48px)!important;line-height:1.15!important;margin:8px 0!important;letter-spacing:-.03em}body .vc-hero .subtitle{font-size:15px!important}
+body .vc-filter{margin:16px 0;padding:16px;border:1px solid var(--ds-line);border-radius:14px;background:var(--ds-surface)}body .vc-filter p{font-size:13px;color:var(--ds-muted);margin:8px 0}body .vc-filter-row{display:flex;flex-wrap:wrap;gap:8px}body .vc-filter-row input,body .vc-filter-row select{flex:1;min-width:140px;padding:10px;border:1px solid var(--ds-line);border-radius:9px;background:var(--ds-surface-2);color:var(--ds-ink)}body .vc-filter button{padding:8px 12px;border:1px solid var(--ds-line);border-radius:9px;background:var(--ds-surface-2);color:var(--ds-ink);font-size:13px;cursor:pointer;margin:3px}body .vc-description{margin:12px 0;font-size:14px;color:var(--ds-body);line-height:1.6}body .vc-description summary{cursor:pointer}
+@media(max-width:767px){body .signup-shell{display:flex;flex-direction:column;padding:18px 16px!important;gap:22px!important;width:100%;max-width:100%;box-sizing:border-box}body .signup-shell>section{width:100%;min-width:0;box-sizing:border-box}body .signup-shell .signup-card{order:-1}body .topbar .top-search{display:none!important}body .topbar .brand small{display:none!important}body .topbar .brand strong{font-size:17px!important}body .vc-grid{grid-template-columns:repeat(2,minmax(0,1fr))}body .vc-grid a{padding:12px;font-size:14px}body .wrap{max-width:100%;box-sizing:border-box}}
+</style><style>body .black,body #debugBox,body #checkSessionButton{display:none!important}@media(max-width:767px){body main.wrap{display:flex;flex-direction:column;gap:12px;padding:16px;box-sizing:border-box}body main.wrap .panel{width:100%;box-sizing:border-box}body main.wrap .panel.right{order:-1}}</style></head>
 
 <body>
   <main class="wrap">
     <section class="panel left">
       <div>
         <a class="brand" href="index.html">
-          <span class="mark">J</span>
+          <span class="mark"><img src="/assets/images/vion-logo.svg" alt="" width="30" height="30"></span>
           <span>
-            <strong>JapanOffer AI</strong>
+            <strong>VION</strong>
             <small data-i18n="brand">Cross-border Talent Network</small>
           </span>
         </a>
 
-        <h1 data-i18n-html="title">Sign in to your<span>member network.</span></h1>
-        <p class="lead" data-i18n="lead">After signing in, you will be taken back to the member network automatically.</p>
+        <h1 data-i18n-html="title">Welcome back to <span>VION.</span></h1>
+        <p class="lead" data-i18n="lead">Sign in to access your personal account and digital resources.</p>
       </div>
 
       <div class="black">
@@ -338,7 +352,7 @@ form label {
 
       <p class="hint">
         <span data-i18n="noAccount">No account yet?</span>
-        <a id="signupLink" href="signup.html?redirect=network.html" data-i18n="create">Create account</a>
+        <a id="signupLink" href="signup.html?redirect=me.html" data-i18n="create">Create account</a>
       </p>
 
       <div class="debug" id="debugBox">
@@ -357,8 +371,8 @@ form label {
     const COPY = {
       en: {
         brand:"Cross-border Talent Network",
-        title:"Sign in to your<span>member network.</span>",
-        lead:"After signing in, you will be taken back to the member network automatically.",
+        title:"Welcome back to <span>VION.</span>",
+        lead:"Sign in to access your personal account and digital resources.",
         debugTitle:"Diagnostic login version",
         debugText:"This page shows the real Supabase login error, so we can identify whether the issue is email confirmation, password, or wrong Supabase project.",
         back:"← Back to home",
@@ -371,7 +385,7 @@ form label {
         create:"Create account",
         check:"Check current auth status",
         loading:"Signing in...",
-        success:"Signed in. Opening member network...",
+        success:"Signed in. Opening VION...",
         missing:"Supabase config is missing. Check auth-config.js.",
         sessionYes:"Current status: already signed in.",
         sessionNo:"Current status: not signed in.",
@@ -381,8 +395,8 @@ form label {
       },
       zh: {
         brand:"跨境人才匹配网络",
-        title:"登录你的<span>会员网络。</span>",
-        lead:"登录成功后，系统会自动把你带回会员网络页面。",
+        title:"欢迎回到<span>VION。</span>",
+        lead:"登录后进入你的个人账户与数字资源。",
         debugTitle:"诊断版登录页",
         debugText:"这个页面会显示 Supabase 返回的真实错误，这样我们能判断到底是邮箱未确认、密码问题，还是连接了错误的 Supabase 项目。",
         back:"← 返回首页",
@@ -395,7 +409,7 @@ form label {
         create:"创建账号",
         check:"检查当前登录状态",
         loading:"正在登录...",
-        success:"登录成功，正在进入会员网络...",
+        success:"登录成功，正在进入 VION...",
         missing:"Supabase 配置缺失，请检查 auth-config.js。",
         sessionYes:"当前状态：已经登录。",
         sessionNo:"当前状态：未登录。",
@@ -405,8 +419,8 @@ form label {
       },
       ja: {
         brand:"クロスボーダー人材ネットワーク",
-        title:"メンバー<span>ネットワークへログイン。</span>",
-        lead:"ログイン後、自動的にメンバーネットワークへ戻ります。",
+        title:"<span>VION</span> へようこそ。",
+        lead:"ログインしてアカウントとデジタルリソースへ。",
         debugTitle:"診断用ログインページ",
         debugText:"Supabase の実際のエラーを表示し、メール未確認、パスワード、またはプロジェクト違いを確認します。",
         back:"← ホームへ戻る",
@@ -464,8 +478,8 @@ form label {
 
     function safeRedirectTarget() {
       const params = new URLSearchParams(location.search);
-      let target = params.get("redirect") || sessionStorage.getItem("japanoffer_after_login") || localStorage.getItem("japanoffer_after_login") || "network.html";
-      if (!target || target.includes("://") || target.startsWith("//") || target.includes("login.html")) target = "network.html";
+      let target = params.get("redirect") || sessionStorage.getItem("japanoffer_after_login") || localStorage.getItem("japanoffer_after_login") || "me.html";
+      if (!target || target.includes("://") || target.startsWith("//") || target.includes("login.html")) target = "me.html";
       return target;
     }
 
@@ -585,7 +599,7 @@ form label {
   <footer class="ds-footer">
     <div class="ds-footer-grid">
       <div class="ds-footer-brand">
-        <strong>JapanOffer AI</strong>
+        <strong>VION</strong>
         <p data-i18n="footer.copy">Cross-border talent intelligence network.</p>
       </div>
       <div>
