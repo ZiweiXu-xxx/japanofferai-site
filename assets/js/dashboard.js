@@ -489,7 +489,7 @@
       // No synced progress yet: guidance, not an error.
       box.innerHTML =
         '<p class="dash-empty">' + esc(t("progressEmpty")) + "</p>" +
-        '<a class="dash-link" href="https://english-3000-ziwei-xu-s-projects.vercel.app" target="_blank" rel="noopener">' +
+        '<a class="dash-link" href="/learn">' +
         esc(t("progressOpen")) + "</a>";
       return;
     }
@@ -507,7 +507,7 @@
       esc(t("progressToday")) + esc(d.todayDone || 0) + " / 20 · " +
       esc(t("progressMastered")) + esc(mastered) + " / " + esc(total) +
       "</p>" +
-      '<a class="dash-link" href="https://english-3000-ziwei-xu-s-projects.vercel.app" target="_blank" rel="noopener">' +
+      '<a class="dash-link" href="/learn">' +
       esc(t("progressOpen")) + "</a>";
   }
 

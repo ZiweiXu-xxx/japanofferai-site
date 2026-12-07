@@ -6,8 +6,7 @@
 //
 // VION dual-home (2026-12-07): the nav is exactly five items — Home,
 // Store, Learn, Explore, Me. The Store is the book page (book.html,
-// future实体产品 also live here); Learn opens the existing english-3000
-// standalone site in a new tab (no migration); Me is me.html, the
+// future实体产品 also live here); Learn opens the same-origin VION Academy; Me is me.html, the
 // personal home that keeps the original homepage incl. its Global
 // Dashboard. Free Sample is not a nav item: it is reached from the
 // brand-home Hero and the book page (sample.html). Account lives inside
@@ -19,8 +18,7 @@
 
   var LANG_KEY = "japanoffer_lang";
   var THEME_KEY = "japanoffer_theme";
-  var ENGLISH_URL =
-    "https://english-3000-ziwei-xu-s-projects.vercel.app/";
+  var ENGLISH_URL = "/learn";
 
   var NAV_I18N = {
     en: {
@@ -106,6 +104,7 @@
     var page = path.split("/").pop() || "index.html";
     if (page === "" || page === "index.html") return "home";
     if (page === "book.html" || page === "sample.html") return "store";
+    if (page === "learn" || page === "learn.html" || page === "academy" || page === "academy.html") return "learn";
     if (page === "explore.html") return "explore";
     if (page === "me.html" || page === "account.html") return "me";
     return "";
@@ -150,7 +149,7 @@
       '<span class="jo-nav-section-label">' + t("menu") + "</span>" +
       item("home", "index.html") +
       item("store", "book.html") +
-      item("learn", ENGLISH_URL, { external: true }) +
+      item("learn", ENGLISH_URL) +
       item("explore", "explore.html") +
       item("me", "me.html") +
       "</nav>" +
@@ -165,7 +164,7 @@
     tabbar.innerHTML =
       tab("home", "index.html") +
       tab("store", "book.html") +
-      tab("learn", ENGLISH_URL, true) +
+      tab("learn", ENGLISH_URL) +
       tab("explore", "explore.html") +
       tab("me", "me.html");
     document.body.appendChild(tabbar);
