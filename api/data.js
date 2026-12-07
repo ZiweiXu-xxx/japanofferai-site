@@ -28,6 +28,7 @@ import goalsHandler from "../lib/handlers/goals.js";
 import briefingHandler from "../lib/handlers/briefing.js";
 import aiSuggestionsHandler from "../lib/handlers/ai-suggestions.js";
 import learningProgressHandler from "../lib/handlers/learning-progress.js";
+import vaultCollectionHandler from "../lib/handlers/vault-collection.js";
 
 const ROUTES = {
   dashboard: dashboardHandler,
@@ -37,6 +38,7 @@ const ROUTES = {
   briefing: briefingHandler,
   "ai-suggestions": aiSuggestionsHandler,
   "learning-progress": learningProgressHandler,
+  "vault-collection": vaultCollectionHandler,
 };
 
 export default async function handler(req, res) {
