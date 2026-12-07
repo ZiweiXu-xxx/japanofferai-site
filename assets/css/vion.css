@@ -329,6 +329,10 @@ html[data-theme="light"] .vion-btn-primary {
   font-size: 15px;
 }
 .vion-notify-note { margin: 12px 0 0; color: var(--ds-muted); font-size: 13px; line-height: 1.6; }
+.vion-notify-status { margin: 12px 0 0; font-size: 14px; line-height: 1.6; font-weight: 700; }
+.vion-notify-status.is-ok { color: var(--vion-green); }
+.vion-notify-status.is-err { color: var(--ds-danger); }
+.vion-notify input:disabled { opacity: .55; }
 
 /* --- reveal -------------------------------------------------------------- */
 .vion-reveal { opacity: 0; transform: translateY(14px); transition: opacity 500ms ease, transform 500ms ease; }

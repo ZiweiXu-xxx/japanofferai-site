@@ -2,7 +2,7 @@
 //
 // Vercel Hobby allows at most 12 Serverless Functions per deployment; the
 // project had 17 separate api/*.js files, so deployments started failing.
-// The seven dashboard data endpoints below used to be seven files; their
+// The dashboard data endpoints below used to be separate files; their
 // handlers now live verbatim in lib/handlers/ and this single function
 // dispatches to them by the `route` query parameter.
 //
@@ -14,6 +14,7 @@
 //   /api/briefing           -> /api/data?route=briefing
 //   /api/ai-suggestions     -> /api/data?route=ai-suggestions
 //   /api/learning-progress  -> /api/data?route=learning-progress
+//   /api/waitlist            -> /api/data?route=waitlist
 // (plus the same paths with a .js suffix, which billing.js used to fetch.)
 //
 // Behaviour is identical to the old standalone files: each handler keeps
@@ -30,6 +31,7 @@ import aiSuggestionsHandler from "../lib/handlers/ai-suggestions.js";
 import learningProgressHandler from "../lib/handlers/learning-progress.js";
 import academyContentHandler from "../lib/handlers/academy-content.js";
 import vaultCollectionHandler from "../lib/handlers/vault-collection.js";
+import waitlistHandler from "../lib/handlers/waitlist.js";
 
 const ROUTES = {
   dashboard: dashboardHandler,
@@ -41,6 +43,7 @@ const ROUTES = {
   "learning-progress": learningProgressHandler,
   "academy-content": academyContentHandler,
   "vault-collection": vaultCollectionHandler,
+  waitlist: waitlistHandler,
 };
 
 export default async function handler(req, res) {

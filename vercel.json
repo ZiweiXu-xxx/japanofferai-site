@@ -101,6 +101,14 @@
       "destination": "/api/data?route=learning-progress"
     },
     {
+      "source": "/api/waitlist",
+      "destination": "/api/data?route=waitlist"
+    },
+    {
+      "source": "/api/waitlist.js",
+      "destination": "/api/data?route=waitlist"
+    },
+    {
       "source": "/api/create-checkout",
       "destination": "/api/billing?route=create-checkout"
     },
