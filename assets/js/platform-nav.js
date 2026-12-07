@@ -4,13 +4,14 @@
 // already load). One file owns the nav everywhere: desktop left sidebar,
 // mobile bottom tab bar, theme toggle, and trilingual labels.
 //
-// VION Phase 1 (2026-12-07): the nav is exactly six items — Home,
-// English Book, Free Sample, Digital Classroom, Explore VION, Account.
-// The classroom opens the existing english-3000 standalone site in a new
-// tab (no migration). Everything else the platform offers lives on
-// Explore VION (explore.html), which also hosts the Global Dashboard
-// that used to sit on the homepage. Nothing was deleted: the dashboard
-// only moved, and all modules, data and learning records are untouched.
+// VION dual-home (2026-12-07): the nav is exactly five items — Home,
+// Store, Learn, Explore, Me. The Store is the book page (book.html,
+// future实体产品 also live here); Learn opens the existing english-3000
+// standalone site in a new tab (no migration); Me is me.html, the
+// personal home that keeps the original homepage incl. its Global
+// Dashboard. Free Sample is not a nav item: it is reached from the
+// brand-home Hero and the book page (sample.html). Account lives inside
+// Me (its account entry), not as a nav item. Nothing was deleted.
 
 (function () {
   if (window.__japanofferPlatformNavLoaded) return;
@@ -23,20 +24,20 @@
 
   var NAV_I18N = {
     en: {
-      home: "Home", book: "English Book", sample: "Free Sample",
-      classroom: "Classroom", explore: "Explore VION", account: "Account",
+      home: "Home", store: "Store", learn: "Learn",
+      explore: "Explore VION", me: "Me",
       menu: "VION", light: "Light mode", dark: "Dark mode",
       tagline: "Designed for what's next.",
     },
     zh: {
-      home: "首页", book: "英语书", sample: "免费试读",
-      classroom: "数字课堂", explore: "探索VION", account: "我的账户",
+      home: "首页", store: "商城", learn: "学习",
+      explore: "探索VION", me: "我",
       menu: "VION", light: "浅色模式", dark: "深色模式",
       tagline: "为下一个时代而设计。",
     },
     ja: {
-      home: "ホーム", book: "英語の本", sample: "無料試読",
-      classroom: "デジタル教室", explore: "VIONを見る", account: "マイアカウント",
+      home: "ホーム", store: "ストア", learn: "学ぶ",
+      explore: "VIONを見る", me: "私",
       menu: "VION", light: "ライトモード", dark: "ダークモード",
       tagline: "次の時代のためにデザイン。",
     },
@@ -47,11 +48,10 @@
 
   var ICONS = {
     home: '<svg class="jo-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg>',
-    book: '<svg class="jo-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>',
-    sample: '<svg class="jo-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>',
-    classroom: '<svg class="jo-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/><path d="M10 7.5l5 2.5-5 2.5z"/></svg>',
+    store: '<svg class="jo-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>',
+    learn: '<svg class="jo-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>',
     explore: '<svg class="jo-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M16.24 7.76l-2.12 6.36-6.36 2.12 2.12-6.36z"/></svg>',
-    account: '<svg class="jo-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>',
+    me: '<svg class="jo-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>',
     sun: '<svg class="jo-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>',
     moon: '<svg class="jo-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>',
   };
@@ -105,10 +105,9 @@
     var path = (window.location.pathname || "/").toLowerCase();
     var page = path.split("/").pop() || "index.html";
     if (page === "" || page === "index.html") return "home";
-    if (page === "book.html") return "book";
-    if (page === "sample.html") return "sample";
+    if (page === "book.html" || page === "sample.html") return "store";
     if (page === "explore.html") return "explore";
-    if (page === "account.html") return "account";
+    if (page === "me.html" || page === "account.html") return "me";
     return "";
   }
 
@@ -150,11 +149,10 @@
       '<nav class="jo-nav-section" aria-label="VION">' +
       '<span class="jo-nav-section-label">' + t("menu") + "</span>" +
       item("home", "index.html") +
-      item("book", "book.html") +
-      item("sample", "sample.html") +
-      item("classroom", ENGLISH_URL, { external: true }) +
+      item("store", "book.html") +
+      item("learn", ENGLISH_URL, { external: true }) +
       item("explore", "explore.html") +
-      item("account", "account.html") +
+      item("me", "me.html") +
       "</nav>" +
       '<div class="jo-sidebar-foot">' +
       '<button class="jo-theme-toggle" type="button"></button>' +
@@ -166,11 +164,10 @@
     tabbar.setAttribute("aria-label", "VION navigation");
     tabbar.innerHTML =
       tab("home", "index.html") +
-      tab("book", "book.html") +
-      tab("sample", "sample.html") +
-      tab("classroom", ENGLISH_URL, true) +
+      tab("store", "book.html") +
+      tab("learn", ENGLISH_URL, true) +
       tab("explore", "explore.html") +
-      tab("account", "account.html");
+      tab("me", "me.html");
     document.body.appendChild(tabbar);
 
     // Legacy topbar link rows are hidden by CSS; a .nav left with no

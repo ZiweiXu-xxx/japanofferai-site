@@ -5,14 +5,14 @@
    user-facing page already includes), so one change here reaches every
    page — no per-page nav markup to maintain.
    - Desktop (>=1024px): fixed left sidebar.
-   - Mobile (<=1023px): fixed bottom tab bar (Home | Career | Markets |
-     Learn | AI). Other modules are reached from the homepage Dashboard
-     and the sidebar's "More" section.
+   - Mobile (<=1023px): fixed bottom tab bar (Home | Store | Learn |
+     Explore | Me). Other modules are reached from the Me page Dashboard
+     and Explore VION; the tab bar is flex:1 so five items need no
+     width rules.
    - The legacy topbar link rows are hidden everywhere: the new nav
      replaces them. On desktop the topbar brand is hidden too (the
      sidebar carries the brand); search, language and auth stay in the
-     topbar. (The topbar itself stays. The "Fit Check" link is preserved
-     in the sidebar's More section instead of the topbar.)
+     topbar. (The topbar itself stays.)
    - Theme: dark is the default. html[data-theme="light"] flips the page
      tokens below. The topbar and hero stay obsidian in both themes by design
      (brand bar); only their token leaks are overridden (search input).
