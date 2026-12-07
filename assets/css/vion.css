@@ -1,0 +1,391 @@
+/* ==========================================================================
+   VION — shared page styles (Phase 1, 2026-12-07; visual rectification
+   2026-12-07: VION-scope neutral overrides live here, never in the
+   global tokens — /me and deep pages keep their earlier look).
+   Brand: Obsidian #08090B, Titanium #C4C9D2, Polar White #F5F5F5,
+   Future Violet #8270EB, Energy Green #58E0BD.
+   Gradient: #8270EB -> #98A9E9 -> #58E0BD (logo only, never a page wash).
+   All other colours come from design-tokens.css via var(--ds-*).
+   Book covers are original CSS/SVG components — every unproduced book
+   image is labelled "concept design, not yet produced".
+   ========================================================================== */
+
+:root {
+  --vion-obsidian: #08090B;
+  --vion-titanium: #C4C9D2;
+  --vion-polar: #F5F5F5;
+  --vion-violet: #8270EB;
+  --vion-green: #58E0BD;
+}
+
+/* --- VION rectification (2026-12-07): obsidian neutrals, VION scope only.
+   This sheet loads only on the four VION pages, so these :root overrides
+   never touch /me or the deep pages. Do NOT move them to
+   design-tokens.css. Dark: obsidian page, graphite surfaces, lunar-silver
+   accent ink (was navy #060f22 / #0c2148 / gold #e9ce7a). Light: only the
+   gold accent ink goes titanium — the light page/surface stay as they are. */
+:root {
+  --ds-bg: #08090B;
+  --ds-surface: #101113;
+  --ds-surface-2: #1B1D20;
+  --ds-surface-dim: #0D0E10;
+  --ds-surface-overlay: #1B1D20;
+  --ds-accent: #A5A9AF;
+  --ds-accent-ink: #A5A9AF;
+  --ds-accent-soft: rgba(165, 169, 175, 0.18);
+}
+html[data-theme="light"] {
+  --ds-accent: #42464B;
+  --ds-accent-ink: #42464B;
+  --ds-accent-soft: rgba(66, 70, 75, 0.16);
+}
+/* styles.css paints a hardcoded navy gradient on body in dark mode; the
+   token alone cannot remove it — flat obsidian here. */
+html[data-theme="dark"] body,
+html:not([data-theme]) body {
+  background: #08090B;
+}
+
+/* Sign up, pre-JS state: the static markup has no .nav-cta (auth.js adds
+   it at runtime, when platform-nav.css takes over) — until then the
+   styles.css blue pill would flash. Same polar-white pill as the
+   .nav-cta rule, so both states agree. */
+.auth-links a:last-child {
+  background: #F5F5F5;
+  color: #101113;
+  border-color: #F5F5F5;
+  box-shadow: none;
+}
+
+/* Hero: full-screen book visual (min-height, not just padding). */
+.vion-hero { min-height: 100vh; }
+
+/* Hero title: styles.css paints every `h1 span` bright blue (#3B74E8,
+   legacy homepage accent) and vion.css never overrode it — that is why
+   the title rendered blue in both themes. Neutral in both themes:
+   theme-aware primary ink (near-white dark / dark ink light). The
+   (0,1,1) selector beats `h1 span` (0,0,2); the EN subtitle keeps its
+   inline muted colour. */
+.vion-hero-title,
+.vion-hero-title span {
+  color: var(--ds-ink);
+}
+
+.vion-wrap {
+  width: min(1080px, calc(100% - 48px));
+  margin: 0 auto;
+}
+
+.vion-kicker {
+  margin: 0 0 14px;
+  color: var(--ds-accent-ink);
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+}
+
+.vion-section {
+  padding: 72px 0;
+  border-top: 1px solid var(--ds-line);
+}
+
+.vion-section:first-child { border-top: 0; }
+
+.vion-section h2 {
+  margin: 0 0 12px;
+  font-size: clamp(26px, 4vw, 38px);
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.vion-lede {
+  margin: 0;
+  max-width: 640px;
+  color: var(--ds-body);
+  font-size: 17px;
+  line-height: 1.7;
+}
+
+.vion-concept {
+  display: inline-block;
+  margin-top: 14px;
+  padding: 5px 10px;
+  border: 1px dashed var(--ds-line-strong);
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--ds-muted);
+}
+
+/* --- buttons ---------------------------------------------------------- */
+.vion-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 13px 24px;
+  border-radius: 999px;
+  font-size: 15px;
+  font-weight: 800;
+  text-decoration: none;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: transform 150ms ease, opacity 150ms ease;
+}
+.vion-btn:hover { transform: translateY(-1px); }
+.vion-btn-primary {
+  background: var(--vion-obsidian);
+  color: var(--vion-polar);
+}
+html[data-theme="light"] .vion-btn-primary {
+  background: var(--vion-obsidian);
+  color: var(--vion-polar);
+}
+.vion-btn-ghost {
+  background: transparent;
+  color: var(--ds-ink);
+  border-color: var(--ds-line-strong);
+}
+.vion-btn[disabled] { opacity: 0.45; cursor: not-allowed; transform: none; }
+
+/* --- book cover (original CSS/SVG component) -------------------------- */
+.vion-book {
+  position: relative;
+  width: min(340px, 78vw);
+  aspect-ratio: 5 / 7;
+  margin: 0 auto;
+  background: var(--vion-obsidian);
+  color: var(--vion-polar);
+  border-radius: 4px 14px 14px 4px;
+  box-shadow:
+    0 30px 60px rgba(0, 0, 0, 0.45),
+    inset 10px 0 0 rgba(255, 255, 255, 0.06);
+  padding: 28px 26px;
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  overflow: hidden;
+}
+.vion-book::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 10px;
+  background: linear-gradient(180deg, var(--vion-violet), var(--vion-green));
+  opacity: 0.9;
+}
+.vion-book .vion-book-series {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.28em;
+  color: var(--vion-titanium);
+}
+.vion-book .vion-book-logo { margin: 18px 0 0; width: 120px; height: 90px; }
+.vion-book .vion-book-logo svg { width: 100%; height: 100%; display: block; }
+.vion-book .vion-book-title {
+  margin: auto 0 0;
+  font-size: 44px;
+  font-weight: 800;
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+}
+.vion-book .vion-book-title span { display: block; font-size: 20px; font-weight: 700; letter-spacing: 0.14em; color: var(--vion-titanium); margin-top: 8px; }
+.vion-book .vion-book-edition {
+  margin-top: 14px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.3em;
+  color: var(--vion-titanium);
+}
+.vion-book .vion-book-motto {
+  margin-top: 22px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(245, 245, 245, 0.22);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  color: var(--vion-polar);
+}
+.vion-book-row {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  flex-wrap: wrap;
+}
+.vion-book-row > .vion-book-copy { flex: 1 1 320px; min-width: 0; }
+
+/* --- book concept render (index hero) ---------------------------------- */
+.vion-book-photo { margin: 0; flex: 1 1 320px; min-width: 0; }
+.vion-book-photo img { display: block; width: 100%; height: auto; border-radius: 14px; }
+
+/* --- comparison / pain points ------------------------------------------ */
+.vion-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 32px;
+}
+.vion-card {
+  background: var(--ds-surface);
+  border: 0;
+  border-radius: 20px;
+  padding: 24px;
+}
+.vion-card h3 { margin: 0 0 8px; font-size: 17px; font-weight: 800; line-height: 1.35; }
+.vion-card p { margin: 0; color: var(--ds-body); font-size: 15px; line-height: 1.65; }
+.vion-card .vion-en { margin-top: 10px; color: var(--ds-muted); font-size: 14px; line-height: 1.6; }
+
+.vion-compare { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 32px; }
+.vion-compare .vion-col-basic { opacity: 0.75; }
+.vion-compare .vion-col-adv { border: 1px solid var(--vion-violet); }
+.vion-compare h3 { margin: 0 0 14px; font-size: 13px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ds-muted); }
+.vion-compare .vion-sent { padding: 12px 0; border-top: 1px solid var(--ds-line); }
+.vion-compare .vion-sent:first-of-type { border-top: 0; }
+.vion-compare .vion-sent p { margin: 0; font-size: 15px; line-height: 1.6; }
+.vion-compare .vion-sent small { display: block; margin-top: 4px; color: var(--ds-muted); font-size: 13px; line-height: 1.55; }
+.vion-compare .vion-src { margin-top: 14px; font-size: 12px; color: var(--ds-muted); }
+
+/* --- chapter table ------------------------------------------------------ */
+.vion-chapters { margin-top: 28px; border-top: 1px solid var(--ds-line); }
+.vion-chapter {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  padding: 14px 2px;
+  border-bottom: 1px solid var(--ds-line);
+}
+.vion-chapter .vion-ch-num { flex: 0 0 auto; font-size: 12px; font-weight: 800; letter-spacing: 0.12em; color: var(--ds-accent-ink); }
+.vion-chapter .vion-ch-name { flex: 1 1 auto; font-size: 16px; font-weight: 700; }
+.vion-chapter .vion-ch-count { flex: 0 0 auto; color: var(--ds-muted); font-size: 14px; }
+
+.vion-stats { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+.vion-stat {
+  flex: 1 1 140px;
+  background: var(--ds-surface);
+  border: 0;
+  border-radius: 16px;
+  padding: 18px;
+}
+.vion-stat strong { display: block; font-size: 30px; font-weight: 800; letter-spacing: -0.02em; }
+.vion-stat span { display: block; margin-top: 4px; color: var(--ds-muted); font-size: 13px; line-height: 1.5; }
+
+/* --- sample sentences --------------------------------------------------- */
+.vion-sample { margin-top: 28px; border-top: 1px solid var(--ds-line); }
+.vion-item { padding: 22px 2px; border-bottom: 1px solid var(--ds-line); }
+.vion-item .vion-item-id { font-size: 12px; font-weight: 800; letter-spacing: 0.14em; color: var(--ds-accent-ink); }
+.vion-item .vion-item-topic { margin: 6px 0 0; font-size: 16px; font-weight: 800; }
+.vion-item .vion-item-en { margin: 10px 0 0; font-size: 17px; line-height: 1.7; }
+.vion-item .vion-item-zh { margin: 8px 0 0; color: var(--ds-body); font-size: 15px; line-height: 1.7; }
+.vion-item dl { margin: 14px 0 0; display: grid; grid-template-columns: 76px 1fr; gap: 6px 12px; font-size: 14px; line-height: 1.6; }
+.vion-item dt { color: var(--ds-muted); font-weight: 700; }
+.vion-item dd { margin: 0; color: var(--ds-body); }
+
+/* --- series index card -------------------------------------------------- */
+.vion-series {
+  margin-top: 40px;
+  background: var(--vion-obsidian);
+  color: var(--vion-polar);
+  border-radius: 24px;
+  padding: 32px;
+}
+.vion-series .vion-series-logo { width: 84px; height: 63px; }
+.vion-series .vion-series-logo svg { width: 100%; height: 100%; display: block; }
+.vion-series h3 { margin: 18px 0 4px; font-size: 22px; font-weight: 800; letter-spacing: -0.01em; }
+.vion-series .vion-series-sub { margin: 0; color: var(--vion-titanium); font-size: 14px; line-height: 1.6; }
+.vion-series-list { margin: 24px 0 0; padding: 0; list-style: none; border-top: 1px solid rgba(245, 245, 245, 0.16); }
+.vion-series-list li {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  padding: 13px 2px;
+  border-bottom: 1px solid rgba(245, 245, 245, 0.16);
+}
+.vion-series-list .vion-series-num { font-size: 12px; font-weight: 800; letter-spacing: 0.14em; color: var(--vion-titanium); }
+.vion-series-list .vion-series-name { flex: 1 1 auto; font-size: 16px; font-weight: 800; letter-spacing: 0.06em; }
+.vion-series-list .vion-series-state { font-size: 12px; font-weight: 700; letter-spacing: 0.06em; color: var(--vion-titanium); }
+.vion-series-list li.is-live .vion-series-state { color: var(--vion-green); }
+.vion-series-list li.is-live .vion-series-name { color: var(--vion-polar); }
+
+/* --- notify (entry only, no collection) --------------------------------- */
+.vion-notify {
+  margin-top: 28px;
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  align-items: center;
+  max-width: 560px;
+}
+.vion-notify input {
+  flex: 1 1 240px;
+  min-width: 0;
+  height: 48px;
+  padding: 0 16px;
+  border-radius: 999px;
+  border: 1px solid var(--ds-line-strong);
+  background: var(--ds-surface);
+  color: var(--ds-ink);
+  font-size: 15px;
+}
+.vion-notify-note { margin: 12px 0 0; color: var(--ds-muted); font-size: 13px; line-height: 1.6; }
+
+/* --- reveal -------------------------------------------------------------- */
+.vion-reveal { opacity: 0; transform: translateY(14px); transition: opacity 500ms ease, transform 500ms ease; }
+.vion-reveal.in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .vion-reveal { opacity: 1; transform: none; transition: none; }
+}
+
+@media (max-width: 760px) {
+  .vion-section { padding: 52px 0; }
+  .vion-grid { grid-template-columns: 1fr; }
+  .vion-compare { grid-template-columns: 1fr; }
+  .vion-book-row { gap: 28px; }
+  .vion-series { padding: 24px; }
+  .vion-item dl { grid-template-columns: 1fr; gap: 2px; }
+  .vion-item dt { margin-top: 8px; }
+
+  /* Hero, mobile-first: the book comes first in the first screen.
+     display:contents lets the copy children share the row's flex order
+     with the photo; the lede drops below the fold (order 7). Desktop
+     DOM order is untouched. */
+  .vion-hero .vion-book-row { flex-direction: column; gap: 14px; }
+  .vion-hero .vion-book-row > .vion-book-copy { display: contents; }
+  .vion-hero .vion-book-copy > .vion-kicker { order: 1; }
+  .vion-hero .vion-book-copy > .vion-hero-title { order: 2; }
+  .vion-hero .vion-book-copy > .vion-hero-product { order: 3; }
+  .vion-hero .vion-book-row > .vion-book-photo { order: 4; flex: 0 0 auto; }
+  .vion-hero .vion-book-copy > .vion-hero-actions { order: 5; }
+  .vion-hero .vion-book-copy > .vion-concept { order: 6; }
+  .vion-hero .vion-book-copy > .vion-lede { order: 7; }
+  .vion-book { width: min(280px, 72vw); }
+
+  /* Topbar, compact: hide the tagline, shrink the language select and
+     the auth pills so brand + language + Sign in / Sign up fit one row. */
+  header.topbar .brand-copy small { display: none; }
+  header.topbar .lang-select { min-width: 0; }
+  header.topbar .auth-links a { padding: 8px 12px; font-size: 13px; }
+}
+
+/* Mobile topbar: one row, always. The legacy sheets stack the topbar
+   into a single column at <=1080px and push .auth-links onto its own
+   row (order 5) — on VION pages the nav is empty, so a flex row with
+   brand + language + auth is all that is needed. !important beats the
+   design-system.css <=1080px !important grid rules. */
+@media (max-width: 1080px) {
+  header.topbar {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    gap: 10px !important;
+  }
+  header.topbar > .nav { display: none !important; }
+  header.topbar .lang-select { margin-left: auto; flex: 0 0 auto; }
+  header.topbar .auth-links {
+    display: flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+    flex-wrap: nowrap !important;
+  }
+}

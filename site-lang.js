@@ -1,4 +1,4 @@
-// JapanOffer AI shared language module.
+// VION shared language module (renamed in VION Phase 1; the storage key stays japanoffer_lang so existing preferences keep working).
 // One default, one storage key, one selector — so every page opens in the
 // same language and switching once sticks everywhere.
 //
@@ -101,19 +101,20 @@
   // Platform navigation (shared component): one sidebar + bottom tab bar
   // for the whole site. Loaded from here because every user-facing page
   // already includes site-lang.js — no per-page edits needed. The nav
-  // files live in assets/; ?v=8 is the cache-busting version, bump it
-  // when the nav changes.
+  // files live in assets/; ?v=11 / ?v=6 are the cache-busting versions,
+  // bump them when the nav changes (VION dual-home: five items — Home,
+  // Store, Learn, Explore, Me).
   function loadPlatformNav() {
     if (document.getElementById("jo-platform-nav-css")) return;
     var link = document.createElement("link");
     link.id = "jo-platform-nav-css";
     link.rel = "stylesheet";
-    link.href = "assets/css/platform-nav.css?v=8";
+    link.href = "assets/css/platform-nav.css?v=11";
     document.head.appendChild(link);
 
     var script = document.createElement("script");
     script.id = "jo-platform-nav-js";
-    script.src = "assets/js/platform-nav.js?v=2";
+    script.src = "assets/js/platform-nav.js?v=6";
     script.defer = true;
     document.head.appendChild(script);
   }

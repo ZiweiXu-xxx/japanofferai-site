@@ -1,0 +1,2853 @@
+<!doctype html>
+<!-- VION Me (/me) — personal home. Source: main e0e8ead index.html, copied verbatim except brand JapanOffer AI -> VION below. Stripe operator line kept intentionally (pending user decision). -->
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="icon" type="image/svg+xml" href="/assets/images/vion-logo.svg" />
+  <link rel="canonical" href="https://www.japanofferai.com/me.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="VION" />
+  <meta property="og:title" content="VION | Beyond Ordinary. Built for What's Next." />
+  <meta property="og:description" content="An intelligent growth and lifestyle platform for globally-minded young Chinese and overseas Chinese. Real job search and AI match reports, English learning, live markets and global intelligence — one account." />
+  <meta property="og:url" content="https://www.japanofferai.com/" />
+  <meta property="og:image" content="https://www.japanofferai.com/assets/images/dashboard-preview.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="VION | Beyond Ordinary. Built for What's Next." />
+  <meta name="twitter:description" content="An intelligent growth and lifestyle platform for globally-minded young Chinese and overseas Chinese. Real job search and AI match reports, English learning, live markets and global intelligence — one account." />
+  <meta name="twitter:image" content="https://www.japanofferai.com/assets/images/dashboard-preview.png" />
+  <link rel="alternate" hreflang="x-default" href="https://www.japanofferai.com/me.html" />
+  <link rel="alternate" hreflang="zh-CN" href="https://www.japanofferai.com/me.html?lang=zh" />
+  <link rel="alternate" hreflang="en" href="https://www.japanofferai.com/me.html?lang=en" />
+  <link rel="alternate" hreflang="ja" href="https://www.japanofferai.com/me.html?lang=ja" />
+  <title>VION | Beyond Ordinary. Built for What's Next.</title>
+  <meta name="description" content="An intelligent growth and lifestyle platform for globally-minded young Chinese and overseas Chinese. Real job search and AI match reports, English learning, live markets and global intelligence — one account." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;700;900&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" />
+
+  <style>
+    /* ===== Homepage (Wave 2 design-system migration, 2026-12-06) =====
+       All colours, type sizes, spacing and radii come from
+       assets/css/design-tokens.css via var(--ds-*) — this block defines
+       NO :root tokens and NO raw hex for a tokenised role. The hero,
+       topbar and black/final sections are designed dark blocks: they
+       stay navy in both themes, so their text uses non-flipping brand
+       constants (--ds-pure-white / --ds-glacier / --ds-lunar /
+       --ds-gold-deep). Flipping surfaces use the semantic --ds-*
+       tokens, which light mode flips (see platform-nav.css).
+       The design-system sheet loads AFTER this block, so any rule that
+       must beat it uses a more specific selector (e.g. `main .page-card`).
+       The runtime-injected mobile fixes (mobile-header-fix.js,
+       mobile-text-fix.js) append their own <style> last with !important;
+       the mobile header colours below therefore use higher-specificity
+       selectors + !important. */
+    /* Tokens live in assets/css/design-tokens.css only (Wave 2). This
+       block used to re-define :root tokens; it now consumes --ds-*. */
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: var(--ds-font-sans);
+      color: var(--ds-ink);
+      background: var(--ds-bg);
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -4;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+      background-size: 46px 46px;
+      mask-image: linear-gradient(to bottom, black 0%, transparent 78%);
+    }
+
+    body a { color: inherit; text-decoration: none; }
+    body a:hover { color: inherit; }
+
+    input, button, select { font: inherit; }
+
+    .scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      background: var(--ds-accent);
+      z-index: 999;
+      box-shadow: 0 0 18px rgba(201, 162, 39, 0.42);
+    }
+
+    .noise {
+      position: fixed;
+      inset: 0;
+      opacity: .035;
+      pointer-events: none;
+      z-index: 998;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='256' height='256' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E");
+    }
+
+    .aurora {
+      position: fixed;
+      inset: 0;
+      z-index: -3;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .aurora span {
+      position: absolute;
+      width: 35vw;
+      height: 35vw;
+      min-width: 330px;
+      min-height: 330px;
+      border-radius: var(--ds-radius-full);
+      filter: blur(42px);
+      opacity: .18;
+      animation: drift 16s ease-in-out infinite alternate;
+    }
+
+    /* Wave 2: aurora converged to the navy/action range at low alpha —
+       no cheap purple-blue glow, no new decorative gradients. */
+    .aurora .a1 { top: 6vh; left: -9vw; background: rgba(31, 87, 200, 0.32); }
+    .aurora .a2 { top: 12vh; right: -10vw; background: rgba(201, 162, 39, 0.2); animation-delay: -5s; }
+    .aurora .a3 { bottom: 4vh; left: 38vw; background: rgba(31, 87, 200, 0.14); animation-delay: -9s; }
+
+    @keyframes drift {
+      from { transform: translate3d(0, 0, 0) scale(1); }
+      to { transform: translate3d(52px, -34px, 0) scale(1.10); }
+    }
+
+    .shell {
+      width: min(var(--ds-content-max-wide), calc(100% - var(--ds-page-gutter)));
+      margin: 0 auto;
+    }
+
+    /* ---------- header: solid navy bar, never translucent ---------- */
+    header.topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      padding: 0;
+      background: var(--ds-navy);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+    }
+
+    .topbar-inner {
+      display: grid;
+      grid-template-columns: 216px minmax(150px, 1fr) auto auto auto;
+      gap: var(--space-4);
+      align-items: center;
+      border: 0;
+      background: transparent;
+      box-shadow: none;
+      border-radius: 0;
+      padding: 12px 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+      min-width: 0;
+    }
+
+    .brand-mark {
+      width: 47px;
+      height: 47px;
+      border-radius: var(--ds-radius-xl);
+      display: grid;
+      place-items: center;
+      color: var(--ds-pure-white);
+      font-weight: 800;
+      letter-spacing: -.06em;
+      background: linear-gradient(135deg, var(--ds-action), var(--ds-action-bright));
+      box-shadow: var(--ds-shadow-action);
+    }
+    .brand-mark-vion { background: transparent; box-shadow: none; }
+    .brand-mark-vion svg { width: 47px; height: 47px; display: block; }
+    .brand-me-note { margin: var(--space-3) 0 0; color: var(--ds-glacier); font-size: var(--ds-text-body); line-height: var(--ds-leading-relaxed); }
+
+    .brand strong {
+      display: block;
+      font-size: var(--ds-text-h4);
+      font-weight: 800;
+      letter-spacing: var(--ds-tracking-tight);
+      white-space: nowrap;
+      color: var(--ds-pure-white);
+    }
+
+    .brand-ai { color: var(--ds-gold-deep); font-style: normal; }
+
+    .brand small {
+      display: block;
+      color: var(--ds-glacier);
+      font-size: var(--ds-text-caption);
+      font-weight: 700;
+      line-height: var(--ds-leading-tight);
+      margin-top: 2px;
+    }
+
+    .top-search {
+      height: 47px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: var(--ds-radius-full);
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+      padding: 0 var(--space-4);
+      min-width: 0;
+      box-shadow: none;
+    }
+
+    .top-search span { color: var(--ds-gold-deep); font-weight: 800; }
+
+    .top-search input {
+      width: 100%;
+      min-width: 0;
+      border: 0;
+      outline: 0;
+      background: transparent;
+      color: var(--ds-ink);
+      font-weight: 700;
+      font-size: var(--ds-text-body);
+    }
+
+    .top-search input::placeholder { color: var(--ds-body); }
+
+    /* Homepage only (2026-12-06): hide the topbar job search here —
+       jobs now has a single entry point (the module card). This rule
+       lives in index.html's own <style> block, so it cannot affect
+       other pages; the form stays in the DOM, so the shared goSearch
+       wiring is untouched and the search still works on the jobs
+       pages. */
+    header.topbar .top-search { display: none !important; }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: var(--space-1);
+      color: var(--ds-glacier);
+      font-size: var(--ds-text-body);
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .topbar .nav a {
+      color: var(--ds-glacier);
+      padding: var(--space-2);
+      border-radius: var(--ds-radius-md);
+      transition: color var(--ds-duration-base) var(--ds-ease), background-color var(--ds-duration-base) var(--ds-ease);
+    }
+
+    .topbar .nav a:hover {
+      color: var(--ds-pure-white);
+      background: rgba(255, 255, 255, 0.10);
+    }
+
+    header.topbar .lang-select {
+      height: 36px;
+      width: 88px;
+      border-radius: var(--ds-radius-full);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.12);
+      color: var(--ds-glacier);
+      padding: 0 var(--space-2);
+      outline: none;
+      font-size: var(--ds-text-caption);
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    header.topbar .lang-select option { color: #12233F; }
+
+    .auth-links {
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+      white-space: nowrap;
+    }
+
+    .auth-links a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 38px;
+      padding: var(--space-2) var(--space-3);
+      border-radius: var(--ds-radius-md);
+      font-size: var(--ds-text-body);
+      font-weight: 800;
+      color: var(--ds-pure-white);
+      border: 1px solid rgba(255, 255, 255, 0.40);
+      background: transparent;
+    }
+
+    .auth-links a:last-child {
+      background: var(--ds-accent);
+      border-color: var(--ds-accent);
+      color: var(--ds-obsidian);
+    }
+
+    /* ---------- hero ---------- */
+    .hero {
+      position: relative;
+      padding: var(--space-16) 0;
+      background:
+        radial-gradient(900px 480px at 85% -10%, rgba(31, 87, 200, 0.22), transparent 60%),
+        radial-gradient(700px 420px at -10% 110%, rgba(201, 162, 39, 0.12), transparent 55%),
+        linear-gradient(160deg, var(--ds-navy) 0%, var(--ds-navy) 100%);
+      color: var(--ds-pure-white);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.02fr) minmax(430px, .98fr);
+      gap: var(--space-16);
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-2);
+      margin: 0 0 var(--space-4);
+      color: var(--ds-accent-ink);
+      font-size: var(--ds-text-small);
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: var(--ds-tracking-wide);
+    }
+
+    /* Eyebrows on the designed dark blocks keep light gold in both themes. */
+    .hero .eyebrow {
+      color: var(--ds-gold-deep);
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 26px;
+      height: 2px;
+      background: var(--ds-accent);
+      display: inline-block;
+    }
+
+    .hero h1 {
+      margin: var(--space-4) 0 var(--space-1);
+      font-size: var(--ds-text-h1);
+      line-height: var(--ds-leading-tight);
+      letter-spacing: var(--ds-tracking-tight);
+      font-weight: 800;
+      max-width: 820px;
+      color: var(--ds-pure-white);
+    }
+
+    .hero h1 .gold { color: var(--ds-gold-deep); }
+
+    .hero .motto {
+      font-size: var(--ds-text-h2);
+      font-weight: 800;
+      color: var(--ds-pure-white);
+      margin: var(--space-2) 0 0;
+      line-height: var(--ds-leading-heading);
+    }
+
+    .hero .motto span { color: var(--ds-gold-deep); }
+
+    .lede {
+      margin: var(--space-4) 0 0;
+      color: var(--ds-glacier);
+      font-size: var(--ds-text-h4);
+      line-height: var(--ds-leading-body);
+      max-width: 760px;
+    }
+
+    .lede.sublead {
+      margin-top: var(--space-3);
+      color: var(--ds-pure-white);
+      font-size: var(--ds-text-body);
+      font-weight: 700;
+    }
+
+    .hero-actions {
+      margin-top: var(--space-6);
+      display: flex;
+      gap: var(--space-3);
+      flex-wrap: wrap;
+    }
+
+    .hero-actions .btn {
+      min-width: 210px;
+      justify-content: center;
+    }
+
+    /* Buttons come from the component library (design-system.css: .btn /
+       .ds-btn, 50px pill). This block used to re-define them (48px, 11px
+       radius) and is deleted in Wave 2. One exception: the hero stays
+       navy in both themes, so its ghost buttons keep white text + white
+       border — the component .btn.ghost assumes a flipping surface and
+       would go blue-on-navy here. */
+    .hero .btn.ghost {
+      color: var(--ds-pure-white);
+      border-color: rgba(255, 255, 255, 0.45);
+    }
+
+    .hero .btn.ghost:hover {
+      border-color: var(--ds-pure-white);
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    a.text-link { color: var(--ds-action-ink); font-weight: 800; }
+    a.text-link:hover { text-decoration: underline; }
+
+    .hero-search {
+      margin-top: var(--space-8);
+      padding: var(--space-4);
+      border-radius: var(--ds-radius-2xl);
+      background: var(--ds-surface);
+      border: 1px solid var(--ds-line);
+      box-shadow: var(--ds-shadow-md);
+    }
+
+    .hero-search-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr auto;
+      gap: var(--space-3);
+      align-items: end;
+    }
+
+    .field {
+      display: grid;
+      gap: var(--space-1);
+      padding: var(--space-3) var(--space-3);
+      border-radius: var(--ds-radius-md);
+      background: var(--ds-surface-2);
+      border: 1px solid var(--ds-line);
+    }
+
+    .hero-search .field label {
+      display: block;
+      color: var(--ds-body);
+      font-size: var(--ds-text-caption);
+      font-weight: 800;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+    }
+
+    .hero-search .field input {
+      width: 100%;
+      border: 0;
+      outline: 0;
+      background: transparent;
+      color: var(--ds-ink);
+      font-size: var(--ds-text-body);
+      font-weight: 400;
+    }
+
+    .hero-search .field input:focus { outline: 2px solid var(--ds-action); outline-offset: 1px; }
+    .hero-search .field input::placeholder { color: var(--ds-body); }
+
+    .search-button {
+      border: 0;
+      border-radius: var(--ds-radius-md);
+      background: linear-gradient(135deg, var(--ds-action), var(--ds-action-bright));
+      color: var(--ds-pure-white);
+      font-weight: 800;
+      padding: 0 var(--space-6);
+      min-height: 48px;
+      cursor: pointer;
+      box-shadow: var(--ds-shadow-action);
+      transition: var(--ds-duration-base) var(--ds-ease);
+      white-space: nowrap;
+    }
+
+    .search-button:hover { transform: translateY(-2px); }
+
+    /* Legacy: the hero search block was removed in the 2026-12-06 homepage
+       simplify (hero-cleanup.js is no longer loaded). These rules match
+       nothing on the page now and are kept only to avoid touching the
+       shared stylesheet. */
+    .hero-search .search-button,
+    .hero-search button[type="submit"],
+    .hero-search a.search-button,
+    .hero-search-row > button,
+    .hero-search-row > a.search-button {
+      display: none !important;
+    }
+    .hero-search-row {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
+    }
+
+    .quick-tags {
+      margin-top: var(--space-3);
+      display: flex;
+      gap: var(--space-2);
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .quick-tags button {
+      border: 1px solid var(--ds-line);
+      background: var(--ds-surface);
+      color: var(--ds-ink);
+      border-radius: var(--ds-radius-full);
+      padding: var(--space-2) var(--space-3);
+      font-size: var(--ds-text-small);
+      font-weight: 700;
+      cursor: pointer;
+      min-height: 36px;
+    }
+
+    .quick-tags button:hover { border-color: var(--ds-action); color: var(--ds-action-bright); }
+
+    .cinematic {
+      position: relative;
+      perspective: 1200px;
+    }
+
+    .os-window {
+      position: relative;
+      border-radius: var(--ds-radius-xl);
+      background: var(--ds-navy);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: var(--ds-shadow-md);
+      overflow: hidden;
+      transform: rotateX(2.5deg) rotateY(-5deg);
+      animation: floatWindow 7s ease-in-out infinite;
+    }
+
+    @keyframes floatWindow {
+      0%, 100% { transform: rotateX(2.5deg) rotateY(-5deg) translateY(0); }
+      50% { transform: rotateX(2.5deg) rotateY(-5deg) translateY(-13px); }
+    }
+
+    .os-toolbar {
+      padding: var(--space-4) var(--space-5);
+      display: grid;
+      grid-template-columns: auto auto auto 1fr auto;
+      gap: var(--space-2);
+      align-items: center;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+      color: var(--ds-lunar);
+      font-size: var(--ds-text-small);
+      font-weight: 800;
+    }
+
+    .os-toolbar i {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: #ff6b6b;
+    }
+
+    .os-toolbar i:nth-child(2) { background: #f4c95d; }
+    .os-toolbar i:nth-child(3) { background: #44d07b; }
+    .os-toolbar strong { text-align: center; color: var(--ds-pure-white); font-size: var(--ds-text-h4); font-weight: 800; }
+    .os-toolbar em { font-style: normal; color: var(--ds-gold-deep); font-size: var(--ds-text-caption); }
+
+    .os-layout {
+      display: grid;
+      grid-template-columns: 112px 1fr;
+      min-height: 454px;
+    }
+
+    .os-sidebar {
+      border-right: 1px solid rgba(255, 255, 255, 0.14);
+      padding: var(--space-5) var(--space-4);
+      display: grid;
+      align-content: start;
+      gap: var(--space-4);
+      color: var(--ds-lunar);
+      font-size: var(--ds-text-small);
+      font-weight: 800;
+    }
+
+    .os-sidebar span.active {
+      background: var(--ds-action);
+      color: var(--ds-pure-white);
+      padding: var(--space-2) var(--space-3);
+      border-radius: var(--ds-radius-md);
+    }
+
+    .os-feed {
+      padding: var(--space-5);
+      display: grid;
+      gap: var(--space-4);
+    }
+
+    .match-card,
+    .network-card-mini {
+      padding: var(--space-4);
+      border-radius: var(--ds-radius-2xl);
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: var(--ds-shadow-md);
+      overflow: hidden;
+    }
+
+    .match-card.featured {
+      position: relative;
+    }
+
+    .match-card.featured::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto;
+      height: 4px;
+      background: var(--ds-accent);
+    }
+
+    .match-card-top,
+    .network-card-mini {
+      display: grid;
+      grid-template-columns: 46px 1fr auto;
+      gap: var(--space-3);
+      align-items: center;
+    }
+
+    .icon,
+    .avatar {
+      width: 46px;
+      height: 46px;
+      border-radius: var(--ds-radius-xl);
+      display: grid;
+      place-items: center;
+      color: var(--ds-pure-white);
+      background: linear-gradient(135deg, var(--ds-action), var(--ds-action-bright));
+      font-weight: 800;
+      letter-spacing: -.06em;
+    }
+
+    .icon.dark { background: var(--ds-obsidian); }
+
+    .match-card h3,
+    .network-card-mini h3 {
+      margin: 0;
+      font-size: var(--ds-text-h4);
+      letter-spacing: var(--ds-tracking-tight);
+      color: var(--ds-pure-white);
+    }
+
+    .match-card p,
+    .network-card-mini p {
+      margin: var(--space-1) 0 0;
+      color: var(--ds-lunar);
+      font-size: var(--ds-text-small);
+      line-height: 1.42;
+    }
+
+    .score {
+      color: var(--ds-gold-deep);
+      font-size: var(--ds-text-2xl);
+      font-weight: 800;
+      letter-spacing: -.06em;
+    }
+
+    .match-tags {
+      margin-top: var(--space-3);
+      display: flex;
+      gap: var(--space-2);
+      flex-wrap: wrap;
+    }
+
+    .match-tags span {
+      padding: var(--space-1) var(--space-3);
+      border-radius: var(--ds-radius-full);
+      background: var(--ds-action-soft);
+      color: #CFE0FF;
+      font-size: var(--ds-text-small);
+      font-weight: 700;
+    }
+
+    .network-card-mini a {
+      /* Gold kept literal: this link sits on the obsidian OS window in
+         both themes; the flipping --ds-action-ink would go dark-on-obsidian. */
+      color: #e9ce7a;
+      font-size: var(--ds-text-small);
+      font-weight: 800;
+    }
+
+    .float-badge {
+      position: absolute;
+      padding: var(--space-3) var(--space-4);
+      border-radius: var(--ds-radius-xl);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      /* Dark chip on the navy hero in both themes: a flipping surface
+         would go white in light mode and strand the gold "Live". */
+      background: var(--ds-navy);
+      box-shadow: var(--ds-shadow-md);
+      animation: floatBadge 5.4s ease-in-out infinite;
+    }
+
+    .float-badge span {
+      display: block;
+      color: var(--ds-lunar);
+      font-size: var(--ds-text-caption);
+      font-weight: 800;
+    }
+
+    .float-badge strong {
+      display: block;
+      margin-top: var(--space-1);
+      color: var(--ds-gold-deep);
+      font-size: var(--ds-text-h3);
+      font-weight: 800;
+    }
+
+    .badge-a { left: -28px; top: 48px; }
+    /* badge-b sits at the window's lower-left, not lower-right: at
+       bottom-right it covered the "View network" link at the right
+       end of the Candidate profile card (2026-12-06 render fix). The
+       lower-left of the window is empty sidebar space, so it floats
+       clear there. Flush-left (left: 0) so it never pokes past the
+       viewport edge. */
+    .badge-b { left: 0; bottom: 74px; animation-delay: -2s; }
+
+    @keyframes floatBadge {
+      0%,100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    .ticker {
+      margin: var(--space-2) 0 var(--space-3);
+      overflow: hidden;
+      white-space: nowrap;
+      color: var(--ds-lunar);
+      font-weight: 800;
+    }
+
+    .ticker-track {
+      display: inline-flex;
+      gap: var(--space-8);
+      animation: marquee 42s linear infinite;
+    }
+
+    @keyframes marquee {
+      to { transform: translateX(-50%); }
+    }
+
+    /* ---------- sections ---------- */
+    .section {
+      padding: var(--space-16) 0;
+    }
+
+    .section-head {
+      max-width: 860px;
+      margin-bottom: var(--space-8);
+    }
+
+    .section-head.center {
+      margin: 0 auto var(--space-8);
+      text-align: center;
+    }
+
+    /* Section headings use the theme token, not hardcoded white: the
+       page background flips to light in light mode, so white headings
+       were invisible there (modules + FAQ titles, 2026-12-06 render
+       fix). In dark mode --ds-ink is visually the same as before.
+       Designed dark blocks (black-section, final-card) keep
+       their own --ds-pure-white rules. */
+    .section h2 {
+      margin: 0;
+      font-size: var(--ds-text-h2);
+      line-height: var(--ds-leading-heading);
+      letter-spacing: var(--ds-tracking-tight);
+      font-weight: 800;
+      color: var(--ds-ink);
+    }
+
+    .section p {
+      color: var(--ds-body);
+      line-height: var(--ds-leading-body);
+      font-size: var(--ds-text-h4);
+    }
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: var(--space-4);
+    }
+
+    .feature-card,
+    .story-card,
+    .institution-card {
+      position: relative;
+      padding: var(--space-6) var(--space-5);
+      border-radius: var(--ds-radius-2xl);
+      background: var(--ds-surface);
+      border: 1px solid var(--ds-line);
+      box-shadow: var(--ds-shadow-md);
+      overflow: hidden;
+      transition: transform var(--ds-duration-base) var(--ds-ease), box-shadow var(--ds-duration-base) var(--ds-ease);
+    }
+
+    .feature-card:hover,
+    .story-card:hover,
+    .institution-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--ds-shadow-lg);
+    }
+
+    .feature-card::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto;
+      height: 4px;
+      background: var(--ds-accent);
+      opacity: .88;
+    }
+
+    .feature-card span,
+    .story-card span {
+      color: var(--ds-accent);
+      font-weight: 800;
+    }
+
+    .feature-card h3,
+    .story-card h3,
+    .institution-card h3 {
+      margin: var(--space-4) 0 var(--space-2);
+      font-size: var(--ds-text-h4);
+      letter-spacing: var(--ds-tracking-tight);
+      font-weight: 800;
+      color: var(--ds-ink);
+    }
+
+    .feature-card p,
+    .story-card p,
+    .institution-card p {
+      margin: 0;
+      color: var(--ds-body);
+      line-height: var(--ds-leading-body);
+      font-size: var(--ds-text-body);
+    }
+
+    /* ===== Modules (platform homepage) ===== */
+    .module-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--space-4);
+      align-items: start; /* short cards keep their own height instead of
+        stretching to the tallest card and leaving a blank bottom. */
+    }
+
+    .module-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      /* Padding, radius, background, border and shadow come from .ds-card
+         (components.css, loaded after this block and winning ties). */
+      border-radius: var(--ds-radius-2xl);
+      background: var(--ds-surface);
+      border: 1px solid var(--ds-line);
+      box-shadow: var(--ds-shadow-md);
+      overflow: hidden;
+      transition: transform var(--ds-duration-base) var(--ds-ease), box-shadow var(--ds-duration-base) var(--ds-ease);
+    }
+
+    .module-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--ds-shadow-lg);
+    }
+
+    .module-card::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto;
+      height: 4px;
+      background: var(--ds-accent);
+      opacity: .88;
+    }
+
+    .module-card h3 {
+      /* Margin comes from .ds-card h3 (0 0 8px); the badge row carries
+         its own bottom margin so the title never crowds it. */
+      font-size: var(--ds-text-h3);
+      letter-spacing: var(--ds-tracking-tight);
+      font-weight: 800;
+      color: var(--ds-ink);
+    }
+
+    .module-card p {
+      margin: 0;
+      /* Colour comes from .ds-card p (muted); size/leading match it. */
+      line-height: var(--ds-leading-body);
+      font-size: var(--ds-text-body);
+    }
+
+    .module-badge {
+      display: inline-flex;
+      align-items: center;
+      align-self: flex-start;
+      /* Metrics match .ds-badge (components.css): 5px 11px, 12px/900. */
+      padding: 5px 11px;
+      border-radius: var(--ds-radius-full);
+      border: 1px solid var(--ds-accent);
+      color: var(--ds-accent-ink);
+      font-size: var(--ds-text-caption);
+      font-weight: 900;
+      letter-spacing: 0.04em;
+    }
+
+    .module-badge-soon {
+      border-color: var(--ds-line);
+      color: var(--ds-body);
+    }
+
+    .module-links {
+      list-style: none;
+      margin: var(--space-4) 0 0;
+      padding: 0;
+      display: grid;
+      gap: var(--space-2);
+    }
+
+    .module-links a {
+      color: var(--ds-action-ink);
+      font-weight: 700;
+      font-size: var(--ds-text-body);
+    }
+
+    .module-links a:hover { color: var(--ds-ink); }
+
+    .module-note {
+      margin-top: var(--space-4) !important;
+      padding-top: var(--space-3);
+      border-top: 1px solid var(--ds-line);
+      font-size: var(--ds-text-small);
+    }
+
+    .module-note a {
+      color: var(--ds-accent-ink);
+      font-weight: 700;
+    }
+
+    .module-coming { border-style: dashed; }
+    /* ===== Modules: 15-module showcase, six groups (strategy §11 + §12) ===== */
+    /* One delimited block (2026-12-06): group heads, card index numbers,
+       Concept badge, static (non-clickable) cards, NEXFORM accent, wide AI
+       card, section foot. Tokens only — no hardcoded colours except the
+       NEXFORM obsidian/silver accent, which is a brand colour in both
+       themes. Light-mode text on flipping surfaces already flips via
+       platform-nav.css (module-card h3, badge, links). */
+    .module-group { margin-top: var(--space-3); }
+    .module-group + .module-group { margin-top: var(--space-12); }
+    .module-group-head {
+      display: flex;
+      align-items: baseline;
+      gap: var(--space-4);
+      margin-bottom: var(--space-4);
+    }
+    .module-group-kicker {
+      margin: 0;
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+      font-size: var(--ds-text-small);
+      font-weight: 800;
+      letter-spacing: var(--ds-tracking-wide);
+      text-transform: uppercase;
+      color: var(--ds-ink);
+      white-space: nowrap;
+    }
+    .module-group-kicker::before {
+      content: "";
+      width: 26px;
+      height: 2px;
+      background: var(--ds-accent);
+      flex: 0 0 auto;
+    }
+    .module-group-idx { color: var(--ds-body); }
+    .module-group-rule { flex: 1 1 auto; height: 1px; background: var(--ds-line); }
+    .module-group-copy { margin: 0; font-size: var(--ds-text-small); color: var(--ds-body); white-space: nowrap; }
+    .module-card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--space-3);
+      margin-bottom: var(--space-4);
+    }
+    .module-num {
+      padding-top: var(--space-1);
+      font-size: var(--ds-text-caption);
+      font-weight: 800;
+      letter-spacing: var(--ds-tracking-wide);
+      color: var(--ds-body);
+    }
+    .module-badge-concept {
+      border-color: var(--ds-lunar);
+      color: var(--ds-body);
+    }
+    /* Static cards are display-only: muted top bar, no lift on hover, so
+       they never look clickable. The dimming itself (muted surface,
+       dashed border, no shadow, no lift, default cursor) now comes from
+       .ds-card--static in components.css — the class is on the article
+       elements below. Badges keep full strength so the status stays
+       legible. */
+    .module-card--static::before {
+      background: linear-gradient(90deg, var(--ds-line), var(--ds-line));
+    }
+    /* Static-card headings and numbers also go muted (same specificity
+       as .module-card h3 / .module-num, placed later in this block so
+       it wins). Badges keep full strength. */
+    .module-card--static h3,
+    .module-card--static .module-num {
+      color: var(--ds-muted);
+    }
+    /* Grid tail (design-system foundation, 2026-12-06; Wave 2 fix):
+       a short last row is filled by an explicit span class on the
+       last card (Wealth, Intelligence) or .module-card--wide
+       (Opportunity). The :last-child/:nth-child selectors these
+       replace did not take effect in live-browser verification
+       (2026-12-06), while the plain .module-card--wide class
+       demonstrably does (the AI card spans the full row). */
+    @media (min-width: 901px) {
+      .module-card--span2 { grid-column: span 2; }
+    }
+    /* NEXFORM accent: obsidian-to-silver top bar on the Fashion card. */
+    .module-card--nexform::before {
+      background: linear-gradient(90deg, var(--ds-obsidian), var(--ds-lunar));
+    }
+    .module-card--wide { grid-column: span 3; }
+    .module-foot {
+      margin-top: var(--space-8);
+      text-align: center;
+      font-size: var(--ds-text-body);
+    }
+    .module-foot a { color: var(--ds-action-ink); font-weight: 700; }
+    @media (max-width: 900px) {
+      .module-group-copy { display: none; }
+      .module-card--wide { grid-column: auto; }
+      .module-card--span2 { grid-column: auto; }
+    }
+
+    @media (max-width: 900px) {
+      .module-grid { grid-template-columns: 1fr; }
+    }
+
+    .black-section {
+      margin: var(--space-16) 0;
+      padding: var(--space-16);
+      border-radius: var(--ds-radius-xl);
+      color: var(--ds-pure-white);
+      background:
+        radial-gradient(circle at 12% 10%, rgba(31, 87, 200, 0.2), transparent 32%),
+        radial-gradient(circle at 88% 0%, rgba(201, 162, 39, 0.12), transparent 30%),
+        linear-gradient(135deg, var(--ds-navy), var(--ds-navy) 62%, var(--ds-carbon));
+      box-shadow: var(--ds-shadow-md);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .black-section::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+      background-size: 38px 38px;
+      mask-image: linear-gradient(to bottom, black, transparent 82%);
+      pointer-events: none;
+    }
+
+    .black-section > * { position: relative; z-index: 1; }
+
+    .black-grid {
+      display: grid;
+      grid-template-columns: .95fr 1.05fr;
+      gap: var(--space-10);
+      align-items: center;
+    }
+
+    .black-section .eyebrow { color: var(--ds-gold-deep); }
+
+    .black-section h2 {
+      color: var(--ds-pure-white);
+      font-size: var(--ds-text-h2);
+      line-height: var(--ds-leading-heading);
+      font-weight: 800;
+    }
+
+    .black-section p {
+      color: var(--ds-glacier);
+    }
+
+    .network-live {
+      display: grid;
+      gap: var(--space-3);
+    }
+
+    .network-live article {
+      padding: var(--space-4);
+      border-radius: var(--ds-radius-2xl);
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .live-head {
+      display: grid;
+      grid-template-columns: 44px 1fr auto;
+      gap: var(--space-3);
+      align-items: center;
+      margin-bottom: var(--space-2);
+    }
+
+    .live-head h3 {
+      margin: 0;
+      color: var(--ds-pure-white);
+      font-size: var(--ds-text-h4);
+      letter-spacing: var(--ds-tracking-tight);
+    }
+
+    .live-head p {
+      margin: var(--space-1) 0 0;
+      color: var(--ds-lunar);
+      font-size: var(--ds-text-caption);
+      line-height: 1.35;
+    }
+
+    .live-head em {
+      color: #e9ce7a;
+      font-style: normal;
+      font-weight: 800;
+      font-size: var(--ds-text-caption);
+    }
+
+    .network-live article > p {
+      margin: 0;
+      font-size: var(--ds-text-body);
+      line-height: var(--ds-leading-body);
+      color: var(--ds-glacier);
+    }
+
+    .story-grid {
+      display: grid;
+      grid-template-columns: 1.08fr .92fr;
+      gap: var(--space-4);
+      align-items: stretch;
+    }
+
+    .story-card.large {
+      min-height: 390px;
+      background:
+        radial-gradient(circle at top left, rgba(31, 87, 200, 0.20), transparent 34%),
+        var(--ds-surface);
+    }
+
+    .story-card.large h2 {
+      font-size: var(--ds-text-h2);
+      line-height: var(--ds-leading-heading);
+      color: var(--ds-ink);
+      font-weight: 800;
+    }
+
+    .timeline {
+      display: grid;
+      gap: var(--space-3);
+    }
+
+    .timeline-item {
+      padding: var(--space-5);
+      border-radius: var(--ds-radius-2xl);
+      background: var(--ds-surface);
+      border: 1px solid var(--ds-line);
+      box-shadow: var(--ds-shadow-md);
+    }
+
+    .timeline-item strong {
+      display: block;
+      color: var(--ds-action-bright);
+      margin-bottom: var(--space-2);
+      font-weight: 800;
+    }
+
+    .timeline-item p {
+      margin: 0;
+      color: var(--ds-body);
+      font-size: var(--ds-text-body);
+      line-height: var(--ds-leading-body);
+    }
+
+    .institution-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--space-4);
+    }
+
+    .final {
+      padding: var(--space-16) 0 var(--space-20);
+    }
+
+    .final-card {
+      position: relative;
+      overflow: hidden;
+      padding: var(--space-12) var(--space-8);
+      border-radius: var(--ds-radius-xl);
+      color: var(--ds-pure-white);
+      text-align: center;
+      background: linear-gradient(150deg, var(--ds-navy) 0%, var(--ds-navy) 100%);
+      box-shadow: var(--ds-shadow-md);
+    }
+
+    .final-card .eyebrow { color: var(--ds-gold-deep); }
+
+    .final-card h2 {
+      margin: var(--space-2) 0 var(--space-3);
+      font-size: var(--ds-text-h2);
+      line-height: var(--ds-leading-heading);
+      letter-spacing: var(--ds-tracking-tight);
+      font-weight: 800;
+      color: var(--ds-pure-white);
+    }
+
+    .final-card p {
+      color: var(--ds-glacier);
+      max-width: 640px;
+      margin: 0 auto;
+      line-height: var(--ds-leading-body);
+      font-size: var(--ds-text-h4);
+    }
+
+    .final-card .hero-actions {
+      justify-content: center;
+    }
+
+    .final-card .btn.secondary {
+      background: var(--ds-pure-white);
+      color: var(--ds-navy);
+      border-color: var(--ds-pure-white);
+      min-width: 158px;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity var(--ds-duration-slow) var(--ds-ease), transform var(--ds-duration-slow) var(--ds-ease);
+    }
+
+    .reveal.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .stagger > * {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity var(--ds-duration-slow) var(--ds-ease), transform var(--ds-duration-slow) var(--ds-ease);
+    }
+
+    .stagger.show > * {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .stagger.show > *:nth-child(2) { transition-delay: .08s; }
+    .stagger.show > *:nth-child(3) { transition-delay: .16s; }
+    .stagger.show > *:nth-child(4) { transition-delay: .24s; }
+
+    /* ---------- design-system overrides (that sheet loads after this
+       block, so these use more specific selectors) ---------- */
+    main .page-card {
+      background: var(--ds-surface);
+      border-color: var(--ds-line);
+      box-shadow: var(--ds-shadow-md);
+    }
+
+    main .page-card h2 { color: var(--ds-ink); }
+    main .page-card p { color: var(--ds-body); }
+
+    main .price-amount { color: var(--ds-ink); }
+    main .price-period { color: var(--ds-body); }
+    main .price-card ul { color: var(--ds-body); }
+
+    main .price-card.featured {
+      border: 2px solid var(--ds-accent);
+      box-shadow: var(--ds-shadow-md);
+      background: var(--ds-surface);
+    }
+
+    main .trust-bar {
+      background: transparent;
+      border-block-color: var(--ds-line);
+    }
+
+    main .trust-row strong { color: var(--ds-accent-ink); }
+    main .trust-row span { color: var(--ds-body); }
+    main .trust-note { color: var(--ds-body); }
+
+    main .faq-list details {
+      background: var(--ds-surface);
+      border-color: var(--ds-line);
+      box-shadow: var(--ds-shadow-md);
+    }
+
+    main .faq-list details p { color: var(--ds-body); }
+
+    footer.ds-footer {
+      color: var(--ds-body);
+      border-top-color: var(--ds-line);
+    }
+
+    footer .ds-footer-brand strong { color: var(--ds-ink); }
+    footer .ds-footer h3 { color: var(--ds-ink); }
+    footer .ds-footer a { color: var(--ds-body); }
+    footer .ds-footer a:hover { color: var(--ds-ink); }
+    footer .ds-footer-bottom { border-top-color: var(--ds-line); }
+
+    /* legal-positioning.js injects its own light-themed section; keep it
+       readable on this dark page (its <style> is appended after this
+       block, so these need the extra specificity). */
+    main section.jo-legal-section h2 { color: var(--ds-ink) !important; }
+    main section.jo-legal-section .jo-legal-head p { color: var(--ds-body) !important; }
+    main section.jo-legal-section .jo-legal-kicker { color: var(--ds-accent-ink) !important; }
+    main section.jo-legal-section .jo-legal-card {
+      background: var(--ds-surface) !important;
+      border-color: var(--ds-line) !important;
+    }
+    main section.jo-legal-section .jo-legal-card h3 { color: var(--ds-ink) !important; }
+    main section.jo-legal-section .jo-legal-card p { color: var(--ds-body) !important; }
+    main section.jo-legal-section .jo-legal-disclaimer { color: var(--ds-body) !important; }
+    main section.jo-legal-section .jo-legal-card span { color: var(--ds-accent) !important; }
+
+    @media (max-width: 1120px) {
+      .topbar-inner {
+        grid-template-columns: 1fr;
+        align-items: stretch;
+      }
+
+      .nav,
+      .auth-links {
+        flex-wrap: wrap;
+      }
+
+      .hero-grid,
+      .black-grid,
+      .story-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .cinematic {
+        order: -1;
+      }
+
+      .os-window {
+        transform: none;
+        animation: none;
+      }
+
+      .feature-grid,
+      .institution-row {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 760px) {
+      body {
+        overflow-x: hidden;
+      }
+
+      .shell {
+        width: min(100% - 22px, 520px);
+      }
+
+      /* Mobile header: solid navy (beats the white !important rules in
+         design-system.css and mobile-header-fix.js, which both set a
+         white header). Position stays relative (scrolls away, never
+         floats over content). */
+      body header.topbar {
+        position: relative !important;
+        top: auto !important;
+        background: var(--ds-navy) !important;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.12) !important;
+      }
+
+      header .topbar-inner {
+        display: grid !important;
+        grid-template-columns: 1fr auto !important;
+        gap: var(--space-2) !important;
+        border-radius: 0 !important;
+        padding: var(--space-3) var(--space-3) !important;
+        background: var(--ds-navy) !important;
+        box-shadow: none !important;
+        border: 0 !important;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.12) !important;
+      }
+
+      .brand {
+        grid-column: 1;
+        min-width: 0;
+      }
+
+      .brand-mark {
+        width: 42px;
+        height: 42px;
+        border-radius: var(--ds-radius-md);
+      }
+
+      .brand strong {
+        font-size: var(--ds-text-body);
+      }
+
+      .brand small {
+        font-size: var(--ds-text-caption);
+      }
+
+      .topbar .lang-select {
+        grid-column: 2;
+        grid-row: 1;
+        width: 74px;
+        height: 38px;
+        justify-self: end;
+        font-size: var(--ds-text-caption);
+        background: rgba(255, 255, 255, 0.12) !important;
+        color: var(--ds-glacier) !important;
+        border-color: rgba(255, 255, 255, 0.14) !important;
+      }
+
+      .top-search {
+        grid-column: 1 / -1;
+        height: 44px;
+        border-radius: var(--ds-radius-xl);
+        padding: 0 var(--space-3);
+        box-shadow: none;
+      }
+
+      .top-search input {
+        font-size: var(--ds-text-small);
+      }
+
+      .topbar .nav {
+        grid-column: 1 / -1;
+        display: flex;
+        gap: var(--space-2);
+        overflow-x: auto;
+        padding: var(--space-1) 0 var(--space-1);
+        scrollbar-width: none;
+        -webkit-overflow-scrolling: touch;
+      }
+
+      .topbar .nav::-webkit-scrollbar {
+        display: none;
+      }
+
+      .topbar .nav a {
+        flex: 0 0 auto;
+        padding: var(--space-2) var(--space-3);
+        border-radius: var(--ds-radius-full);
+        background: rgba(255, 255, 255, 0.08) !important;
+        border: 1px solid rgba(255, 255, 255, 0.14) !important;
+        color: var(--ds-glacier) !important;
+        font-size: var(--ds-text-small);
+        box-shadow: none;
+      }
+
+      .auth-links {
+        grid-column: 1 / -1;
+        gap: var(--space-2);
+        justify-content: flex-start;
+      }
+
+      .topbar .auth-links a {
+        padding: var(--space-2) var(--space-3);
+        border-radius: var(--ds-radius-full);
+        border: 1px solid rgba(255, 255, 255, 0.45) !important;
+        background: transparent !important;
+        color: var(--ds-pure-white) !important;
+        font-size: var(--ds-text-small);
+      }
+
+      .topbar .auth-links a:last-child {
+        padding: var(--space-2) var(--space-3);
+        background: var(--ds-accent) !important;
+        border-color: var(--ds-accent) !important;
+        color: var(--ds-obsidian) !important;
+      }
+
+      .hero {
+        padding: var(--space-10) 0 var(--space-12);
+      }
+
+      .hero-grid {
+        gap: var(--space-6);
+      }
+
+      .lede {
+        font-size: var(--ds-text-body);
+        line-height: var(--ds-leading-body);
+      }
+
+      .hero-search {
+        margin-top: var(--space-5);
+        padding: var(--space-3);
+        border-radius: var(--ds-radius-2xl);
+      }
+
+      .hero-search-row {
+        grid-template-columns: 1fr !important;
+        gap: var(--space-2);
+      }
+
+      .field {
+        padding: var(--space-3) var(--space-3);
+        border-radius: var(--ds-radius-md);
+      }
+
+      .search-button {
+        min-height: 52px;
+        border-radius: var(--ds-radius-md);
+        width: 100%;
+      }
+
+      .quick-tags {
+        gap: var(--space-2);
+      }
+
+      .quick-tags button {
+        font-size: var(--ds-text-caption);
+        padding: var(--space-2) var(--space-2);
+      }
+
+      .hero-actions {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: var(--space-2);
+        margin-top: var(--space-4);
+      }
+
+      .hero-actions .btn {
+        width: 100%;
+        min-height: 50px;
+      }
+
+      .cinematic {
+        display: none;
+      }
+
+      .ticker {
+        margin: var(--space-1) auto 0;
+        font-size: var(--ds-text-small);
+      }
+
+      .section {
+        padding: var(--space-12) 0;
+      }
+
+      .section-head {
+        margin-bottom: var(--space-5);
+      }
+
+      .section p {
+        font-size: var(--ds-text-body);
+        line-height: var(--ds-leading-body);
+      }
+
+      .feature-grid,
+      .institution-row {
+        grid-template-columns: 1fr;
+        gap: var(--space-3);
+      }
+
+      .feature-card,
+      .story-card,
+      .institution-card,
+      .timeline-item {
+        border-radius: var(--ds-radius-2xl);
+        padding: var(--space-5);
+      }
+
+      .feature-card h3,
+      .story-card h3,
+      .institution-card h3 {
+        font-size: var(--ds-text-h3);
+      }
+
+      .black-section {
+        margin: var(--space-10) auto;
+        border-radius: var(--ds-radius-xl);
+        padding: var(--space-8) var(--space-6);
+      }
+
+      .black-grid,
+      .story-grid {
+        gap: var(--space-4);
+      }
+
+      .final {
+        padding: var(--space-12) 0 var(--space-16);
+      }
+
+      .final-card {
+        padding: var(--space-10) var(--space-6);
+      }
+
+      .footer {
+        width: min(100% - 22px, 520px);
+        padding: var(--space-6) 0 var(--space-8);
+      }
+
+      .os-sidebar {
+        grid-template-columns: repeat(4, auto);
+        overflow-x: auto;
+        border-right: 0;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+      }
+
+      .os-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .match-card-top,
+      .network-card-mini,
+      .live-head {
+        grid-template-columns: 46px 1fr;
+      }
+
+      .score,
+      .network-card-mini a,
+      .live-head em {
+        grid-column: 2;
+      }
+
+      .float-badge {
+        display: none;
+      }
+    }
+
+    @media (max-width: 420px) {
+      .topbar-inner {
+        padding: var(--space-2);
+        border-radius: 0;
+      }
+
+      .topbar .nav a {
+        font-size: var(--ds-text-caption);
+        padding: var(--space-2) var(--space-2);
+      }
+
+      body .btn {
+        font-size: var(--ds-text-small);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+      }
+
+      .reveal,
+      .stagger > * {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+  <link rel="stylesheet" href="assets/css/design-tokens.css?v=2" />
+  <link rel="stylesheet" href="assets/css/components.css?v=2" />
+  <link rel="stylesheet" href="assets/css/design-system.css?v=5" />
+  <link rel="stylesheet" href="assets/css/dashboard.css?v=2" />
+  <link rel="stylesheet" href="assets/css/luxury-home.css?v=7" />
+  <script src="site-lang.js"></script>
+</head>
+
+<body class="ds-app" data-theme="dark" data-auth="signed-out">
+  <a class="ds-skip-link" href="#main">Skip to main content</a>
+  <div class="scroll-progress" id="scrollProgress"></div>
+  <div class="noise" aria-hidden="true"></div>
+  <div class="aurora" aria-hidden="true">
+    <span class="a1"></span>
+    <span class="a2"></span>
+    <span class="a3"></span>
+  </div>
+
+  <header class="topbar">
+    <div class="shell">
+      <div class="topbar-inner">
+        <a class="brand" href="index.html">
+          <span class="brand-mark brand-mark-vion"><svg viewBox="0 0 200 150" aria-hidden="true"><defs><linearGradient id="vionGradMe" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8270EB"/><stop offset="0.55" stop-color="#98A9E9"/><stop offset="1" stop-color="#58E0BD"/></linearGradient></defs><g fill="url(#vionGradMe)"><path d="M22 12 H56 L100 88 L144 12 H178 L100 134 Z"/><path d="M78 12 H122 L100 50Z"/></g></svg></span>
+          <span>
+            <strong>VION</strong>
+            <small data-i18n="brand.subtitle">Cross-border Talent Network</small>
+          </span>
+        </a>
+
+        <form class="top-search" id="topSearchForm">
+          <span>⌕</span>
+          <input id="topSearchInput" data-i18n-placeholder="search.topPlaceholder" placeholder="Search legal, compliance, AML jobs…" />
+        </form>
+
+        <nav class="nav">
+          <a href="jobs-search.html" data-i18n="nav.jobs">Jobs</a>
+          <a href="report.html" data-i18n="nav.report">Report</a>
+          <a href="https://english-3000-ziwei-xu-s-projects.vercel.app" target="_blank" rel="noopener" data-i18n="nav.english">English</a>
+          <a href="network.html" data-i18n="nav.network">Network</a>
+          <a href="companies.html" data-i18n="nav.companies">Companies</a>
+          <a href="feedback.html" data-i18n="nav.feedback">Feedback</a>
+        </nav>
+
+        <select class="lang-select" id="languageSelect" aria-label="Language">
+          <option value="en">EN</option>
+          <option value="zh">中文</option>
+          <option value="ja">日本語</option>
+        </select>
+
+        <div class="auth-links" id="authLinks">
+          <a href="login.html" data-i18n="auth.signIn">Sign in</a>
+          <a href="signup.html" data-i18n="auth.signUp">Sign up</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="brand-hero shell brand-only" aria-label="VION">
+      <div class="brand-hero-inner reveal">
+        <span class="brand-rule" aria-hidden="true"></span>
+        <h1>
+          <span class="brand-line-1">Beyond Ordinary.</span>
+          <span class="brand-line-2">Built for What&rsquo;s Next.</span>
+        </h1>
+        <p class="brand-lead" data-i18n="hero.brandLead">An intelligent growth and lifestyle platform for globally-minded young Chinese and overseas Chinese.</p>
+        <div class="brand-actions">
+          <a class="brand-cta" href="signup.html" data-i18n="hero.discover">Discover your potential</a>
+        </div>
+        <figure class="brand-visual">
+          <img src="assets/images/hero-visual.png" alt="" width="2352" height="1008" fetchpriority="high" />
+        </figure>
+        <p class="brand-motto" data-i18n="hero.motto">LEARN. EARN. CONNECT. EVOLVE.</p>
+        <p class="brand-me-note" data-i18n="hero.meNote">Your private digital life space — account, membership and orders live inside your account.</p>
+        <nav class="brand-grid" aria-label="Modules">
+          <a class="brand-grid-item" href="jobs-search.html">
+            <svg class="ds-icon ds-icon--lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="7" width="19" height="13" rx="2"/><path d="M8.5 7V5.5A2.5 2.5 0 0 1 11 3h2a2.5 2.5 0 0 1 2.5 2.5V7"/><path d="M2.5 12.5h19"/></svg>
+            <span class="brand-grid-name" data-i18n="heroGrid.career">Career</span>
+            <span class="brand-grid-status is-live" data-i18n="heroGrid.live">Live</span>
+          </a>
+          <a class="brand-grid-item" href="https://finance-board-ziwei-xu-s-projects.vercel.app" target="_blank" rel="noopener">
+            <svg class="ds-icon ds-icon--lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 3.5v17h17"/><path d="M7.5 15.5l3.5-4 3 2.5 4.5-6"/></svg>
+            <span class="brand-grid-name" data-i18n="heroGrid.markets">Markets</span>
+            <span class="brand-grid-status is-live" data-i18n="heroGrid.live">Live</span>
+          </a>
+          <a class="brand-grid-item" href="explore.html#academy">
+            <svg class="ds-icon ds-icon--lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 9.5L12 5l9.5 4.5L12 14 2.5 9.5z"/><path d="M6.5 11.5V16c0 1.5 2.5 3 5.5 3s5.5-1.5 5.5-3v-4.5"/><path d="M21.5 9.5V15"/></svg>
+            <span class="brand-grid-name" data-i18n="heroGrid.academy">Academy</span>
+            <span class="brand-grid-status is-soon" data-i18n="heroGrid.soon">Soon</span>
+          </a>
+          <a class="brand-grid-item js-auth-link" href="login.html" data-authed-href="#dashboard">
+            <svg class="ds-icon ds-icon--lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17"/><path d="M12 3.5c2.6 2.3 2.6 14.7 0 17-2.6-2.3-2.6-14.7 0-17z"/></svg>
+            <span class="brand-grid-name" data-i18n="heroGrid.intelligence">Intelligence</span>
+            <span class="brand-grid-status is-live" data-i18n="heroGrid.live">Live</span>
+          </a>
+          <a class="brand-grid-item" href="explore.html">
+            <svg class="ds-icon ds-icon--lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19C5 9 11 4.5 20 4.5 20 13.5 15 19 5 19z"/><path d="M5 19c3-5 7-8.5 11-10.5"/></svg>
+            <span class="brand-grid-name" data-i18n="heroGrid.lifestyle">Lifestyle</span>
+            <span class="brand-grid-status is-soon" data-i18n="heroGrid.soon">Soon</span>
+          </a>
+          <a class="brand-grid-item" href="explore.html#personal-ai">
+            <svg class="ds-icon ds-icon--lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l1.8 5.2 5.2 1.8-5.2 1.8L12 17.5l-1.8-5.2L5 10.5l5.2-1.8L12 3.5z"/><path d="M18.5 16.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8.8-2.2z"/></svg>
+            <span class="brand-grid-name" data-i18n="heroGrid.personalAi">Personal AI</span>
+            <span class="brand-grid-status is-soon" data-i18n="heroGrid.soon">Soon</span>
+          </a>
+        </nav>
+      </div>
+    </section>
+
+    <section class="section shell dash" id="dashboard" aria-label="Global Dashboard">
+      <div class="dash-head-row reveal">
+        <div class="dash-head-text">
+          <p class="eyebrow" data-i18n="dash.kicker">Global Dashboard</p>
+          <h2 data-i18n="dash.title">Today, at a glance.</h2>
+          <p class="dash-copy" data-i18n="dash.copy">Your markets and English for today — live where connected, clearly labelled where not yet.</p>
+        </div>
+        <div class="dash-head-side">
+          <p class="dash-date" id="dashDate"></p>
+          <button class="dash-theme-toggle jo-theme-toggle ds-btn ds-btn-outline btn-sm" type="button">Theme</button>
+        </div>
+      </div>
+
+      <div class="dash-grid stagger reveal">
+        <article class="dash-card dash-card-wide ds-card" aria-label="Markets">
+          <div class="dash-card-head">
+            <h3 data-i18n="dash.marketsTitle">Today's markets</h3>
+            <span class="dash-badge dash-badge-live ds-badge" data-i18n="dash.live">Live</span>
+          </div>
+          <div class="dash-tickers" id="dashTickers"></div>
+          <p class="dash-note" id="dashMarketsNote"></p>
+          <a class="dash-link" href="https://finance-board-ziwei-xu-s-projects.vercel.app" target="_blank" rel="noopener" data-i18n="dash.marketsOpen">Open the finance board →</a>
+        </article>
+
+        <article class="dash-card ds-card" aria-label="English">
+          <div class="dash-card-head">
+            <h3 data-i18n="dash.englishTitle">Today's English</h3>
+            <span class="dash-badge dash-badge-live ds-badge" data-i18n="dash.live">Live</span>
+          </div>
+          <p data-i18n="dash.englishCopy">20 sentences a day — flashcards, read-aloud and quiz, with review on day 1, 3, 7 and 14.</p>
+          <a class="dash-link" href="https://english-3000-ziwei-xu-s-projects.vercel.app" target="_blank" rel="noopener" data-i18n="dash.englishOpen">Start today's 20 →</a>
+        </article>
+
+        <article class="dash-card ds-card" aria-label="News">
+          <div class="dash-card-head">
+            <h3 data-i18n="dash.newsTitle">Today's top news</h3>
+            <span class="dash-badge dash-badge-soon ds-badge" id="dashNewsBadge">Not connected</span>
+          </div>
+          <div class="dash-body" id="dashNewsBody"><p class="dash-loading">Loading…</p></div>
+        </article>
+
+        <article class="dash-card ds-card" aria-label="AI briefing">
+          <div class="dash-card-head">
+            <h3 data-i18n="dash.briefingTitle">AI daily briefing</h3>
+            <span class="dash-badge dash-badge-soon ds-badge" id="dashBriefingBadge">Not connected</span>
+          </div>
+          <div class="dash-body" id="dashBriefingBody"><p class="dash-loading">Loading…</p></div>
+        </article>
+
+        <article class="dash-card ds-card" aria-label="Economic calendar">
+          <div class="dash-card-head">
+            <h3 data-i18n="dash.calendarTitle">Today's economic data</h3>
+            <span class="dash-badge dash-badge-soon ds-badge" id="dashEconBadge">Not connected</span>
+          </div>
+          <div class="dash-body" id="dashEconBody"><p class="dash-loading">Loading…</p></div>
+        </article>
+
+        <article class="dash-card ds-card" aria-label="Learning progress">
+          <div class="dash-card-head">
+            <h3 data-i18n="dash.progressTitle">Learning progress</h3>
+            <span class="dash-badge dash-badge-soon ds-badge" id="dashProgressBadge" data-i18n="dash.signinRequired">Sign in required</span>
+          </div>
+          <div class="dash-body" id="dashProgressBody"><p class="dash-loading">Loading…</p></div>
+        </article>
+
+        <article class="dash-card ds-card" aria-label="Goals">
+          <div class="dash-card-head">
+            <h3 data-i18n="dash.goalsTitle">Your goals today</h3>
+            <span class="dash-badge dash-badge-soon ds-badge" id="dashGoalsBadge" data-i18n="dash.signinRequired">Sign in required</span>
+          </div>
+          <div class="dash-body" id="dashGoalsBody"><p class="dash-loading">Loading…</p></div>
+          <form class="dash-goals-form" id="dashGoalsForm" style="display:none">
+            <input type="text" id="dashGoalsInput" maxlength="200" data-i18n-placeholder="dash.goalsAddPlaceholder" placeholder="Add a task for today…" aria-label="New task">
+            <button type="submit" class="dash-goals-add ds-btn ds-btn-primary btn-sm" data-i18n="dash.goalsAdd">Add</button>
+          </form>
+        </article>
+
+        <article class="dash-card ds-card" aria-label="AI suggestions">
+          <div class="dash-card-head">
+            <h3 data-i18n="dash.adviceTitle">AI suggestions for you</h3>
+            <span class="dash-badge dash-badge-soon ds-badge" id="dashSuggBadge" data-i18n="dash.signinRequired">Sign in required</span>
+          </div>
+          <div class="dash-body" id="dashSuggBody"><p class="dash-loading">Loading…</p></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="trust-bar brand-only" aria-label="Markets and industries">
+      <div class="shell trust-bar-inner">
+        <div class="trust-row">
+          <strong data-i18n="trust.marketsLabel">Target markets</strong>
+          <span data-i18n="trust.markets">Japan · United Kingdom · Hong Kong · Singapore · Canada · Australia · Remote</span>
+        </div>
+        <div class="trust-row">
+          <strong data-i18n="trust.industriesLabel">Focus industries</strong>
+          <span data-i18n="trust.industries">Legal · Compliance · Finance · AML · KYC · Web3 · International Business</span>
+        </div>
+        <p class="trust-note" data-i18n="trust.note">Free job search · First match report free · No card needed to start</p>
+      </div>
+    </section>
+
+    <section class="section shell" id="modules">
+      <div class="section-head center reveal">
+        <p class="eyebrow" data-i18n="modules.kicker">Modules</p>
+        <h2 data-i18n="modules.title">One platform. Pick the module you need.</h2>
+        <p data-i18n="modules.copy">
+          Four modules are live now, plus the NEXFORM concept showcase. The other ten live on the Explore page — labelled honestly, with no launch dates promised.
+        </p>
+      </div>
+
+      <div class="module-grid reveal">
+          <article class="module-card ds-card">
+            <div class="module-card-top">
+              <span class="module-badge ds-badge" data-i18n="modules.jobsBadge">Live</span>
+              <span class="module-num">01</span>
+            </div>
+            <h3 data-i18n="modules.jobsTitle">Find a job abroad</h3>
+            <p data-i18n="modules.jobsCopy">Real job search across Japan, the UK, Hong Kong, Singapore and more, plus AI match reports that score fit, visa risk and language gaps.</p>
+            <ul class="module-links">
+              <li><a href="report.html" data-i18n="modules.jobsReport">Generate a match report →</a></li>
+              <li><a href="jobs-search.html" data-i18n="modules.jobsSearch">Search real jobs →</a></li>
+              <li><a href="applications.html" data-i18n="modules.jobsWorkspace">Application workspace →</a></li>
+            </ul>
+            <p class="module-note"><a href="pricing.html" data-i18n="modules.jobsPricing">First report free · See pricing →</a></p>
+          </article>
+
+          <article class="module-card ds-card">
+            <div class="module-card-top">
+              <span class="module-badge ds-badge" data-i18n="modules.englishBadge">Live</span>
+              <span class="module-num">02</span>
+            </div>
+            <h3 data-i18n="modules.englishTitle">Learn English, 20 sentences a day</h3>
+            <p data-i18n="modules.englishCopy">3,000 everyday British English sentences — 150 days, 20 a day — with flashcards, read-aloud, quizzes and review on the 1st, 3rd, 7th and 14th day.</p>
+            <ul class="module-links">
+              <li><a href="https://english-3000-ziwei-xu-s-projects.vercel.app" target="_blank" rel="noopener" data-i18n="modules.englishOpen">Open the English module →</a></li>
+            </ul>
+            <p class="module-note" data-i18n="modules.englishNote">Free to use · Progress saves in your browser</p>
+          </article>
+
+          <article class="module-card ds-card">
+            <div class="module-card-top">
+              <span class="module-badge ds-badge" data-i18n="modules.marketsBadge">Live</span>
+              <span class="module-num">03</span>
+            </div>
+            <h3 data-i18n="modules.marketsTitle">Track markets: 19 stocks + 7 crypto</h3>
+            <p data-i18n="modules.marketsCopy">19 stocks and 7 cryptocurrencies in one board — prices, daily/24h moves, EMA20/60/120, volume ratios and trend signals. Data from Nasdaq, Yahoo and Binance, about 15 minutes delayed.</p>
+            <ul class="module-links">
+              <li><a href="https://finance-board-ziwei-xu-s-projects.vercel.app" target="_blank" rel="noopener" data-i18n="modules.marketsOpen">Open the Markets module →</a></li>
+            </ul>
+            <p class="module-note" data-i18n="modules.marketsNote">Free to use · Prices in USD</p>
+          </article>
+
+          <article class="module-card module-card--span2 ds-card">
+            <div class="module-card-top">
+              <span class="module-badge ds-badge" data-i18n="modules.intelBadge">Live</span>
+              <span class="module-num">04</span>
+            </div>
+            <h3 data-i18n="modules.intelTitle">Intelligence — Global intelligence</h3>
+            <p data-i18n="modules.intelCopy">The day's most important global news, macro events and an AI briefing — live in the dashboard above.</p>
+            <ul class="module-links">
+              <li><a class="js-auth-link" href="login.html" data-authed-href="#dashboard" data-i18n="modules.intelOpen">See it in the dashboard →</a></li>
+            </ul>
+          </article>
+
+          <article class="module-card module-card--nexform ds-card">
+            <div class="module-card-top">
+              <span class="module-badge module-badge-concept ds-badge" data-i18n="modules.fashionBadge">Concept</span>
+              <span class="module-num">15</span>
+            </div>
+            <h3 data-i18n="modules.fashionTitle">NEXFORM — Engineered for evolution</h3>
+            <p data-i18n="modules.fashionCopy">Our own performance lifestyle brand: future-elite tech apparel, starting with the GENESIS 001 concept collection. Concept pieces, clearly labelled — no sales yet.</p>
+            <ul class="module-links">
+              <li><a href="fashion.html" data-i18n="modules.fashionOpen">Explore NEXFORM →</a></li>
+              <li><a href="fashion-genesis.html" data-i18n="modules.fashionGenesis">GENESIS 001 concept collection →</a></li>
+            </ul>
+            <p class="module-note" data-i18n="modules.fashionNote">Concept showcase · Join the waitlist</p>
+          </article>
+      </div>
+
+      <p class="module-foot reveal"><a href="explore.html" data-i18n="modules.exploreAll">Explore all 15 modules →</a> · <a href="feedback.html" data-i18n="modules.moreFeedback">Suggest a module →</a></p>
+    </section>
+
+    <section class="shell black-section brand-only reveal">
+      <div class="black-grid">
+        <div>
+          <p class="eyebrow" data-i18n="network.kicker">Member network</p>
+          <h2 data-i18n="network.title">The missing layer is people.</h2>
+          <p data-i18n="network.copy">
+            Job search is lonely. VION adds a member layer where users can build a profile, publish updates, connect with similar candidates and chat privately.
+          </p>
+          <div class="hero-actions">
+            <a class="btn primary" href="network.html" data-i18n="network.primary">Open Network</a>
+            <a class="btn secondary" href="signup.html" data-i18n="network.secondary">Create profile</a>
+          </div>
+        </div>
+
+        <div class="network-live">
+          <article>
+            <div class="live-head">
+              <span class="avatar">LC</span>
+              <div>
+                <h3 data-i18n="live.member1">Legal compliance candidate</h3>
+                <p data-i18n="live.meta1">UK · Japan · AML / KYC</p>
+              </div>
+              <em data-i18n="live.post">Post</em>
+            </div>
+            <p data-i18n="live.copy1">Preparing applications for Tokyo compliance teams. Looking to compare CV positioning with other legal-background applicants.</p>
+          </article>
+
+          <article>
+            <div class="live-head">
+              <span class="avatar">SG</span>
+              <div>
+                <h3 data-i18n="live.member2">Singapore operations target</h3>
+                <p data-i18n="live.meta2">Singapore · Business · Mandarin / English</p>
+              </div>
+              <em data-i18n="live.chat">Chat</em>
+            </div>
+            <p data-i18n="live.copy2">Can share notes on graduate roles, sponsorship risk and how to explain international experience clearly.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+
+
+    <section class="section shell ds-pricing-preview" id="pricing-preview" aria-label="Membership preview">
+      <div class="section-head center reveal">
+        <p class="eyebrow" data-i18n="pricing.kicker">Membership</p>
+        <h2 data-i18n="pricing.title">One membership, every live feature.</h2>
+        <p data-i18n="pricing.copy">Free covers the public live features. Pro covers every live digital feature across five systems — no per-module charges. Online payment isn't connected yet.</p>
+      </div>
+
+      <div class="page-grid stagger reveal">
+        <article class="page-card price-card">
+          <span class="kicker" data-i18n="pricing.freeKicker">Free</span>
+          <h2 data-i18n="pricing.freeName">Free</h2>
+          <p class="price-amount">¥0 / $0</p>
+          <ul>
+            <li data-i18n="pricing.free1">Unlimited job search</li>
+            <li data-i18n="pricing.free2">First match report free</li>
+            <li data-i18n="pricing.free3">Live markets, news, briefing &amp; English learning</li>
+          </ul>
+          <a class="btn secondary" href="signup.html" data-i18n="pricing.freeCta">Create a free account</a>
+        </article>
+
+        <article class="page-card price-card featured">
+          <span class="ds-badge ds-badge-gold ds-price-badge" data-i18n="pricing.proBadge">New</span>
+          <span class="kicker" data-i18n="pricing.proKicker">Pro</span>
+          <h2 data-i18n="pricing.proName">Pro</h2>
+          <p class="price-amount"><span class="ds-num">¥69 / $9.99</span> <span class="price-period" data-i18n="pricing.perMonth">/ month</span></p>
+          <p><span class="ds-num">¥599 / $89.99</span> <span class="price-period" data-i18n="pricing.perYear">/ year</span></p>
+          <ul>
+            <li data-i18n="pricing.pro1">Everything in Free</li>
+            <li data-i18n="pricing.pro2">20 AI match reports every month</li>
+            <li data-i18n="pricing.pro3">Every live digital feature — no per-module charges</li>
+            <li data-i18n="pricing.pro4">Cancel any time</li>
+          </ul>
+          <a class="btn primary" href="pricing.html" data-i18n="pricing.proCta">See membership →</a>
+        </article>
+      </div>
+    </section>
+
+    <section class="section shell" id="faq" aria-label="Frequently asked questions">
+      <div class="section-head reveal">
+        <p class="eyebrow" data-i18n="faq.kicker">Questions</p>
+        <h2 data-i18n="faq.title">Before you start.</h2>
+      </div>
+
+      <div class="faq-list reveal">
+        <details>
+          <summary data-i18n="faq.q1">Is the first match report really free?</summary>
+          <p data-i18n="faq.a1">Yes. Every new account gets one free match report. Pro adds 20 AI match reports every month and covers every live digital feature. Prices are listed in the pricing section above.</p>
+        </details>
+        <details>
+          <summary data-i18n="faq.q2">What does a match report cover?</summary>
+          <p data-i18n="faq.a2">A structured report on your target market, role direction, match score, visa and language risk, application priority and a cover-letter opening. It is a rule-based assessment of the information you provide — not a human review, and not a guarantee of an interview or an offer.</p>
+        </details>
+        <details>
+          <summary data-i18n="faq.q3">Which markets and roles does it cover?</summary>
+          <p data-i18n="faq.a3">Japan, the United Kingdom, Hong Kong, Singapore, Canada, Australia and remote roles, with a focus on legal, compliance, finance, AML, KYC, Web3 and international business.</p>
+        </details>
+        <details>
+          <summary data-i18n="faq.q4">Do I need a card for the free report?</summary>
+          <p data-i18n="faq.a4">No. Creating an account and generating your first match report needs no payment method. Pro membership can't be purchased yet — online payment isn't connected.</p>
+        </details>
+        <details>
+          <summary data-i18n="faq.q5">How does Pro membership work?</summary>
+          <p data-i18n="faq.a5">Pro is one membership covering every live digital feature across five systems — no per-module charges. It includes 20 AI match reports every month. Online payment isn't connected yet, so Pro can't be purchased right now; create a free account and upgrade once payment opens. Prices are shown in the pricing section above.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="final shell brand-only">
+      <div class="final-card reveal">
+        <p class="eyebrow" data-i18n="final.kicker">Beta access</p>
+        <h2 data-i18n="final.title">Build your cross-border match profile.</h2>
+        <p data-i18n="final.copy">Pick a module and start — learn English, track markets, build your profile and connect with other members.</p>
+        <div class="hero-actions">
+          <a class="btn secondary" href="https://english-3000-ziwei-xu-s-projects.vercel.app" target="_blank" rel="noopener" data-i18n="final.english">Learn English →</a>
+          <a class="btn secondary" href="network.html" data-i18n="final.network">Enter network</a>
+          <a class="btn secondary" href="signup.html" data-i18n="final.profile">Create profile</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="ds-footer">
+    <div class="ds-footer-grid">
+      <div class="ds-footer-brand">
+        <span class="vion-footer-mark"><svg viewBox="0 0 200 150" aria-hidden="true"><defs><linearGradient id="vionGradFoot" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8270EB"/><stop offset="0.55" stop-color="#98A9E9"/><stop offset="1" stop-color="#58E0BD"/></linearGradient></defs><g fill="url(#vionGradFoot)"><path d="M22 12 H56 L100 88 L144 12 H178 L100 134 Z"/><path d="M78 12 H122 L100 50Z"/></g></svg></span>
+        <strong>VION</strong>
+        <p data-i18n="footer.copy">Cross-border talent intelligence network.</p>
+        <p data-i18n="footer.status">Jobs · English · Network · Employers</p>
+      </div>
+      <div>
+        <h3 data-i18n="footer.product">Product</h3>
+        <ul>
+          <li><a href="jobs-search.html" data-i18n="footer.jobs">Search jobs</a></li>
+          <li><a href="report.html" data-i18n="footer.report">Match report</a></li>
+          <li><a href="https://english-3000-ziwei-xu-s-projects.vercel.app" target="_blank" rel="noopener" data-i18n="footer.english">Learn English</a></li>
+          <li><a href="pricing.html" data-i18n="footer.pricing">Pricing</a></li>
+          <li><a href="network.html" data-i18n="footer.network">Member network</a></li>
+          <li><a href="explore.html" data-i18n="footer.explore">Explore all modules</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 data-i18n="footer.account">Account</h3>
+        <ul>
+          <li><a href="signup.html" data-i18n="footer.signup">Create free account</a></li>
+          <li><a href="login.html" data-i18n="footer.login">Sign in</a></li>
+          <li><a href="account.html" data-i18n="footer.accountPage">Your account</a></li>
+          <li><a href="feedback.html" data-i18n="footer.feedback">Feedback</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Legal</h3>
+        <ul>
+          <li><a href="terms.html">Terms of Service</a></li>
+          <li><a href="privacy.html">Privacy Policy</a></li>
+          <li><a href="refund.html">Refund Policy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="ds-footer-bottom">
+      <span>© 2026 VION</span>
+      <span data-i18n="footer.stripe">Secure checkout by Stripe. JapanOffer AI never sees or stores your card details.</span>
+    </div>
+  </footer>
+
+  <script>
+    const LANG_KEY = "japanoffer_lang";
+
+    const I18N = {
+      en: {
+        brand: { subtitle: "Cross-border Talent Network" },
+        nav: { jobs: "Jobs", report: "Report", english: "English", network: "Network", companies: "Companies", feedback: "Feedback" },
+        auth: { signIn: "Sign in", signUp: "Sign up" },
+        search: {
+          topPlaceholder: "Search legal, compliance, AML jobs…"
+        },
+        hero: {
+          eyebrow: "One platform · Jobs + English · More on the way",
+          title: "Jobs. English. <span>More to come.</span>",
+          lead: "VION is one platform with many tools: real job search and AI match reports, 3,000 everyday British English sentences, live markets — and more modules on the way.",
+          sublead: "Pick a module below and start — one account works across the whole platform.",
+          network: "Enter member network",
+          reportA: "One platform for life abroad.",
+          reportB: "Jobs and English, in one place.",
+          signup: "Create free account",
+          english: "Learn English →",
+          brandLead: "An intelligent growth and lifestyle platform for globally-minded young Chinese and overseas Chinese.",
+          discover: "Discover your potential",
+          motto: "LEARN. EARN. CONNECT. EVOLVE.",
+          meNote: "Your private digital life space — account, membership and orders live inside your account."
+        },
+        heroGrid: {
+          career: "Career", markets: "Markets", academy: "Academy",
+          intelligence: "Intelligence", lifestyle: "Lifestyle", personalAi: "Personal AI",
+          live: "Live", soon: "Soon"
+        },
+        preview: {
+          title: "VION Intelligence OS", live: "Live beta", matches: "Matches", jobs: "Jobs", network: "Network", report: "Report",
+          communityTitle: "Member network signal", communityMeta: "2 similar members targeting Japan and Singapore",
+          chat: "Private chat", posts: "Member posts", connect: "Connections",
+          profileTitle: "Candidate profile", profileMeta: "LLB · English / Japanese / Mandarin · Compliance target", view: "View network"
+        },
+        proof: { network: "Network layer" },
+        trust: {
+          marketsLabel: "Target markets",
+          markets: "Japan · United Kingdom · Hong Kong · Singapore · Canada · Australia · Remote",
+          industriesLabel: "Focus industries",
+          industries: "Legal · Compliance · Finance · AML · KYC · Web3 · International Business",
+          note: "Free job search · First match report free · No card needed to start"
+        },
+        dash: {
+          kicker: "Global Dashboard",
+          title: "Today, at a glance.",
+          copy: "Your markets and English for today — live where connected, clearly labelled where not yet.",
+          marketsTitle: "Today's markets",
+          live: "Live",
+          soon: "Not connected",
+          signinRequired: "Sign in required",
+          marketsOpen: "Open the finance board →",
+          englishTitle: "Today's English",
+          englishCopy: "20 sentences a day — flashcards, read-aloud and quiz, with review on day 1, 3, 7 and 14.",
+          englishOpen: "Start today's 20 →",
+          newsTitle: "Today's top news",
+          briefingTitle: "AI daily briefing",
+          calendarTitle: "Today's economic data",
+          progressTitle: "Learning progress",
+          goalsTitle: "Your goals today",
+          goalsAddPlaceholder: "Add a task for today…",
+          goalsAdd: "Add",
+          adviceTitle: "AI suggestions for you",
+        },
+        platform: {
+          kicker: "Platform architecture", title: "Four layers, one cross-border career system.",
+          copy: "The homepage now leads into real product routes: search, report, network and employer discovery."
+        },
+        modules: {
+          kicker: "Modules",
+          title: "One platform. Pick the module you need.",
+          copy: "Four modules are live now, plus the NEXFORM concept showcase. The other ten live on the Explore page — labelled honestly, with no launch dates promised.",
+          jobsBadge: "Live",
+          jobsTitle: "Find a job abroad",
+          jobsCopy: "Real job search across Japan, the UK, Hong Kong, Singapore and more, plus AI match reports that score fit, visa risk and language gaps.",
+          jobsReport: "Generate a match report →",
+          jobsSearch: "Search real jobs →",
+          jobsWorkspace: "Application workspace →",
+          jobsPricing: "First report free · See pricing →",
+          englishBadge: "Live",
+          englishTitle: "Learn English, 20 sentences a day",
+          englishCopy: "3,000 everyday British English sentences — 150 days, 20 a day — with flashcards, read-aloud, quizzes and review on the 1st, 3rd, 7th and 14th day.",
+          englishOpen: "Open the English module →",
+          englishNote: "Free to use · Progress saves in your browser",
+          marketsBadge: "Live",
+          marketsTitle: "Track markets: 19 stocks + 7 crypto",
+          marketsCopy: "19 stocks and 7 cryptocurrencies in one board — prices, daily/24h moves, EMA20/60/120, volume ratios and trend signals. Data from Nasdaq, Yahoo and Binance, about 15 minutes delayed.",
+          marketsOpen: "Open the Markets module →",
+          marketsNote: "Free to use · Prices in USD",
+          fashionBadge: "Concept",
+          fashionTitle: "NEXFORM — Engineered for evolution",
+          fashionCopy: "Our own performance lifestyle brand: future-elite tech apparel, starting with the GENESIS 001 concept collection. Concept pieces, clearly labelled — no sales yet.",
+          fashionOpen: "Explore NEXFORM →",
+          fashionGenesis: "GENESIS 001 concept collection →",
+          fashionNote: "Concept showcase · Join the waitlist",
+          growthName: "Growth",
+          growthCopy: "Language, knowledge, reading.",
+          careerName: "Career & Business",
+          careerCopy: "Work, ventures, global moves and opportunities.",
+          financeName: "Finance",
+          financeCopy: "Today's markets, long-term wealth.",
+          lifestyleName: "Lifestyle",
+          lifestyleCopy: "Health, focus — and what you wear.",
+          networkName: "Network & Intelligence",
+          networkCopy: "People, and the world's signal.",
+          aiName: "AI",
+          aiCopy: "One assistant across every module.",
+          intelBadge: "Live",
+          intelTitle: "Intelligence — Global intelligence",
+          intelCopy: "The day's most important global news, macro events and an AI briefing — live in the dashboard above.",
+          intelOpen: "See it in the dashboard →",
+          bizBadge: "Coming soon",
+          bizTitle: "Business — Startups & business",
+          bizCopy: "AI venture advisor, business models, pitch decks and funding opportunities — for founders.",
+          aiBadge: "Coming soon",
+          aiTitle: "Personal AI — Your private AI",
+          aiCopy: "One assistant across every module — long-term memory, daily plans and ten AI experts.",
+          acadBadge: "Coming soon",
+          acadTitle: "Academy — Elite academy",
+          acadCopy: "A systematic AI university — economics, finance, law, philosophy and AI, from zero to professional.",
+          netBadge: "Coming soon",
+          netTitle: "Network — Global elite network",
+          netCopy: "A high-quality global network — profiles, communities, partners, mentors and events.",
+          wealthBadge: "Coming soon",
+          wealthTitle: "Wealth — Personal wealth",
+          wealthCopy: "All your assets in one place — net worth, allocation, budgets and long-term scenarios.",
+          healthBadge: "Coming soon",
+          healthTitle: "Health — Health & fitness",
+          healthCopy: "Weight, body fat, food, training and sleep — scientific, safe and sustainable.",
+          mobBadge: "Coming soon",
+          mobTitle: "Global Mobility — Global identity",
+          mobCopy: "Visas, immigration, tax and living costs across the US, UK, Japan and Singapore — with official sources.",
+          libBadge: "Coming soon",
+          libTitle: "Library — Global elite library",
+          libCopy: "World classics, business, investing, philosophy and research — with AI summaries and notes.",
+          prodBadge: "Coming soon",
+          prodTitle: "Productivity — Personal productivity",
+          prodCopy: "Calendar, tasks, notes and projects in one workspace, with AI summaries and focus modes.",
+          oppBadge: "Coming soon",
+          oppTitle: "Opportunity — Global opportunity radar",
+          oppCopy: "An AI radar for the world's valuable opportunities — jobs, scholarships, competitions and funding.",
+          moreFeedback: "Suggest a module →",
+          exploreAll: "Explore all 15 modules →"
+        },
+        features: {
+          jobsTitle: "Search real jobs", jobsCopy: "Search global roles across supported markets with structured fit and visa risk signals.",
+          reportTitle: "Generate reports", reportCopy: "Turn a student or early-career profile into a structured opportunity report.",
+          networkTitle: "Join the network", networkCopy: "Members can post updates, connect and chat privately inside VION.",
+          companyTitle: "Discover employers", companyCopy: "Build a bridge between overseas employers and cross-border candidates."
+        },
+        network: {
+          kicker: "Member network", title: "The missing layer is people.",
+          copy: "Job search is lonely. VION adds a member layer where users can build a profile, publish updates, connect with similar candidates and chat privately.",
+          primary: "Open Network", secondary: "Create profile"
+        },
+        live: {
+          member1: "Legal compliance candidate", meta1: "UK · Japan · AML / KYC", post: "Post",
+          copy1: "Preparing applications for Tokyo compliance teams. Looking to compare CV positioning with other legal-background applicants.",
+          member2: "Singapore operations target", meta2: "Singapore · Business · Mandarin / English", chat: "Chat",
+          copy2: "Can share notes on graduate roles, sponsorship risk and how to explain international experience clearly."
+        },
+        pricing: {
+          kicker: "Membership", title: "One membership, every live feature.",
+          copy: "Free covers the public live features. Pro covers every live digital feature across five systems — no per-module charges. Online payment isn't connected yet.",
+          freeKicker: "Free", freeName: "Free",
+          free1: "Unlimited job search", free2: "First match report free", free3: "Live markets, news, briefing & English learning",
+          freeCta: "Create a free account",
+          proBadge: "New", proKicker: "Pro", proName: "Pro", perMonth: "/ month", perYear: "/ year",
+          pro1: "Everything in Free", pro2: "20 AI match reports every month",
+          pro3: "Every live digital feature — no per-module charges",
+          pro4: "Cancel any time", proCta: "See membership →"
+        },
+        faq: {
+          kicker: "Questions", title: "Before you start.",
+          q1: "Is the first match report really free?",
+          a1: "Yes. Every new account gets one free match report. Pro adds 20 AI match reports every month and covers every live digital feature. Prices are listed in the pricing section above.",
+          q2: "What does a match report cover?",
+          a2: "A structured report on your target market, role direction, match score, visa and language risk, application priority and a cover-letter opening. It is a rule-based assessment of the information you provide — not a human review, and not a guarantee of an interview or an offer.",
+          q3: "Which markets and roles does it cover?",
+          a3: "Japan, the United Kingdom, Hong Kong, Singapore, Canada, Australia and remote roles, with a focus on legal, compliance, finance, AML, KYC, Web3 and international business.",
+          q4: "Do I need a card for the free report?",
+          a4: "No. Creating an account and generating your first match report needs no payment method. Pro membership can't be purchased yet — online payment isn't connected.",
+          q5: "How does Pro membership work?",
+          a5: "Pro is one membership covering every live digital feature across five systems — no per-module charges. It includes 20 AI match reports every month. Online payment isn't connected yet, so Pro can't be purchased right now; create a free account and upgrade once payment opens. Prices are shown in the pricing section above."
+        },
+        final: {
+          kicker: "Beta access", title: "Build your cross-border match profile.",
+          copy: "Pick a module and start — learn English, track markets, build your profile and connect with other members.",
+          network: "Enter network", profile: "Create profile", english: "Learn English →"
+        },
+        footer: {
+          copy: "Cross-border talent intelligence network.", status: "Jobs · English · Network · Employers",
+          product: "Product", jobs: "Search jobs", report: "Match report", english: "Learn English",           pricing: "Pricing", network: "Member network", explore: "Explore all modules",
+          account: "Account", signup: "Create free account", login: "Sign in", accountPage: "Your account", feedback: "Feedback",
+          stripe: "Secure checkout by Stripe. JapanOffer AI never sees or stores your card details."
+        }
+      },
+
+      zh: {
+        brand: { subtitle: "跨境人才匹配网络" },
+        nav: { jobs: "岗位", report: "报告", english: "学英语", network: "网络", companies: "企业", feedback: "反馈" },
+        auth: { signIn: "登录", signUp: "注册" },
+        search: {
+          topPlaceholder: "搜索法律、合规、AML 岗位…"
+        },
+        hero: {
+          eyebrow: "一个平台 · 求职 + 学英语 · 更多模块在路上",
+          title: "求职。英语。<span>更多即将上线。</span>",
+          lead: "VION 是一个平台、多个工具：真实求职与 AI 匹配报告、3000 句英国日常英语、实时金融看板——更多模块还在路上。",
+          sublead: "下面选一个模块就能开始——一个账号，全平台通用。",
+          network: "进入会员网络",
+          reportA: "一个平台，搞定出海生活。",
+          reportB: "求职和英语，都在这里。",
+          signup: "免费注册",
+          english: "开始学英语 →",
+          brandLead: "面向具有全球视野的中国年轻人及海外华人的智能成长与生活平台。",
+          discover: "发现你的潜力",
+          motto: "LEARN. EARN. CONNECT. EVOLVE.",
+          meNote: "你的私人数字生活空间——账户、会员与订单都在账户入口里。"
+        },
+        heroGrid: {
+          career: "职业", markets: "金融市场", academy: "学院",
+          intelligence: "情报", lifestyle: "生活方式", personalAi: "私人 AI",
+          live: "已上线", soon: "即将推出"
+        },
+        preview: {
+          title: "VION 智能系统", live: "测试版", matches: "匹配", jobs: "岗位", network: "网络", report: "报告",
+          communityTitle: "会员网络信号", communityMeta: "2 位类似会员正在申请日本和新加坡",
+          chat: "私聊", posts: "会员动态", connect: "互相连接",
+          profileTitle: "候选人档案", profileMeta: "LLB · 英语 / 日语 / 中文 · 合规方向", view: "查看网络"
+        },
+        proof: { network: "会员网络层" },
+        trust: {
+          marketsLabel: "目标市场",
+          markets: "日本 · 英国 · 香港 · 新加坡 · 加拿大 · 澳大利亚 · 远程",
+          industriesLabel: "重点行业",
+          industries: "法律 · 合规 · 金融 · AML · KYC · Web3 · 国际商务",
+          note: "免费搜索岗位 · 第一份匹配报告免费 · 开始使用不需要银行卡"
+        },
+        dash: {
+          kicker: "今日总览",
+          title: "今天，一眼看清。",
+          copy: "今天的市场和英语——已接通的显示实时数据，未接通的明确标注。",
+          marketsTitle: "今日市场",
+          live: "实时",
+          soon: "暂未接入",
+          signinRequired: "登录后查看",
+          marketsOpen: "打开金融看板 →",
+          englishTitle: "今日英语",
+          englishCopy: "每天 20 句——闪卡、朗读、自测，第 1、3、7、14 天复习。",
+          englishOpen: "开始今日 20 句 →",
+          newsTitle: "今日重要新闻",
+          briefingTitle: "AI 每日简报",
+          calendarTitle: "今日经济数据",
+          progressTitle: "学习进度",
+          goalsTitle: "今日目标",
+          goalsAddPlaceholder: "添加今日任务…",
+          goalsAdd: "添加",
+          adviceTitle: "AI 个性化建议",
+        },
+        platform: {
+          kicker: "平台架构", title: "四个核心层，组成一套跨境职业系统。",
+          copy: "首页现在会真正导向产品功能：搜索、报告、会员网络和企业发现。"
+        },
+        modules: {
+          kicker: "模块",
+          title: "一个平台，按需选用模块。",
+          copy: "四个模块已上线，另有 NEXFORM 概念展示。其余十个在 Explore 页面如实列出，不承诺上线时间。",
+          jobsBadge: "已上线",
+          jobsTitle: "去海外找工作",
+          jobsCopy: "覆盖日本、英国、香港、新加坡等市场的真实岗位搜索，加上 AI 匹配报告，评估适配度、签证风险和语言差距。",
+          jobsReport: "生成匹配报告 →",
+          jobsSearch: "搜索真实岗位 →",
+          jobsWorkspace: "申请工作台 →",
+          jobsPricing: "第一份报告免费 · 查看价格 →",
+          englishBadge: "已上线",
+          englishTitle: "每天 20 句，学英语",
+          englishCopy: "3000 句英国日常高级英语口语——150 天、每天 20 句，带闪卡、朗读、自测和第 1、3、7、14 天复习。",
+          englishOpen: "打开学英语模块 →",
+          englishNote: "免费使用 · 进度保存在你的浏览器",
+          marketsBadge: "已上线",
+          marketsTitle: "金融看板：19 只股票 + 7 个币",
+          marketsCopy: "19 只股票和 7 个加密货币放在一块看——现价、上一交易日/24h 涨跌、EMA20/60/120、量比和趋势信号。数据来自 Nasdaq、Yahoo 和 Binance，约 15 分钟延迟。",
+          marketsOpen: "打开金融看板 →",
+          marketsNote: "免费使用 · 美元计价，原币价小字标注",
+          fashionBadge: "概念展示",
+          fashionTitle: "NEXFORM — 为进化而设计",
+          fashionCopy: "自有精英科技机能品牌：从 GENESIS 001 概念系列开始。全部为概念展示、明确标注，暂未开售。",
+          fashionOpen: "走进 NEXFORM →",
+          fashionGenesis: "GENESIS 001 概念系列 →",
+          fashionNote: "概念展示 · 加入等候名单",
+          growthName: "成长",
+          growthCopy: "语言、知识、阅读。",
+          careerName: "职业与商业",
+          careerCopy: "工作、创业、全球发展与机会。",
+          financeName: "金融",
+          financeCopy: "今日的行情，长期的财富。",
+          lifestyleName: "生活方式",
+          lifestyleCopy: "健康、效率，还有穿着。",
+          networkName: "社交与情报",
+          networkCopy: "人脉，与世界的信号。",
+          aiName: "AI",
+          aiCopy: "一个助手，贯穿全部模块。",
+          intelBadge: "已上线",
+          intelTitle: "Intelligence — 全球情报中心",
+          intelCopy: "当天最重要的全球新闻、宏观事件与 AI 简报，已在上方 Dashboard 上线。",
+          intelOpen: "在 Dashboard 里查看 →",
+          bizBadge: "即将推出",
+          bizTitle: "Business — 创业与商业",
+          bizCopy: "AI 创业顾问、商业模式、商业计划书与融资机会，为创业者服务。",
+          aiBadge: "即将推出",
+          aiTitle: "Personal AI — 私人 AI 助理",
+          aiCopy: "一个助手贯穿全部模块——长期记忆、每日计划与十位 AI 专家。",
+          acadBadge: "即将推出",
+          acadTitle: "Academy — 精英知识学院",
+          acadCopy: "系统化的 AI 大学——经济、金融、法律、哲学、人工智能，从零基础到专业级。",
+          netBadge: "即将推出",
+          netTitle: "Network — 全球精英社交",
+          netCopy: "高质量的全球社交网络——职业主页、社区、合伙人、导师与活动。",
+          wealthBadge: "即将推出",
+          wealthTitle: "Wealth — 个人财富管理",
+          wealthCopy: "全部资产放在一处——净资产、配置、预算与长期情景模拟。",
+          healthBadge: "即将推出",
+          healthTitle: "Health — 健康与身体管理",
+          healthCopy: "体重、体脂、饮食、训练与睡眠——科学、安全、可持续。",
+          mobBadge: "即将推出",
+          mobTitle: "Global Mobility — 全球身份与发展",
+          mobCopy: "覆盖美、英、日、新加坡等国的签证、移民、税收与生活成本，全部注明官方来源。",
+          libBadge: "即将推出",
+          libTitle: "Library — 全球精英图书馆",
+          libCopy: "世界经典、商业、投资、哲学与研究报告，带 AI 摘要与笔记。",
+          prodBadge: "即将推出",
+          prodTitle: "Productivity — 个人效率管理",
+          prodCopy: "日历、待办、笔记与项目放在一个工作空间，带 AI 总结与专注模式。",
+          oppBadge: "即将推出",
+          oppTitle: "Opportunity — 全球机会雷达",
+          oppCopy: "发现全球有价值机会的 AI 雷达——职位、奖学金、创业比赛与融资。",
+          moreFeedback: "提议一个模块 →",
+          exploreAll: "查看全部 15 个模块 →"
+        },
+        features: {
+          jobsTitle: "搜索真实岗位", jobsCopy: "跨市场搜索真实岗位，并加入匹配度和签证风险信号。",
+          reportTitle: "生成匹配报告", reportCopy: "把学生或早期职业档案转化为结构化机会报告。",
+          networkTitle: "加入会员网络", networkCopy: "会员可以发布动态、互相连接，并在 VION 内部私聊。",
+          companyTitle: "发现企业", companyCopy: "连接海外雇主和跨境候选人。"
+        },
+        network: {
+          kicker: "会员网络", title: "真正缺少的一层，是人。",
+          copy: "找工作本来很孤独。VION 增加会员层，让用户建立档案、发布动态、连接相似候选人，并进行私聊。",
+          primary: "打开网络", secondary: "创建档案"
+        },
+        live: {
+          member1: "法务合规候选人", meta1: "英国 · 日本 · AML / KYC", post: "动态",
+          copy1: "正在准备东京合规团队申请，希望和法律背景申请者互相比较 CV 定位。",
+          member2: "新加坡运营方向", meta2: "新加坡 · 商务 · 中文 / 英文", chat: "聊天",
+          copy2: "可以分享毕业生岗位、签证风险和国际经历表达方式。"
+        },
+        pricing: {
+          kicker: "会员", title: "一个会员，全部已上线功能。",
+          copy: "免费版包含公开的已上线功能；Pro 覆盖五大体系中全部已上线数字功能，不分板块收费。在线支付尚未接通。",
+          freeKicker: "免费", freeName: "免费版",
+          free1: "无限搜索岗位", free2: "第一份匹配报告免费", free3: "实时金融看板、新闻、简报与英语学习",
+          freeCta: "免费创建账户",
+          proBadge: "全新", proKicker: "Pro", proName: "Pro", perMonth: "/ 月", perYear: "/ 年",
+          pro1: "包含免费版全部内容", pro2: "每月 20 份 AI 匹配报告",
+          pro3: "全部已上线数字功能，不分板块收费",
+          pro4: "随时取消", proCta: "查看会员 →"
+        },
+        faq: {
+          kicker: "常见问题", title: "开始之前，先了解这些。",
+          q1: "第一份匹配报告真的免费吗？",
+          a1: "是的，每个新账户都有一份免费匹配报告。Pro 每月增加 20 份 AI 匹配报告，并覆盖全部已上线数字功能。价格见上方价格区。",
+          q2: "匹配报告包含什么内容？",
+          a2: "一份关于目标市场、岗位方向、匹配分数、签证和语言风险、申请优先级以及求职信开头的结构化报告。它是基于你提供的信息做的规则化评估，不是人工审核，也不保证面试或录用。",
+          q3: "覆盖哪些市场和岗位？",
+          a3: "日本、英国、香港、新加坡、加拿大、澳大利亚和远程岗位，重点是法律、合规、金融、AML、KYC、Web3 和国际商务方向。",
+          q4: "免费报告需要绑卡吗？",
+          a4: "不需要。注册账户、生成第一份匹配报告都不需要支付方式。Pro 会员暂不能购买——在线支付尚未接通。",
+          q5: "Pro 会员是怎么运作的？",
+          a5: "Pro 是一个会员，覆盖五大体系中全部已上线数字功能，不分板块收费；每月包含 20 份 AI 匹配报告。在线支付尚未接通，Pro 暂不能购买；先创建免费账户，支付接通后可升级。价格见上方价格区。"
+        },
+        final: {
+          kicker: "测试版入口", title: "建立你的跨境匹配档案。",
+          copy: "选一个模块就能开始——学英语、看市场、建档案、连接其他会员。",
+          network: "进入网络", profile: "创建档案", english: "开始学英语 →"
+        },
+        footer: {
+          copy: "跨境人才智能网络。", status: "岗位 · 英语 · 网络 · 企业",
+          product: "产品", jobs: "搜索岗位", report: "匹配报告", english: "学英语",           pricing: "价格", network: "会员网络", explore: "探索全部模块",
+          account: "账户", signup: "免费创建账户", login: "登录", accountPage: "我的账户", feedback: "反馈",
+          stripe: "通过 Stripe 安全支付。JapanOffer AI 不会查看或保存你的银行卡信息。"
+        }
+      },
+
+      ja: {
+        brand: { subtitle: "クロスボーダー人材ネットワーク" },
+        nav: { jobs: "求人", report: "レポート", english: "英語学習", network: "ネットワーク", companies: "企業", feedback: "フィードバック" },
+        auth: { signIn: "ログイン", signUp: "登録" },
+        search: {
+          topPlaceholder: "法務・コンプライアンス求人を検索…"
+        },
+        hero: {
+          eyebrow: "一つのプラットフォーム · 求職 + 英語学習 · さらに追加予定",
+          title: "求職。英語。<span>さらに追加予定。</span>",
+          lead: "VION は一つのプラットフォームに多くのツールを集めました。求人検索と AI マッチングレポート、英国日常英語 3000 文、ライブマーケット——さらにモジュール追加予定です。",
+          sublead: "下のモジュールから選んですぐに始められます——一つのアカウントで全モジュールが使えます。",
+          network: "ネットワークへ",
+          reportA: "海外生活のための一つのプラットフォーム。",
+          reportB: "求職も英語も、ここに。",
+          signup: "無料登録",
+          english: "英語を学ぶ →",
+          brandLead: "グローバルな視野を持つ中国の若者と海外華人のための、インテリジェントな成長とライフスタイルのプラットフォーム。",
+          discover: "あなたの可能性を発見する",
+          motto: "LEARN. EARN. CONNECT. EVOLVE.",
+          meNote: "あなたのプライベートなデジタルライフ空間——アカウント・会員・注文はアカウント入口から。"
+        },
+        heroGrid: {
+          career: "キャリア", markets: "マーケット", academy: "アカデミー",
+          intelligence: "インテリジェンス", lifestyle: "ライフスタイル", personalAi: "パーソナルAI",
+          live: "利用可能", soon: "近日公開"
+        },
+        preview: {
+          title: "VION Intelligence OS", live: "ベータ版", matches: "マッチ", jobs: "求人", network: "ネットワーク", report: "レポート",
+          communityTitle: "メンバーネットワーク信号", communityMeta: "日本とシンガポールを狙う類似メンバー 2 名",
+          chat: "プライベートチャット", posts: "メンバー投稿", connect: "接続",
+          profileTitle: "候補者プロフィール", profileMeta: "LLB · 英語 / 日本語 / 中国語 · コンプライアンス志向", view: "ネットワークを見る"
+        },
+        proof: { network: "ネットワーク層" },
+        trust: {
+          marketsLabel: "対象マーケット",
+          markets: "日本 · 英国 · 香港 · シンガポール · カナダ · オーストラリア · リモート",
+          industriesLabel: "重点業界",
+          industries: "法務 · コンプライアンス · 金融 · AML · KYC · Web3 · 国際ビジネス",
+          note: "求人検索は無料 · 最初のマッチングレポートは無料 · 開始にカードは不要"
+        },
+        dash: {
+          kicker: "グローバルダッシュボード",
+          title: "今日をひと目で。",
+          copy: "今日のマーケットと英語——接続済みはライブ表示、未接続は明記します。",
+          marketsTitle: "今日のマーケット",
+          live: "ライブ",
+          soon: "未接続",
+          signinRequired: "ログインが必要です",
+          marketsOpen: "ファイナンスボードを開く →",
+          englishTitle: "今日の英語",
+          englishCopy: "1 日 20 文——フラッシュカード、音声読み上げ、クイズ、1・3・7・14 日後の復習。",
+          englishOpen: "今日の 20 文を始める →",
+          newsTitle: "今日の重要ニュース",
+          briefingTitle: "AI デイリーブリーフィング",
+          calendarTitle: "今日の経済指標",
+          progressTitle: "学習の進捗",
+          goalsTitle: "今日の目標",
+          goalsAddPlaceholder: "今日のタスクを追加…",
+          goalsAdd: "追加",
+          adviceTitle: "あなたへの AI 提案",
+        },
+        platform: {
+          kicker: "プラットフォーム構造", title: "4つの層で、一つのクロスボーダーキャリアシステムへ。",
+          copy: "ホームページは、検索、レポート、ネットワーク、企業発見という実際の機能へつながります。"
+        },
+        modules: {
+          kicker: "モジュール",
+          title: "一つのプラットフォーム。必要なモジュールから。",
+          copy: "4つのモジュールが利用可能で、NEXFORM コンセプト展示もあります。残り10件は Explore ページに正直に掲載しています。公開時期の約束はありません。",
+          jobsBadge: "利用可能",
+          jobsTitle: "海外で仕事を探す",
+          jobsCopy: "日本、英国、香港、シンガポールなどの実際の求人検索と、適性・ビザリスク・語学ギャップを評価する AI マッチングレポート。",
+          jobsReport: "マッチングレポートを作成 →",
+          jobsSearch: "実際の求人を検索 →",
+          jobsWorkspace: "応募ワークスペース →",
+          jobsPricing: "最初のレポートは無料 · 料金を見る →",
+          englishBadge: "利用可能",
+          englishTitle: "1 日 20 文で英語を学ぶ",
+          englishCopy: "英国日常英語 3000 文——150 日、1 日 20 文。フラッシュカード、音声読み上げ、クイズ、1・3・7・14 日後の復習付き。",
+          englishOpen: "英語モジュールを開く →",
+          englishNote: "無料で利用可能 · 進捗はブラウザに保存",
+          marketsBadge: "利用可能",
+          marketsTitle: "マーケット：19銘柄 + 7通貨",
+          marketsCopy: "19銘柄と7つの仮想通貨を一つのボードで——価格、前営業日/24h騰落、EMA20/60/120、出来高比率とトレンドシグナル。Nasdaq、Yahoo、Binanceのデータ、約15分遅れ。",
+          marketsOpen: "マーケットを開く →",
+          marketsNote: "無料で利用可能 · 米ドル建て表示",
+          fashionBadge: "コンセプト",
+          fashionTitle: "NEXFORM — 進化のために設計",
+          fashionCopy: "自社パフォーマンス・ライフスタイルブランド。GENESIS 001 コンセプトコレクションから始まります。すべてコンセプト展示で、販売はまだ開始していません。",
+          fashionOpen: "NEXFORM を見る →",
+          fashionGenesis: "GENESIS 001 コンセプトコレクション →",
+          fashionNote: "コンセプト展示 · ウェイトリストに参加",
+          growthName: "成長",
+          growthCopy: "言語、知識、読書。",
+          careerName: "キャリアとビジネス",
+          careerCopy: "仕事、起業、グローバルな挑戦と機会。",
+          financeName: "金融",
+          financeCopy: "今日の市場と、長期の資産。",
+          lifestyleName: "ライフスタイル",
+          lifestyleCopy: "健康、集中力、そして装い。",
+          networkName: "ネットワークとインテリジェンス",
+          networkCopy: "人脈と、世界のシグナル。",
+          aiName: "AI",
+          aiCopy: "すべてのモジュールを横断する一つのアシスタント。",
+          intelBadge: "利用可能",
+          intelTitle: "Intelligence — グローバル情報センター",
+          intelCopy: "その日最も重要なグローバルニュース、経済指標、AIブリーフィングが上記のダッシュボードで利用可能です。",
+          intelOpen: "ダッシュボードで見る →",
+          bizBadge: "近日公開",
+          bizTitle: "Business — 起業とビジネス",
+          bizCopy: "AI起業アドバイザー、ビジネスモデル、ピッチ資料と資金調達の機会。",
+          aiBadge: "近日公開",
+          aiTitle: "Personal AI — パーソナルAIアシスタント",
+          aiCopy: "すべてのモジュールを横断する一つのアシスタント——長期記憶、毎日の計画、10人のAIエキスパート。",
+          acadBadge: "近日公開",
+          acadTitle: "Academy — エリート知識アカデミー",
+          acadCopy: "体系的なAI大学——経済、金融、法律、哲学、AIを基礎から専門レベルまで。",
+          netBadge: "近日公開",
+          netTitle: "Network — グローバルエリートネットワーク",
+          netCopy: "質の高いグローバルネットワーク——プロフィール、コミュニティ、パートナー、メンター、イベント。",
+          wealthBadge: "近日公開",
+          wealthTitle: "Wealth — 個人資産管理",
+          wealthCopy: "すべての資産を一か所に——純資産、配分、予算、長期シナリオ。",
+          healthBadge: "近日公開",
+          healthTitle: "Health — 健康と身体管理",
+          healthCopy: "体重、体脂肪率、食事、トレーニング、睡眠——科学的で安全、持続可能に。",
+          mobBadge: "近日公開",
+          mobTitle: "Global Mobility — グローバルアイデンティティ",
+          mobCopy: "米国、英国、日本、シンガポールなどのビザ、移住、税金、生活費——公式ソース付き。",
+          libBadge: "近日公開",
+          libTitle: "Library — グローバルエリート図書館",
+          libCopy: "世界の名著、ビジネス、投資、哲学、研究報告——AI要約とノート付き。",
+          prodBadge: "近日公開",
+          prodTitle: "Productivity — 個人生産性管理",
+          prodCopy: "カレンダー、タスク、ノート、プロジェクトを一つのワークスペースに。AI要約と集中モード付き。",
+          oppBadge: "近日公開",
+          oppTitle: "Opportunity — グローバル機会レーダー",
+          oppCopy: "世界の価値ある機会を探すAIレーダー——求人、奨学金、コンペ、資金調達。",
+          moreFeedback: "モジュールを提案する →",
+          exploreAll: "全15モジュールを見る →"
+        },
+        features: {
+          jobsTitle: "実際の求人を検索", jobsCopy: "対象市場の求人を検索し、適性とビザリスクのシグナルを追加します。",
+          reportTitle: "レポート生成", reportCopy: "学生や若手人材のプロフィールを構造化された機会レポートに変換します。",
+          networkTitle: "ネットワーク参加", networkCopy: "メンバーは投稿、接続、プライベートチャットができます。",
+          companyTitle: "企業発見", companyCopy: "海外企業とクロスボーダー候補者をつなぎます。"
+        },
+        network: {
+          kicker: "メンバーネットワーク", title: "欠けていた層は、人です。",
+          copy: "就職活動は孤独です。VION は、プロフィール、投稿、類似候補者との接続、プライベートチャットを可能にするメンバー層を追加します。",
+          primary: "ネットワークを開く", secondary: "プロフィール作成"
+        },
+        live: {
+          member1: "法務コンプライアンス候補者", meta1: "英国 · 日本 · AML / KYC", post: "投稿",
+          copy1: "東京のコンプライアンス職へ応募準備中。法律背景の応募者と CV の見せ方を比較したいです。",
+          member2: "シンガポール運営志望", meta2: "シンガポール · ビジネス · 中国語 / 英語", chat: "チャット",
+          copy2: "卒業生向け求人、ビザリスク、国際経験の説明方法を共有できます。"
+        },
+        pricing: {
+          kicker: "メンバーシップ", title: "一つのメンバーシップで、公開中の全機能を。",
+          copy: "無料版は公開中の機能を含みます。Pro は5つの体系の公開中の全デジタル機能をカバーし、モジュール別課金はありません。オンライン決済は未接続です。",
+          freeKicker: "無料", freeName: "無料",
+          free1: "求人検索は無制限", free2: "最初のマッチングレポートは無料", free3: "ライブ市場、ニュース、ブリーフィングと英語学習",
+          freeCta: "無料アカウントを作成",
+          proBadge: "新登場", proKicker: "Pro", proName: "Pro", perMonth: "/ 月", perYear: "/ 年",
+          pro1: "無料版の全内容を含む", pro2: "毎月20件のAIマッチングレポート",
+          pro3: "公開中の全デジタル機能、モジュール別課金なし",
+          pro4: "いつでも解約可能", proCta: "メンバーシップを見る →"
+        },
+        faq: {
+          kicker: "よくある質問", title: "始める前に。",
+          q1: "最初のマッチングレポートは本当に無料ですか？",
+          a1: "はい。新規アカウントにはマッチングレポート 1件分が無料で付きます。Pro は毎月20件の AI マッチングレポートが追加され、公開中の全デジタル機能をカバーします。料金は上記の料金セクションをご覧ください。",
+          q2: "マッチングレポートには何が含まれますか？",
+          a2: "対象市場、職種の方向性、マッチスコア、ビザ・語学リスク、応募の優先順位、カバーレターの書き出しをまとめた構造化レポートです。提供いただいた情報をもとにしたルールベースの評価であり、人の審査ではなく、面接や内定を保証するものではありません。",
+          q3: "対象の市場と職種は？",
+          a3: "日本、英国、香港、シンガポール、カナダ、オーストラリア、およびリモート求人で、法務、コンプライアンス、金融、AML、KYC、Web3、国際ビジネスに重点を置いています。",
+          q4: "無料レポートにカードは必要ですか？",
+          a4: "いいえ。アカウント作成と最初のマッチングレポートに支払い方法は不要です。Pro メンバーシップはまだ購入できません——オンライン決済は未接続です。",
+          q5: "Pro メンバーシップの仕組みは？",
+          a5: "Pro は一つのメンバーシップで、5つの体系の公開中の全デジタル機能をカバーし、モジュール別課金はありません。毎月20件の AI マッチングレポートが含まれます。オンライン決済はまだ接続されていないため、Pro は現在購入できません。無料アカウントを作成し、決済開始後にアップグレードしてください。料金は上記の料金セクションをご覧ください。"
+        },
+        final: {
+          kicker: "ベータ版アクセス", title: "クロスボーダー向けマッチプロフィールを作成。",
+          copy: "モジュールを選んですぐに始められます——英語を学び、マーケットを確認し、プロフィールを作成し、メンバーとつながりましょう。",
+          network: "ネットワークへ", profile: "プロフィール作成", english: "英語を学ぶ →"
+        },
+        footer: {
+          copy: "クロスボーダー人材インテリジェンスネットワーク。", status: "求人 · 英語 · ネットワーク · 企業",
+          product: "プロダクト", jobs: "求人を検索", report: "マッチングレポート", english: "英語学習",           pricing: "料金", network: "メンバーネットワーク", explore: "全モジュールを見る",
+          account: "アカウント", signup: "無料アカウントを作成", login: "ログイン", accountPage: "マイアカウント", feedback: "フィードバック",
+          stripe: "Stripe による安全な決済。JapanOffer AI がカード情報を閲覧・保存することはありません。"
+        }
+      }
+    };
+
+    function get(obj, path) {
+      return path.split(".").reduce((acc, key) => acc && acc[key], obj);
+    }
+
+    function getLang() {
+      return localStorage.getItem(LANG_KEY) || "en";
+    }
+
+    function applyLang(lang) {
+      const pack = I18N[lang] || I18N.en;
+      localStorage.setItem(LANG_KEY, lang);
+      document.documentElement.lang = lang === "zh" ? "zh-CN" : lang;
+      document.body.dataset.lang = lang;
+      document.getElementById("languageSelect").value = lang;
+
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const value = get(pack, el.dataset.i18n);
+        if (value !== undefined) el.textContent = value;
+      });
+
+      document.querySelectorAll("[data-i18n-html]").forEach(el => {
+        const value = get(pack, el.dataset.i18nHtml);
+        if (value !== undefined) el.innerHTML = value;
+      });
+
+      document.querySelectorAll("[data-i18n-placeholder]").forEach(el => {
+        const value = get(pack, el.dataset.i18nPlaceholder);
+        if (value !== undefined) el.placeholder = value;
+      });
+
+      document.querySelectorAll("[data-i18n-value]").forEach(el => {
+        const value = get(pack, el.dataset.i18nValue);
+        if (value !== undefined) el.value = value;
+      });
+
+      document.title =
+        lang === "zh" ? "VION | 超越平凡，为未来而生" :
+        lang === "ja" ? "VION | 平凡を超えて、次へ。" :
+        "VION | Beyond Ordinary. Built for What's Next.";
+    }
+
+    function goSearch(query) {
+      const q = String(query || "").trim() || "legal compliance";
+      location.href = "jobs-search.html?q=" + encodeURIComponent(q);
+    }
+
+    function setupReveal() {
+      const targets = document.querySelectorAll(".reveal, .stagger");
+      if (!("IntersectionObserver" in window)) {
+        targets.forEach(t => t.classList.add("show"));
+        return;
+      }
+
+      const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) entry.target.classList.add("show");
+        });
+      }, { threshold: .12 });
+
+      targets.forEach(target => observer.observe(target));
+    }
+
+    function setupProgress() {
+      const bar = document.getElementById("scrollProgress");
+
+      function update() {
+        const max = document.documentElement.scrollHeight - window.innerHeight;
+        const progress = max > 0 ? (window.scrollY / max) * 100 : 0;
+        bar.style.width = progress + "%";
+      }
+
+      update();
+      window.addEventListener("scroll", update, { passive: true });
+    }
+
+    function setupTilt() {
+      const target = document.getElementById("cinematic");
+      const windowEl = target ? target.querySelector(".os-window") : null;
+      if (!target || !windowEl) return;
+
+      target.addEventListener("mousemove", event => {
+        const rect = target.getBoundingClientRect();
+        const x = (event.clientX - rect.left) / rect.width - .5;
+        const y = (event.clientY - rect.top) / rect.height - .5;
+        windowEl.style.transform = `rotateX(${2.5 - y * 5}deg) rotateY(${-5 + x * 8}deg) translateY(-6px)`;
+      });
+
+      target.addEventListener("mouseleave", () => {
+        windowEl.style.transform = "";
+      });
+    }
+
+    document.getElementById("languageSelect").addEventListener("change", event => applyLang(event.target.value));
+
+    document.getElementById("topSearchForm").addEventListener("submit", event => {
+      event.preventDefault();
+      goSearch(document.getElementById("topSearchInput").value);
+    });
+
+    applyLang(getLang());
+    setupReveal();
+    setupProgress();
+    setupTilt();
+  </script>
+
+  <script src="auth-config.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="auth.js"></script>
+  <script>
+    /* Round 2 homepage: brand site vs Personal Dashboard on one URL.
+       Signed out → brand homepage (the dashboard stays visible below
+       the hero: public cards live, login-gated cards show the sign-in
+       prompt). Signed in → Personal Dashboard first (brand-only
+       sections hidden). Reuses the Supabase client auth.js already
+       created (window.japanOfferAuth); no new auth logic. Links with
+       data-authed-href point at the dashboard when signed in and keep
+       their login href when signed out, so they are never dead anchors. */
+    (function () {
+      function applyAuth(user) {
+        document.body.dataset.auth = user ? "signed-in" : "signed-out";
+        if (!user) return;
+        document.querySelectorAll("[data-authed-href]").forEach(function (el) {
+          el.setAttribute("href", el.getAttribute("data-authed-href"));
+        });
+      }
+      function check() {
+        var client = window.japanOfferAuth;
+        if (!client || !client.auth || !client.auth.getUser) { applyAuth(null); return; }
+        client.auth.getUser().then(function (r) {
+          applyAuth(r && r.data && r.data.user ? r.data.user : null);
+        }).catch(function () { applyAuth(null); });
+      }
+      if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", check);
+      else check();
+    })();
+  </script>
+  <script src="billing.js"></script>
+  <script src="analytics.js"></script>
+  <script src="assets/js/dashboard.js?v=3"></script>
+  <script src="mobile-header-fix.js?v=4"></script>
+  <script src="legal-positioning.js?v=5"></script>
+  <script src="mobile-text-fix.js"></script>
+</body>
+</html>
