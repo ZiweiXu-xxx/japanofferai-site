@@ -27,8 +27,8 @@
   --jo-nav-line: rgba(255, 255, 255, 0.12);
   --jo-nav-active-bg: rgba(255, 255, 255, 0.1);
   --jo-nav-active-ink: #ffffff;
-  --jo-nav-accent: #c9a227;
-  --jo-nav-accent-soft: #e9ce7a;
+  --jo-nav-accent: #c4c9d2;
+  --jo-nav-accent-soft: #c4c9d2;
   --jo-nav-badge-bg: rgba(255, 255, 255, 0.12);
   --jo-nav-badge-ink: #a9bbd9;
 }
@@ -41,9 +41,9 @@ html[data-theme="light"] {
   --jo-nav-muted: #5a6b84;
   --jo-nav-line: #e3e8f0;
   --jo-nav-active-bg: #eaf0fb;
-  --jo-nav-active-ink: #83651a;
-  --jo-nav-accent: #c9a227;
-  --jo-nav-accent-soft: #8a6d1b;
+  --jo-nav-active-ink: #12233f;
+  --jo-nav-accent: #42464b;
+  --jo-nav-accent-soft: #42464b;
   --jo-nav-badge-bg: #dde4ef;
   --jo-nav-badge-ink: #12233f;
 }
@@ -515,31 +515,55 @@ body .topbar .nav a {
    the shared sheets without touching design-system.css (27 files
    would need ?v= bumps) or styles.css (20 files). The topbar stays
    a dark block in both themes — only the surface goes obsidian and
-   the accents go gold. mobile-header-fix.js (<=760px) was changed
-   at source to the same obsidian, so the two agree at every width. */
+   the accents go neutral (polar white / titanium). mobile-header-fix.js
+   (<=760px) was changed at source to the same obsidian, so the two
+   agree at every width. */
 header.topbar,
 .topbar,
 .topbar-inner {
   background: #101113 !important;
 }
 
-/* "J" tile: obsidian + gold J (beats the per-page inline blue
-   gradients and styles.css .brand-mark, all (0,1,0)). */
+/* Brand tile: the topbar brand is the gradient VION logo (inline SVG in
+   the page markup), never a gold letter. Neutral obsidian tile (beats
+   the per-page inline blue gradients and styles.css .brand-mark, all
+   (0,1,0)). The SVG sizing below excludes .brand-mark-vion (me.html),
+   which keeps its own 47px sizing. */
 .topbar .brand-mark {
   background: #101113 !important;
-  color: #c9a227 !important;
+  color: #f5f5f5 !important;
   border: 1px solid rgba(255, 255, 255, 0.14) !important;
   box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35) !important;
 }
 
-/* Sign up: gold solid + obsidian text (matches the homepage's own
-   inline gold rule). Log out is a <button class="nav-cta"> (see
-   auth.js), not a link: white outline, neutral — never the gold
-   Sign up pill. */
+/* Size the inline VION mark inside the topbar tile (VION pages). */
+.topbar .brand-mark:not(.brand-mark-vion) svg {
+  width: 30px;
+  height: 23px;
+  display: block;
+}
+
+/* Footer brand mark: the inline VION logo above the footer wordmark. */
+.ds-footer-brand .vion-footer-mark {
+  display: block;
+  margin-bottom: 12px;
+}
+.ds-footer-brand .vion-footer-mark svg {
+  width: 42px;
+  height: 32px;
+  display: block;
+}
+
+/* Sign up: restrained polar-white pill + obsidian text (VION
+   rectification 2026-12-07 — no gold, no blue). auth.js adds .nav-cta
+   to the Sign up link at runtime, so this rule is live, not dormant.
+   Log out is a <button class="nav-cta"> (see auth.js), not a link:
+   white outline, neutral. */
 .auth-links a.nav-cta {
-  background: #c9a227 !important;
+  background: #f5f5f5 !important;
   color: #101113 !important;
-  border: 1px solid #c9a227 !important;
+  border: 1px solid #f5f5f5 !important;
+  box-shadow: none !important;
 }
 
 .auth-links button.nav-cta,

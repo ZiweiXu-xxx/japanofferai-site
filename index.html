@@ -3,6 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="icon" type="image/svg+xml" href="/assets/images/vion-logo.svg" />
   <link rel="canonical" href="https://www.japanofferai.com/" />
   <title>VION | 重新定义英语学习</title>
   <meta name="description" content="VION ENGLISH 3000 — GENESIS EDITION。真实世界的高级英语表达。不再只是认识单词，而是真正能够表达自己。" />
@@ -18,7 +19,7 @@
   <link rel="stylesheet" href="assets/css/design-tokens.css?v=2" />
   <link rel="stylesheet" href="assets/css/components.css?v=2" />
   <link rel="stylesheet" href="assets/css/design-system.css?v=5" />
-  <link rel="stylesheet" href="assets/css/vion.css?v=1" />
+  <link rel="stylesheet" href="assets/css/vion.css?v=2" />
   <script>
     /* VION pages default to Simplified Chinese on first visit: seed the
        shared language key before site-lang.js reads it. A ?lang= param
@@ -38,7 +39,7 @@
   <a class="ds-skip-link" href="#main">Skip to main content</a>
   <header class="topbar">
     <a class="brand" href="index.html" aria-label="VION home">
-      <span class="brand-mark">V</span>
+      <span class="brand-mark"><svg viewBox="0 0 200 150" aria-hidden="true"><defs><linearGradient id="vionGradTop" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8270EB"/><stop offset="0.55" stop-color="#98A9E9"/><stop offset="1" stop-color="#58E0BD"/></linearGradient></defs><g fill="url(#vionGradTop)"><path d="M22 12 H56 L100 88 L144 12 H178 L100 134 Z"/><path d="M78 12 H122 L100 50Z"/></g></svg></span>
       <span class="brand-copy">
         <strong>VION</strong>
         <small data-i18n="brand.subtitle">Designed for what's next.</small>
@@ -58,29 +59,26 @@
 
   <main id="main">
     <!-- ① Full-screen book visual -->
-    <section class="vion-section" aria-label="VION ENGLISH 3000">
+    <section class="vion-section vion-hero" aria-label="VION ENGLISH 3000">
       <div class="vion-wrap">
         <div class="vion-book-row">
           <div class="vion-book-copy">
             <p class="vion-kicker" data-i18n="hero.kicker">Introducing · Genesis 001</p>
-            <h1 style="margin:0;font-size:clamp(34px,5.4vw,58px);font-weight:800;line-height:1.12;letter-spacing:-0.02em;">
-              <span data-i18n="hero.titleZh">重新定义英语学习。</span><br />
-              <span data-i18n="hero.titleEn" style="color:var(--ds-muted);">Rethink the way you speak.</span>
+            <h1 class="vion-hero-title" style="margin:0;font-size:clamp(34px,5.4vw,58px);font-weight:800;line-height:1.12;letter-spacing:-0.02em;">
+              <span data-i18n="hero.titleZh">重新定义英语学习。</span>
+              <span data-i18n="hero.titleEn" style="display:block;margin-top:10px;font-size:15px;font-weight:700;letter-spacing:0.14em;color:var(--ds-muted);">Rethink the way you speak.</span>
             </h1>
-            <p style="margin:20px 0 0;font-size:clamp(20px,2.6vw,28px);font-weight:800;letter-spacing:0.02em;">VION ENGLISH 3000</p>
+            <p class="vion-hero-product" style="margin:20px 0 0;font-size:clamp(20px,2.6vw,28px);font-weight:800;letter-spacing:0.02em;">VION ENGLISH 3000</p>
             <p class="vion-lede" style="margin-top:12px;" data-i18n="hero.lede">真实世界的高级英语表达。不再只是认识单词，而是真正能够表达自己。</p>
-            <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:28px;">
+            <div class="vion-hero-actions" style="display:flex;gap:12px;flex-wrap:wrap;margin-top:28px;">
               <a class="vion-btn vion-btn-primary" href="sample.html" data-i18n="hero.sample">免费试读 →</a>
               <a class="vion-btn vion-btn-ghost" href="book.html" data-i18n="hero.book">探索创始版 →</a>
             </div>
             <span class="vion-concept" data-i18n="hero.concept">概念设计 · 尚未正式生产</span>
           </div>
-          <div class="vion-book" role="img" aria-label="VION ENGLISH 3000 — GENESIS EDITION book cover, concept design">
-            <span class="vion-book-series">LANGUAGE SERIES / 001</span>
-            <span class="vion-book-logo"><svg viewBox="0 0 200 150" aria-hidden="true"><defs><linearGradient id="vionGradBook" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8270EB"/><stop offset="0.55" stop-color="#98A9E9"/><stop offset="1" stop-color="#58E0BD"/></linearGradient></defs><g fill="url(#vionGradBook)"><path d="M22 12 H56 L100 88 L144 12 H178 L100 134 Z"/><path d="M78 12 H122 L100 50Z"/></g></svg></span>
-            <p class="vion-book-title">ENGLISH<br />3000<span>GENESIS EDITION</span></p>
-            <p class="vion-book-motto">SPEAK BEYOND BOUNDARIES.</p>
-          </div>
+          <figure class="vion-book-photo" role="img" aria-label="VION ENGLISH 3000 — GENESIS EDITION black hardcover, concept render">
+            <img src="assets/images/vion-book-render.png" alt="VION ENGLISH 3000 — GENESIS EDITION: black hardcover book with silver title and gradient VION mark. Concept design, not yet produced." />
+          </figure>
         </div>
       </div>
     </section>
@@ -310,6 +308,7 @@
   <footer class="ds-footer">
     <div class="ds-footer-grid">
       <div class="ds-footer-brand">
+        <span class="vion-footer-mark"><svg viewBox="0 0 200 150" aria-hidden="true"><defs><linearGradient id="vionGradFoot" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8270EB"/><stop offset="0.55" stop-color="#98A9E9"/><stop offset="1" stop-color="#58E0BD"/></linearGradient></defs><g fill="url(#vionGradFoot)"><path d="M22 12 H56 L100 88 L144 12 H178 L100 134 Z"/><path d="M78 12 H122 L100 50Z"/></g></svg></span>
         <strong>VION</strong>
         <p data-i18n="footer.copy">Designed for what's next.</p>
         <p data-i18n="footer.status">English 3000 · Genesis Edition</p>

@@ -28,14 +28,15 @@ The site must feel like Apple × CHANEL × Porsche × Palantir: precise,
 quiet, expensive. Luxury comes from proportion, whitespace, type, material
 and detail — never from decoration. Rules that follow from this:
 
-- One accent only: gold `#C9A227` — and gold is the action colour.
-  Primary buttons are gold in dark theme (user decision 2026-12-06,
-  PR #37/#38; the homepage hero CTA is gold in both themes and the
-  topbar Sign up pill is gold in both themes). Blue `#1F57C8` is no
-  longer the action colour: it survives only as the base
-  `.btn.primary` / `--ds-action` token and in light-theme primary
-  buttons — an open decision (keep blue vs go gold in light theme,
-  pending the user). Do not add new blue CTAs.
+- VION direction (2026-12-07, PR #43 rectification — supersedes the
+  gold rule on VION pages): black / white / titanium / lunar-silver
+  neutrals lead. No gold accent, no blue action colour: primary
+  actions are obsidian / polar-white pills, the topbar Sign up pill
+  is polar white with obsidian text, and the VION gradient
+  (`#8270EB → #98A9E9 → #58E0BD`) is brand identification only — the
+  logo mark, never a page wash, button or large text. Do not add new
+  gold or blue CTAs. The original homepage (`me.html`) keeps its
+  earlier look; its gold tokens are unchanged.
 - No large cheap purple-blue gradients, no rainbow buttons, no neon, no
   gratuitous glassmorphism, no glowing borders. The homepage hero is a
   flat Obsidian brand block (no gradient).

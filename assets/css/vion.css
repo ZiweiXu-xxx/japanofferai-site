@@ -1,5 +1,7 @@
 /* ==========================================================================
-   VION — shared page styles (Phase 1, 2026-12-07).
+   VION — shared page styles (Phase 1, 2026-12-07; visual rectification
+   2026-12-07: VION-scope neutral overrides live here, never in the
+   global tokens — /me and deep pages keep their earlier look).
    Brand: Obsidian #08090B, Titanium #C4C9D2, Polar White #F5F5F5,
    Future Violet #8270EB, Energy Green #58E0BD.
    Gradient: #8270EB -> #98A9E9 -> #58E0BD (logo only, never a page wash).
@@ -15,6 +17,48 @@
   --vion-violet: #8270EB;
   --vion-green: #58E0BD;
 }
+
+/* --- VION rectification (2026-12-07): obsidian neutrals, VION scope only.
+   This sheet loads only on the four VION pages, so these :root overrides
+   never touch /me or the deep pages. Do NOT move them to
+   design-tokens.css. Dark: obsidian page, graphite surfaces, lunar-silver
+   accent ink (was navy #060f22 / #0c2148 / gold #e9ce7a). Light: only the
+   gold accent ink goes titanium — the light page/surface stay as they are. */
+:root {
+  --ds-bg: #08090B;
+  --ds-surface: #101113;
+  --ds-surface-2: #1B1D20;
+  --ds-surface-dim: #0D0E10;
+  --ds-surface-overlay: #1B1D20;
+  --ds-accent: #A5A9AF;
+  --ds-accent-ink: #A5A9AF;
+  --ds-accent-soft: rgba(165, 169, 175, 0.18);
+}
+html[data-theme="light"] {
+  --ds-accent: #42464B;
+  --ds-accent-ink: #42464B;
+  --ds-accent-soft: rgba(66, 70, 75, 0.16);
+}
+/* styles.css paints a hardcoded navy gradient on body in dark mode; the
+   token alone cannot remove it — flat obsidian here. */
+html[data-theme="dark"] body,
+html:not([data-theme]) body {
+  background: #08090B;
+}
+
+/* Sign up, pre-JS state: the static markup has no .nav-cta (auth.js adds
+   it at runtime, when platform-nav.css takes over) — until then the
+   styles.css blue pill would flash. Same polar-white pill as the
+   .nav-cta rule, so both states agree. */
+.auth-links a:last-child {
+  background: #F5F5F5;
+  color: #101113;
+  border-color: #F5F5F5;
+  box-shadow: none;
+}
+
+/* Hero: full-screen book visual (min-height, not just padding). */
+.vion-hero { min-height: 100vh; }
 
 .vion-wrap {
   width: min(1080px, calc(100% - 48px));
@@ -161,6 +205,10 @@ html[data-theme="light"] .vion-btn-primary {
 }
 .vion-book-row > .vion-book-copy { flex: 1 1 320px; min-width: 0; }
 
+/* --- book concept render (index hero) ---------------------------------- */
+.vion-book-photo { margin: 0; flex: 1 1 320px; min-width: 0; }
+.vion-book-photo img { display: block; width: 100%; height: auto; border-radius: 14px; }
+
 /* --- comparison / pain points ------------------------------------------ */
 .vion-grid {
   display: grid;
@@ -170,7 +218,7 @@ html[data-theme="light"] .vion-btn-primary {
 }
 .vion-card {
   background: var(--ds-surface);
-  border: 1px solid var(--ds-line);
+  border: 0;
   border-radius: 20px;
   padding: 24px;
 }
@@ -180,7 +228,7 @@ html[data-theme="light"] .vion-btn-primary {
 
 .vion-compare { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 32px; }
 .vion-compare .vion-col-basic { opacity: 0.75; }
-.vion-compare .vion-col-adv { border-color: var(--vion-violet); }
+.vion-compare .vion-col-adv { border: 1px solid var(--vion-violet); }
 .vion-compare h3 { margin: 0 0 14px; font-size: 13px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ds-muted); }
 .vion-compare .vion-sent { padding: 12px 0; border-top: 1px solid var(--ds-line); }
 .vion-compare .vion-sent:first-of-type { border-top: 0; }
@@ -205,7 +253,7 @@ html[data-theme="light"] .vion-btn-primary {
 .vion-stat {
   flex: 1 1 140px;
   background: var(--ds-surface);
-  border: 1px solid var(--ds-line);
+  border: 0;
   border-radius: 16px;
   padding: 18px;
 }
@@ -286,4 +334,47 @@ html[data-theme="light"] .vion-btn-primary {
   .vion-series { padding: 24px; }
   .vion-item dl { grid-template-columns: 1fr; gap: 2px; }
   .vion-item dt { margin-top: 8px; }
+
+  /* Hero, mobile-first: the book comes first in the first screen.
+     display:contents lets the copy children share the row's flex order
+     with the photo; the lede drops below the fold (order 7). Desktop
+     DOM order is untouched. */
+  .vion-hero .vion-book-row { flex-direction: column; gap: 14px; }
+  .vion-hero .vion-book-row > .vion-book-copy { display: contents; }
+  .vion-hero .vion-book-copy > .vion-kicker { order: 1; }
+  .vion-hero .vion-book-copy > .vion-hero-title { order: 2; }
+  .vion-hero .vion-book-copy > .vion-hero-product { order: 3; }
+  .vion-hero .vion-book-row > .vion-book-photo { order: 4; flex: 0 0 auto; }
+  .vion-hero .vion-book-copy > .vion-hero-actions { order: 5; }
+  .vion-hero .vion-book-copy > .vion-concept { order: 6; }
+  .vion-hero .vion-book-copy > .vion-lede { order: 7; }
+  .vion-book { width: min(280px, 72vw); }
+
+  /* Topbar, compact: hide the tagline, shrink the language select and
+     the auth pills so brand + language + Sign in / Sign up fit one row. */
+  header.topbar .brand-copy small { display: none; }
+  header.topbar .lang-select { min-width: 0; }
+  header.topbar .auth-links a { padding: 8px 12px; font-size: 13px; }
+}
+
+/* Mobile topbar: one row, always. The legacy sheets stack the topbar
+   into a single column at <=1080px and push .auth-links onto its own
+   row (order 5) — on VION pages the nav is empty, so a flex row with
+   brand + language + auth is all that is needed. !important beats the
+   design-system.css <=1080px !important grid rules. */
+@media (max-width: 1080px) {
+  header.topbar {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    gap: 10px !important;
+  }
+  header.topbar > .nav { display: none !important; }
+  header.topbar .lang-select { margin-left: auto; flex: 0 0 auto; }
+  header.topbar .auth-links {
+    display: flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+    flex-wrap: nowrap !important;
+  }
 }

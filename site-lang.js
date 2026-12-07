@@ -101,7 +101,7 @@
   // Platform navigation (shared component): one sidebar + bottom tab bar
   // for the whole site. Loaded from here because every user-facing page
   // already includes site-lang.js — no per-page edits needed. The nav
-  // files live in assets/; ?v=10 / ?v=4 are the cache-busting versions,
+  // files live in assets/; ?v=11 / ?v=5 are the cache-busting versions,
   // bump them when the nav changes (VION dual-home: five items — Home,
   // Store, Learn, Explore, Me).
   function loadPlatformNav() {
@@ -109,12 +109,12 @@
     var link = document.createElement("link");
     link.id = "jo-platform-nav-css";
     link.rel = "stylesheet";
-    link.href = "assets/css/platform-nav.css?v=10";
+    link.href = "assets/css/platform-nav.css?v=11";
     document.head.appendChild(link);
 
     var script = document.createElement("script");
     script.id = "jo-platform-nav-js";
-    script.src = "assets/js/platform-nav.js?v=4";
+    script.src = "assets/js/platform-nav.js?v=5";
     script.defer = true;
     document.head.appendChild(script);
   }
