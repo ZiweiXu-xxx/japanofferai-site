@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 180" width="660" height="180" role="img" aria-label="VION logo — gradient, black and white variants">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 150" width="200" height="150" role="img" aria-label="VION logo">
   <title>VION logo</title>
   <defs>
     <linearGradient id="vionGrad" x1="0" y1="0" x2="1" y2="1">
@@ -6,24 +6,7 @@
       <stop offset="0.55" stop-color="#98A9E9"/>
       <stop offset="1" stop-color="#58E0BD"/>
     </linearGradient>
-    <g id="vionMark">
-      <path d="M22 12 H56 L100 88 L144 12 H178 L100 134 Z"/>
-      <path d="M78 12 H122 L100 50Z"/>
-    </g>
   </defs>
-
-  <!-- Variant 1: gradient mark on obsidian -->
-  <rect x="0" y="0" width="220" height="180" fill="#08090B"/>
-  <use href="#vionMark" fill="url(#vionGrad)" transform="translate(35,22) scale(0.75)"/>
-  <text x="110" y="152" text-anchor="middle" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="22" font-weight="800" letter-spacing="8" fill="#F5F5F5">VION</text>
-
-  <!-- Variant 2: black mark on glacier -->
-  <rect x="220" y="0" width="220" height="180" fill="#F0F1F3"/>
-  <use href="#vionMark" fill="#08090B" transform="translate(255,22) scale(0.75)"/>
-  <text x="330" y="152" text-anchor="middle" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="22" font-weight="800" letter-spacing="8" fill="#08090B">VION</text>
-
-  <!-- Variant 3: white mark on obsidian -->
-  <rect x="440" y="0" width="220" height="180" fill="#08090B"/>
-  <use href="#vionMark" fill="#F5F5F5" transform="translate(475,22) scale(0.75)"/>
-  <text x="550" y="152" text-anchor="middle" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="22" font-weight="800" letter-spacing="8" fill="#F5F5F5">VION</text>
+  <path d="M22 12 H56 L100 88 L144 12 H178 L100 134 Z" fill="url(#vionGrad)"/>
+  <path d="M78 12 H122 L100 50Z" fill="url(#vionGrad)"/>
 </svg>
