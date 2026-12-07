@@ -433,9 +433,22 @@ body .vc-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10p
 body .vc-hero{padding:22px 0!important;background:transparent!important;border:0!important;text-align:left!important}body .vc-hero h1{font-size:clamp(30px,5vw,48px)!important;line-height:1.15!important;margin:8px 0!important;letter-spacing:-.03em}body .vc-hero .subtitle{font-size:15px!important}
 body .vc-filter{margin:16px 0;padding:16px;border:1px solid var(--ds-line);border-radius:14px;background:var(--ds-surface)}body .vc-filter p{font-size:13px;color:var(--ds-muted);margin:8px 0}body .vc-filter-row{display:flex;flex-wrap:wrap;gap:8px}body .vc-filter-row input,body .vc-filter-row select{flex:1;min-width:140px;padding:10px;border:1px solid var(--ds-line);border-radius:9px;background:var(--ds-surface-2);color:var(--ds-ink)}body .vc-filter button{padding:8px 12px;border:1px solid var(--ds-line);border-radius:9px;background:var(--ds-surface-2);color:var(--ds-ink);font-size:13px;cursor:pointer;margin:3px}body .vc-description{margin:12px 0;font-size:14px;color:var(--ds-body);line-height:1.6}body .vc-description summary{cursor:pointer}
 @media(max-width:767px){body .signup-shell{display:flex;flex-direction:column;padding:18px 16px!important;gap:22px!important;width:100%;max-width:100%;box-sizing:border-box}body .signup-shell>section{width:100%;min-width:0;box-sizing:border-box}body .signup-shell .signup-card{order:-1}body .topbar .top-search{display:none!important}body .topbar .brand small{display:none!important}body .topbar .brand strong{font-size:17px!important}body .vc-grid{grid-template-columns:repeat(2,minmax(0,1fr))}body .vc-grid a{padding:12px;font-size:14px}body .wrap{max-width:100%;box-sizing:border-box}}
+</style><style>
+html body.vion-signup header.topbar,html body.vion-signup header.topbar .topbar-inner{background:#101113!important;border-color:#303237!important;box-shadow:none!important}
+html body.vion-signup header.topbar .lang,html body.vion-signup header.topbar .lang select{background:#1b1d20!important;color:#f0f1f3!important;border-color:#42464b!important;box-shadow:none!important}
+html body.vion-signup header.topbar .auth-links a:last-child{background:#d2ad3c!important;color:#101113!important;border-color:#d2ad3c!important}
+html body.vion-signup header.topbar .brand strong{color:#f0f1f3!important}
+@media(max-width:760px){
+html body.vion-signup header.topbar{display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;gap:8px!important;padding:12px 16px!important;width:100%!important;max-width:100%!important;margin:0!important;box-sizing:border-box!important;min-height:0!important}
+html body.vion-signup header.topbar>.brand{grid-column:1!important;grid-row:1!important}
+html body.vion-signup header.topbar>.lang{grid-column:2!important;grid-row:1!important;justify-self:end!important;padding:0!important;width:auto!important}
+html body.vion-signup header.topbar>.nav,html body.vion-signup header.topbar>.top-search,html body.vion-signup header.topbar>.auth-links{display:none!important}
+html body.vion-signup main.signup-shell{padding:16px 14px 96px!important;width:100%!important;max-width:100%!important;margin:auto!important}
+html body.vion-signup .signup-card{padding:22px 18px!important}
+}
 </style></head>
 
-<body>
+<body class="vion-signup">
   <header class="topbar">
     <a class="brand" href="index.html">
       <span class="brand-mark"><img src="/assets/images/vion-logo.svg" alt="" width="30" height="30"></span>
@@ -512,7 +525,7 @@ body .vc-filter{margin:16px 0;padding:16px;border:1px solid var(--ds-line);borde
           <h2 data-i18n="form.title">Sign up</h2>
           <p data-i18n="form.subtitle">Start with email and password. You may need to confirm your email after signing up.</p>
         </div>
-        <span class="ds-tag ds-tag--action" data-i18n="form.badge">Beta access</span>
+        <span class="ds-tag ds-tag--action" data-i18n="form.badge">Free account</span>
       </div>
 
       <form data-signup-form>
@@ -549,7 +562,7 @@ body .vc-filter{margin:16px 0;padding:16px;border:1px solid var(--ds-line);borde
 
         <div data-auth-message class="auth-message"></div>
         <p class="fine-print" data-i18n="form.finePrint">
-          By creating an account, you are joining the JapanOffer AI beta. Profile and saved-role features will be expanded gradually.
+          Create your free VION account to explore available digital resources.
         </p>
       </form>
     </section>
@@ -580,7 +593,7 @@ body .vc-filter{margin:16px 0;padding:16px;border:1px solid var(--ds-line);borde
         form: {
           title: "Sign up",
           subtitle: "Start with email and password. You may need to confirm your email after signing up.",
-          badge: "Beta access",
+          badge: "Free account",
           fullName: "Full name",
           fullNamePlaceholder: "Your name",
           accountType: "Account type",
@@ -592,7 +605,7 @@ body .vc-filter{margin:16px 0;padding:16px;border:1px solid var(--ds-line);borde
           passwordPlaceholder: "At least 6 characters",
           create: "Create account",
           haveAccount: "Already have an account? Sign in",
-          finePrint: "By creating an account, you are joining the JapanOffer AI beta. Profile and saved-role features will be expanded gradually."
+          finePrint: "Create your free VION account to explore available digital resources."
         },
         footer: { copy: "Cross-border talent intelligence network.", product: "Product", jobs: "Search jobs", report: "Match report", pricing: "Pricing", network: "Member network", account: "Account", signup: "Create free account", login: "Sign in", accountPage: "Your account", feedback: "Feedback", stripe: "Secure checkout by Stripe. JapanOffer AI never sees or stores your card details." }
       },
@@ -618,7 +631,7 @@ body .vc-filter{margin:16px 0;padding:16px;border:1px solid var(--ds-line);borde
         form: {
           title: "注册",
           subtitle: "使用邮箱和密码开始。注册后可能需要先确认邮箱。",
-          badge: "测试版入口",
+          badge: "免费账户",
           fullName: "姓名",
           fullNamePlaceholder: "你的姓名",
           accountType: "账户类型",
@@ -630,7 +643,7 @@ body .vc-filter{margin:16px 0;padding:16px;border:1px solid var(--ds-line);borde
           passwordPlaceholder: "至少 6 位字符",
           create: "创建账户",
           haveAccount: "已有账户？去登录",
-          finePrint: "创建账户即表示你加入 JapanOffer AI 测试版。个人档案和岗位保存功能会逐步扩展。"
+          finePrint: "免费创建 VION 账户，开始探索全站已开放的数字资源。"
         },
         footer: { copy: "跨境人才智能网络。", product: "产品", jobs: "搜索岗位", report: "匹配报告", pricing: "价格", network: "会员网络", account: "账户", signup: "免费创建账户", login: "登录", accountPage: "我的账户", feedback: "反馈", stripe: "Stripe 负责安全支付。JapanOffer AI 不会查看或保存你的银行卡信息。" }
       },
@@ -656,7 +669,7 @@ body .vc-filter{margin:16px 0;padding:16px;border:1px solid var(--ds-line);borde
         form: {
           title: "登録",
           subtitle: "メールアドレスとパスワードで開始できます。登録後、メール確認が必要な場合があります。",
-          badge: "ベータ版アクセス",
+          badge: "無料アカウント",
           fullName: "氏名",
           fullNamePlaceholder: "あなたの名前",
           accountType: "アカウント種別",
@@ -731,10 +744,10 @@ body .vc-filter{margin:16px 0;padding:16px;border:1px solid var(--ds-line);borde
 
   <script src="auth-config.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="auth.js"></script>
+  <script src="auth.js?v=20261207-2"></script>
   <script src="mobile-header-fix.js?v=4"></script>
   <script src="mobile-text-fix.js"></script>
-  <script src="account-mobile-fix.js?v=3"></script>
+  <script src="account-mobile-fix.js?v=4"></script>
   <footer class="ds-footer">
     <div class="ds-footer-grid">
       <div class="ds-footer-brand">

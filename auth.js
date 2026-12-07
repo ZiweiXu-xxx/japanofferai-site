@@ -33,13 +33,21 @@
     window.japanOfferAuth = null;
   }
 
+  function navCopy() {
+    const lang=localStorage.getItem("japanoffer_lang")||"en";
+    return lang==="zh"?["登录","注册","我的账户","退出登录"]:lang==="ja"?["ログイン","登録","アカウント","ログアウト"]:["Sign in","Sign up","Account","Log out"];
+  }
+  function signedOutNav() {
+    const t=navCopy();
+    return '<a class="signin-link" href="login.html">'+t[0]+'</a><a class="nav-cta" href="signup.html">'+t[1]+'</a>';
+  }
   async function updateNav() {
     const authLinks = document.querySelectorAll(".auth-links");
     if (!authLinks.length) return;
 
     if (!client) {
       authLinks.forEach((el) => {
-        el.innerHTML = '<a class="signin-link" href="login.html">Sign in</a><a class="nav-cta" href="signup.html">Sign up</a>';
+        el.innerHTML = signedOutNav();
       });
       return;
     }
@@ -49,10 +57,10 @@
 
     authLinks.forEach((el) => {
       if (user) {
-        const email = user.email || "Account";
-        el.innerHTML = '<a class="signin-link" href="account.html">' + email.split("@")[0] + '</a><button class="nav-cta button-reset" data-logout>Log out</button>';
+        const t=navCopy();
+        el.innerHTML = '<a class="signin-link" href="account.html">' + t[2] + '</a><button class="nav-cta button-reset" data-logout>'+t[3]+'</button>';
       } else {
-        el.innerHTML = '<a class="signin-link" href="login.html">Sign in</a><a class="nav-cta" href="signup.html">Sign up</a>';
+        el.innerHTML = signedOutNav();
       }
     });
 
@@ -207,6 +215,7 @@
     `;
   }
 
+  window.addEventListener("japanoffer:languagechange", updateNav);
   document.addEventListener("DOMContentLoaded", () => {
     updateNav();
     renderAccount();

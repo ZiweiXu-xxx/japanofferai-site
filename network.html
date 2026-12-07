@@ -1,24 +1,24 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <link rel="canonical" href="https://www.japanofferai.com/network" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="JapanOffer AI" />
-  <meta property="og:title" content="Member Network | JapanOffer AI" />
+  <meta property="og:title" content="Member Network | VION" />
   <meta property="og:description" content="JapanOffer AI member network for cross-border talent profiles, posts, connections and private chat." />
   <meta property="og:url" content="https://www.japanofferai.com/network" />
   <meta property="og:image" content="https://www.japanofferai.com/assets/images/dashboard-preview.png" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Member Network | JapanOffer AI" />
+  <meta name="twitter:title" content="Member Network | VION" />
   <meta name="twitter:description" content="JapanOffer AI member network for cross-border talent profiles, posts, connections and private chat." />
   <meta name="twitter:image" content="https://www.japanofferai.com/assets/images/dashboard-preview.png" />
   <link rel="alternate" hreflang="x-default" href="https://www.japanofferai.com/network" />
   <link rel="alternate" hreflang="zh-CN" href="https://www.japanofferai.com/network?lang=zh" />
   <link rel="alternate" hreflang="en" href="https://www.japanofferai.com/network?lang=en" />
   <link rel="alternate" hreflang="ja" href="https://www.japanofferai.com/network?lang=ja" />
-  <title>Member Network | JapanOffer AI</title>
+  <title>Member Network | VION</title>
   <meta name="description" content="JapanOffer AI member network for cross-border talent profiles, posts, connections and private chat." />
 
   <style>
@@ -1031,17 +1031,64 @@
   <link rel="stylesheet" href="assets/css/components.css?v=2" />
   <link rel="stylesheet" href="assets/css/design-system.css?v=5" />
   <script src="site-lang.js"></script>
+<link rel="icon" type="image/svg+xml" href="/assets/images/vion-logo.svg">
+<style>
+
+html[data-theme="dark"],html:not([data-theme]){
+ --ds-bg:#08090b;--ds-surface:#101113;--ds-surface-2:#1b1d20;--ds-surface-dim:#0d0e10;--ds-surface-overlay:#1b1d20;
+ --ds-ink:#f0f1f3;--ds-body:#c4c8cf;--ds-muted:#a5a9af;--ds-accent:#c9a227;--ds-accent-ink:#e9ce7a;--ds-action:#d2ad3c;--ds-action-bright:#e9ce7a;--ds-action-ink:#e9ce7a;--ds-action-soft:rgba(201,162,39,.12);
+}
+html body.network-vion{background:var(--ds-bg)!important;color:var(--ds-ink);overflow-x:clip}
+html body.network-vion header.topbar,html body.network-vion .topbar-inner,html body.network-vion header.topbar>.shell{background:#101113!important;border-color:#303237!important;box-shadow:none!important}
+html body.network-vion .topbar .brand-mark{background:#101113!important;box-shadow:none!important}
+html body.network-vion main.shell{max-width:1180px;width:calc(100% - 32px);margin:auto;padding-top:16px;box-sizing:border-box}
+html body.network-vion main.shell>.hero{display:block!important;background:var(--ds-bg)!important;border:0!important;padding:20px 0!important;box-shadow:none!important}
+html body.network-vion .hero h1{font-size:clamp(32px,5vw,52px)!important;line-height:1.13;letter-spacing:-.035em;color:var(--ds-ink)!important}
+html body.network-vion .hero h1 span{display:block;color:var(--ds-accent-ink)!important}
+html body.network-vion .hero h1 span::after{display:none!important}
+html body.network-vion .hero .lede{color:var(--ds-body)!important;font-size:15px;line-height:1.65;margin:14px 0 0;max-width:700px}
+html body.network-vion .hero .eyebrow{color:var(--ds-muted)!important;margin:0 0 12px}
+html body.network-vion .hero-actions{margin-top:20px;gap:9px}
+html body.network-vion .hero-actions .ds-btn{flex:0 1 auto;min-height:44px;font-size:14px;padding:10px 18px}
+html body.network-vion .locked{background:var(--ds-surface)!important;border:1px solid var(--ds-line);box-shadow:none!important;text-align:left;padding:20px;margin:14px 0}
+html body.network-vion .locked h2{color:var(--ds-ink);font-size:20px}
+html body.network-vion .locked p{color:var(--ds-muted);font-size:14px}
+html body.network-vion .locked .hero-actions{justify-content:flex-start!important}
+html body.network-vion .network-links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:20px 0 0}
+html body.network-vion .network-links a{display:block;padding:14px;border:1px solid var(--ds-line);background:var(--ds-surface);border-radius:12px;color:var(--ds-ink);font-size:14px;font-weight:700;text-decoration:none}
+html body.network-vion .network-links small{display:block;font-size:11px;font-weight:500;letter-spacing:.12em;color:var(--ds-muted);margin-bottom:8px}
+html[data-theme="dark"] body.network-vion :is(.panel,.composer,.post,.member,.modal-card,.chat-drawer,.messages,.chat-head,.chat-compose){background:var(--ds-surface)!important;box-shadow:none!important;border-color:var(--ds-line)!important}
+html[data-theme="dark"] body.network-vion :is(.avatar,.big-avatar){background:#292b2f!important;color:#e9ce7a!important;box-shadow:none!important}
+html[data-theme="dark"] body.network-vion :is(.ds-btn-primary,.small-btn.primary){background:#d2ad3c!important;border-color:#d2ad3c!important;color:#101113!important;box-shadow:none!important}
+html[data-theme="dark"] body.network-vion :is(input,textarea,select){background:var(--ds-surface-2)!important;color:var(--ds-ink)!important;border-color:var(--ds-line-strong)!important}
+html[data-theme="dark"] body.network-vion .bubble.right{background:#d2ad3c!important;color:#101113!important}
+html body.network-vion .network-jump{display:none;gap:8px;flex-wrap:wrap;margin:12px 0}
+html body.network-vion.is-signed-in .network-jump{display:flex}
+html body.network-vion .network-jump a{border:1px solid var(--ds-line);padding:9px 13px;border-radius:999px;color:var(--ds-ink);background:var(--ds-surface);font-size:13px}
+html body.network-vion.is-signed-in .network-links,html body.network-vion.is-signed-in .network-join{display:none}
+html body.network-vion:not(.is-signed-in) #openProfileButton{display:none}
+html body.network-vion .network-jump a,html body.network-vion #network-profile,html body.network-vion #network-feed,html body.network-vion #network-messages{scroll-margin-top:110px}
+@media(max-width:760px){
+ html body.network-vion main.shell{width:calc(100% - 28px);padding-top:8px}
+ html body.network-vion main.shell>.hero{padding:12px 0!important}
+ html body.network-vion .network-links{gap:7px}
+ html body.network-vion .network-links a{padding:10px;font-size:13px}
+ html body.network-vion .app{gap:12px}
+ html body.network-vion .app main{padding:0!important;margin:0!important;width:100%!important;max-width:100%!important}
+ html body.network-vion header.topbar{width:100%!important;max-width:100%!important;margin:0!important}
+}
+</style>
 </head>
 
-<body class="ds-app">
+<body class="ds-app network-vion">
   <header class="topbar">
     <div class="shell">
       <div class="topbar-inner">
         <a class="brand" href="index.html">
-          <span class="brand-mark">J</span>
+          <span class="brand-mark"><img src="/assets/images/vion-logo.svg" alt="" width="30" height="30"></span>
           <span>
-            <strong>JapanOffer AI</strong>
-            <small data-i18n="brand.subtitle">Cross-border Talent Network</small>
+            <strong>VION</strong>
+            <small data-i18n="brand.subtitle">Designed for what's next.</small>
           </span>
         </a>
 
@@ -1075,47 +1122,17 @@
   <main class="shell ds-page">
     <section class="hero">
       <div>
-        <p class="eyebrow" data-i18n="hero.kicker">Member network</p>
-        <h1 data-i18n-html="hero.title">Connect with<span>cross-border talent.</span></h1>
-        <p class="lede" data-i18n="hero.copy">
-          Members can build profiles, post updates, connect with other users and chat privately. This turns JapanOffer AI from a tool into a real talent network.
-        </p>
+        <p class="eyebrow" data-i18n="hero.kicker">VION Community</p>
+        <h1 data-i18n-html="hero.title">Meet people.<span>Grow together.</span></h1>
+        <p class="lede" data-i18n="hero.copy">The VION community connects people interested in knowledge, careers, business and global opportunities. Share ideas, meet members and chat privately.</p>
 
         <div class="hero-actions">
-          <a class="ds-btn ds-btn-primary" href="signup.html?redirect=network.html" data-i18n="hero.join">Join the network</a>
+          <a class="ds-btn ds-btn-primary network-join" href="signup.html?redirect=network.html" data-i18n="hero.join">Join the network</a>
           <button class="ds-btn ds-btn-secondary" type="button" id="openProfileButton" data-i18n="hero.editProfile">Edit profile</button>
         </div>
       </div>
 
-      <aside class="hero-card">
-        <div class="hero-card-head">
-          <i></i><i></i><i></i>
-          <strong data-i18n="preview.title">Member Social OS</strong>
-          <em data-i18n="preview.live">Live beta</em>
-        </div>
-
-        <div class="hero-preview">
-          <article class="preview-post">
-            <div class="mini-profile">
-              <span class="avatar">ZX</span>
-              <div>
-                <h3 data-i18n="preview.memberName">Cross-border LLB student</h3>
-                <p data-i18n="preview.memberMeta">UK · Japan · Legal / Compliance</p>
-              </div>
-              <span class="online"></span>
-            </div>
-            <p class="post-text" data-i18n="preview.post">
-              Looking for entry-level legal compliance roles in Japan or Singapore. Happy to connect with anyone preparing similar applications.
-            </p>
-          </article>
-
-          <div class="preview-chat">
-            <div class="bubble left" data-i18n="preview.chat1">Are you also targeting compliance roles?</div>
-            <div class="bubble right" data-i18n="preview.chat2">Yes. Japan and Singapore are my main markets.</div>
-            <div class="bubble left" data-i18n="preview.chat3">Let’s compare applications this week.</div>
-          </div>
-        </div>
-      </aside>
+      <div class="network-links"><a href="jobs-search.html"><small>01 / CAREER</small><span data-i18n="links.career">Career studio</span></a><a href="explore.html"><small>02 / EXPLORE</small><span data-i18n="links.explore">Digital resources</span></a><a href="pricing.html"><small>03 / MEMBERSHIP</small><span data-i18n="links.pro">Membership</span></a></div>
     </section>
 
     <section class="locked" id="lockedState">
@@ -1127,8 +1144,9 @@
       </div>
     </section>
 
+    <nav class="network-jump" aria-label="Member workspace"><a href="#network-feed" data-i18n="links.feed">Feed</a><a href="#network-profile" data-i18n="links.people">Members</a><a href="#network-messages" data-i18n="links.messages">Messages</a></nav>
     <section class="app hidden" id="app">
-      <aside class="panel">
+      <aside class="panel" id="network-profile">
         <div class="panel-head">
           <div>
             <h2 data-i18n="profile.title">My profile</h2>
@@ -1140,7 +1158,7 @@
         <div class="panel-head">
           <div>
             <h2 data-i18n="members.title">Members</h2>
-            <p data-i18n="members.copy">Find people by market, role or language.</p>
+            <p data-i18n="members.copy">Find members by interests, location or language.</p>
           </div>
         </div>
         <div class="panel-body">
@@ -1151,11 +1169,11 @@
         </div>
       </aside>
 
-      <main>
+      <main id="network-feed">
         <section class="composer">
           <div class="composer-top">
             <span class="avatar" id="composerAvatar">JO</span>
-            <textarea class="ds-input" id="postBody" data-i18n-placeholder="composer.placeholder" placeholder="Share an update, application progress, target role, question or useful resource..."></textarea>
+            <textarea class="ds-input" id="postBody" data-i18n-placeholder="composer.placeholder" placeholder="Share an idea, a learning milestone, a career update or a useful resource..."></textarea>
           </div>
           <div class="composer-actions">
             <span class="hint" data-i18n="composer.hint">Post to the member network. Keep it professional and useful.</span>
@@ -1166,7 +1184,7 @@
         <section class="post-list" id="postList"></section>
       </main>
 
-      <aside class="panel">
+      <aside class="panel" id="network-messages">
         <div class="panel-head">
           <div>
             <h2 data-i18n="requests.title">Connection requests</h2>
@@ -1264,14 +1282,15 @@
 
     const I18N = {
       en: {
-        brand: { subtitle: "Cross-border Talent Network" },
+        links:{career:"Career studio",explore:"Digital resources",pro:"Membership",feed:"Feed",people:"Members",messages:"Messages"},
+        brand: { subtitle: "Designed for what's next." },
         top: { search: "Search members, roles or markets..." },
         nav: { jobs: "Jobs", report: "Report", network: "Network", companies: "Companies", feedback: "Feedback" },
         auth: { signIn: "Sign in", signUp: "Sign up", signOut: "Sign out" },
         hero: {
-          kicker: "Member network",
-          title: "Connect with<span>cross-border talent.</span>",
-          copy: "Members can build profiles, post updates, connect with other users and chat privately. This turns JapanOffer AI from a tool into a real talent network.",
+          kicker: "VION Community",
+          title: "Meet people.<span>Grow together.</span>",
+          copy: "The VION community connects people interested in knowledge, careers, business and global opportunities. Share ideas, meet members and chat privately.",
           join: "Join the network",
           editProfile: "Edit profile"
         },
@@ -1282,29 +1301,30 @@
         },
         locked: { title: "Sign in to enter the member network.", copy: "Posts, member profiles and chat are only available to registered users." },
         profile: { title: "My profile", copy: "This is how other members see you.", incomplete: "Complete your profile", edit: "Edit profile" },
-        members: { title: "Members", copy: "Find people by market, role or language.", search: "Search members...", connect: "Connect", pending: "Pending", accept: "Accept", connected: "Connected", chat: "Chat", view: "View" },
+        members: { title: "Members", copy: "Find members by interests, location or language.", search: "Search members...", connect: "Connect", pending: "Pending", accept: "Accept", connected: "Connected", chat: "Chat", view: "View" },
         requests: { title: "Connection requests", copy: "Accept requests to start a stronger network.", empty: "No pending requests yet." },
         chat: { title: "Chats", copy: "Open a member profile and start a private chat.", placeholder: "Write a message...", send: "Send", empty: "No chats yet.", private: "Private chat" },
-        composer: { placeholder: "Share an update, application progress, target role, question or useful resource...", hint: "Post to the member network. Keep it professional and useful.", post: "Post update" },
+        composer: { placeholder: "Share an idea, a learning milestone, a career update or a useful resource...", hint: "Post to the member network. Keep it professional and useful.", post: "Post update" },
         feed: { empty: "No member updates yet. Be the first to post.", posted: "Posted", profileNeeded: "Please complete your profile first." },
         modal: {
           title: "Edit member profile", copy: "A clear profile helps other members understand who you are and why they should connect.",
           name: "Full name", headline: "Headline", market: "Target market", direction: "Career direction", languages: "Languages", bio: "Bio", save: "Save profile"
         },
         toast: { saved: "Saved", posted: "Posted", sent: "Message sent", connected: "Connection request sent", accepted: "Connection accepted", error: "Something went wrong" },
-        footer: { copy: "Cross-border talent intelligence network.", product: "Product", jobs: "Search jobs", report: "Match report", pricing: "Pricing", network: "Member network", account: "Account", signup: "Create free account", login: "Sign in", accountPage: "Your account", feedback: "Feedback", stripe: "Secure checkout by Stripe. JapanOffer AI never sees or stores your card details." }
+        footer: { copy: "Cross-border talent intelligence network.", product: "Product", jobs: "Search jobs", report: "Match report", pricing: "Pricing", network: "VION Community", account: "Account", signup: "Create free account", login: "Sign in", accountPage: "Your account", feedback: "Feedback", stripe: "Secure checkout by Stripe. JapanOffer AI never sees or stores your card details." }
       },
 
       zh: {
-        brand: { subtitle: "跨境人才匹配网络" },
+        links:{career:"职业工作台",explore:"全站资源",pro:"会员权益",feed:"社区动态",people:"发现会员",messages:"消息与联系"},
+        brand: { subtitle: "为下一个时代而设计" },
         top: { search: "搜索会员、岗位或目标市场..." },
         nav: { jobs: "岗位", report: "报告", network: "网络", companies: "企业", feedback: "反馈" },
         auth: { signIn: "登录", signUp: "注册", signOut: "退出登录" },
         hero: {
-          kicker: "会员网络",
-          title: "连接真正的<span>跨境求职者。</span>",
-          copy: "注册会员可以建立个人档案、发布动态、互相添加联系，并进行私聊。这样 JapanOffer AI 就不只是工具，而是真正的跨境人才网络。",
-          join: "加入会员网络",
+          kicker: "VION 会员社区",
+          title: "连接同频的人，<span>共同成长。</span>",
+          copy: "VION 会员社区，连接关注知识、职业、商业与全球机会的人。分享见解、认识新朋友、建立联系并进行私聊。",
+          join: "加入VION 会员社区",
           editProfile: "编辑档案"
         },
         preview: {
@@ -1312,30 +1332,31 @@
           post: "正在找日本或新加坡的入门级法务合规岗位，欢迎和准备类似申请的人互相连接。",
           chat1: "你也是申请合规方向吗？", chat2: "对，日本和新加坡是我的主要目标市场。", chat3: "这周我们可以互相看看申请材料。"
         },
-        locked: { title: "登录后进入会员网络。", copy: "动态、会员档案和私聊功能只对注册用户开放。" },
+        locked: { title: "登录后进入VION 会员社区。", copy: "动态、会员档案和私聊功能只对注册用户开放。" },
         profile: { title: "我的档案", copy: "其他会员会这样看到你。", incomplete: "完善档案", edit: "编辑档案" },
         members: { title: "会员", copy: "按照市场、岗位方向或语言寻找其他人。", search: "搜索会员...", connect: "添加联系", pending: "等待通过", accept: "接受", connected: "已连接", chat: "聊天", view: "查看" },
         requests: { title: "联系请求", copy: "接受请求后可以形成更强的人才网络。", empty: "暂时没有待处理请求。" },
         chat: { title: "聊天", copy: "打开会员档案，开始私聊。", placeholder: "输入消息...", send: "发送", empty: "暂时没有聊天。", private: "私聊" },
-        composer: { placeholder: "发布你的申请进度、目标岗位、问题或有用资源...", hint: "发布到会员网络。保持专业、有用。", post: "发布动态" },
+        composer: { placeholder: "发布你的申请进度、目标岗位、问题或有用资源...", hint: "发布到VION 会员社区。保持专业、有用。", post: "发布动态" },
         feed: { empty: "还没有会员动态。你可以发布第一条。", posted: "发布于", profileNeeded: "请先完善你的个人档案。" },
         modal: {
           title: "编辑会员档案", copy: "清晰的档案能让其他会员知道你是谁，以及为什么应该与你连接。",
           name: "姓名", headline: "一句话介绍", market: "目标市场", direction: "职业方向", languages: "语言能力", bio: "个人简介", save: "保存档案"
         },
         toast: { saved: "已保存", posted: "已发布", sent: "消息已发送", connected: "联系请求已发送", accepted: "已接受联系", error: "出现错误" },
-        footer: { copy: "跨境人才智能网络。", product: "产品", jobs: "搜索岗位", report: "匹配报告", pricing: "价格", network: "会员网络", account: "账户", signup: "免费创建账户", login: "登录", accountPage: "我的账户", feedback: "反馈", stripe: "Stripe 负责安全支付。JapanOffer AI 不会查看或保存你的银行卡信息。" }
+        footer: { copy: "跨境人才智能网络。", product: "产品", jobs: "搜索岗位", report: "匹配报告", pricing: "价格", network: "VION 会员社区", account: "账户", signup: "免费创建账户", login: "登录", accountPage: "我的账户", feedback: "反馈", stripe: "Stripe 负责安全支付。JapanOffer AI 不会查看或保存你的银行卡信息。" }
       },
 
       ja: {
-        brand: { subtitle: "クロスボーダー人材ネットワーク" },
+        links:{career:"キャリア",explore:"デジタル機能",pro:"会員特典",feed:"投稿",people:"メンバー",messages:"メッセージ"},
+        brand: { subtitle: "Designed for what's next." },
         top: { search: "メンバー、求人、市場を検索..." },
         nav: { jobs: "求人", report: "レポート", network: "ネットワーク", companies: "企業", feedback: "フィードバック" },
         auth: { signIn: "ログイン", signUp: "登録", signOut: "ログアウト" },
         hero: {
-          kicker: "メンバーネットワーク",
-          title: "クロスボーダー人材と<span>つながる。</span>",
-          copy: "メンバーはプロフィール作成、投稿、他ユーザーとの接続、プライベートチャットができます。JapanOffer AI を単なるツールから本格的な人材ネットワークへ発展させます。",
+          kicker: "VION コミュニティ",
+          title: "仲間とつながり、<span>共に成長する。</span>",
+          copy: "知識、キャリア、ビジネス、グローバルな機会に関心のある人のための VION コミュニティ。投稿、交流、プライベートチャットができます。",
           join: "ネットワークに参加",
           editProfile: "プロフィール編集"
         },
@@ -1344,19 +1365,19 @@
           post: "日本またはシンガポールの初級法務コンプライアンス職を探しています。同じ方向の方とつながりたいです。",
           chat1: "あなたもコンプライアンス職を狙っていますか？", chat2: "はい。日本とシンガポールが主な市場です。", chat3: "今週、応募書類を比較しましょう。"
         },
-        locked: { title: "ログインしてメンバーネットワークに入ります。", copy: "投稿、プロフィール、チャットは登録ユーザーのみ利用できます。" },
+        locked: { title: "ログインしてVION コミュニティに入ります。", copy: "投稿、プロフィール、チャットは登録ユーザーのみ利用できます。" },
         profile: { title: "自分のプロフィール", copy: "他のメンバーから見える情報です。", incomplete: "プロフィールを完成", edit: "編集" },
         members: { title: "メンバー", copy: "市場、職種、言語で探せます。", search: "メンバー検索...", connect: "接続", pending: "保留中", accept: "承認", connected: "接続済み", chat: "チャット", view: "表示" },
         requests: { title: "接続リクエスト", copy: "承認してネットワークを広げます。", empty: "保留中のリクエストはありません。" },
         chat: { title: "チャット", copy: "プロフィールからプライベートチャットを開始できます。", placeholder: "メッセージを書く...", send: "送信", empty: "チャットはまだありません。", private: "プライベートチャット" },
-        composer: { placeholder: "応募状況、目標職種、質問、有用な情報を投稿...", hint: "メンバーネットワークに投稿します。専門的で有用な内容にしましょう。", post: "投稿" },
+        composer: { placeholder: "応募状況、目標職種、質問、有用な情報を投稿...", hint: "VION コミュニティに投稿します。専門的で有用な内容にしましょう。", post: "投稿" },
         feed: { empty: "メンバー投稿はまだありません。最初の投稿をしてみましょう。", posted: "投稿", profileNeeded: "まずプロフィールを完成してください。" },
         modal: {
           title: "プロフィール編集", copy: "明確なプロフィールは、他のメンバーがあなたを理解し接続しやすくします。",
           name: "氏名", headline: "ヘッドライン", market: "対象市場", direction: "キャリア方向", languages: "言語", bio: "自己紹介", save: "保存"
         },
         toast: { saved: "保存しました", posted: "投稿しました", sent: "送信しました", connected: "接続リクエストを送信しました", accepted: "接続を承認しました", error: "エラーが発生しました" },
-        footer: { copy: "クロスボーダー人材インテリジェンスネットワーク。", product: "プロダクト", jobs: "求人を検索", report: "マッチングレポート", pricing: "料金", network: "メンバーネットワーク", account: "アカウント", signup: "無料アカウントを作成", login: "ログイン", accountPage: "マイアカウント", feedback: "フィードバック", stripe: "Stripe による安全な決済。JapanOffer AI がカード情報を閲覧・保存することはありません。" }
+        footer: { copy: "クロスボーダー人材インテリジェンスネットワーク。", product: "プロダクト", jobs: "求人を検索", report: "マッチングレポート", pricing: "料金", network: "VION コミュニティ", account: "アカウント", signup: "無料アカウントを作成", login: "ログイン", accountPage: "マイアカウント", feedback: "フィードバック", stripe: "Stripe による安全な決済。JapanOffer AI がカード情報を閲覧・保存することはありません。" }
       }
     };
 
@@ -1404,7 +1425,7 @@
         if (value !== undefined) el.placeholder = value;
       });
 
-      document.title = lang === "zh" ? "会员网络 | JapanOffer AI" : lang === "ja" ? "メンバーネットワーク | JapanOffer AI" : "Member Network | JapanOffer AI";
+      document.title = lang === "zh" ? "VION 会员社区 | VION" : lang === "ja" ? "VION コミュニティ | VION" : "Member Network | VION";
 
       renderAll();
     }
@@ -1472,6 +1493,7 @@
 
       document.getElementById("lockedState").classList.remove("show");
       document.getElementById("app").classList.remove("hidden");
+      document.body.classList.add("is-signed-in");
 
       document.getElementById("authLinks").innerHTML = `
         <button type="button" id="signOutButton">${escapeHtml(text("auth.signOut"))}</button>
@@ -1957,7 +1979,7 @@
   <footer class="ds-footer">
     <div class="ds-footer-grid">
       <div class="ds-footer-brand">
-        <strong>JapanOffer AI</strong>
+        <strong>VION</strong>
         <p data-i18n="footer.copy">Cross-border talent intelligence network.</p>
       </div>
       <div>
@@ -1966,7 +1988,7 @@
           <li><a href="jobs-search.html" data-i18n="footer.jobs">Search jobs</a></li>
           <li><a href="report.html" data-i18n="footer.report">Match report</a></li>
           <li><a href="pricing.html" data-i18n="footer.pricing">Pricing</a></li>
-          <li><a href="network.html" data-i18n="footer.network">Member network</a></li>
+          <li><a href="network.html" data-i18n="footer.network">VION Community</a></li>
         </ul>
       </div>
       <div>
