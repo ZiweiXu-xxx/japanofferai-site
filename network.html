@@ -1078,7 +1078,7 @@ html body.network-vion .network-jump a,html body.network-vion #network-profile,h
  html body.network-vion header.topbar{width:100%!important;max-width:100%!important;margin:0!important}
 }
 </style>
-</head>
+<link rel="stylesheet" href="/assets/css/vion-community.css?v=1"></head>
 
 <body class="ds-app network-vion">
   <header class="topbar">
@@ -1165,18 +1165,18 @@ html body.network-vion .network-jump a,html body.network-vion #network-profile,h
           <div class="search-box">
             <input class="ds-input" id="memberSearch" data-i18n-placeholder="members.search" placeholder="Search members..." />
           </div>
-          <div class="member-list" id="memberList"></div>
+          <div class="social-tools"><button type="button" id="social-friends">我的好友 / My friends</button><button type="button" id="social-block-list">黑名单 / Blocked</button></div><div class="member-list" id="memberList"></div><div id="social-blocks"></div>
         </div>
       </aside>
 
       <main id="network-feed">
-        <section class="composer">
+        <section class="social-space" id="social-space" hidden><p class="social-muted">VION / MEMBER SPACE</p><h2 id="social-name"></h2><p id="social-bio"></p><button class="small-btn" id="social-back" type="button">全部动态 / All posts</button></section><nav class="social-tools"><button type="button" data-feed="all" aria-pressed="true">全部动态 / All</button><button type="button" data-feed="friends" aria-pressed="false">好友动态 / Friends</button><button type="button" data-feed="mine" aria-pressed="false">我的空间 / My space</button></nav><p class="social-muted" id="social-status" role="status"></p><section class="composer">
           <div class="composer-top">
             <span class="avatar" id="composerAvatar">JO</span>
             <textarea class="ds-input" id="postBody" data-i18n-placeholder="composer.placeholder" placeholder="Share an idea, a learning milestone, a career update or a useful resource..."></textarea>
           </div>
           <div class="composer-actions">
-            <span class="hint" data-i18n="composer.hint">Post to the member network. Keep it professional and useful.</span>
+            <label class="social-muted">可见范围 / Visibility <select id="postVisibility"><option value="members">全部会员 / Members</option><option value="friends">仅好友 / Friends</option><option value="private">仅自己 / Only me</option></select></label>
             <button class="ds-btn ds-btn-primary" type="button" id="createPostButton" data-i18n="composer.post">Post update</button>
           </div>
         </section>
@@ -1525,16 +1525,15 @@ html body.network-vion .network-jump a,html body.network-vion #network-profile,h
         return;
       }
 
-      const email = currentUser.email || "member@example.com";
-      const fallbackName = email.split("@")[0];
+      const fallbackName = "VION Member";
 
       const payload = {
         id: currentUser.id,
         full_name: fallbackName,
-        headline: "JapanOffer AI member",
-        target_market: "Japan / Singapore / UK",
-        career_direction: "Legal / Compliance",
-        languages: "English",
+        headline: "",
+        target_market: "",
+        career_direction: "",
+        languages: "",
         avatar_initials: initials(fallbackName),
         bio: ""
       };
@@ -1555,7 +1554,7 @@ html body.network-vion .network-jump a,html body.network-vion #network-profile,h
 
     async function refreshAll() {
       await Promise.all([loadProfiles(), loadConnections(), loadPosts()]);
-      renderAll();
+      renderAll(); if(window.VionSocial) await window.VionSocial.refresh();
     }
 
     async function loadProfiles() {
@@ -1630,7 +1629,7 @@ html body.network-vion .network-jump a,html body.network-vion #network-profile,h
 
       const query = document.getElementById("memberSearch").value.trim().toLowerCase();
 
-      let items = profiles.filter(p => p.id !== currentUser.id);
+      let items = profiles.filter(p => p.id !== currentUser.id && (!window.VionSocial?.friendsOnly || isConnected(p.id)));
 
       if (query) {
         items = items.filter(p => [
@@ -1669,18 +1668,20 @@ html body.network-vion .network-jump a,html body.network-vion #network-profile,h
           </article>
         `;
       }).join("");
+      window.VionSocial?.decorateMembers();
     }
 
     function renderPosts() {
       const box = document.getElementById("postList");
       if (!box) return;
 
-      if (!posts.length) {
+      const visible = window.VionSocial ? window.VionSocial.filter(posts) : posts;
+      if (!visible.length) {
         box.innerHTML = `<div class="empty">${escapeHtml(text("feed.empty"))}</div>`;
         return;
       }
 
-      box.innerHTML = posts.map(post => {
+      box.innerHTML = visible.map(post => {
         const author = profileById(post.user_id);
         const name = author ? author.full_name : "Member";
         const avatar = author ? (author.avatar_initials || initials(author.full_name)) : "JO";
@@ -1704,6 +1705,7 @@ html body.network-vion .network-jump a,html body.network-vion #network-profile,h
           </article>
         `;
       }).join("");
+      window.VionSocial?.decoratePosts(visible);
     }
 
     function renderRequests() {
@@ -1734,6 +1736,7 @@ html body.network-vion .network-jump a,html body.network-vion #network-profile,h
           </article>
         `;
       }).join("");
+      window.VionSocial?.decorateRequests(pending);
     }
 
     function renderConversations() {
@@ -1777,7 +1780,7 @@ html body.network-vion .network-jump a,html body.network-vion #network-profile,h
 
       const { error } = await supabaseClient
         .from("network_posts")
-        .insert({ user_id: currentUser.id, body });
+        .insert({ user_id: currentUser.id, body, visibility: document.getElementById("postVisibility").value });
 
       if (error) {
         showToast(text("toast.error"));
@@ -1787,7 +1790,7 @@ html body.network-vion .network-jump a,html body.network-vion #network-profile,h
       document.getElementById("postBody").value = "";
       showToast(text("toast.posted"));
       await loadPosts();
-      renderPosts();
+      if(window.VionSocial) await window.VionSocial.refresh(); else renderPosts();
     }
 
     async function connectMember(profileId) {
@@ -1827,8 +1830,7 @@ html body.network-vion .network-jump a,html body.network-vion #network-profile,h
 
     async function openChat(profileId) {
       const p = profileById(profileId);
-      if (!p) return;
-
+      if (!p || !isConnected(profileId)){showToast("仅好友可私聊 / Friends only");return;}
       currentChatProfile = p;
       document.getElementById("chatAvatar").textContent = p.avatar_initials || initials(p.full_name);
       document.getElementById("chatName").textContent = p.full_name || "Member";
@@ -1864,7 +1866,7 @@ html body.network-vion .network-jump a,html body.network-vion #network-profile,h
 
     async function sendMessage() {
       const body = document.getElementById("messageInput").value.trim();
-      if (!body || !currentChatProfile) return;
+      if (!body || !currentChatProfile || !isConnected(currentChatProfile.id)) return;
 
       const { error } = await supabaseClient
         .from("network_messages")
@@ -1897,7 +1899,7 @@ html body.network-vion .network-jump a,html body.network-vion #network-profile,h
     }
 
     async function saveProfile() {
-      const fullName = document.getElementById("profileName").value.trim() || (currentUser.email || "Member").split("@")[0];
+      const fullName = document.getElementById("profileName").value.trim() || "VION Member";
       const payload = {
         id: currentUser.id,
         full_name: fullName,
@@ -1931,9 +1933,9 @@ html body.network-vion .network-jump a,html body.network-vion #network-profile,h
     function startPolling() {
       setInterval(async () => {
         if (!currentUser) return;
-        await Promise.all([loadConnections(), loadPosts()]);
-        renderRequests();
-        renderConversations();
+        if(document.hidden||window.VionSocial?.busy)return;
+        await Promise.all([loadConnections(),loadProfiles(),loadPosts()]);
+        renderMembers();renderRequests();renderConversations();if(window.VionSocial)await window.VionSocial.refresh(false);
       }, 8000);
     }
 
@@ -1972,8 +1974,11 @@ html body.network-vion .network-jump a,html body.network-vion #network-profile,h
     window.openProfileModal = openProfileModal;
 
     applyLang(getLang());
+    window.VionNetwork = {get user(){return currentUser},get client(){return supabaseClient},get profiles(){return profiles},get posts(){return posts},get connections(){return connections}, get myProfile(){return myProfile}, set posts(v){posts=v}, loadPosts,refreshAll,renderMembers,renderPosts,renderRequests,showToast,isConnected,connectionWith,profileById};
+    document.getElementById("postBody").maxLength=3000;document.getElementById("messageInput").maxLength=2000;
     initSupabase();
   </script>
+  <script src="/assets/js/vion-community.js?v=1"></script>
   <script src="mobile-header-fix.js?v=4"></script>
   <script src="mobile-text-fix.js"></script>
   <footer class="ds-footer">
