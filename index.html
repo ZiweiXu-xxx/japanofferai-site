@@ -36,6 +36,26 @@
     })();
   </script>
   <script src="site-lang.js?v=20261207-4"></script>
+<style id="vion-genesis-film-style">
+.vg-film{box-sizing:border-box;background:#101114;color:#f1f2f5;padding:clamp(26px,5vw,72px) clamp(14px,4vw,56px);margin:0;position:relative}
+.vg-film *{box-sizing:border-box}
+.vg-film__inner{max-width:1280px;margin:auto}
+.vg-film__head{display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:12px;margin:0 0 20px}
+.vg-film__kicker{font-size:11px;font-weight:700;letter-spacing:.22em;color:#bec3cc;margin:0 0 10px;line-height:1.5}
+.vg-film__title{font-size:clamp(32px,5vw,68px);letter-spacing:-.04em;line-height:1.06;margin:0;color:#f7f8fa;font-weight:750}
+.vg-film__tagline{font-size:clamp(14px,2vw,19px);color:#d3d5db;margin:6px 0 0}
+.vg-film__screen{position:relative;background:#090a0c;border:1px solid #2b2d33;border-radius:14px;overflow:hidden;aspect-ratio:16/9;width:100%}
+.vg-film__screen video{width:100%;height:100%;display:block;object-fit:contain;background:#090a0c}
+.vg-film__meta{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-top:14px;color:#b9bec8;font-size:12px;line-height:1.65}
+.vg-film__link{color:#f5f6fa;text-decoration:underline;text-underline-offset:4px;font-weight:650}
+.vg-film__toggle{background:#24262c;color:#fff;border:1px solid #53555e;padding:9px 15px;border-radius:999px;cursor:pointer;font:inherit;min-height:44px}
+.vg-film__toggle:focus-visible,.vg-film__link:focus-visible,.vg-film__store summary:focus-visible{outline:2px solid #a6b6f5;outline-offset:4px}
+.vg-film__store{margin-top:18px;border:1px solid var(--ds-border,#4a4c52);border-radius:12px;overflow:hidden}
+.vg-film__store summary{cursor:pointer;padding:14px;font-size:13px;font-weight:700;letter-spacing:.04em}
+.vg-film__store .vg-film__screen{border:0;border-radius:0}
+.vg-film__store p{margin:0;padding:10px 14px;font-size:12px;line-height:1.5;color:inherit;opacity:.8}
+@media(max-width:600px){.vg-film{padding:28px 12px}.vg-film__head{align-items:flex-start}.vg-film__screen{border-radius:8px}.vg-film__meta{gap:10px}}
+</style>
 </head>
 <body>
   <a class="ds-skip-link" href="#main">Skip to main content</a>
@@ -60,6 +80,21 @@
   </header>
 
   <main id="main">
+    <section class="vg-film" id="genesis-film" aria-labelledby="genesis-film-title">
+      <div class="vg-film__inner">
+        <div class="vg-film__head"><div><p class="vg-film__kicker">VION ORIGINAL FILM / 001</p><h2 class="vg-film__title" id="genesis-film-title">GENESIS.</h2><p class="vg-film__tagline">Beyond Basic English.</p></div><a class="vg-film__link" href="/book.html#genesis-film">VION ENGLISH 3000 ↗</a></div>
+        <div class="vg-film__screen"><video id="genesis-home-video" muted loop controls playsinline preload="none" poster="/assets/images/vion-book-render.png" width="1280" height="720" aria-label="VION GENESIS official concept film"><source src="https://yg59e466dozcbolw.public.blob.vercel-storage.com/vion-genesis-film-001-wFUsch184JHtUJtYLWjWU2oXBfHwgS.mp4" type="video/mp4">Your browser does not support video playback.</video></div>
+        <div class="vg-film__meta"><span>2026 · OFFICIAL CONCEPT FILM / 001 · 10 SEC · 产品概念预告，尚未发售 / PRE-LAUNCH</span><button type="button" id="genesis-sound" class="vg-film__toggle" aria-pressed="false">Sound off / 静音</button></div>
+      </div>
+    </section>
+    <script>
+    (function(){var v=document.getElementById('genesis-home-video'),b=document.getElementById('genesis-sound');if(!v||!b)return;v.muted=true;
+    function sync(){b.setAttribute('aria-pressed',String(!v.muted));b.textContent=v.muted?'Sound off / 静音':'Sound on / 有声';}
+    b.addEventListener('click',function(){v.muted=!v.muted;sync();});v.addEventListener('volumechange',sync);
+    if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches&&!(navigator.connection&&navigator.connection.saveData)){var started=false;function start(){if(started)return;started=true;v.play().catch(function(){});}if('IntersectionObserver' in window){var observer=new IntersectionObserver(function(entries){if(entries.some(function(e){return e.isIntersecting;})){observer.disconnect();start();}},{threshold:0.25});observer.observe(v);}else{start();}}
+    })();
+    </script>
+
     <!-- ① Full-screen book visual -->
     <section class="vion-section vion-hero" aria-label="VION ENGLISH 3000">
       <div class="vion-wrap">
