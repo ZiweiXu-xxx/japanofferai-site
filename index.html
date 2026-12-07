@@ -19,7 +19,7 @@
   <link rel="stylesheet" href="assets/css/design-tokens.css?v=2" />
   <link rel="stylesheet" href="assets/css/components.css?v=2" />
   <link rel="stylesheet" href="assets/css/design-system.css?v=5" />
-  <link rel="stylesheet" href="assets/css/vion.css?v=3" />
+  <link rel="stylesheet" href="assets/css/vion.css?v=4" />
   <link rel="stylesheet" href="assets/css/vion-editions.css?v=1" />
   <link rel="stylesheet" href="/assets/css/vion-book-studio.css?v=1" />
   <script>
@@ -327,17 +327,18 @@
       </div>
     </section>
 
-    <!-- ⑩ Launch notification (entry only) -->
+    <!-- ⑩ Launch notification (email waitlist) -->
     <section class="vion-section" aria-label="Launch notification">
       <div class="vion-wrap">
         <p class="vion-kicker" data-i18n="notify.kicker">Coming soon</p>
         <h2 data-i18n="notify.title">新品发布，第一时间知道。</h2>
-        <p class="vion-lede" data-i18n="notify.lede">GENESIS EDITION 发布通知入口即将开启。入口先放在这里，正式开启前不收集任何信息。</p>
-        <div class="vion-notify">
-          <input type="email" disabled placeholder="Email — 即将开启" aria-label="Email (not yet collecting)" data-i18n-placeholder="notify.placeholder" />
-          <button class="vion-btn vion-btn-primary" type="button" disabled data-i18n="notify.button">通知我</button>
-        </div>
-        <p class="vion-notify-note" data-i18n="notify.note">即将开启，目前暂不收集邮箱。开启后会在这里说明用途。</p>
+        <p class="vion-lede" data-i18n="notify.lede">GENESIS EDITION 发布时，第一时间通知你。只用来发新品发布通知，不做其他用途。</p>
+        <form class="vion-notify" id="vionWaitlistForm" novalidate>
+          <input type="email" id="vionWaitlistEmail" name="email" required maxlength="254" autocomplete="email" placeholder="输入你的邮箱" aria-label="Email address" data-i18n-placeholder="notify.placeholder" />
+          <button class="vion-btn vion-btn-primary" type="submit" data-i18n="notify.button">通知我</button>
+        </form>
+        <p class="vion-notify-status" id="vionWaitlistStatus" role="status" aria-live="polite" hidden></p>
+        <p class="vion-notify-note" data-i18n="notify.note">只收集邮箱，用于发送 GENESIS EDITION 发布通知；不会分享给第三方，随时可以退订。</p>
       </div>
     </section>
   </main>
@@ -486,9 +487,9 @@
       "inside.vocab": "词汇",
       "notify.button": "通知我",
       "notify.kicker": "即将推出",
-      "notify.lede": "GENESIS EDITION 发布通知入口即将开启。入口先放在这里，正式开启前不收集任何信息。",
-      "notify.note": "即将开启，目前暂不收集邮箱。开启后会在这里说明用途。",
-      "notify.placeholder": "邮箱 — 即将开启",
+      "notify.lede": "GENESIS EDITION 发布时，第一时间通知你。只用来发新品发布通知，不做其他用途。",
+      "notify.note": "只收集邮箱，用于发送 GENESIS EDITION 发布通知；不会分享给第三方，随时可以退订。",
+      "notify.placeholder": "输入你的邮箱",
       "notify.title": "新品发布，第一时间知道。",
       "pain.kicker": "真实痛点",
       "pain.lede": "问题不在词汇量，而在表达方式。日常对话、正式场合、学术讨论，用的还是同一套简单句。",
@@ -619,9 +620,9 @@
       "inside.vocab": "Vocabulary",
       "notify.button": "Notify me",
       "notify.kicker": "Coming soon",
-      "notify.lede": "The GENESIS EDITION launch notification is about to open. The entry sits here now; no information is collected before it opens.",
-      "notify.note": "Opening soon — no email is collected yet. Its use will be explained here when it opens.",
-      "notify.placeholder": "Email — opening soon",
+      "notify.lede": "Be the first to know when GENESIS EDITION launches. Only used for launch news — nothing else.",
+      "notify.note": "Your email is only used to send the GENESIS EDITION launch notice. Never shared; unsubscribe anytime.",
+      "notify.placeholder": "Your email address",
       "notify.title": "Hear about the launch first.",
       "pain.kicker": "The problem",
       "pain.lede": "The problem isn't vocabulary — it's how you express yourself. Everyday talk, formal settings, academic discussion, all in the same simple sentences.",
@@ -710,6 +711,7 @@
 
   <script src="/assets/js/vion-book-studio.js?v=1" defer></script>
   <script src="assets/js/vion-editions.js?v=1" defer></script>
+  <script src="assets/js/vion-waitlist.js?v=1" defer></script>
   <script src="auth-config.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="auth.js"></script>
