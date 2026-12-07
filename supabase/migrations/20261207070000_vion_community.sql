@@ -38,7 +38,7 @@ revoke update on public.network_connections from public,anon,authenticated;
 grant update(status,updated_at) on public.network_connections to authenticated;
 
 drop policy "users can send own network messages" on public.network_messages;
-create policy "only unblocked friends can message" on public.network_messages for insert to authenticated with check(auth.uid()=sender_id and char_length(trim(body)) between 1 and 2000 and exists(select 1 from public.network_connections c where c.status='accepted' and ((c.requester_id=sender_id and c.receiver_id=receiver_id) or (c.requester_id=receiver_id and c.receiver_id=sender_id))) and not exists(select 1 from public.network_blocks b where (b.blocker_id=sender_id and b.blocked_id=receiver_id) or (b.blocker_id=receiver_id and b.blocked_id=sender_id)));
+create policy "only unblocked friends can message" on public.network_messages for insert to authenticated with check(auth.uid()=sender_id and char_length(trim(body)) between 1 and 2000 and exists(select 1 from public.network_connections c where c.status='accepted' and ((c.requester_id=network_messages.sender_id and c.receiver_id=network_messages.receiver_id) or (c.requester_id=network_messages.receiver_id and c.receiver_id=network_messages.sender_id))) and not exists(select 1 from public.network_blocks b where (b.blocker_id=sender_id and b.blocked_id=receiver_id) or (b.blocker_id=receiver_id and b.blocked_id=sender_id)));
 revoke update on public.network_messages from public,anon,authenticated;
 grant update(read_at) on public.network_messages to authenticated;
 
