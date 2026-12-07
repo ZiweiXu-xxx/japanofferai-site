@@ -112,7 +112,7 @@
     if (!value) return true;
     if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
     const d = new Date(value + "T00:00:00");
-    return !isNaN(d.getTime()) && d.toISOString().slice(0, 10) === value;
+    return !isNaN(d.getTime()) && d.getFullYear() === Number(value.slice(0,4)) && d.getMonth()+1 === Number(value.slice(5,7)) && d.getDate() === Number(value.slice(8,10));
   }
 
   // PostgREST returns PGRST204 when a column does not exist; the underlying
@@ -232,7 +232,29 @@
     return drafts.find((draft) => draft.job_id === jobId);
   }
 
+  function vcDue(job,draft) {
+    const status=effectiveStatus(job,draft),deadline=effectiveDeadline(job,draft);
+    if(!["saved","drafting","ready"].includes(status)||!deadline||!isValidDeadline(deadline))return false;
+    const limit=new Date();limit.setHours(0,0,0,0);limit.setDate(limit.getDate()+7);
+    return new Date(deadline+"T00:00:00")<=limit;
+  }
+  function vcFilterMatches(job,filter){
+    const draft=loadSelectedJobDraft(job.job_id),status=effectiveStatus(job,draft);
+    if(filter==="all")return true;
+    if(filter==="preparing")return ["saved","drafting","ready"].includes(status);
+    if(filter==="due")return vcDue(job,draft);
+    return status===filter;
+  }
+  let vcDataReady=false;
+  function vcPipeline(){
+    document.querySelectorAll(".vc-stat[data-filter]").forEach(b=>{
+      const key=b.dataset.filter,el=document.getElementById("vcStat-"+key);
+      if(el)el.textContent=vcDataReady?String(savedJobs.filter(job=>vcFilterMatches(job,key)).length):"—";
+      b.setAttribute("aria-pressed",String(statusFilter.value===key));
+    });
+  }
   function renderSavedJobs() {
+    vcPipeline();
     const q = normalize(searchInput.value);
     const statusWanted = statusFilter ? statusFilter.value : "all";
     let list = savedJobs;
@@ -247,7 +269,7 @@
     }
 
     if (statusWanted !== "all") {
-      list = list.filter((job) => effectiveStatus(job, loadSelectedJobDraft(job.job_id)) === statusWanted);
+      list = list.filter((job) => vcFilterMatches(job,statusWanted));
     }
 
     if (!list.length) {
@@ -290,17 +312,18 @@
       const deadline = draft.deadline || "";
       const overdue = isOverdue(deadline, draft.status);
       return `
-      <div class="draft-item">
+      <button type="button" class="draft-item" data-job-id="${escapeHtml(draft.job_id)}">
         <strong>${escapeHtml(draft.job_title || draft.job_id)}</strong>
         <span>${escapeHtml(draft.company_name || "")} · ${escapeHtml(statusText(draft.status))} · ${escapeHtml(formatDate(draft.updated_at))}</span>
         ${deadline ? `<span class="deadline-line${overdue ? " overdue" : ""}">${escapeHtml(t("deadline.label"))}${escapeHtml(formatDeadline(deadline))}${overdue ? escapeHtml(t("deadline.overdue")) : ""}</span>` : ""}
-      </div>
+      </button>
     `;
     }).join("");
   }
 
   function selectJob(jobId) {
     selectedJob = savedJobs.find((job) => job.job_id === jobId) || null;
+    const source=document.getElementById("vcOpenSource");if(source){const snapshot=selectedJob?.job_snapshot||{};let url="";try{const u=new URL(snapshot.apply_url||snapshot.url||snapshot.source_url||"");if(["http:","https:"].includes(u.protocol))url=u.href}catch(e){}source.hidden=!url;if(url)source.href=url;else source.removeAttribute("href");}
     const draft = selectedJob ? loadSelectedJobDraft(selectedJob.job_id) : null;
 
     if (!selectedJob) {
@@ -390,7 +413,7 @@
     const category = selectedJob.category || snapshot.category || "cross-border career";
     const score = selectedJob.match_score || snapshot.matchScore || "--";
     const name = currentProfile?.full_name || "I";
-    const languages = currentProfile?.languages || "English / Mandarin";
+    const languages = currentProfile?.languages || "";
     const career = currentProfile?.career_direction || category;
     const profile = profileLine();
 
@@ -459,9 +482,9 @@
       t("cover.s4"),
       `Dear Hiring Team,`,
       "",
-      `I am writing to express my interest in the ${title} position at ${company}. My background combines international legal and business training, multilingual communication, and a clear interest in ${category}. I am particularly interested in roles where cross-border understanding, compliance awareness and practical execution are valued.`,
+      `I am writing to express my interest in the ${title} position at ${company}. I am interested in the opportunity to contribute to your team. [Add one verified reason why this role and company interest you.]`,
       "",
-      `Through my studies and project experience, I have developed the ability to understand complex requirements, communicate across different cultural and professional contexts, and learn quickly in new environments. I believe these qualities are especially relevant to ${title}, where the work requires both attention to detail and a practical understanding of international markets.`,
+      `[Describe one or two relevant qualifications or achievements from your actual experience, with specific evidence. Explain how they relate to the requirements of ${title}.]`,
       "",
       `I would be grateful for the opportunity to further discuss how my background can contribute to your team. Thank you for considering my application.`,
       "",
@@ -545,6 +568,7 @@
   }
 
   async function loadData() {
+    vcDataReady=false;vcPipeline();
     const config = getConfig();
 
     if (!config) {
@@ -609,6 +633,7 @@
       drafts = draftRows || [];
     }
 
+    vcDataReady=true;
     renderSavedJobs();
     renderDrafts();
 
@@ -640,6 +665,9 @@
     }
   }
 
+  document.querySelectorAll(".vc-stat[data-filter]").forEach(b=>b.addEventListener("click",()=>{statusFilter.value=b.dataset.filter;renderSavedJobs();document.getElementById("savedJobsList").scrollIntoView({block:"nearest",behavior:"smooth"})}));
+  draftList.addEventListener("click",e=>{const b=e.target.closest("[data-job-id]");if(b){selectJob(b.dataset.jobId);selectedTitle.scrollIntoView({behavior:"smooth",block:"center"})}});
+  document.getElementById("vcDownloadDraft").addEventListener("click",()=>{if(!coverLetterOutput.value.trim()){showStatus(copyStatus,t("copy.empty"),"error");return}const u=URL.createObjectURL(new Blob([coverLetterOutput.value],{type:"text/plain;charset=utf-8"}));const a=document.createElement("a");a.href=u;a.download="VION-application-draft.txt";a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)});
   searchInput.addEventListener("input", renderSavedJobs);
 
   if (statusFilter) {

@@ -672,21 +672,18 @@
         radial-gradient(circle at 76% 24%, rgba(31,87,200,.10), transparent 28%);
     }
   </style>
-</head>
-<body>
+<link rel="stylesheet" href="/assets/css/vion-career-studio.css?v=20261207-3"><link rel="icon" type="image/svg+xml" href="/assets/images/vion-logo.svg"></head>
+<body class="vc-studio vc-apps">
   <header class="topbar">
     <a class="brand" href="index.html">
-      <span class="logo">J</span>
+      <span class="logo"><img src="/assets/images/vion-logo.svg" alt="" width="28" height="28"></span>
       <span>
-        <strong>JapanOffer AI</strong>
+        <strong>VION</strong>
         <small>Application Hub</small>
       </span>
     </a>
 
-    <label class="search">
-      <span>⌕</span>
-      <input id="searchInput" data-i18n-placeholder="search.placeholder" placeholder="搜索已保存岗位或公司" />
-    </label>
+
 
     <nav class="nav">
       <a href="index.html" data-i18n="nav.home">首页</a>
@@ -701,10 +698,10 @@
   <main>
     <section class="hero">
       <div class="hero-card">
-        <div class="eyebrow">Application workspace</div>
-        <h1 data-i18n-html="hero.title">从保存岗位，<span>到真正开始申请。</span></h1>
+        <div class="eyebrow">VION / APPLICATION TRACKER</div>
+        <h1 data-i18n-html="hero.title">申请工作台</h1>
         <p data-i18n="hero.copy">
-          这里把用户保存的岗位变成申请工作台：选择岗位，生成申请理由、Cover Letter 初稿、CV 修改方向，并记录申请状态。
+          从收藏到 Offer，管理每一次申请、材料和截止日期。
         </p>
         <div class="btn-row">
           <a class="ds-btn ds-btn-primary" href="jobs.html" data-i18n="hero.back">回到职位推荐</a>
@@ -714,7 +711,7 @@
 
       <aside class="profile-card">
         <h2 data-i18n="profile.title">你的申请资料</h2>
-        <p data-i18n="profile.copy">系统会基于你的 Profile、CV 文件记录和已保存岗位生成申请材料。</p>
+        <p data-i18n="profile.copy">查看已保存的职业档案与 CV 文件状态。材料草稿基于档案和岗位记录生成，不读取 CV 文件正文。</p>
         <div class="profile-grid">
           <div class="profile-row"><span data-i18n="profile.auth">登录状态</span><strong id="profileAuth">检查中</strong></div>
           <div class="profile-row"><span data-i18n="profile.career">方向</span><strong id="profileCareer">未读取</strong></div>
@@ -725,38 +722,17 @@
       </aside>
     </section>
 
-    <section class="workflow">
-      <div class="step-card">
-        <span>01</span>
-        <strong data-i18n="step1.title">保存岗位</strong>
-        <p data-i18n="step1.copy">先在职位页保存你感兴趣的岗位。</p>
-      </div>
-      <div class="step-card">
-        <span>02</span>
-        <strong data-i18n="step2.title">选择目标</strong>
-        <p data-i18n="step2.copy">在申请中心选择一个岗位作为当前申请。</p>
-      </div>
-      <div class="step-card">
-        <span>03</span>
-        <strong data-i18n="step3.title">生成材料</strong>
-        <p data-i18n="step3.copy">自动生成申请理由、Cover Letter 和 CV 修改方向。</p>
-      </div>
-      <div class="step-card">
-        <span>04</span>
-        <strong data-i18n="step4.title">追踪状态</strong>
-        <p data-i18n="step4.copy">保存草稿，记录 saved、applied、interview、offer、rejected 状态与申请截止日期。</p>
-      </div>
-    </section>
+    <nav class="vc-path" aria-label="Career Studio"><a href="jobs-search.html" data-vc-text="Job search|全球岗位|求人検索">全球岗位</a><a href="report.html" data-vc-text="Match report|匹配报告|レポート">匹配报告</a><a href="applications.html" aria-current="page" data-vc-text="Applications|申请工作台|応募管理">申请工作台</a><a href="profile.html" data-vc-text="Career profile|职业档案|プロフィール">职业档案</a><a href="legal-fit.html" data-vc-text="Eligibility check|申请资格检查|適性確認">申请资格检查</a></nav><section class="vc-pipeline" aria-label="Application pipeline"><button type="button" class="vc-stat" data-filter="all" aria-pressed="true"><span data-vc-text="All roles|全部岗位|全求人">全部岗位</span><strong id="vcStat-all">—</strong></button><button type="button" class="vc-stat" data-filter="preparing" aria-pressed="false"><span data-vc-text="Preparing|准备中|準備中">准备中</span><strong id="vcStat-preparing">—</strong></button><button type="button" class="vc-stat" data-filter="applied" aria-pressed="false"><span data-vc-text="Applied|已投递|応募済み">已投递</span><strong id="vcStat-applied">—</strong></button><button type="button" class="vc-stat" data-filter="interview" aria-pressed="false"><span data-vc-text="Interviews|面试中|面接">面试中</span><strong id="vcStat-interview">—</strong></button><button type="button" class="vc-stat" data-filter="due" aria-pressed="false"><span data-vc-text="Due within 7 days / overdue|7 天内到期 / 逾期|7日以内・期限超過">7 天内到期 / 逾期</span><strong id="vcStat-due">—</strong></button><button type="button" class="vc-stat" data-filter="offer" aria-pressed="false"><span data-vc-text="Offers|已获 Offer|内定">已获 Offer</span><strong id="vcStat-offer">—</strong></button></section>
 
     <section class="layout">
       <div class="left-col">
         <section class="job-list-card">
           <h2 data-i18n="saved.title">已保存岗位</h2>
           <p data-i18n="saved.copy">先选择一个岗位，右侧会自动生成申请材料。</p>
-          <div class="filter-row">
+          <label class="vc-local-search"><input class="input" id="searchInput" data-vc-placeholder="Search saved roles or companies|搜索已保存岗位或公司|保存済み求人・企業を検索" placeholder="搜索已保存岗位或公司" type="search" aria-label="Search saved roles"></label><div class="filter-row">
             <label for="statusFilter" data-i18n="filter.statusLabel">按状态筛选</label>
             <select class="select" id="statusFilter">
-              <option value="all" data-i18n="filter.allStatuses">全部状态</option>
+              <option value="all" data-i18n="filter.allStatuses">全部状态</option><option value="preparing" data-vc-text="Preparing materials / ready|准备中 / 待投递|準備中・応募可能">准备中 / 待投递</option><option value="due" data-vc-text="Due within 7 days or overdue|7 天内到期或已逾期|7日以内または期限超過">7 天内到期或已逾期</option>
               <option value="saved" data-i18n="status.saved">已保存</option>
               <option value="drafting" data-i18n="status.drafting">准备材料中</option>
               <option value="ready" data-i18n="status.ready">可以投递</option>
@@ -784,7 +760,7 @@
       <div class="right-col">
         <section class="panel">
           <h2 id="selectedTitle" data-i18n="editor.selectTitle">选择一个岗位</h2>
-          <p id="selectedSubtitle" data-i18n="editor.selectSubtitle">从左侧选择已保存岗位后，这里会显示申请分析。</p>
+          <p id="selectedSubtitle" data-i18n="editor.selectSubtitle">选择已收藏岗位后管理申请。</p><div class="vc-export"><a class="vc-action vc-source" id="vcOpenSource" target="_blank" rel="noopener noreferrer" hidden data-vc-text="Open original listing ↗|打开原始招聘页面 ↗|求人元ページ ↗">打开原始招聘页面 ↗</a><a class="vc-action" href="jobs-search.html" data-vc-text="Find more jobs|查找更多岗位|求人を探す">查找更多岗位</a></div>
 
           <div class="insight-grid">
             <div class="insight">
@@ -835,7 +811,7 @@
 
         <section class="editor-card">
           <h2 data-i18n="cover.title">Cover Letter / 申请理由</h2>
-          <p data-i18n="cover.copy">这里先做 MVP 版本。之后可以接 OpenAI API，把内容升级成更完整的英文申请信。</p>
+          <p data-i18n="cover.copy">根据职业档案和岗位记录生成可编辑的英文模板；请核对事实并补充真实经历。</p>
           <div class="field-grid">
             <label class="field">
               <span data-i18n="field.output">生成内容</span>
@@ -843,7 +819,7 @@
             </label>
             <div class="btn-row">
               <button class="ds-btn ds-btn-secondary" id="copyButton" type="button" data-i18n="btn.copy">复制内容</button>
-              <button class="ds-btn ds-btn-ghost" id="clearButton" type="button" data-i18n="btn.clear">清空</button>
+              <button class="vc-action" id="vcDownloadDraft" type="button" data-vc-text="Download draft (.txt)|下载申请草稿（TXT）|下書きを保存（TXT）">下载申请草稿（TXT）</button><button class="ds-btn ds-btn-ghost" id="clearButton" type="button" data-i18n="btn.clear">清空</button>
             </div>
             <div class="status" id="copyStatus"></div>
           </div>
@@ -854,7 +830,7 @@
 
   <script src="auth-config.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="applications-lang.js"></script>
-  <script src="applications.js"></script>
-</body>
+  <script src="applications-lang.js?v=20261207-3"></script>
+  <script src="applications.js?v=20261207-3"></script>
+<script>(function(){function t(){var l=(window.JOLang&&window.JOLang.get())||localStorage.getItem("japanoffer_lang")||"zh";var i=l==="en"?0:l==="ja"?2:1;document.querySelectorAll("[data-vc-text]").forEach(function(e){e.textContent=e.dataset.vcText.split("|")[i]});document.querySelectorAll("[data-vc-placeholder]").forEach(function(e){e.placeholder=e.dataset.vcPlaceholder.split("|")[i]})}t();document.addEventListener("change",t);window.addEventListener("japanoffer:languagechange",t)})();</script></body>
 </html>

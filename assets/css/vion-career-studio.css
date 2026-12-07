@@ -1,0 +1,97 @@
+/* VION Career Studio: shared, scoped visual layer. No changes to authentication or report API. */
+html[data-theme="dark"]:has(body.vc-studio),html:not([data-theme]):has(body.vc-studio){
+--ds-bg:#08090b;--ds-surface:#101113;--ds-surface-2:#1b1d20;--ds-surface-dim:#0d0e10;--ds-surface-overlay:#1b1d20;
+--ds-ink:#f0f1f3;--ds-body:#c4c8cf;--ds-muted:#a5a9af;--ds-accent:#c9a227;--ds-accent-ink:#e9ce7a;
+--ds-action:#d2ad3c;--ds-action-bright:#e9ce7a;--ds-action-ink:#e9ce7a;--ds-action-soft:rgba(201,162,39,.12);--ds-focus:#c9a227;
+--ds-navy:#101113;--ds-navy-2:#1b1d20;--ds-blue:#d2ad3c;--ds-blue-ink:#e9ce7a;
+--ink:#f0f1f3;--muted:#a5a9af;--blue:#d2ad3c;--line:rgba(255,255,255,.13);--card:#101113;--soft:#1b1d20;
+}
+html body.vc-studio{background:var(--ds-bg)!important;color:var(--ds-ink)!important;overflow-x:clip}
+html body.vc-studio::before,html body.vc-studio .aurora,html body.vc-studio .floating-note,html body.vc-studio #joLegalBanner{display:none!important}
+html body.vc-studio :is(header.topbar,header.jo22-topbar,.topbar-inner,header.topbar>.shell){background:#101113!important;box-shadow:none!important;border-color:#303237!important}
+html body.vc-studio :is(.brand-mark,.logo,.jo22-logo){background:#101113!important;border:1px solid #35373b!important;box-shadow:none!important;display:grid;place-items:center;flex-shrink:0}
+html body.vc-studio :is(.brand-mark,.logo,.jo22-logo) img{display:block;width:28px;height:28px;object-fit:contain}
+html body.vc-studio :is(.brand strong,.jo22-brand strong){color:#f0f1f3!important}
+html body.vc-studio :is(.topbar,.jo22-topbar) select{background:#1b1d20!important;color:#f0f1f3!important;border-color:#42464b!important}
+html body.vc-studio>main{max-width:1180px;box-sizing:border-box}
+html body.vc-studio main>.hero,html body.vc-studio .hero>.hero-card{background:transparent!important;border:0!important;box-shadow:none!important;min-height:0!important;padding:16px 0!important;overflow:visible!important}
+html body.vc-studio .hero-card::before,html body.vc-studio .hero h1 span::after{display:none!important}
+html body.vc-studio :is(.hero h1,.jo22-title){font-size:clamp(30px,5vw,48px)!important;line-height:1.14!important;letter-spacing:-.035em!important;color:var(--ds-ink)!important;margin:9px 0!important}
+html body.vc-studio :is(.hero h1 span,.jo22-title span,.eyebrow,.jo22-eyebrow){color:var(--ds-accent-ink)!important}
+html body.vc-studio :is(.hero .lede,.hero-card p,.jo22-subtitle){font-size:15px!important;line-height:1.65!important;color:var(--ds-body)!important;max-width:740px;margin:12px 0!important}
+html body.vc-studio .hero-pills{gap:7px!important;margin-top:12px!important}
+html body.vc-studio .hero-pills span{padding:6px 10px!important;font-size:12px!important;background:var(--ds-surface)!important;border:1px solid var(--ds-line)!important;color:var(--ds-muted)!important}
+html[data-theme="dark"] body.vc-studio :is(.panel,.profile-card,.job-list-card,.draft-card,.editor-card,.step-card,.insight,.job-item,.draft-item,.report-score-card,.report-summary,.insight-card,.orb-card,.score-row div,.job-block,.mode-tabs,.empty,.empty-state,.jo22-input-card,.jo22-sample,.jo22-panel,.jo22-role-card,.jo22-result-top,.jo22-route-card,.jo22-info-item,.jo22-score-box,.upload-card,.auth-box,.upload-drop,.cv-card,.summary-row,.profile-row){background:var(--ds-surface)!important;border-color:var(--ds-line)!important;box-shadow:none!important;color:var(--ds-ink)!important}
+html[data-theme="dark"] body.vc-studio :is(input,select,textarea){background:var(--ds-surface-2)!important;color:var(--ds-ink)!important;border-color:var(--ds-line-strong)!important}
+html[data-theme="dark"] body.vc-studio :is(.ds-btn-primary,.btn.primary,.generate,.jo22-generate,.primary-link,.jo22-primary-link){background:#d2ad3c!important;color:#101113!important;border-color:#d2ad3c!important;box-shadow:none!important}
+html[data-theme="dark"] body.vc-studio :is(.ds-btn-secondary,.ds-btn-ghost,.copy-btn,.mode-tabs button,.chip,.jo22-tag,.status-pill){background:var(--ds-surface-2)!important;color:var(--ds-ink)!important;border-color:var(--ds-line)!important;box-shadow:none!important}
+html[data-theme="dark"] body.vc-studio :is(.job-item.active,.mode-tabs button.active){border-color:#d2ad3c!important;background:rgba(201,162,39,.10)!important;color:#e9ce7a!important}
+html body.vc-studio :is(.workspace,.layout,.workspace-card,.jo22-hero-grid,.panel-grid){gap:16px!important}
+html body.vc-studio .panel-head{padding:18px!important}
+html body.vc-studio .panel-head h2{font-size:20px!important}
+html body.vc-studio .reveal{opacity:1!important;transform:none!important}
+html body.vc-studio .vc-path{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 16px;font-size:13px}
+html body.vc-studio .vc-path a,html body.vc-studio .vc-action{display:inline-flex;align-items:center;min-height:38px;padding:8px 13px;border:1px solid var(--ds-line);background:var(--ds-surface);color:var(--ds-ink);border-radius:9px;text-decoration:none;font-weight:650;cursor:pointer}
+html body.vc-studio .vc-path a[aria-current="page"]{color:var(--ds-accent-ink);border-color:var(--ds-accent)}
+html body.vc-studio .vc-export{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+html body.vc-studio .vc-action:disabled{opacity:.45;cursor:not-allowed}
+html body.vc-report .hero{display:block!important}
+html body.vc-report .report-orb{display:none!important}
+html body.vc-report .report-orb.vc-has-report{display:block!important;width:100%!important;margin:12px 0 0!important;transform:none!important}
+html body.vc-report .orb-card{transform:none!important;max-width:none!important;padding:0!important}
+html body.vc-report .orb-toolbar,html body.vc-report .score-stage .score-ring{display:none!important}
+html body.vc-report .score-stage{padding:12px!important;min-height:0!important}
+html body.vc-report .score-row{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important;margin:0!important}
+html body.vc-report .score-row div{padding:10px!important;min-width:0;overflow-wrap:anywhere}
+html body.vc-report .output .empty-state{min-height:120px!important;padding:20px!important}
+html body.vc-report .vc-optional{border:1px solid var(--ds-line);border-radius:12px;margin:10px 0;padding:12px}
+html body.vc-report .vc-optional summary{cursor:pointer;font-size:14px;font-weight:650;color:var(--ds-ink)}
+html body.vc-report .vc-optional[open] summary{margin-bottom:12px}
+html body.vc-report .vc-progress{font-size:13px;color:var(--ds-muted);margin:8px 0;line-height:1.5}
+html body.vc-report .vc-fit-note{font-size:13px;margin:8px 0 0;color:var(--ds-muted)}
+html body.vc-apps main>.hero{display:grid!important;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)!important;gap:18px!important;align-items:center}
+html body.vc-apps .profile-card{padding:14px!important}
+html body.vc-apps .profile-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px!important}
+html body.vc-apps .profile-row{padding:9px!important;min-width:0;display:flex!important;flex-direction:column;align-items:flex-start!important;gap:4px}
+html body.vc-apps .profile-row strong{overflow-wrap:anywhere;font-size:13px}
+html body.vc-apps .vc-pipeline{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:12px 0 20px}
+html body.vc-apps .vc-stat{display:flex;flex-direction:column;text-align:left;gap:5px;min-width:0;padding:13px;border:1px solid var(--ds-line);border-radius:12px;color:var(--ds-ink);background:var(--ds-surface);cursor:pointer}
+html body.vc-apps .vc-stat strong{font-size:26px;font-weight:750;font-variant-numeric:tabular-nums}
+html body.vc-apps .vc-stat span{font-size:12px;color:var(--ds-muted)}
+html body.vc-apps .vc-stat[aria-pressed="true"]{border-color:var(--ds-accent)}
+html body.vc-apps .vc-stat[data-filter="due"] strong{color:var(--ds-accent-ink)}
+html body.vc-apps .vc-source[hidden]{display:none!important}
+html body.vc-apps .job-list-card,html body.vc-apps .draft-card,html body.vc-apps .panel,html body.vc-apps .editor-card{padding:18px!important;border-radius:14px!important}
+html body.vc-apps .vc-local-search{display:block;margin:10px 0;width:100%}
+html body.vc-apps .vc-local-search input{width:100%;padding:11px;border:1px solid var(--ds-line);border-radius:9px}
+html body.vc-apps .draft-item[data-job-id]{cursor:pointer;width:100%;text-align:left}
+html body.vc-fit .hero{display:block!important}
+html body.vc-fit .hero>aside{display:none!important}
+@media(max-width:760px){
+ html body.vc-studio>main,html body.vc-studio>main.shell,html body.vc-studio>main.jo22-main{width:100%!important;max-width:100%!important;padding:12px 14px 100px!important;margin:0 auto!important;box-sizing:border-box}
+ html body.vc-studio :is(header.topbar,header.jo22-topbar){width:100%!important;max-width:100%!important;margin:0!important;padding:10px 14px!important;box-sizing:border-box!important;min-height:0!important}
+ html body.vc-studio header.topbar:has(>.brand){display:flex!important;flex-wrap:wrap!important;align-items:center!important;justify-content:space-between!important;gap:8px!important}
+ html body.vc-studio header.topbar:has(>.brand)>.nav{width:auto!important;display:flex!important;flex:0 0 auto!important;margin:0!important;padding:0!important}
+ html body.vc-studio header.topbar .top-search{display:none!important}
+ html body.vc-studio header.topbar .brand small,html body.vc-studio .jo22-brand small{display:none!important}
+ html body.vc-studio .topbar .auth-links{gap:5px!important}
+ html body.vc-studio .topbar .auth-links a{font-size:12px!important;padding:7px 10px!important}
+ html body.vc-studio .workspace-card,html body.vc-studio .layout,html body.vc-studio .jo22-hero-grid{grid-template-columns:minmax(0,1fr)!important}
+ html body.vc-studio .hero,html body.vc-studio .hero>.hero-card{padding:8px 0!important}
+ html body.vc-studio .form-body,html body.vc-studio .report-body{padding:14px!important}
+ html body.vc-studio .panel{min-width:0!important}
+ html body.vc-apps main>.hero{grid-template-columns:minmax(0,1fr)!important;gap:10px!important}
+ html body.vc-apps .vc-pipeline{grid-template-columns:repeat(3,minmax(0,1fr))}
+ html body.vc-apps .vc-stat{padding:10px}
+ html body.vc-apps .vc-stat strong{font-size:22px}
+ html body.vc-apps .left-col,html body.vc-apps .right-col{min-width:0!important}
+ html body.vc-apps .layout .draft-card{margin-top:10px}
+ html body.vc-studio :is(.textarea,input,select,textarea){font-size:16px!important}
+ html body.vc-report .report-top{grid-template-columns:minmax(0,1fr)!important}
+}
+@media print{
+ body.vc-report header,body.vc-report .hero,body.vc-report .vc-path,body.vc-report .workspace-card>section:first-child,body.vc-report .ds-footer,body.vc-report .jo-tabbar,body.vc-report .vc-export,body.vc-report #copyButton{display:none!important}
+ body.vc-report,body.vc-report .output,body.vc-report .report-body,body.vc-report .report-body *{background:white!important;color:black!important;box-shadow:none!important}
+ body.vc-report .workspace-card{display:block!important}
+ body.vc-report .insight-card{break-inside:avoid}
+}

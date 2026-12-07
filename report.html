@@ -967,9 +967,9 @@
   <link rel="stylesheet" href="assets/css/components.css?v=2" />
   <link rel="stylesheet" href="assets/css/design-system.css?v=5" />
   <script src="site-lang.js"></script>
-</head>
+<link rel="stylesheet" href="/assets/css/vion-career-studio.css?v=20261207-3"><link rel="icon" type="image/svg+xml" href="/assets/images/vion-logo.svg"></head>
 
-<body>
+<body class="vc-studio vc-report">
   <div class="aurora" aria-hidden="true">
     <span class="a1"></span>
     <span class="a2"></span>
@@ -980,10 +980,10 @@
     <div class="shell">
       <div class="topbar-inner">
         <a class="brand" href="index.html">
-          <span class="brand-mark">J</span>
+          <span class="brand-mark"><img src="/assets/images/vion-logo.svg" alt="" width="28" height="28"></span>
           <span>
-            <strong>JapanOffer AI</strong>
-            <small data-i18n="brand.subtitle">Cross-border Talent Network</small>
+            <strong>VION</strong>
+            <small data-i18n="brand.subtitle">VION Career Studio</small>
           </span>
         </a>
 
@@ -1016,8 +1016,8 @@
   <main class="shell">
     <section class="hero">
       <div class="reveal">
-        <p class="eyebrow" data-i18n="hero.kicker">Match Report</p>
-        <h1 data-i18n-html="hero.title">Generate your<span>cross-border opportunity report.</span></h1>
+        <p class="eyebrow" data-i18n="hero.kicker">VION / CAREER INTELLIGENCE</p>
+        <h1 data-i18n-html="hero.title">Evaluate your next opportunity.</h1>
         <p class="lede" data-i18n="hero.copy">
           Build a structured international career report in one page: target market, role direction, match score, visa and language risk, application priority and cover letter opening.
         </p>
@@ -1034,7 +1034,7 @@
         <div class="orb-card">
           <div class="orb-toolbar">
             <i></i><i></i><i></i>
-            <strong data-i18n="preview.title">JapanOffer Report OS</strong>
+            <strong data-i18n="preview.title">VION Career Intelligence</strong>
             <em data-i18n="preview.live">Preview</em>
           </div>
 
@@ -1075,7 +1075,7 @@
       </aside>
     </section>
 
-    <section class="workspace" id="report-form">
+    <nav class="vc-path" aria-label="Career Studio"><a href="jobs-search.html" data-vc-text="Job search|全球岗位|求人検索">全球岗位</a><a href="report.html" aria-current="page" data-vc-text="Match report|匹配报告|レポート">匹配报告</a><a href="applications.html" data-vc-text="Applications|申请工作台|応募管理">申请工作台</a><a href="profile.html" data-vc-text="Career profile|职业档案|プロフィール">职业档案</a><a href="legal-fit.html" data-vc-text="Eligibility check|申请资格检查|適性確認">申请资格检查</a></nav><section class="workspace" id="report-form">
       <div class="workspace-card reveal">
         <section class="panel">
           <div class="panel-head">
@@ -1162,7 +1162,7 @@
               </div>
             </div>
 
-            <div class="field full">
+            <div class="vc-progress" id="vcReportProgress" aria-live="polite"></div><div class="field full">
               <label data-i18n="form.jobsTitle">Target jobs</label>
               <p class="field-hint" data-i18n="form.jobsHint">Paste the description of a real job you want to apply for. The AI compares your background against each job. The first job is required; the other two are optional.</p>
             </div>
@@ -1178,7 +1178,7 @@
               </div>
             </div>
 
-            <div class="job-block">
+            <details class="vc-optional"><summary data-vc-text="Add job 2 (optional)|添加对比岗位 2（选填）|求人 2 を追加（任意）">添加对比岗位 2（选填）</summary><div class="job-block">
               <div class="field">
                 <label for="jobTitle2" data-i18n="form.jobTitle2">Job 2 — title (optional)</label>
                 <input id="jobTitle2" data-i18n-placeholder="form.jobTitlePh" placeholder="Example: KYC / AML Analyst" />
@@ -1187,9 +1187,9 @@
                 <label for="jobDesc2" data-i18n="form.jobDesc2">Job 2 — description (optional)</label>
                 <textarea id="jobDesc2" data-i18n-placeholder="form.jobDescPh" placeholder="Paste the full job description here (at least 50 characters)."></textarea>
               </div>
-            </div>
+            </div></details>
 
-            <div class="job-block">
+            <details class="vc-optional"><summary data-vc-text="Add job 3 (optional)|添加对比岗位 3（选填）|求人 3 を追加（任意）">添加对比岗位 3（选填）</summary><div class="job-block">
               <div class="field">
                 <label for="jobTitle3" data-i18n="form.jobTitle3">Job 3 — title (optional)</label>
                 <input id="jobTitle3" data-i18n-placeholder="form.jobTitlePh" placeholder="Example: Business Operations Associate" />
@@ -1198,9 +1198,9 @@
                 <label for="jobDesc3" data-i18n="form.jobDesc3">Job 3 — description (optional)</label>
                 <textarea id="jobDesc3" data-i18n-placeholder="form.jobDescPh" placeholder="Paste the full job description here (at least 50 characters)."></textarea>
               </div>
-            </div>
+            </div></details>
 
-            <div class="auth-message info" data-credits-box>Checking your report credits…</div>
+            <p class="vc-fit-note"><a href="legal-fit.html" data-vc-text="Check visa and qualification risks separately →|单独检查签证与资格风险 →|ビザ・資格リスクを確認 →">单独检查签证与资格风险 →</a></p><div class="auth-message info" data-credits-box>Checking your report credits…</div>
             <div class="auth-message" id="reportStatus" hidden></div>
             <button class="generate ds-btn ds-btn-primary" type="button" id="generateButton" data-i18n="form.generate">Generate report</button>
           </div>
@@ -1215,7 +1215,7 @@
             <button class="copy-btn ds-btn ds-btn-ghost" type="button" id="copyButton" data-i18n="output.copy">Copy report</button>
           </div>
 
-          <div class="report-body" id="reportBody">
+          <div class="vc-export" style="padding:0 16px"><button class="vc-action" id="vcDownloadReport" type="button" disabled data-vc-text="Download report (.txt)|下载报告（TXT）|レポートを保存（TXT）">下载报告（TXT）</button><button class="vc-action" id="vcPrintReport" type="button" disabled data-vc-text="Print / Save PDF|打印 / 保存 PDF|印刷 / PDF 保存">打印 / 保存 PDF</button></div><div class="report-body" id="reportBody">
             <div class="empty-state">
               <div>
                 <strong data-i18n="empty.title">Your report is ready to be generated.</strong>
@@ -1235,17 +1235,17 @@
 
     const I18N = {
       en: {
-        brand: { subtitle: "Cross-border Talent Network" },
+        brand: { subtitle: "VION Career Studio" },
         top: { search: "Search UK legal, Singapore compliance..." },
         nav: { jobs: "Jobs", talent: "Talent", companies: "Companies", feedback: "Feedback" },
         auth: { signIn: "Sign in", signUp: "Sign up" },
         hero: {
           kicker: "Match Report",
-          title: "Generate your<span>cross-border opportunity report.</span>",
+          title: "Evaluate your next opportunity.",
           copy: "Build a structured international career report in one page: target market, role direction, match score, visa and language risk, application priority and cover letter opening."
         },
         pills: { market: "Target market", visa: "Visa risk", language: "Language fit", priority: "Apply priority" },
-        preview: { title: "JapanOffer Report OS", live: "Preview", fit: "Role fit", visa: "Visa risk", priority: "Priority", emptyTitle: "No report yet", emptyCopy: "Fill in your profile below and generate your first match report — your score, visa risk and priority will appear here.", emptyCta: "Start the fit check" },
+        preview: { title: "VION Career Intelligence", live: "Preview", fit: "Role fit", visa: "Visa risk", priority: "Priority", emptyTitle: "No report yet", emptyCopy: "Fill in your profile below and generate your first match report — your score, visa risk and priority will appear here.", emptyCta: "Start the fit check" },
         note: { market: "Market", route: "Route" },
         form: {
           title: "Build your match profile",
@@ -1312,13 +1312,13 @@
       },
 
       zh: {
-        brand: { subtitle: "跨境人才匹配网络" },
+        brand: { subtitle: "VION 职业工作台" },
         top: { search: "搜索英国法律、新加坡合规..." },
         nav: { jobs: "岗位", talent: "人才", companies: "企业", feedback: "反馈" },
         auth: { signIn: "登录", signUp: "注册" },
         hero: {
           kicker: "匹配报告",
-          title: "生成你的<span>跨境机会报告。</span>",
+          title: "职业匹配报告",
           copy: "在一个页面里生成结构化国际求职报告：目标市场、岗位方向、匹配分数、签证和语言风险、申请优先级以及 Cover Letter 开头。"
         },
         pills: { market: "目标市场", visa: "签证风险", language: "语言匹配", priority: "申请优先级" },
@@ -1389,17 +1389,17 @@
       },
 
       ja: {
-        brand: { subtitle: "クロスボーダー人材ネットワーク" },
+        brand: { subtitle: "VION キャリアスタジオ" },
         top: { search: "英国 法務、シンガポール コンプライアンスを検索..." },
         nav: { jobs: "求人", talent: "人材", companies: "企業", feedback: "フィードバック" },
         auth: { signIn: "ログイン", signUp: "登録" },
         hero: {
           kicker: "マッチングレポート",
-          title: "クロスボーダー向け<span>機会レポートを生成。</span>",
+          title: "キャリアマッチングレポート",
           copy: "対象市場、職種方向、マッチスコア、ビザと言語リスク、応募優先度、カバーレター冒頭文を一つのページで整理します。"
         },
         pills: { market: "対象市場", visa: "ビザリスク", language: "言語マッチ", priority: "応募優先度" },
-        preview: { title: "JapanOffer Report OS", live: "プレビュー", fit: "職種適性", visa: "ビザリスク", priority: "優先度", emptyTitle: "まだレポートがありません", emptyCopy: "下のプロフィールを入力して最初のマッチレポートを生成すると、スコア、ビザリスク、優先度がここに表示されます。", emptyCta: "適性チェックを開始" },
+        preview: { title: "VION Career Intelligence", live: "プレビュー", fit: "職種適性", visa: "ビザリスク", priority: "優先度", emptyTitle: "まだレポートがありません", emptyCopy: "下のプロフィールを入力して最初のマッチレポートを生成すると、スコア、ビザリスク、優先度がここに表示されます。", emptyCta: "適性チェックを開始" },
         note: { market: "市場", route: "ルート" },
         form: {
           title: "マッチングプロフィール作成",
@@ -1692,6 +1692,9 @@
       `;
 
       document.getElementById("reportBody").innerHTML = html;
+      document.querySelector(".report-orb").classList.toggle("vc-has-report",!!best);
+      document.getElementById("vcDownloadReport").disabled=!best;
+      document.getElementById("vcPrintReport").disabled=!best;
 
       lastReportText = [
         t("result.score") + ": " + bestScore + "%",
@@ -1876,20 +1879,24 @@
     reportLang = getLang();
     document.querySelectorAll("[data-report-lang]").forEach(btn => btn.classList.toggle("active", btn.dataset.reportLang === reportLang));
     setupReveal();
+    function vcReportProgress(){const n=[1,2,3].filter(i=>document.getElementById("jobDesc"+i).value.trim().length>=50).length;const l=getLang();document.getElementById("vcReportProgress").textContent=l==="zh"?"已准备 "+n+" / 3 个岗位 · 首个岗位描述至少 50 字符":l==="ja"?n+" / 3 件の求人 · 最初の求人詳細は50文字以上":n+" / 3 jobs ready · First description needs at least 50 characters";}
+    document.querySelector(".form-body").addEventListener("input",vcReportProgress);window.addEventListener("japanoffer:languagechange",vcReportProgress);vcReportProgress();
+    document.getElementById("vcDownloadReport").addEventListener("click",()=>{if(!lastReportText)return;const url=URL.createObjectURL(new Blob([lastReportText],{type:"text/plain;charset=utf-8"}));const a=document.createElement("a");a.href=url;a.download="VION-career-report.txt";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)});
+    document.getElementById("vcPrintReport").addEventListener("click",()=>{if(lastReportText)window.print()});
   </script>
 
   <script src="auth-config.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="auth.js"></script>
+  <script src="auth.js?v=20261207-2"></script>
   <script src="api-report.js"></script>
   <script src="billing.js"></script>
   <script src="mobile-header-fix.js?v=4"></script>
   <script src="mobile-text-fix.js"></script>
-  <script src="legal-positioning.js?v=5"></script>
+
   <footer class="ds-footer">
     <div class="ds-footer-grid">
       <div class="ds-footer-brand">
-        <strong>JapanOffer AI</strong>
+        <strong>VION</strong>
         <p data-i18n="footer.copy">Cross-border talent intelligence network.</p>
       </div>
       <div>
@@ -1924,5 +1931,5 @@
       <span data-i18n="footer.stripe">Secure checkout by Stripe. JapanOffer AI never sees or stores your card details.</span>
     </div>
   </footer>
-</body>
+<script>(function(){function t(){var l=(window.JOLang&&window.JOLang.get())||localStorage.getItem("japanoffer_lang")||"zh";var i=l==="en"?0:l==="ja"?2:1;document.querySelectorAll("[data-vc-text]").forEach(function(e){e.textContent=e.dataset.vcText.split("|")[i]});document.querySelectorAll("[data-vc-placeholder]").forEach(function(e){e.placeholder=e.dataset.vcPlaceholder.split("|")[i]})}t();document.addEventListener("change",t);window.addEventListener("japanoffer:languagechange",t)})();</script></body>
 </html>

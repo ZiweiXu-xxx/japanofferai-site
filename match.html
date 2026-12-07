@@ -729,13 +729,13 @@
   <link rel="stylesheet" href="assets/css/components.css?v=2" />
   <link rel="stylesheet" href="assets/css/design-system.css?v=5" />
   <script src="site-lang.js"></script>
-</head>
-<body class="ds-app">
+<link rel="stylesheet" href="/assets/css/vion-career-studio.css?v=20261207-3"><link rel="icon" type="image/svg+xml" href="/assets/images/vion-logo.svg"></head>
+<body class="vc-studio vc-match ds-app">
   <header class="jo22-topbar">
     <a class="jo22-brand" href="index.html">
-      <span class="jo22-logo">J</span>
+      <span class="jo22-logo"><img src="/assets/images/vion-logo.svg" alt="" width="28" height="28"></span>
       <span>
-        <strong>JapanOffer AI</strong>
+        <strong>VION</strong>
         <small data-i18n="brand.small">中文 AI 岗位匹配</small>
       </span>
     </a>
@@ -753,7 +753,7 @@
     </nav>
   </header>
 
-  <main class="jo22-main">
+  <main class="jo22-main"><nav class="vc-path" aria-label="Career Studio"><a href="jobs-search.html" data-vc-text="Job search|全球岗位|求人検索">全球岗位</a><a href="report.html" data-vc-text="Match report|匹配报告|レポート">匹配报告</a><a href="applications.html" data-vc-text="Applications|申请工作台|応募管理">申请工作台</a><a href="profile.html" data-vc-text="Career profile|职业档案|プロフィール">职业档案</a><a href="legal-fit.html" data-vc-text="Eligibility check|申请资格检查|適性確認">申请资格检查</a></nav>
     <section class="jo22-hero-grid">
       <div>
         <div class="jo22-eyebrow">AI Match Entry</div>
@@ -883,20 +883,11 @@
   <script src="https://cdn.jsdelivr.net/npm/mammoth@1.7.2/mammoth.browser.min.js"></script>
   <script src="api-report.js"></script>
   <script src="match-lang.js"></script>
-  <script src="match-lang.js"></script>
-  <script src="match-lang.js"></script>
-  <script src="match-lang.js"></script>
-  <script src="match-lang.js"></script>
-  <script src="match-lang.js"></script>
-  <script src="match-lang.js"></script>
-  <script src="match-lang.js"></script>
-  <script src="match-lang.js"></script>
-  <script src="match-lang.js"></script>
   <script src="ai-match.js"></script>
   <footer class="ds-footer">
     <div class="ds-footer-grid">
       <div class="ds-footer-brand">
-        <strong>JapanOffer AI</strong>
+        <strong>VION</strong>
         <p>Cross-border talent intelligence network.</p>
       </div>
       <div>
@@ -931,5 +922,5 @@
       <span>Secure checkout by Stripe. JapanOffer AI never sees or stores your card details.</span>
     </div>
   </footer>
-</body>
+<script>(function(){function t(){var l=(window.JOLang&&window.JOLang.get())||localStorage.getItem("japanoffer_lang")||"zh";var i=l==="en"?0:l==="ja"?2:1;document.querySelectorAll("[data-vc-text]").forEach(function(e){e.textContent=e.dataset.vcText.split("|")[i]});document.querySelectorAll("[data-vc-placeholder]").forEach(function(e){e.placeholder=e.dataset.vcPlaceholder.split("|")[i]})}t();document.addEventListener("change",t);window.addEventListener("japanoffer:languagechange",t)})();</script></body>
 </html>

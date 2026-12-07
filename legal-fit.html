@@ -719,16 +719,16 @@
   <link rel="stylesheet" href="assets/css/components.css?v=2" />
   <link rel="stylesheet" href="assets/css/design-system.css?v=6" />
   <script src="site-lang.js"></script>
-</head>
+<link rel="stylesheet" href="/assets/css/vion-career-studio.css?v=20261207-3"><link rel="icon" type="image/svg+xml" href="/assets/images/vion-logo.svg"></head>
 
-<body>
+<body class="vc-studio vc-fit">
   <header class="topbar">
     <div class="shell">
       <div class="topbar-inner">
         <a class="brand" href="index.html">
-          <span class="brand-mark">J</span>
+          <span class="brand-mark"><img src="/assets/images/vion-logo.svg" alt="" width="28" height="28"></span>
           <span>
-            <strong>JapanOffer AI</strong>
+            <strong>VION</strong>
             <small data-i18n="brand.subtitle">Cross-border Talent Network</small>
           </span>
         </a>
@@ -760,7 +760,7 @@
     </div>
   </header>
 
-  <main class="shell">
+  <main class="shell"><nav class="vc-path" aria-label="Career Studio"><a href="jobs-search.html" data-vc-text="Job search|全球岗位|求人検索">全球岗位</a><a href="report.html" data-vc-text="Match report|匹配报告|レポート">匹配报告</a><a href="applications.html" data-vc-text="Applications|申请工作台|応募管理">申请工作台</a><a href="profile.html" data-vc-text="Career profile|职业档案|プロフィール">职业档案</a><a href="legal-fit.html" aria-current="page" data-vc-text="Eligibility check|申请资格检查|適性確認">申请资格检查</a></nav>
     <section class="hero">
       <div>
         <p class="eyebrow" data-i18n="hero.kicker">Realistic application checker</p>
@@ -770,14 +770,7 @@
         </p>
       </div>
 
-      <aside class="hero-card">
-        <div class="hero-score"><strong>82%</strong></div>
-        <div class="mini-grid">
-          <div><span data-i18n="preview.can">Can apply</span><strong data-i18n="preview.maybe">Likely</strong></div>
-          <div><span data-i18n="preview.risk">Risk</span><strong data-i18n="preview.medium">Medium</strong></div>
-          <div><span data-i18n="preview.priority">Priority</span><strong data-i18n="preview.high">High</strong></div>
-        </div>
-      </aside>
+      
     </section>
 
     <section class="workspace">
@@ -1186,7 +1179,7 @@
   <footer class="ds-footer">
     <div class="ds-footer-grid">
       <div class="ds-footer-brand">
-        <strong>JapanOffer AI</strong>
+        <strong>VION</strong>
         <p data-i18n="footer.copy">Cross-border talent intelligence network.</p>
       </div>
       <div>
@@ -1221,5 +1214,5 @@
       <span data-i18n="footer.stripe">Secure checkout by Stripe. JapanOffer AI never sees or stores your card details.</span>
     </div>
   </footer>
-</body>
+<script>(function(){function t(){var l=(window.JOLang&&window.JOLang.get())||localStorage.getItem("japanoffer_lang")||"zh";var i=l==="en"?0:l==="ja"?2:1;document.querySelectorAll("[data-vc-text]").forEach(function(e){e.textContent=e.dataset.vcText.split("|")[i]});document.querySelectorAll("[data-vc-placeholder]").forEach(function(e){e.placeholder=e.dataset.vcPlaceholder.split("|")[i]})}t();document.addEventListener("change",t);window.addEventListener("japanoffer:languagechange",t)})();</script></body>
 </html>
