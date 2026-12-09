@@ -461,7 +461,7 @@ html body.vion-signup .signup-card{padding:22px 18px!important}
     <form class="top-search" id="topSearchForm">
       <span>⌕</span>
       <input name="q" data-i18n-placeholder="top.placeholder" placeholder="Search roles, talent or companies" />
-    </form>
+    <p class="fine-print"><a href="/terms">Terms of Service / 服务条款</a> · <a href="/privacy">Privacy Policy / 隐私政策</a></p></form>
 
     <nav class="nav">
       <a href="jobs-search.html" data-i18n="nav.jobs">Jobs</a>
@@ -532,17 +532,10 @@ html body.vion-signup .signup-card{padding:22px 18px!important}
         <div class="form-grid">
           <div class="field">
             <label for="fullName" data-i18n="form.fullName">Full name</label>
-            <input class="ds-input" id="fullName" name="fullName" autocomplete="name" data-i18n-placeholder="form.fullNamePlaceholder" placeholder="Your name" required />
+            <input class="ds-input" id="fullName" name="fullName" autocomplete="name" data-i18n-placeholder="form.fullNamePlaceholder" placeholder="Your name (optional)" />
           </div>
 
-          <div class="field">
-            <label for="role" data-i18n="form.accountType">Account type</label>
-            <select class="ds-select" id="role" name="role">
-              <option value="job_seeker" data-i18n-option="form.jobSeeker">Personal account</option>
-              <option value="employer" data-i18n-option="form.employer">Employer</option>
-              <option value="university_agency" data-i18n-option="form.university">University / Agency</option>
-            </select>
-          </div>
+          <input type="hidden" name="role" value="job_seeker">
 
           <div class="field full">
             <label for="email" data-i18n="form.email">Email</label>
@@ -645,7 +638,7 @@ html body.vion-signup .signup-card{padding:22px 18px!important}
           haveAccount: "已有账户？去登录",
           finePrint: "免费创建 VION 账户，开始探索全站已开放的数字资源。"
         },
-        footer: { copy: "你的学习与数字空间。", product: "产品", jobs: "搜索岗位", report: "匹配报告", pricing: "价格", network: "会员网络", account: "账户", signup: "免费创建账户", login: "登录", accountPage: "我的账户", feedback: "反馈", stripe: "Stripe 负责安全支付。VION 不会查看或保存你的银行卡信息。" }
+        footer: { copy: "你的学习与数字空间。", product: "产品", jobs: "搜索岗位", report: "匹配报告", pricing: "价格", network: "会员网络", account: "账户", signup: "免费创建账户", login: "登录", accountPage: "我的账户", feedback: "反馈", stripe: "站内支付尚未开放。" }
       },
 
       ja: {
@@ -744,7 +737,7 @@ html body.vion-signup .signup-card{padding:22px 18px!important}
 
   <script src="auth-config.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script>document.querySelectorAll('a[href="login.html"]').forEach(a=>{const t=new URLSearchParams(location.search).get("redirect");if(t)a.href="/login.html?redirect="+encodeURIComponent(t)+"&lang=zh"})</script><script src="auth.js?v=20261209-3"></script>
+  <script>document.querySelectorAll('a[href="login.html"]').forEach(a=>{const t=new URLSearchParams(location.search).get("redirect");if(t)a.href="/login.html?redirect="+encodeURIComponent(t)+"&lang=zh"})</script><script src="auth.js?v=20261209-4"></script>
   <script src="mobile-header-fix.js?v=4"></script>
   <script src="mobile-text-fix.js"></script>
   <script src="account-mobile-fix.js?v=4"></script>
