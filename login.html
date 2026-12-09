@@ -567,7 +567,7 @@ body .vc-filter{margin:16px 0;padding:16px;border:1px solid var(--ds-line);borde
         const { data, error } = await client.auth.signInWithPassword({ email, password });
 
         if (error) {
-          let detail = t("hintInvalid");
+          let detail = (document.documentElement.lang==="zh-CN"?"暂时无法登录，请检查账户信息后重试。":"Unable to sign in. Please check your account details and try again.");
           if ((error.message || "").toLowerCase().includes("email not confirmed")) {
             detail += "\n\n" + t("hintConfirmed");
           }
