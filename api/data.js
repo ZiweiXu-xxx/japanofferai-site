@@ -32,9 +32,11 @@ import academyContentHandler from "../lib/handlers/academy-content.js";
 import vaultCollectionHandler from "../lib/handlers/vault-collection.js";
 
 import vionAdminHandler from "../lib/handlers/vion-admin.js";
+import activationHandler from "../lib/handlers/vion-activation.js";
 
 const ROUTES = {
   "vion-admin": vionAdminHandler,
+  "vion-activation": activationHandler,
   dashboard: dashboardHandler,
   news: newsHandler,
   econ: econHandler,
