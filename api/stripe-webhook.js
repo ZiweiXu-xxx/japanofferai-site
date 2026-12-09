@@ -29,6 +29,7 @@
 
 import { createHmac, timingSafeEqual } from "node:crypto";
 import { getProduct } from "../config/pricing.js";
+import { walletWebhook } from "../lib/handlers/vion-wallet-test.js";
 
 const SIGNATURE_TOLERANCE_SECONDS = 300; // 5 minutes
 
@@ -305,6 +306,14 @@ export default async function handler(req, res) {
     return res.status(405).json({ error: "Method not allowed" });
   }
 
+  // Dedicated sandbox endpoint, separate signing secret and never legacy fulfilment.
+  if(req.query?.wallet==="sandbox"){
+    const secret=process.env.VION_WALLET_TEST_WEBHOOK_SECRET;
+    if(!secret)return res.status(503).json({error:"Wallet sandbox webhook not configured"});
+    const raw=await readRawBody(req);
+    if(!raw||!verifyStripeSignature(raw,req.headers["stripe-signature"],secret))return res.status(400).json({error:"Invalid signature"});
+    try{const event=JSON.parse(raw);await walletWebhook(event);return res.status(200).json({received:true,sandbox:true})}catch{return res.status(500).json({error:"Wallet webhook retry required"})}
+  }
   const SUPABASE_URL = (process.env.SUPABASE_URL || "").replace(/\/+$/, "");
   const SUPABASE_SERVICE_ROLE_KEY = process.env.SUPABASE_SERVICE_ROLE_KEY;
   const STRIPE_SECRET_KEY = process.env.STRIPE_SECRET_KEY;

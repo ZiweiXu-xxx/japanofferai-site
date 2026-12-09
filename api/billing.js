@@ -28,7 +28,9 @@ import cancelSubscriptionHandler from "../lib/handlers/cancel-subscription.js";
 import creditsHandler from "../lib/handlers/credits.js";
 import pricingHandler from "../lib/handlers/pricing.js";
 
+import walletTest from "../lib/handlers/vion-wallet-test.js";
 const ROUTES = {
+  "wallet-test": walletTest,
   "create-checkout": createCheckoutHandler,
   "cancel-subscription": cancelSubscriptionHandler,
   credits: creditsHandler,
