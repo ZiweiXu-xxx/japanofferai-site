@@ -101,12 +101,13 @@
 
   function activeSection() {
     var path = (window.location.pathname || "/").toLowerCase();
-    var page = path.split("/").pop() || "index.html";
-    if (page === "" || page === "index.html") return "home";
+    var page = path.replace(/\/+$/,"").split("/").pop() || "index.html";
+    page = page.replace(/\.html$/,"");
+    if (page === "" || page === "index") return "home";
     if (["store","store.html","book","book.html","sample","sample.html"].indexOf(page)!==-1) return "store";
-    if (page === "learn" || page === "learn.html" || page === "academy" || page === "academy.html") return "learn";
-    if (page === "explore.html") return "explore";
-    if (page === "me.html" || page === "account.html") return "me";
+    if (["learn","academy","classes","claim","activate"].includes(page)) return "learn";
+    if (["explore","jobs","jobs-search","report","network","video-studio","workspace","markets","fashion","vault"].includes(page)) return "explore";
+    if (["me","account","account-security","login","signup","support"].includes(page)) return "me";
     return "";
   }
 
@@ -147,11 +148,11 @@
       "</a>" +
       '<nav class="jo-nav-section" aria-label="VION">' +
       '<span class="jo-nav-section-label">' + t("menu") + "</span>" +
-      item("home", "index.html") +
+      item("home", "/") +
       item("store", "/store") +
       item("learn", ENGLISH_URL) +
-      item("explore", "explore.html") +
-      item("me", "me.html") +
+      item("explore", "/explore") +
+      item("me", "/me") +
       "</nav>" +
       '<div class="jo-sidebar-foot">' +
       '<button class="jo-theme-toggle" type="button"></button>' +
@@ -162,11 +163,11 @@
     tabbar.className = "jo-tabbar";
     tabbar.setAttribute("aria-label", "VION navigation");
     tabbar.innerHTML =
-      tab("home", "index.html") +
+      tab("home", "/") +
       tab("store", "/store") +
       tab("learn", ENGLISH_URL) +
-      tab("explore", "explore.html") +
-      tab("me", "me.html");
+      tab("explore", "/explore") +
+      tab("me", "/me");
     document.body.appendChild(tabbar);
 
     // Legacy topbar link rows are hidden by CSS; a .nav left with no

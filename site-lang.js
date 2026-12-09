@@ -5,10 +5,7 @@
 // Rules:
 //   1. `?lang=en|zh|ja` wins and is remembered.
 //   2. Otherwise the remembered choice wins.
-//   3. Otherwise the default is English — the homepage has always opened
-//      in English, and the bug was other pages opening in Chinese instead.
-//      (No browser-language detection: the user expects the site to start
-//      in English, and can switch to Chinese once; the choice then sticks.)
+//   3. Otherwise default to Chinese for new visitors; explicit and saved preferences are preserved.
 //   4. Pages without a language selector get one injected into the header.
 //
 // Pages with their own inline applyLang keep working unchanged: they read
@@ -18,7 +15,7 @@
 (function () {
   var KEY = "japanoffer_lang";
   var LANGS = ["en", "zh", "ja"];
-  var DEFAULT_LANG = "en";
+  var DEFAULT_LANG = "zh";
 
   function valid(lang) {
     return LANGS.indexOf(lang) !== -1 ? lang : null;
@@ -114,7 +111,7 @@
 
     var script = document.createElement("script");
     script.id = "jo-platform-nav-js";
-    script.src = "/assets/js/platform-nav.js?v=9";
+    script.src = "/assets/js/platform-nav.js?v=20261209-4";
     script.defer = true;
     document.head.appendChild(script);
   }

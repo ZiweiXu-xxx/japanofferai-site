@@ -55,14 +55,14 @@
     const payload = {
       event_name: eventName,
       page_path: window.location.pathname,
-      page_url: window.location.href,
-      referrer: document.referrer || null,
+      page_url: window.location.origin + window.location.pathname,
+      referrer: (() => { try { return document.referrer ? new URL(document.referrer).origin : null; } catch { return null; } })(),
       anonymous_id: getAnonId(),
       session_id: getSessionId(),
       user_id: user ? user.id : null,
-      user_email: user ? user.email : null,
+      user_email: null,
       metadata: metadata || {},
-      user_agent: navigator.userAgent
+      user_agent: null
     };
 
     try {
@@ -81,11 +81,11 @@
       const clickable = event.target.closest("a, button, .quick-tags span, .cinema-sidebar span, .role-row, .match-card, .studio-card");
       if (!clickable) return;
 
-      const text = (clickable.innerText || clickable.textContent || "").trim().slice(0, 120);
+      const text = null;
       const href = clickable.getAttribute && clickable.getAttribute("href");
       track("click", {
         text,
-        href: href || null,
+        href: (() => { try { const u = new URL(href, location.origin); return href && u.origin === location.origin ? u.pathname : null; } catch { return null; } })(),
         tag: clickable.tagName ? clickable.tagName.toLowerCase() : null
       });
     });
