@@ -85,7 +85,7 @@
     const fullName = form.fullName.value.trim();
     const role = form.role.value;
 
-    showMessage("Creating your account...", "info");
+    const rawTarget=new URLSearchParams(location.search).get("redirect");let target=null;try{if(rawTarget){const u=new URL(rawTarget,location.origin);if(u.origin===location.origin&&!/\/signup(?:\.html)?$/.test(u.pathname)){target=u.pathname+u.search+u.hash;localStorage.setItem("japanoffer_after_login",target)}}}catch{}showMessage("正在创建账户…", "info");
 
     const { data, error } = await client.auth.signUp({
       email,
@@ -104,7 +104,7 @@
       return;
     }
 
-    showMessage("Account created. Please check your email to confirm your account, then sign in.", "success");
+    if(data?.session&&target){location.assign(target);return}showMessage("账户已创建。请查收确认邮件，完成邮箱验证后返回 VION 登录，再领取课程。", "success");
   }
 
   async function handleLogin(event) {
