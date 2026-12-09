@@ -34,11 +34,13 @@ import vaultCollectionHandler from "../lib/handlers/vault-collection.js";
 import vionAdminHandler from "../lib/handlers/vion-admin.js";
 import activationHandler from "../lib/handlers/vion-activation.js";
 import orderClaimsHandler from "../lib/handlers/order-claims.js";
+import uidClaimsHandler from "../lib/handlers/uid-claims.js";
 
 const ROUTES = {
   "vion-admin": vionAdminHandler,
   "vion-activation": activationHandler,
   "order-claims": orderClaimsHandler,
+  "uid-claims": uidClaimsHandler,
   dashboard: dashboardHandler,
   news: newsHandler,
   econ: econHandler,
