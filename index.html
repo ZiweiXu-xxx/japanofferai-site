@@ -57,7 +57,7 @@
 .vg-film__store p{margin:0;padding:10px 14px;font-size:12px;line-height:1.5;color:inherit;opacity:.8}
 @media(max-width:600px){.vg-film{padding:28px 12px}.vg-film__head{align-items:flex-start}.vg-film__screen{border-radius:8px}.vg-film__meta{gap:10px}}
 </style>
-</head>
+<style>.cx-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:24px}.cx-tile{display:block;padding:24px;border:1px solid var(--ds-line,#34343b);border-radius:16px;color:inherit;text-decoration:none;background:var(--ds-surface,#15151a)}.cx-tile small{letter-spacing:.12em;color:var(--ds-muted,#a9a9ba)}.cx-tile h3{margin:12px 0 20px;font-size:clamp(18px,2.5vw,26px)}.cx-tile span{font-weight:650;color:var(--ds-ink,inherit)}.cx-tile:focus-visible{outline:2px solid #8270eb;outline-offset:4px}@media(max-width:700px){.cx-grid{grid-template-columns:1fr}.cx-tile{padding:18px}}</style></head>
 <body>
   <a class="ds-skip-link" href="#main">Skip to main content</a>
   <header class="topbar">
@@ -81,28 +81,6 @@
   </header>
 
   <main id="main">
-<section aria-label="VION STUDIO" style="max-width:1280px;margin:20px auto;padding:0 20px;box-sizing:border-box"><a href="/video-studio" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:22px;border:1px solid #49445f;border-radius:16px;background:linear-gradient(135deg,#191629,#111a1a);color:#f5f5f7;text-decoration:none"><span><small style="color:#c2b2fc;letter-spacing:.18em;font-size:11px">VION STUDIO / CREATIVE WORKSPACE</small><br><strong style="font-size:24px">Create without limits.</strong><br><small style="color:#c7c7d1">AI 视频创作工作台 · 预览版 / Preview</small></span><span style="color:#a1e6d2;font-weight:700">进入创作工作室 →</span></a></section>
-    <section aria-label="VION Academy" style="max-width:1280px;margin:18px auto;padding:0 20px;box-sizing:border-box"><div style="border:1px solid #34363e;border-radius:16px;background:linear-gradient(145deg,#171725,#101716);padding:24px;color:#f5f5f7"><small style="color:#c2b2fc;letter-spacing:.17em;font-size:11px">VION ACADEMY / DIGITAL EDITION</small><h2 style="font-size:clamp(26px,5vw,42px);margin:8px 0;letter-spacing:-.04em">让英语成为你的表达方式。</h2><p style="color:#b9bbc4;margin:8px 0 18px">3000句进阶表达 · 150天学习路径 · 数字讲义与持续更新的视频课程</p><div style="display:flex;flex-wrap:wrap;gap:10px"><a href="/learn" style="background:#a0e6d2;color:#101b18;border-radius:9px;padding:12px 16px;font-weight:700;text-decoration:none">进入学习中心 →</a><a href="/claim" style="border:1px solid #555660;border-radius:9px;padding:12px 16px;color:#f5f5f7;text-decoration:none">已购买？领取课程</a></div></div></section><section aria-label="VION CLASS video courses" style="max-width:1280px;margin:20px auto;padding:0 20px;box-sizing:border-box">
-      <a href="/classes" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:18px 22px;border:1px solid #3b3e49;border-radius:12px;background:#101116;color:#f5f5f7;text-decoration:none">
-        <span><small style="color:#c2b2fc;letter-spacing:.18em;font-size:11px">VION CLASS / ADVANCED ENGLISH</small><br><strong style="font-size:19px">视频课程 · Video Lessons</strong><br><small style="color:#b9bbc4">沉浸式英语 · 课程讲义与互动练习</small></span>
-        <span style="color:#a0e6d2;font-weight:650">探索课程 Explore →</span>
-      </a>
-    </section>
-    <section class="vg-film" id="genesis-film" aria-labelledby="genesis-film-title">
-      <div class="vg-film__inner">
-        <div class="vg-film__head"><div><p class="vg-film__kicker">VION ORIGINAL FILM / 001</p><h2 class="vg-film__title" id="genesis-film-title">GENESIS.</h2><p class="vg-film__tagline">Beyond Basic English.</p></div><a class="vg-film__link" href="/book.html#genesis-film">VION ENGLISH 3000 ↗</a></div>
-        <div class="vg-film__screen"><video id="genesis-home-video" muted loop controls playsinline preload="none" poster="/assets/images/vion-book-render.png" width="1280" height="720" aria-label="VION GENESIS official concept film"><source src="https://yg59e466dozcbolw.public.blob.vercel-storage.com/vion-genesis-film-001-wFUsch184JHtUJtYLWjWU2oXBfHwgS.mp4" type="video/mp4">Your browser does not support video playback.</video></div>
-        <div class="vg-film__meta"><span>2026 · OFFICIAL CONCEPT FILM / 001 · 10 SEC · 产品概念预告，尚未发售 / PRE-LAUNCH</span><button type="button" id="genesis-sound" class="vg-film__toggle" aria-pressed="false">Sound off / 静音</button></div>
-      </div>
-    </section>
-    <script>
-    (function(){var v=document.getElementById('genesis-home-video'),b=document.getElementById('genesis-sound');if(!v||!b)return;v.muted=true;
-    function sync(){b.setAttribute('aria-pressed',String(!v.muted));b.textContent=v.muted?'Sound off / 静音':'Sound on / 有声';}
-    b.addEventListener('click',function(){v.muted=!v.muted;sync();});v.addEventListener('volumechange',sync);
-    if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches&&!(navigator.connection&&navigator.connection.saveData)){var started=false;function start(){if(started)return;started=true;v.play().catch(function(){});}if('IntersectionObserver' in window){var observer=new IntersectionObserver(function(entries){if(entries.some(function(e){return e.isIntersecting;})){observer.disconnect();start();}},{threshold:0.25});observer.observe(v);}else{start();}}
-    })();
-    </script>
-
     <!-- ① Full-screen book visual -->
     <section class="vion-section vion-hero" aria-label="VION ENGLISH 3000">
       <div class="vion-wrap">
@@ -127,6 +105,21 @@
         </div>
       </div>
     </section>
+
+<section class="vion-section" aria-label="VION Academy"><div class="vion-wrap"><p class="vion-kicker">VION ACADEMY / DIGITAL EDITION</p><h2 data-cx="让英语成为你的表达方式。|Make English your own.|英語を自分の表現に。">让英语成为你的表达方式。</h2><p class="vion-lede" data-cx="3000句高级表达，150天学习体系。先免费体验前20句和首节样课；完整内容需课程权益。|3,000 advanced expressions over 150 days. Try the first 20 and the first sample lesson; full access requires a course entitlement.|3000の上級表現、150日間。最初の20文とサンプル授業は無料。全編には受講権が必要です。">3000句高级表达，150天学习体系。先免费体验前20句和首节样课；完整内容需课程权益。</p><div class="cx-grid"><a class="cx-tile" href="/learn"><small>01 / PRACTICE</small><h3 data-cx="每日表达训练|Daily practice|毎日の練習">每日表达训练</h3><span data-cx="开始免费体验 →|Start free →|無料で始める →">开始免费体验 →</span></a><a class="cx-tile" href="/classes"><small>02 / WATCH</small><h3 data-cx="视频课程|Video lessons|動画レッスン">视频课程</h3><span data-cx="观看免费样课 →|Watch sample lesson →|無料サンプルを見る →">观看免费样课 →</span></a><a class="cx-tile" href="/claim"><small>03 / ACCESS</small><h3 data-cx="已购买课程？|Already purchased?|購入済みですか？">已购买课程？</h3><span data-cx="领取学习权益 →|Claim course access →|受講権を取得 →">领取学习权益 →</span></a></div></div></section>    <section class="vg-film" id="genesis-film" aria-labelledby="genesis-film-title">
+      <div class="vg-film__inner">
+        <div class="vg-film__head"><div><p class="vg-film__kicker">VION ORIGINAL FILM / 001</p><h2 class="vg-film__title" id="genesis-film-title">GENESIS.</h2><p class="vg-film__tagline">Beyond Basic English.</p></div><a class="vg-film__link" href="/book.html#genesis-film">VION ENGLISH 3000 ↗</a></div>
+        <div class="vg-film__screen"><video id="genesis-home-video" muted loop controls playsinline preload="none" poster="/assets/images/vion-book-render.png" width="1280" height="720" aria-label="VION GENESIS official concept film"><source src="https://yg59e466dozcbolw.public.blob.vercel-storage.com/vion-genesis-film-001-wFUsch184JHtUJtYLWjWU2oXBfHwgS.mp4" type="video/mp4">Your browser does not support video playback.</video></div>
+        <div class="vg-film__meta"><span>2026 · OFFICIAL CONCEPT FILM / 001 · 10 SEC · 产品概念预告，尚未发售 / PRE-LAUNCH</span><button type="button" id="genesis-sound" class="vg-film__toggle" aria-pressed="false">Sound off / 静音</button></div>
+      </div>
+    </section>
+    <script>
+    (function(){var v=document.getElementById('genesis-home-video'),b=document.getElementById('genesis-sound');if(!v||!b)return;v.muted=true;
+    function sync(){b.setAttribute('aria-pressed',String(!v.muted));b.textContent=v.muted?'Sound off / 静音':'Sound on / 有声';}
+    b.addEventListener('click',function(){v.muted=!v.muted;sync();});v.addEventListener('volumechange',sync);
+    if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches&&!(navigator.connection&&navigator.connection.saveData)){var started=false;function start(){if(started)return;started=true;v.play().catch(function(){});}if('IntersectionObserver' in window){var observer=new IntersectionObserver(function(entries){if(entries.some(function(e){return e.isIntersecting;})){observer.disconnect();start();}},{threshold:0.25});observer.observe(v);}else{start();}}
+    })();
+    </script>
 
     <!-- ② The real pain of learning English -->
     <section class="vion-section vion-editions" id="editions" aria-labelledby="editions-title">
@@ -375,15 +368,14 @@
       <div class="vion-wrap">
         <p class="vion-kicker" data-i18n="notify.kicker">Coming soon</p>
         <h2 data-i18n="notify.title">新品发布，第一时间知道。</h2>
-        <p class="vion-lede" data-i18n="notify.lede">GENESIS EDITION 发布通知入口即将开启。入口先放在这里，正式开启前不收集任何信息。</p>
+        <p class="vion-lede" data-i18n="notify.lede">实体书尚在筹备。欢迎通过官方客服咨询课程和新品进展。</p>
         <div class="vion-notify">
-          <input type="email" disabled placeholder="Email — 即将开启" aria-label="Email (not yet collecting)" data-i18n-placeholder="notify.placeholder" />
-          <button class="vion-btn vion-btn-primary" type="button" disabled data-i18n="notify.button">通知我</button>
+          <a class="vion-btn vion-btn-primary" href="/support" data-cx="咨询新品与课程 →|Ask about products and courses →|商品・講座について問い合わせる →">咨询新品与课程 →</a>
         </div>
-        <p class="vion-notify-note" data-i18n="notify.note">即将开启，目前暂不收集邮箱。开启后会在这里说明用途。</p>
+        <p class="vion-notify-note" data-i18n="notify.note">目前不接受预订或预付款。</p>
       </div>
     </section>
-  </main>
+<section class="vion-section" aria-label="Other VION experiences"><div class="vion-wrap"><p class="vion-kicker">VION CAREER / EXPLORE</p><h2 data-cx="让机会没有国界。|Opportunity without borders.|国境を越えるチャンス。">让机会没有国界。</h2><p class="vion-lede" data-cx="搜索真实岗位，探索职业发展工具。其他概念产品和体验版工具集中在探索页面。|Search real vacancies and explore career tools. Find concepts and beta workspaces in Explore.|実際の求人やキャリアツールを検索。コンセプトとベータ機能はExploreへ。">搜索真实岗位，探索职业发展工具。其他概念产品和体验版工具集中在探索页面。</p><div class="vion-hero-actions"><a class="vion-btn vion-btn-primary" href="/jobs-search" data-cx="探索全球职业 →|Explore careers →|キャリアを探す →">探索全球职业 →</a> <a class="vion-btn vion-btn-ghost" href="/explore" data-cx="探索更多 →|Explore more →|もっと見る →">探索更多 →</a></div></div></section>  </main>
 
   <!-- ⑪ Footer -->
   <footer class="ds-footer">
@@ -529,8 +521,8 @@
       "inside.vocab": "词汇",
       "notify.button": "通知我",
       "notify.kicker": "即将推出",
-      "notify.lede": "GENESIS EDITION 发布通知入口即将开启。入口先放在这里，正式开启前不收集任何信息。",
-      "notify.note": "即将开启，目前暂不收集邮箱。开启后会在这里说明用途。",
+      "notify.lede": "实体书尚在筹备。欢迎通过官方客服咨询课程和新品进展。",
+      "notify.note": "目前不接受预订或预付款。",
       "notify.placeholder": "邮箱 — 即将开启",
       "notify.title": "新品发布，第一时间知道。",
       "pain.kicker": "真实痛点",
@@ -662,8 +654,8 @@
       "inside.vocab": "Vocabulary",
       "notify.button": "Notify me",
       "notify.kicker": "Coming soon",
-      "notify.lede": "The GENESIS EDITION launch notification is about to open. The entry sits here now; no information is collected before it opens.",
-      "notify.note": "Opening soon — no email is collected yet. Its use will be explained here when it opens.",
+      "notify.lede": "The physical book is in preparation. Contact VION support for course and launch enquiries.",
+      "notify.note": "No pre-orders or advance payments are accepted at present.",
       "notify.placeholder": "Email — opening soon",
       "notify.title": "Hear about the launch first.",
       "pain.kicker": "The problem",
@@ -758,5 +750,5 @@
   <script src="auth.js"></script>
   <script src="billing.js"></script>
   <script src="analytics.js"></script>
-</body>
+<script>(function(){function update(){var lang="zh";try{lang=localStorage.getItem("japanoffer_lang")||"zh"}catch{}var i=lang==="en"?1:lang==="ja"?2:0;document.querySelectorAll("[data-cx]").forEach(function(e){e.textContent=e.dataset.cx.split("|")[i]})}update();window.addEventListener("japanoffer:languagechange",update)})();</script></body>
 </html>
