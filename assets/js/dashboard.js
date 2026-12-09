@@ -40,8 +40,8 @@
     en: {
       loading: "Loading…",
       failed: "Market data failed to load — open the finance board for the latest quotes.",
-      partial: "Some quotes failed to load (Yahoo rate limit). Crypto is live.",
-      delayed: "Stocks ~15 min delayed · crypto 24h · updated ",
+      partial: "Some quotes are temporarily unavailable and have been hidden.",
+      delayed: "Stock quotes may be delayed · updated ",
       demo: "Demo",
       live: "Live",
       soon: "Not connected",
@@ -80,8 +80,8 @@
     zh: {
       loading: "加载中…",
       failed: "行情拉取失败，请稍后重试，或直接打开金融看板。",
-      partial: "部分行情拉取失败（Yahoo 限流），加密货币正常。",
-      delayed: "股票约 15 分钟延迟 · 币价实时 24h · 更新于 ",
+      partial: "部分股票报价暂不可用，已隐藏。",
+      delayed: "股票报价可能延迟 · 更新于 ",
       demo: "演示",
       live: "实时",
       soon: "暂未接入",
@@ -120,8 +120,8 @@
     ja: {
       loading: "読み込み中…",
       failed: "相場データの取得に失敗しました。後でもう一度お試しください。",
-      partial: "一部の相場取得に失敗しました（Yahoo の制限）。暗号資産は正常です。",
-      delayed: "株式は約15分遅れ · 暗号資産は24時間リアルタイム · 更新：",
+      partial: "一部の株価を取得できないため非表示にしました。",
+      delayed: "株価は遅延する場合があります · 更新：",
       demo: "デモ",
       live: "ライブ",
       soon: "未接続",
@@ -300,7 +300,7 @@
       if (note) note.textContent = "";
       return;
     }
-    var items = marketCache.items || [];
+    var items = (marketCache.items || []).filter(function(it){return it.type==='stock' && typeof it.price==='number' && Number.isFinite(it.price) && it.price>0;});
     box.innerHTML = items
       .map(function (it) {
         var chg = it.chg1d;
@@ -317,7 +317,7 @@
       })
       .join("");
     if (note) {
-      if (!marketCache.ok || (marketCache.failed || []).length >= items.length) {
+      if (!marketCache.ok || items.length === 0) {
         note.textContent = t("failed");
       } else if ((marketCache.failed || []).length > 0) {
         note.textContent = t("partial");
@@ -579,7 +579,7 @@
         renderMarkets();
       })
       .catch(function () {
-        marketCache = { ok: false, items: [], failed: ["BTC", "ETH", "SOL", "AAPL", "NVDA", "TSLA", "MSFT"] };
+        marketCache = { ok: false, items: [], failed: [] };
         renderMarkets();
       });
   }
