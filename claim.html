@@ -8,4 +8,4 @@ async function load(){const d=await api("mine"),r=d.claim;$("refresh").hidden=fa
 $("form").onsubmit=async e=>{e.preventDefault();$("submit").disabled=true;$("status").textContent="正在领取…";try{await api("submit",{order_no:$("order").value,confirm:$("confirm").checked});await load()}catch(e){$("status").textContent=e.message}finally{$("submit").disabled=false}};
 $("refresh").onclick=()=>load().catch(e=>$("status").textContent=e.message);
 (async()=>{try{const {data,error}=await client.auth.getUser();if(error||!data.user){$("account").textContent="请登录或注册个人账户。";$("login").hidden=false;return}$("account").textContent="当前账户："+(data.user.email||"已登录");await load()}catch(e){$("status").textContent=e.message}})();
-</script></body></html>
+</script><script src="/analytics.js?v=20261209-4"></script></body></html>
