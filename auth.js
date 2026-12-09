@@ -142,7 +142,7 @@
 
     const email = event.currentTarget.email.value.trim();
     const { error } = await client.auth.resetPasswordForEmail(email, {
-      redirectTo: getRedirectUrl("account.html")
+      redirectTo: "https://www.japanofferai.com/reset-password"
     });
 
     if (error) {
@@ -190,7 +190,7 @@
         </div>
       </div>
 
-      <div class="page-grid account-actions-grid">
+      <div class="hero-actions"><a class="btn secondary" href="/account-security">Account security / 修改密码</a></div><div class="page-grid account-actions-grid">
         <article class="page-card featured">
           <span class="kicker">Next step</span>
           <h2>Generate AI match report</h2>

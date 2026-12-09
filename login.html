@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
+<script>(function(){const p=new URLSearchParams(location.hash.slice(1));if(p.get("type")==="recovery"&&(p.has("access_token")||p.has("error_code"))){location.replace("/reset-password"+location.hash);}})();</script>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <link rel="canonical" href="https://www.japanofferai.com/login" />
@@ -344,6 +345,7 @@ body .vc-filter{margin:16px 0;padding:16px;border:1px solid var(--ds-line);borde
           <input class="ds-input" id="password" type="password" autocomplete="current-password" required placeholder="At least 6 characters" />
         </label>
 
+        <p style="margin:0;text-align:right"><a href="/forgot-password" data-i18n="forgot" style="color:var(--ds-action-ink)">Forgot password?</a></p>
         <button class="btn primary ds-btn-block" id="submitButton" type="submit" data-i18n="submit">Sign in</button>
         <div class="message" id="message"></div>
       </form>
@@ -380,7 +382,7 @@ body .vc-filter{margin:16px 0;padding:16px;border:1px solid var(--ds-line);borde
         formCopy:"Use your registered email and password.",
         email:"Email",
         password:"Password",
-        submit:"Sign in",
+        submit:"Sign in",forgot:"Forgot password?",
         noAccount:"No account yet?",
         create:"Create account",
         check:"Check current auth status",
@@ -404,7 +406,7 @@ body .vc-filter{margin:16px 0;padding:16px;border:1px solid var(--ds-line);borde
         formCopy:"使用你注册时的邮箱和密码。",
         email:"邮箱",
         password:"密码",
-        submit:"登录",
+        submit:"登录",forgot:"忘记密码？",
         noAccount:"还没有账号？",
         create:"创建账号",
         check:"检查当前登录状态",
@@ -428,7 +430,7 @@ body .vc-filter{margin:16px 0;padding:16px;border:1px solid var(--ds-line);borde
         formCopy:"登録したメールとパスワードを入力してください。",
         email:"メール",
         password:"パスワード",
-        submit:"ログイン",
+        submit:"ログイン",forgot:"パスワードをお忘れですか？",
         noAccount:"アカウントがありませんか？",
         create:"登録",
         check:"現在のログイン状態を確認",
