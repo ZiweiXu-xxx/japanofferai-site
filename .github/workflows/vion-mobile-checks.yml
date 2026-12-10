@@ -1,0 +1,28 @@
+name: VION mobile checks
+on:
+  push:
+    branches: [vion-mobile-mvp]
+    paths: ['mobile/**', '.github/workflows/vion-mobile-checks.yml', 'lib/handlers/vion-activation.js']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: vion-mobile-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: mobile
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-audit --no-fund
+      - run: npx expo install --check
+      - run: npx expo-doctor
+      - run: npx expo export --platform android --output-dir dist-android
+      - run: npx expo export --platform ios --output-dir dist-ios
