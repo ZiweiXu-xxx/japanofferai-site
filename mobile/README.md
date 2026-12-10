@@ -1,4 +1,4 @@
-# VION mobile — 0.2 development preview
+# VION mobile — 0.3 development preview
 
 React Native / Expo cross-platform native app for iOS and Android. Isolated on vion-mobile-mvp; the production website and database are unchanged. From mobile/, install dependencies, run npx expo install --fix and npx expo-doctor, generate and commit a lockfile, then npx expo start on compatible devices. SDK/dependency compatibility, build, network behaviour and store signing have not yet been validated.
 
@@ -7,3 +7,7 @@ Native features: five-tab navigation (Home, Learn, Discover, Store, Profile); th
 Source references: root index.html, explore.html, classes.html, jobs-search.html, lib/handlers/jobs.js, markets.html, store.html, vault.html and vercel.json. Existing store concepts are not available to purchase. No payment or trading links are embedded. Digital collections are non-tradeable commemorative records, not investments.
 
 Next: validate dependency versions and device builds; shared authentication with secure session persistence and deletion; full published lessons and sentence audio; server-verified membership and progress sync; additional native workspace screens, purchase flow and account collection; accessibility and network failure testing; privacy disclosures and China filing / store review. Do not embed privileged keys or circumvent content entitlements. Identifiers are provisional until verified before signing.
+
+## Editorial design system 0.3
+
+Editorial.js provides responsive magazine-inspired homepage, native line-icon navigation, accessible profile control, shared color palette, official book concept imagery with fallback, and reduced-motion-aware entry animation. The existing six discovery sections remain available. App.js resets scrolling on navigation and cancels outstanding sample requests. Universe.js shares the palette. Package versions were checked against Expo SDK 56 documentation; safe-area-context was corrected to ~5.7.0. Run npm install, npx expo install --check, npm run doctor and npm run check:bundle. These commands have not been executed; device builds and runtime validation remain outstanding.
