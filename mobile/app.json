@@ -1,0 +1,20 @@
+{
+  "expo": {
+    "name": "VION English",
+    "slug": "vion-english",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "dark",
+    "ios": {
+      "bundleIdentifier": "com.vionenglish.app",
+      "supportsTablet": true
+    },
+    "android": {
+      "package": "com.vionenglish.app"
+    },
+    "plugins": [
+      "expo-video"
+    ],
+    "scheme": "vionenglish"
+  }
+}
