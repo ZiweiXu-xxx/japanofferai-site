@@ -3,125 +3,125 @@
   <!-- Clean URLs (vercel.json cleanUrls: true). Admin pages, the password
        reset page and search-verification files are intentionally excluded. -->
   <url>
-    <loc>https://www.japanofferai.com/</loc>
+    <loc>https://vionworld.com/</loc>
     <lastmod>2026-12-09</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://www.japanofferai.com/jobs</loc>
+    <loc>https://vionworld.com/jobs</loc>
     <lastmod>2026-11-27</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://www.japanofferai.com/jobs-search</loc>
+    <loc>https://vionworld.com/jobs-search</loc>
     <lastmod>2026-11-27</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://www.japanofferai.com/search</loc>
+    <loc>https://vionworld.com/search</loc>
     <lastmod>2026-11-27</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.japanofferai.com/report</loc>
+    <loc>https://vionworld.com/report</loc>
     <lastmod>2026-11-27</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://www.japanofferai.com/pricing</loc>
+    <loc>https://vionworld.com/pricing</loc>
     <lastmod>2026-11-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.japanofferai.com/match</loc>
+    <loc>https://vionworld.com/match</loc>
     <lastmod>2026-11-27</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.japanofferai.com/network</loc>
+    <loc>https://vionworld.com/network</loc>
     <lastmod>2026-11-27</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://www.japanofferai.com/profile</loc>
+    <loc>https://vionworld.com/profile</loc>
     <lastmod>2026-11-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://www.japanofferai.com/companies</loc>
+    <loc>https://vionworld.com/companies</loc>
     <lastmod>2026-11-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://www.japanofferai.com/employers</loc>
+    <loc>https://vionworld.com/employers</loc>
     <lastmod>2026-11-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://www.japanofferai.com/talent</loc>
+    <loc>https://vionworld.com/talent</loc>
     <lastmod>2026-11-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://www.japanofferai.com/assessment</loc>
+    <loc>https://vionworld.com/assessment</loc>
     <lastmod>2026-11-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://www.japanofferai.com/legal-fit</loc>
+    <loc>https://vionworld.com/legal-fit</loc>
     <lastmod>2026-11-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://www.japanofferai.com/applications</loc>
+    <loc>https://vionworld.com/applications</loc>
     <lastmod>2026-11-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://www.japanofferai.com/feedback</loc>
+    <loc>https://vionworld.com/feedback</loc>
     <lastmod>2026-11-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://www.japanofferai.com/account</loc>
+    <loc>https://vionworld.com/account</loc>
     <lastmod>2026-11-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://www.japanofferai.com/login</loc>
+    <loc>https://vionworld.com/login</loc>
     <lastmod>2026-11-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://www.japanofferai.com/signup</loc>
+    <loc>https://vionworld.com/signup</loc>
     <lastmod>2026-11-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
-  <url><loc>https://www.japanofferai.com/book</loc><lastmod>2026-12-09</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://www.japanofferai.com/store</loc><lastmod>2026-12-09</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://www.japanofferai.com/sample</loc><lastmod>2026-12-09</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://www.japanofferai.com/learn</loc><lastmod>2026-12-09</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://www.japanofferai.com/classes</loc><lastmod>2026-12-09</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://www.japanofferai.com/support</loc><lastmod>2026-12-09</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://www.japanofferai.com/explore</loc><lastmod>2026-12-09</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://www.japanofferai.com/video-studio</loc><lastmod>2026-12-09</lastmod><changefreq>weekly</changefreq><priority>0.4</priority></url>
+  <url><loc>https://vionworld.com/book</loc><lastmod>2026-12-09</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://vionworld.com/store</loc><lastmod>2026-12-09</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://vionworld.com/sample</loc><lastmod>2026-12-09</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://vionworld.com/learn</loc><lastmod>2026-12-09</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://vionworld.com/classes</loc><lastmod>2026-12-09</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://vionworld.com/support</loc><lastmod>2026-12-09</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://vionworld.com/explore</loc><lastmod>2026-12-09</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://vionworld.com/video-studio</loc><lastmod>2026-12-09</lastmod><changefreq>weekly</changefreq><priority>0.4</priority></url>
 </urlset>
